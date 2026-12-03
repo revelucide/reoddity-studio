@@ -31,6 +31,8 @@ for rel in ['MC01_v3', 'ub/pkg', 's2/pkg', 's3b/pkg', 's3b/cand/MC01_v3_FACE_CAN
             'releases/ENV_WARM_STUDIO_v1.0_manifest.json', 'releases/ENV_WARM_STUDIO_v1.0_QA_REPORT.md',
             's51/out/MC01_STAGE5_1_GymDay_Refined.mp4', 's51/out/MC01_STAGE5_1_Final_ContactSheet.png', 's51/out/MC01_STAGE5_1_Office_Refined.png']:
     files.update(walk(rel))
+for d in ('s2', 's3b', 'ub', 's4', 's41', 's5', '.'):          # engine import closure: top-level code + configs of each library/engine dir
+    files.update(os.path.normpath(os.path.join(d, f)) for f in os.listdir(os.path.join(SRC, d)) if f.endswith(('.py', '.json')) and os.path.isfile(os.path.join(SRC, d, f)))
 missing = sorted(f for f in files if not os.path.isfile(os.path.join(SRC, f)))
 if missing: sys.exit(f'missing source files: {missing[:10]}')
 def bundle_of(rel):

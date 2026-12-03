@@ -1,0 +1,1 @@
+{"views": ["mouth_front", "mouth_34", "chin_low"], "timeline": [{"name": "j30", "keys": {"JAW_OPEN": 0.3, "JAW_OPEN_TEETH": 0.3, "LIPS_PART": 0.6}}, {"name": "j60", "keys": {"JAW_OPEN": 0.6, "JAW_OPEN_TEETH": 0.6, "LIPS_PART": 0.85}}, {"name": "j92", "keys": {"JAW_OPEN": 0.92, "JAW_OPEN_TEETH": 0.92, "LIPS_PART": 0.85}}]}
