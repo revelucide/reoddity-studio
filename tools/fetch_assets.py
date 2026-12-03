@@ -21,8 +21,13 @@ def obtain(name, b):
     if SRC_DIR:
         shutil.copyfile(os.path.join(SRC_DIR, b['file']), dst)
     else:
-        r = subprocess.run(['gh', 'release', 'download', name, '-R', REPO, '-p', b['file'], '-D', CACHE, '--clobber'], capture_output=True, text=True)
-        if r.returncode: sys.exit(f'download failed for {name}: {r.stderr.strip()[:300]}')
+        # REST only (works in Claude sessions and CI): release by tag -> asset id -> binary download
+        r = subprocess.run(['gh', 'api', f'repos/{REPO}/releases/tags/{name}', '--jq', f'.assets[] | select(.name=="{b["file"]}") | .id'], capture_output=True, text=True)
+        aid = r.stdout.strip()
+        if r.returncode or not aid: sys.exit(f'release asset not found for {name}: {r.stderr.strip()[:300]}')
+        with open(dst, 'wb') as fh:
+            r = subprocess.run(['gh', 'api', '-H', 'Accept: application/octet-stream', f'repos/{REPO}/releases/assets/{aid}'], stdout=fh, stderr=subprocess.PIPE, text=False)
+        if r.returncode: sys.exit(f'download failed for {name}: {r.stderr.decode()[:300]}')
     got = sha(dst)
     if got != b['sha256']: os.remove(dst); sys.exit(f'{name}: bundle hash mismatch (expected {b["sha256"][:16]}, got {got[:16]}). Restore stopped.')
     return dst
