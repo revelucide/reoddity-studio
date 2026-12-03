@@ -40,6 +40,11 @@ Status words: **Approved / Released / Frozen / Accepted** (with evidence), **Can
 | Props beyond the Warm Studio gym/office sets | None approved; Stage 5 prototypes are in `s5/stage5_asset_registry.json` (quarantined candidates, now locked inside the release as dependencies) |
 | Music/SFX libraries | None approved. Stage 6 synthesises original SFX at runtime; no music bundled |
 
+## Adding environments or characters
+New entries come only from a released, owner-approved package. Process (proposed, pending approval):
+[NEW_ENVIRONMENT_PLAYBOOK.md](../DOCUMENTATION/NEW_ENVIRONMENT_PLAYBOOK.md) · [NEW_CHARACTER_PLAYBOOK.md](../DOCUMENTATION/NEW_CHARACTER_PLAYBOOK.md).
+Candidates are never listed here as approved.
+
 ## Ambiguities flagged (not resolved)
 - **"Joe_rigged.glb"** names three different files (`out/`, `out2/`, `out3/`). The frozen v2 baseline is `out3/` (Q9).
 - **`cand/Joe_rigged_v3cand.*` and `pkg_loco/candidate/Joe_rigged_v3cand.glb`** are an earlier v3 trial. Their hashes differ from the master, so they are **not** the T2 master.
@@ -51,3 +56,5 @@ Status words: **Approved / Released / Frozen / Accepted** (with evidence), **Can
 - **Stage 2 and 3B approval labels** (Q8).
 - **The 'Wellness Week' EP001 proposal** in `s6/proposals/` is **not** your EP001. It was an engine test fixture, superseded by your EP001 "What If Every Day Lasted 48 Hours?"
 - **Locked release contains an unlisted `code/__pycache__/`** (2 `.pyc` files, created by Stage 6 on 2026-11-29). All manifest files are intact. Proposed fix awaits approval (Q12).
+- **Locked release contains an unlisted empty file `scenes/x`** (0 bytes, dated 2026-11-24 21:20). It is not in the manifest or the release zip. Left untouched (Q13).
+- **Joe's rigging scripts** (`rig.py`, `fix_legs.py`, `fix_sleeves.py`, `finalize.py`, 2026-11-21) are in the workspace but in no frozen manifest and not in the repository. Whether they reproduce v1 exactly is unverified (Q14).

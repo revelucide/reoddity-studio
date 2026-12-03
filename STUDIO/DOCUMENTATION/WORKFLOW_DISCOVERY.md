@@ -60,3 +60,7 @@ Sources: Stage 6 brief; this brief.
 | Q10 | Should a copy of `STUDIO/` documentation also live on your PC? | Not verifiable while it is disconnected |
 | Q11 | Stage 3A face candidate (`s3/pkg/candidate/MC01_v3_FACE_CANDIDATE_s3a.blend`): keep as historical or retire? | Stage 3B was built from it |
 | Q12 | Remove the stray `__pycache__/` that Stage 6 created inside the locked release's `code/` folder, and stop the engine writing bytecode there? | The locked folder contains 2 unlisted files (the manifest files are intact) |
+| Q13 | Remove the empty, unlisted file `scenes/x` found inside the locked `ENV_WARM_STUDIO_v1.0` folder? | 0 bytes, not in the manifest or zip; left untouched |
+| Q14 | Preserve Joe's original rigging scripts (`rig.py`, `fix_legs.py`, `fix_sleeves.py`, `finalize.py`) as historical evidence in the repository? | In the workspace only; not frozen; unverified whether they reproduce v1 exactly |
+| Q15 | Where was Joe's source model (`joe-realistic-human-3d-model.zip`) obtained, and under what licence? | No source or licence record found |
+| Q16 | Approve the proposed NEW_ENVIRONMENT_PLAYBOOK and NEW_CHARACTER_PLAYBOOK as policy? | Drafts; guidance only until approved |
