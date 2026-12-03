@@ -1,7 +1,8 @@
 # New Character Playbook
 
-> **Status: PROPOSED. Not approved policy.** This playbook is a draft for the owner's review. Until it is explicitly approved,
-> it describes a recommended procedure only, and nothing in it authorises building, rigging, approving or releasing a character.
+> **Status: APPROVED policy** (owner, 2026-12-04; PR #3). This playbook is the required process for any new character.
+> Approving the playbook approves no specific asset: every gate below still needs its own explicit owner approval.
+> [RECOMMENDED] items are now the standard procedure; [VERIFIED] and [UNCONFIRMED] tags still describe the evidence.
 
 **Reference master:** MC_01 Joe v3 (T2). See [CHARACTER_MASTER.md](../APPROVED_ASSETS/CHARACTERS/MC_01_JOE/CHARACTER_MASTER.md),
 [RIG_SPECIFICATION.md](../APPROVED_ASSETS/CHARACTERS/MC_01_JOE/RIG_SPECIFICATION.md),

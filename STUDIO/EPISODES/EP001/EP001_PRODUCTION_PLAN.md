@@ -54,7 +54,7 @@ This mapping is **proposed**, not a storyboard. Storyboard approval comes first.
 
 **Montage locations (note, 2026-12-04):** the current free-time montage needs additional location options beyond the approved
 Warm Studio gym. Any new environment must go through the documented candidate and approval pipeline
-([NEW_ENVIRONMENT_PLAYBOOK.md](../../DOCUMENTATION/NEW_ENVIRONMENT_PLAYBOOK.md), proposed). Do not silently create or promote a new
+([NEW_ENVIRONMENT_PLAYBOOK.md](../../DOCUMENTATION/NEW_ENVIRONMENT_PLAYBOOK.md), approved 2026-12-04). Do not silently create or promote a new
 environment during episode production. Stage 6 currently loads only the Warm Studio gym and office, so a new location also needs an
 approved engine version before EP001 can use it.
 

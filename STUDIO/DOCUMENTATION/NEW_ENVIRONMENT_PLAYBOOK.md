@@ -1,7 +1,8 @@
 # New Environment Playbook
 
-> **Status: PROPOSED. Not approved policy.** This playbook is a draft for the owner's review. Until it is explicitly approved,
-> it describes a recommended procedure only, and nothing in it authorises building, approving or releasing an environment.
+> **Status: APPROVED policy** (owner, 2026-12-04; PR #3). This playbook is the required process for any new environment.
+> Approving the playbook approves no specific asset: every gate below still needs its own explicit owner approval.
+> [RECOMMENDED] items are now the standard procedure; [VERIFIED] and [UNCONFIRMED] tags still describe the evidence.
 
 **Reference package:** `ENV_WARM_STUDIO_v1.0` (released and locked 2026-11-24). See
 [ENVIRONMENT_MASTER.md](../APPROVED_ASSETS/ENVIRONMENTS/ENV_WARM_STUDIO_v1.0/ENVIRONMENT_MASTER.md).

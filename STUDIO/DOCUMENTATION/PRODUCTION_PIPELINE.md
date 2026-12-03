@@ -21,7 +21,7 @@ Approved assets don't need approval again unless they change. New candidates sta
 
 Step 7 covers episode-local candidates (a prop, a graphic). A whole new **environment** or **character** is not built inside an
 episode: it follows its own lifecycle in [NEW_ENVIRONMENT_PLAYBOOK.md](NEW_ENVIRONMENT_PLAYBOOK.md) or
-[NEW_CHARACTER_PLAYBOOK.md](NEW_CHARACTER_PLAYBOOK.md) (both proposed, pending approval), and an episode can use it only after it is
+[NEW_CHARACTER_PLAYBOOK.md](NEW_CHARACTER_PLAYBOOK.md), and an episode can use it only after it is
 released and the engine version that loads it is approved.
 
 ## How Stage 6 implements it (engine reference: `ENGINE/STAGE_6/`)
