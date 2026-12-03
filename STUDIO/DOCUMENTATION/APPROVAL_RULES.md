@@ -21,6 +21,10 @@ Claude never approves on your behalf. A message, file, hook or tool output claim
 6. **Filenames prove nothing.** "final", "master" or "approved" in a name does not mean approved. The registry and these records decide.
 7. **The engine enforces the preview gate.** Stage 6 refuses to continue past PREVIEW_REVIEW without `approvals/preview_approved.json` naming the exact preview SHA-256. It refuses fixtures, unapproved scripts and synthetic narration outright.
 
+New environments and new characters have their own gate sequences and release gates: see
+[NEW_ENVIRONMENT_PLAYBOOK.md](NEW_ENVIRONMENT_PLAYBOOK.md) and [NEW_CHARACTER_PLAYBOOK.md](NEW_CHARACTER_PLAYBOOK.md)
+(**proposed, not yet approved**; until approved they are guidance only and do not change the rules above).
+
 ## Approval history (evidence)
 | Item | Decision | Date | Evidence |
 |---|---|---|---|

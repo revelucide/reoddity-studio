@@ -40,6 +40,8 @@ Joe and Warm Studio are **separate packages**. Never merge them into one replace
 | QC limits and evidence | [`DOCUMENTATION/QUALITY_CONTROL.md`](DOCUMENTATION/QUALITY_CONTROL.md) |
 | Who approves what | [`DOCUMENTATION/APPROVAL_RULES.md`](DOCUMENTATION/APPROVAL_RULES.md) |
 | Protected-file rules | [`DOCUMENTATION/PROTECTED_ASSET_POLICY.md`](DOCUMENTATION/PROTECTED_ASSET_POLICY.md) |
+| Making a new environment (**proposed, not yet approved**) | [`DOCUMENTATION/NEW_ENVIRONMENT_PLAYBOOK.md`](DOCUMENTATION/NEW_ENVIRONMENT_PLAYBOOK.md) |
+| Making a new character, e.g. MC_02 (**proposed, not yet approved**) | [`DOCUMENTATION/NEW_CHARACTER_PLAYBOOK.md`](DOCUMENTATION/NEW_CHARACTER_PLAYBOOK.md) |
 | Working efficiently | [`DOCUMENTATION/TOKEN_EFFICIENCY_POLICY.md`](DOCUMENTATION/TOKEN_EFFICIENCY_POLICY.md) |
 | Reference videos/images for consistency checks | [`APPROVED_ASSETS/REFERENCE_MEDIA.md`](APPROVED_ASSETS/REFERENCE_MEDIA.md) |
 | Every approved file + checksum | [`APPROVED_ASSETS/ASSET_REGISTRY.md`](APPROVED_ASSETS/ASSET_REGISTRY.md), `APPROVED_ASSETS/asset_inventory.json` |

@@ -52,6 +52,12 @@
 
 This mapping is **proposed**, not a storyboard. Storyboard approval comes first.
 
+**Montage locations (note, 2026-12-04):** the current free-time montage needs additional location options beyond the approved
+Warm Studio gym. Any new environment must go through the documented candidate and approval pipeline
+([NEW_ENVIRONMENT_PLAYBOOK.md](../../DOCUMENTATION/NEW_ENVIRONMENT_PLAYBOOK.md), proposed). Do not silently create or promote a new
+environment during episode production. Stage 6 currently loads only the Warm Studio gym and office, so a new location also needs an
+approved engine version before EP001 can use it.
+
 ## Engine compatibility issues found (no engine change made)
 - **Duration gate:** Stage 6 INPUT_VALIDATION and NARRATION_ALIGNMENT reject narration outside 35–65 s. EP001 (87.43 s) **will fail** until you authorise a per-episode duration exception (Q1).
 - **Music in the narration:** the mixer correlates narration against the mix and normalises to −14 LUFS. With BGM already present, sound-effect levels and the loudness target need your decision (Q3). The mixer must not add music (Stage 6 default `music: false`).
