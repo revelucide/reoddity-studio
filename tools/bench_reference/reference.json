@@ -1,0 +1,44 @@
+{
+ "tier": {
+  "width": 1080,
+  "height": 1920,
+  "engine": "BLENDER_EEVEE",
+  "samples": 6,
+  "compositor": true,
+  "painterly_scale_with_resolution": true
+ },
+ "device": {
+  "gpu_vendor": "Mesa",
+  "gpu_renderer": "llvmpipe (LLVM 20.1.2, 256 bits)",
+  "gpu_backend": "OPENGL",
+  "blender": "5.3.0"
+ },
+ "host": {
+  "machine": "x86_64",
+  "cpus": 2
+ },
+ "scenes": {
+  "SC1": {
+   "mean_s": 51.29,
+   "wall_s": 155.1
+  },
+  "SC2": {
+   "mean_s": 59.38,
+   "wall_s": 179.3
+  },
+  "SC3": {
+   "mean_s": 47.04,
+   "wall_s": 95.3
+  }
+ },
+ "mean_s_per_frame": 53.26,
+ "projected_hours": {
+  "EP001 (87.4 s)": 38.81,
+  "45 s reel": 19.97,
+  "30 s reel": 13.32
+ },
+ "noise_floor": {
+  "psnr_db": 37.22,
+  "note": "Second CPU run on the same machine: 7/8 frames pixel-identical; SC2 f100 (first frame rendered in that process) differed in soft shadows only, invisible side by side."
+ }
+}

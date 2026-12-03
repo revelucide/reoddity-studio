@@ -1,0 +1,20 @@
+# PROPOSED SCRIPT — NOT APPROVED. "Wellness Week" (original). Office -> Gym -> Office. Target 40-60 s with real narration.
+# Format (Stage 4.1 transcript): one phrase per line, *emphasis*, "|| pause=SECONDS" after the phrase. Scene markers "## SCENE <id> <environment> <transition>".
+## SCENE SC1 office open
+Monday. HR announced Wellness Week. || pause=0.4
+Every employee had to visit the company gym. || pause=0.5
+Joe looked at his chair. || pause=0.4
+His chair looked back. || pause=0.8
+Fine. How *bad* could it be? || pause=0.7
+## SCENE SC2 gym location_change
+The company gym smelled like ambition and regret. || pause=0.4
+Joe walked in like he'd done this before. || pause=0.3
+He had not. || pause=0.6
+Then he saw the sign. || pause=0.5
+*Leg* day. *Every* day. || pause=0.8
+Joe did the math. Two legs. Seven days a week. || pause=0.9
+## SCENE SC3 office time_jump
+Ten minutes later, Joe was back in his office. || pause=0.4
+He had a new fitness plan. || pause=0.4
+A formal complaint to HR. || pause=0.5
+Subject: the gym is *discriminating* against people who sit. || pause=1.0
