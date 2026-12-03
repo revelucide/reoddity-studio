@@ -1,0 +1,178 @@
+[
+ {
+  "phrase": 3,
+  "word": "Leg",
+  "start": 8.938,
+  "proposed": 8.938,
+  "confidence": "aligned-uncertain",
+  "window": [
+   8.438,
+   9.638
+  ]
+ },
+ {
+  "phrase": 3,
+  "word": "Every",
+  "start": 10.095,
+  "proposed": 10.095,
+  "confidence": "aligned-uncertain",
+  "window": [
+   9.595,
+   10.795
+  ]
+ },
+ {
+  "phrase": 4,
+  "word": "stared",
+  "start": 11.935,
+  "proposed": 11.935,
+  "confidence": "aligned-uncertain",
+  "window": [
+   11.435,
+   12.635
+  ]
+ },
+ {
+  "phrase": 6,
+  "word": "turned",
+  "start": 16.09,
+  "proposed": 16.09,
+  "confidence": "aligned-uncertain",
+  "window": [
+   15.59,
+   16.79
+  ]
+ },
+ {
+  "phrase": 0,
+  "word": "This",
+  "start": 0.245,
+  "proposed": 0.245,
+  "confidence": "aligned-uncertain",
+  "window": [
+   -0.255,
+   0.945
+  ]
+ },
+ {
+  "phrase": 0,
+  "word": "is",
+  "start": 0.525,
+  "proposed": 0.525,
+  "confidence": "aligned-uncertain",
+  "window": [
+   0.025,
+   1.225
+  ]
+ },
+ {
+  "phrase": 0,
+  "word": "Joe.",
+  "start": 0.84,
+  "proposed": 0.84,
+  "confidence": "aligned-uncertain",
+  "window": [
+   0.34,
+   1.54
+  ]
+ },
+ {
+  "phrase": 0,
+  "word": "Joe",
+  "start": 1.53,
+  "proposed": 1.53,
+  "confidence": "aligned-uncertain",
+  "window": [
+   1.03,
+   2.23
+  ]
+ },
+ {
+  "phrase": 0,
+  "word": "finally",
+  "start": 1.847,
+  "proposed": 1.847,
+  "confidence": "aligned-uncertain",
+  "window": [
+   1.347,
+   2.547
+  ]
+ },
+ {
+  "phrase": 0,
+  "word": "made",
+  "start": 2.317,
+  "proposed": 2.317,
+  "confidence": "aligned-uncertain",
+  "window": [
+   1.817,
+   3.017
+  ]
+ },
+ {
+  "phrase": 0,
+  "word": "it",
+  "start": 2.623,
+  "proposed": 2.623,
+  "confidence": "aligned-uncertain",
+  "window": [
+   2.123,
+   3.323
+  ]
+ },
+ {
+  "phrase": 0,
+  "word": "to",
+  "start": 2.82,
+  "proposed": 2.82,
+  "confidence": "aligned-uncertain",
+  "window": [
+   2.32,
+   3.52
+  ]
+ },
+ {
+  "phrase": 0,
+  "word": "the",
+  "start": 3.152,
+  "proposed": 3.152,
+  "confidence": "aligned-uncertain",
+  "window": [
+   2.652,
+   3.852
+  ]
+ },
+ {
+  "phrase": 0,
+  "word": "gym.",
+  "start": 3.322,
+  "proposed": 3.322,
+  "confidence": "aligned-uncertain",
+  "window": [
+   2.822,
+   4.022
+  ]
+ },
+ {
+  "phrase": 1,
+  "word": "He",
+  "start": 3.817,
+  "proposed": 3.817,
+  "confidence": "aligned-uncertain",
+  "window": [
+   3.317,
+   4.517
+  ]
+ },
+ {
+  "phrase": 1,
+  "word": "walked",
+  "start": 4.08,
+  "proposed": 4.08,
+  "confidence": "aligned-uncertain",
+  "window": [
+   3.58,
+   4.78
+  ]
+ }
+]

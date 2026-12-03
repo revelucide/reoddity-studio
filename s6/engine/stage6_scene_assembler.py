@@ -1,0 +1,263 @@
+# MC_01 Stage 6 — Module D: multi-scene environment assembly.
+#  * staging(): episode-local copies of the LOCKED ENV_WARM_STUDIO_v1.0 scenes, textures relinked to the release's packaged textures
+#    (RELINK_TEXTURES.md), every image verified to resolve. The release itself is never written.
+#  * blocking(): Stage 5 spatial blocking + path generator (accepted loco/IK underneath) per scene, episode-local marks validated.
+#  * scene_plan(): Stage 5 make_plan generalised for episode scenes (any env, optional stimulus, no door-exit rule) + prop inserts.
+#  * compile_scene(): Stage 5 compile sequence with the styled environment collection appended from the staged release scene and the
+#    release's own lighting/compositor code (stage5_1_lighting_profiles.apply) driven by the locked style profile.
+# One scene = one continuous take played 1:1 (no hidden relocation). Scenes are joined only by declared hard cuts.
+import os, sys, json, math, copy, hashlib, shutil, importlib.util
+W = '/home/claude/work'; ENGINE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [ENGINE, f'{W}/s5', f'{W}/s41', f'{W}/s2', f'{W}/stage1_approved', f'{W}/s3b']
+import stage6_dependency_manager as DM
+REL = DM.ENV_RELEASE; FPS = 30
+STYLE = json.load(open(f'{REL}/style/environment_style_profile.json')); REG5 = json.load(open(f'{REL}/dependencies/stage5/stage5_asset_registry.json'))
+RELEASE_SCENES = dict(gym=f'{REL}/scenes/MC01_STAGE5_1_GymDay.blend', office=f'{REL}/scenes/MC01_STAGE5_1_Office.blend')
+TEX_DIRS = [f'{REL}/textures/stage5', f'{REL}/textures/stage5_1']
+def env_json(name): return json.load(open(f'{REL}/dependencies/stage5/env/ENV_{name}.json'))
+def _load(name, path):
+    spec = importlib.util.spec_from_file_location(name, path); m = importlib.util.module_from_spec(spec); sys.modules[name] = m; spec.loader.exec_module(m); return m
+# ------------------------------------------------------------------ staging (Blender)
+def staging(env_name, out_dir):
+    import bpy
+    src = RELEASE_SCENES[env_name]; os.makedirs(out_dir, exist_ok=True); dst = f'{out_dir}/ENV_{env_name}_staged.blend'
+    src_sha = DM.sha(src); bpy.ops.wm.open_mainfile(filepath=src)
+    idx = {}
+    for d in TEX_DIRS:
+        for f in os.listdir(d): idx[f] = f'{d}/{f}'
+    rel, kept, missing = [], [], []
+    for im in bpy.data.images:
+        if not im.filepath or im.packed_file: continue
+        p = bpy.path.abspath(im.filepath); b = os.path.basename(p)
+        if '/MC01_v3/' in p:                                   # protected character master textures: referenced in place (read-only)
+            (kept if os.path.exists(p) else missing).append(p); continue
+        if b in idx: im.filepath = idx[b]; rel.append(b)
+        else: missing.append(p)
+    for im in bpy.data.images:
+        if im.filepath and not im.packed_file and not os.path.exists(bpy.path.abspath(im.filepath)): missing.append(im.filepath)
+    bpy.ops.wm.save_as_mainfile(filepath=dst, copy=True)        # copy=True: the open file stays the release scene; nothing saved over it
+    assert DM.sha(src) == src_sha, 'release scene changed during staging'
+    return dict(env=env_name, release_scene=os.path.relpath(src, REL), release_sha256=src_sha, staged=dst, staged_sha256=DM.sha(dst), relinked=len(rel),
+                character_textures_in_place=len(kept), missing=sorted(set(missing)), PASS=not missing)
+# ------------------------------------------------------------------ blocking (pure python; path generator runs the accepted loco tools)
+def blocking(scene, P41, L, out_dir):
+    import stage5_spatial_blocking as SB, stage5_path_generator as G
+    env = copy.deepcopy(env_json(scene['environment'])); os.makedirs(out_dir, exist_ok=True)
+    for k, v in scene.get('marks', {}).items():                 # episode-local marks: must be on walkable floor
+        if not any(G.inside_poly(v[:2], poly) for poly in env['walkable']): raise ValueError(f'{scene["id"]}: mark {k} {v} is not on walkable floor')
+        env['marks'][k] = list(v)
+    sid = scene['id']; pp = f'{out_dir}/{sid}_plan41.json'; tp = f'{out_dir}/{sid}_timing.json'
+    json.dump(P41, open(pp, 'w'), indent=1, sort_keys=True); json.dump(L, open(tp, 'w'), indent=1)
+    st = dict(environment=scene['environment'], performance_plan=pp, timing=tp, start_mark=scene['start']['mark'], start_heading=scene['start']['heading'],
+              legs=[dict(l, via=l.get('via', [])) for l in scene['legs']])
+    if scene.get('stimulus'): st['stimulus'] = scene['stimulus']
+    min_take = max(17.7, round(L['duration'] + 0.05, 2))               # raised only when the scene outlasts the approved take (extra = standing settle)
+    G.LIMITS['min_take_s'] = min_take                                    # runtime parameter only; the approved file is unchanged
+    pc, notes = SB.plan_blocking({'stories': {sid: st}}, sid, env); pc['_min_take_s'] = min_take
+    bj = f'{out_dir}/{sid}_blocking.json'
+    if os.path.exists(bj):
+        old = json.load(open(bj))
+        if old.get('_path_config_sha') == DM.sha_obj(pc) and os.path.exists(old.get('blend', '')) and old.get('_take_sha') == DM.sha(old['blend']):
+            old['_cache'] = 'reused'; old['stimulus'] = SB.stimulus_check(env, st, old, pc); old['notes'] = notes
+            json.dump(old, open(bj, 'w'), indent=1); return old, env
+    res, plan = G.run(pc, out_dir, dict(walkable=env['walkable'], obstacles=env['obstacles']), pc['name'])
+    if plan:
+        lg = plan['legs']; pl = json.load(open(f'{out_dir}/{pc["name"]}_plan.json'))['per_frame']
+        f0 = int(round(lg[0]['stopped_at'] * FPS)); res['stop_world_leg0'] = G.to_world(pl[f0]['root'], pc['start'], pc['start_heading'])
+        res['heading_leg0_deg'] = G.wrapd(pc['start_heading'] + pl[f0]['yaw']); res['stimulus'] = SB.stimulus_check(env, st, res, pc)
+        res['legs_timing'] = [dict(start=round(l['stop_start'], 3), stopped_at=round(l['stopped_at'], 3), end_t=round(l['end_t'], 3)) for l in lg]
+    res['notes'] = notes; res['_path_config_sha'] = DM.sha_obj(pc); res['_take_sha'] = DM.sha(res['blend']) if res.get('blend') and os.path.exists(res['blend']) else None
+    json.dump(res, open(f'{out_dir}/{sid}_blocking.json', 'w'), indent=1)
+    return res, env
+# ------------------------------------------------------------------ scene plan (Stage 5 make_plan, generalised)
+def scene_plan(scene, P41, B, env, L, staged_blend):
+    import stage5_camera_integration as CI
+    dur = round(L['duration'], 3); NF = int(round(dur * FPS))
+    if B['status'] != 'PASS': raise ValueError(f'{scene["id"]}: blocking take failed {B.get("fails")}')
+    if B['frames'] < NF: raise ValueError(f'{scene["id"]}: take has {B["frames"]} frames, scene needs {NF}')
+    P = copy.deepcopy(P41); P['schema'] = 'stage5_scene_plan/1'; P['engine_version'] = '4.1+stage5+stage6'; P['duration'] = dur; P['frames'] = NF
+    P['locomotion'] = dict(action='Loco_IK', take=dict(blend=B['blend'], sha256=DM.sha(B['blend']), status=B['status'], frames=B['frames'], start=B['config']['start'],
+                           start_heading=B['config']['start_heading']), timeline=[dict(clip='S5_TAKE', out=[0, NF], mode='play', loco=[0, NF])])
+    last = P['face']['segments'][-1]; last['hold'] = round(max(0.0, dur - last['t'] - last['onset_s']), 3)
+    P['props'] = []
+    if scene.get('stimulus'):
+        st = scene['stimulus']; pr = next(p for p in env['props'] if p['id'] == st['prop']); sx, sy, sz = st.get('point') or pr['anchors'][st['anchor']]   # episode aim point (env untouched)
+        hd = B['heading_leg0_deg']; stop = B['stop_world_leg0']; az = (math.degrees(math.atan2(sx - stop[0], -(sy - stop[1]))) - hd + 180) % 360 - 180
+        prm = REG5['assets'][pr['asset']]['params']
+        P['props'].append(dict(id=pr['id'], type='sign', object_kind='sign' if pr.get('text') else 'object', text=(pr.get('text') or {}).get('lines', []), anchor='env', azimuth_deg=round(az, 2),
+                               distance=round(math.dist(stop, (sx, sy)), 3), height=sz, cap_height_m=(pr.get('text') or {}).get('cap_height_m', 0.2), _world=[sx, sy, sz],
+                               size=[prm.get('width', 1.0), prm.get('height', 1.0)]))
+    door = next((p for p in env['props'] if REG5['assets'][p['asset']]['type'] == 'door'), None)
+    St2 = dict(viewpoints=scene['viewpoints'], establishing_viewpoint=scene.get('establishing_viewpoint'), follow_viewpoint=scene.get('follow_viewpoint'),
+               exit_viewpoint=scene.get('follow_viewpoint'), door_point=scene.get('door_point') or ([*door['anchors']['threshold'][:2], 1.0] if door else [*B['config']['start'], 1.0]),
+               stimulus_prop=(scene.get('stimulus') or {}).get('prop'))
+    shots = CI.plan_shots(P41, dict(B, segments=B['segments']), St2, FPS, dur)
+    merged = []                                                          # editing rule: no unmotivated cut between identical character framings
+    for s_ in shots:
+        if merged and s_['preset'] == merged[-1]['preset'] and s_['preset'] in ('waist_up', 'medium_full', 'medium_closeup', 'full_body_wide'):
+            merged[-1]['end'] = s_['end']; merged[-1]['why'] = merged[-1].get('why', '') + ' + merged (same framing)'; continue
+        merged.append(s_)
+    shots = merged
+    for i, s_ in enumerate(shots): s_['id'] = f'S{i:02d}'
+    for s_ in shots:
+        if s_['preset'] == 'env_establishing': s_['why'] = f"establishing: the {scene['environment']}, {scene['transition_in'].replace('_', ' ')}"
+    P['camera'] = dict(width=540, height=960, shots=shots, resolved=False)
+    P['environment'] = dict(name=scene['environment'], blend=staged_blend, json_sha256=DM.sha_obj(env))
+    P['blocking'] = dict(legs=B['legs_timing'], notes=B['notes'], stimulus=B.get('stimulus'))
+    P['stage6'] = dict(scene=scene['id'], transition_in=scene['transition_in'], episode_offset_s=L['episode_offset_s'], phrases=L['scene_phrases'],
+                       inserts=[dict(i, local_phrase=i['phrase'] - L['scene_phrases'][0]) for i in scene.get('inserts', [])], viewpoints=scene['viewpoints'])
+    return P
+_SCHEMA5 = None
+def schema6():
+    global _SCHEMA5
+    import stage5_scene_compiler as SC5
+    if _SCHEMA5 is None: _SCHEMA5 = SC5.schema5
+    s = _SCHEMA5(); s['$id'] = 'stage6_scene_plan/1'; s['properties']['camera']['properties']['shots']['items']['properties']['preset']['enum'] += ['prop_insert']
+    s['properties']['stage6'] = {'type': 'object', 'required': ['scene', 'transition_in', 'episode_offset_s']}; s['required'] = s['required'] + ['stage6']; return s
+def validate6(P):
+    import jsonschema, stage5_scene_compiler as SC5
+    jsonschema.validate(P, schema6())
+    orig = _SCHEMA5; SC5.schema5 = schema6                        # Stage 5 semantic checks, with the Stage 6 schema (runtime only)
+    try: SC5.validate5(P)
+    finally: SC5.schema5 = orig
+    return True
+# ------------------------------------------------------------------ prop inserts (runtime camera extension, approved files unchanged)
+def insert_cams(P, env, states):
+    import stage5_camera_integration as CI, stage4_camera_system as CAM
+    out = {}
+    for ins in P['stage6']['inserts']:
+        ph = json.load(open(P['_timing_path']))['phrases'][ins['local_phrase']]
+        t0 = max(0.0, ph['start'] - 0.15); t1 = min(P['duration'], ph['end'] + 0.35)
+        pr = next(p for p in env['props'] if p['id'] == ins['prop']); A = pr['anchors'][ins['anchor']]
+        frm = ins.get('from') or [A[0], A[1] - 1.6, A[2] + 0.55]; fr = ins.get('framing_m', 1.2)
+        d = math.dist(frm, A); lens = max(18.0, min(85.0, (CAM.SENSOR_H / 2) * d / (fr / 2)))
+        c = dict(loc=tuple(frm), target=tuple(A), lens=lens, span=fr, dist=d); ign = (ins['prop'],); why = CI.valid(c, [tuple(A)], ign)
+        if why: c, note = CI.constrain(c, [tuple(A)], ign)
+        else: note = 'valid'
+        out[ins['prop'] + f'@{ins["local_phrase"]}'] = dict(t0=round(t0, 3), t1=round(t1, 3), cam=c, note=note, prop=ins['prop'], anchor=A)
+    return out
+def apply_inserts(P, cams, states, env):
+    """after the 4.1 readability resolver: split shots for each insert window, keep the insert only if no readability-critical
+    (non-neutral, non-transitional) expression needs his face inside it; replace those frames' cameras."""
+    import stage4_camera_system as CAM
+    RD = json.load(open(f'{W}/s41/stage4_planner_rules.json'))['readability']; log = []
+    for k, v in insert_cams(P, env, states).items():
+        crit = [s for s in P['face']['segments'] if s['expr'] != 'EXP_01_NEUTRAL' and s['hold'] >= RD['transitional_hold_s']
+                and s['t'] + s['onset_s'] < v['t1'] and s['t'] + s['onset_s'] + s['hold'] > v['t0']]
+        if crit or str(v['note']).startswith('UNRESOLVED'):
+            log.append(dict(insert=k, kept=False, why=('face-critical expression ' + crit[0]['expr']) if crit else v['note'])); continue
+        sh = P['camera']['shots']; new = []
+        for s in sh:                                                      # snap to an existing cut rather than leave a sliver (< 0.5 s) shot
+            if s['start'] < v['t0'] < s['end'] and v['t0'] - s['start'] < 0.5: v['t0'] = s['start']
+            if s['start'] < v['t1'] < s['end'] and s['end'] - v['t1'] < 0.5: v['t1'] = s['end']
+        for s in sh:
+            if s['end'] <= v['t0'] or s['start'] >= v['t1']: new.append(s); continue
+            if s['start'] < v['t0']: new.append(dict(s, end=v['t0']))
+            if s['end'] > v['t1']: new.append(dict(s, start=v['t1']))
+        new.append(dict(preset='prop_insert', start=v['t0'], end=v['t1'], beat=next(s['beat'] for s in sh if s['start'] <= v['t0'] < s['end']), why=f'object insert: {v["prop"]}', prop=v['prop']))
+        new.sort(key=lambda s: s['start']); new = [s for s in new if s['end'] - s['start'] > 1e-6]
+        for i, s in enumerate(new): s['id'] = f'S{i:02d}'
+        P['camera']['shots'] = new; sid = next(s['id'] for s in new if s['preset'] == 'prop_insert' and abs(s['start'] - v['t0']) < 1e-6)
+        f0, f1 = int(round(v['t0'] * FPS)), min(len(cams), int(round(v['t1'] * FPS)))
+        for f in range(f0, f1): cams[f] = dict(v['cam'], shot=sid, preset='prop_insert', face_px=0, facing_deg=None)
+        for f, c in enumerate(cams):                                     # re-label shot ids after the split (same rounding as Stage 5: int(round(t*fps)))
+            s = next((x for x in new if int(round(x['start'] * FPS)) <= f < int(round(x['end'] * FPS))), new[-1]); c['shot'] = s['id']
+        log.append(dict(insert=k, kept=True, shot=sid, frames=[f0, f1 - 1], note=v['note']))
+    import re as _re
+    ins_frames = {f for l in log if l.get('kept') for f in range(l['frames'][0], l['frames'][1] + 1)}
+    keep = []
+    for e in P['camera'].get('environment_log', []):
+        m = _re.search(r'at frame (\d+)', e.get('note', ''))
+        if m and int(m.group(1)) in ins_frames: continue                 # superseded: those frames belong to a validated insert now
+        keep.append(e)
+    P['camera']['environment_log'] = keep; P['camera']['inserts_log'] = log; return cams
+# ------------------------------------------------------------------ fingerprint (same algorithm as the Stage 5.1 look-dev check)
+def char_fingerprint():
+    import bpy
+    h = hashlib.sha256(); arm = bpy.data.objects['Joe_Rig']
+    for o in sorted([o for o in bpy.data.objects if o.parent == arm], key=lambda o: o.name):
+        h.update(o.name.encode()); h.update(str(len(o.data.vertices)).encode()); h.update(repr([round(v, 5) for v in o.data.vertices[0].co]).encode())
+        for m in o.data.materials:
+            h.update(m.name.encode())
+            for n in sorted(m.node_tree.nodes, key=lambda n: n.name):
+                h.update(n.bl_idname.encode())
+                for i in n.inputs:
+                    if hasattr(i, 'default_value'):
+                        try: h.update(repr([round(x, 5) for x in i.default_value]).encode())
+                        except TypeError: h.update(repr(round(i.default_value, 5) if isinstance(i.default_value, float) else i.default_value).encode())
+                if n.bl_idname == 'ShaderNodeTexImage' and n.image: h.update((os.path.realpath(bpy.path.abspath(n.image.filepath)) if n.image.filepath else n.image.name).encode())
+    return h.hexdigest()
+def look_signature(sc):
+    """render/lighting state that must equal the locked release scene (camera/character excluded)."""
+    import bpy
+    L = sorted((o.name, o.data.type, round(o.data.energy, 4), [round(x, 4) for x in o.data.color], [round(x, 3) for x in o.location]) for o in bpy.data.objects if o.type == 'LIGHT')
+    w = sc.world.node_tree.nodes['Background']; e = sc.eevee; v = sc.view_settings
+    return dict(lights=L, world=[[round(x, 4) for x in w.inputs['Color'].default_value], round(w.inputs['Strength'].default_value, 4)], engine=sc.render.engine,
+                eevee=[e.taa_render_samples, e.use_shadows, e.shadow_ray_count, e.shadow_step_count, e.use_fast_gi], view=[v.view_transform, v.look, round(v.exposure, 3), round(v.gamma, 3)],
+                compositor=bool(sc.compositing_node_group), env_materials=sorted({m.name.split('.')[0] for o in bpy.data.objects if o.type == 'MESH' and o.parent is None for m in o.data.materials if m and m.name.startswith('S51_')}))
+def compile_scene(P, env, OUT, timing_path):
+    import bpy
+    from mathutils import Matrix, Vector
+    import stage4_animation_compiler as C41, stage5_camera_integration as CI, stage4_camera_system as CAM
+    _load('stage5_1_material_library', f'{REL}/code/stage5_1_material_library.py')
+    LP = _load('stage5_1_lighting_profiles', f'{REL}/code/stage5_1_lighting_profiles.py')      # release code; its sibling material library loads from code/
+    os.makedirs(OUT, exist_ok=True); sid = P['stage6']['scene']; P['_timing_path'] = timing_path
+    validate6(P)
+    C41.LOCO_BLEND = P['locomotion']['take']['blend']; body = C41.body_frames(P, f'{OUT}/{sid}_body.pkl')
+    CI.set_environment(env, P['stage6']['viewpoints']); CI.install()
+    RU = json.load(open(f'{W}/s41/stage4_planner_rules.json'))
+    gw = [(p['t'], p['t'] + C41.P2['presets'][p['preset']]['length']) for p in P['body']['placements']]
+    shots, rep = CAM.resolve(P['camera']['shots'], body['states'], P['props'], FPS, P['face']['segments'], RU['readability'], RU['min_shot_s'], gw)
+    P['camera']['shots'] = shots; P['camera']['resolved'] = True; P['camera']['readability'] = rep
+    cams = CI.solve5(shots, body['states'], P['props'], FPS); P['camera']['environment_log'] = list(CI.LOG)
+    cams = apply_inserts(P, cams, body['states'], env); P.pop('_timing_path'); validate6(P)   # (apply_inserts also prunes superseded env-log entries)
+    faces, finfo, blinks = C41.face_frames(P); NF = P['frames']
+    bpy.ops.wm.open_mainfile(filepath=P['locomotion']['take']['blend']); M_take = [list(r) for r in bpy.data.objects['Joe_Rig'].matrix_world]
+    blend = f'{OUT}/{sid}.blend'
+    bpy.ops.wm.open_mainfile(filepath=C41.CAND); bpy.ops.wm.save_as_mainfile(filepath=blend, copy=True, relative_remap=True)   # candidate read-only; texture paths remapped
+    bpy.ops.wm.open_mainfile(filepath=blend); sc = bpy.context.scene; sc.render.fps = FPS; sc.frame_start, sc.frame_end = 0, NF - 1
+    fp0 = char_fingerprint()
+    arm = bpy.data.objects['Joe_Rig']; arm.matrix_world = Matrix(M_take)
+    with bpy.data.libraries.load(P['environment']['blend'], link=False) as (src, dst): dst.collections = [f'ENV_{P["environment"]["name"]}']
+    sc.collection.children.link(dst.collections[0])
+    arm.animation_data_create(); order = sorted(arm.pose.bones, key=lambda b: len(b.parent_recursive))
+    for pb in arm.pose.bones: pb.rotation_mode = 'QUATERNION'
+    act = bpy.data.actions.new(f'S6_{sid}_BODY'); act.use_fake_user = True; arm.animation_data.action = act
+    for f in range(NF):
+        fr = body['mats'][f]
+        for pb in order: pb.matrix = Matrix(fr[pb.name]) @ arm.data.bones[pb.name].matrix_local; pb.scale = (1, 1, 1); bpy.context.view_layer.update()
+        for pb in arm.pose.bones: pb.keyframe_insert('rotation_quaternion', frame=f); pb.keyframe_insert('location', frame=f)
+    for mn in ('Face', 'Eyes', 'Mouth'):
+        key = bpy.data.objects[mn].data.shape_keys; key.animation_data_create(); fa = bpy.data.actions.new(f'S6_{sid}_FACE_' + mn); fa.use_fake_user = True
+        key.animation_data.action = fa; names = [kb.name for kb in key.key_blocks[1:]]
+        for f, w in enumerate(faces[:NF]):
+            for kn in names: kb = key.key_blocks[kn]; kb.value = float(w.get(kn, 0.0)); kb.keyframe_insert('value', frame=f)
+    cd = bpy.data.cameras.new(f'S6_{sid}_Cam'); cd.sensor_fit = 'VERTICAL'; cd.sensor_height = CAM.SENSOR_H; cd.clip_start = 0.05
+    co = bpy.data.objects.new(f'S6_{sid}_Cam', cd); sc.collection.objects.link(co); sc.camera = co
+    for f, c in enumerate(cams[:NF]):
+        co.location = c['loc']; co.rotation_euler = (Vector(c['target']) - Vector(c['loc'])).to_track_quat('-Z', 'Y').to_euler(); cd.lens = c['lens']
+        co.keyframe_insert('location', frame=f); co.keyframe_insert('rotation_euler', frame=f); cd.keyframe_insert('lens', frame=f)
+    for fc in (co.animation_data.action.fcurves if hasattr(co.animation_data.action, 'fcurves') else []):
+        for kp in fc.keyframe_points: kp.interpolation = 'CONSTANT'          # hard cuts stay hard (no interpolation across a cut)
+    # locked Warm Studio look: release lighting/compositor code + locked style profile (same calls as the approved look-dev)
+    E = env
+    envc = next(c for c in bpy.data.collections if c.name == f'ENV_{P["environment"]["name"]}'); EV = STYLE['environments'][P['environment']['name']]
+    x0, y0, x1, y1 = E['room']['bounds']; chars = [o.name for o in bpy.data.objects if o.parent and o.parent.name == 'Joe_Rig']
+    st = copy.deepcopy(STYLE)
+    LP.apply(sc, st, EV['lighting'], (x0, y0, x1, y1), list(envc.all_objects), painterly=True, char_names=chars)
+    for pr in E['props']:
+        if REG5['assets'][pr['asset']]['type'] == 'door' and EV.get('exterior_light'):
+            X = EV['exterior_light']; ax, ay = pr['anchors']['outside'][:2]; LP._light(sc, f'S51_exterior_{pr["id"]}', 'AREA', X['color'], X['power_w'], loc=(ax, ay, 2.9), size=X['size_m'])
+    fp1 = char_fingerprint(); sig = look_signature(sc)
+    missing_img = sorted({im.filepath for im in bpy.data.images if im.filepath and not im.packed_file and not os.path.exists(bpy.path.abspath(im.filepath))})
+    sc['stage6_scene'] = sid; sc['stage6_plan_sha256'] = DM.sha_obj(P)
+    bpy.ops.wm.save_as_mainfile(filepath=blend)
+    tracks = dict(cams=[{k: c.get(k) for k in ('shot', 'preset', 'span', 'face_px', 'facing_deg', 'lens', 'loc', 'target')} for c in cams[:NF]], states=body['states'][:NF], face=finfo[:NF], blinks=blinks)
+    json.dump(P, open(f'{OUT}/{sid}_plan_resolved.json', 'w'), indent=1, sort_keys=True, default=list); json.dump(tracks, open(f'{OUT}/{sid}_tracks.json', 'w'), default=list)
+    vol = copy.deepcopy(P); vol['locomotion']['take'].pop('sha256', None); vol['locomotion']['take'].pop('blend', None); vol['environment'].pop('blend', None)
+    content_key = DM.sha_obj(dict(plan=vol, tracks=DM.sha_obj(tracks), staged=DM.sha(P['environment']['blend']), character=fp1, look=sig))   # render cache identity
+    rep = dict(scene=sid, blend=blend, frames=NF, content_key=content_key, shots=len(P['camera']['shots']), inserts=P['camera'].get('inserts_log', []), env_camera_fixes=P['camera']['environment_log'],
+               readability=P['camera']['readability'], character_fingerprint=dict(candidate=fp0, compiled=fp1, unchanged=fp0 == fp1), missing_images=missing_img, look_signature=sig)
+    json.dump(rep, open(f'{OUT}/{sid}_compile.json', 'w'), indent=1, default=list); return rep
+def staged_look_signature(staged_blend):
+    import bpy
+    bpy.ops.wm.open_mainfile(filepath=staged_blend); return look_signature(bpy.context.scene)

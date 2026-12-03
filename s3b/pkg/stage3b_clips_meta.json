@@ -1,0 +1,668 @@
+{
+ "fps": 30,
+ "candidate": "MC01_v3_FACE_CANDIDATE_s3b (not a master)",
+ "morph_targets": {
+  "Face": 29,
+  "Eyes": 4,
+  "Mouth": 1
+ },
+ "layers": {
+  "EXPRESSION": [
+   "BROW_DOWN_L",
+   "BROW_DOWN_R",
+   "BROW_INNER_UP_L",
+   "BROW_INNER_UP_R",
+   "BROW_UP_L",
+   "BROW_UP_R",
+   "JAW_OPEN",
+   "LID_DROOP_L",
+   "LID_DROOP_R",
+   "LIPS_PART",
+   "LIP_PRESS",
+   "MOUTH_FROWN_L",
+   "MOUTH_FROWN_R",
+   "MOUTH_SHIFT_L",
+   "MOUTH_SHIFT_R",
+   "MOUTH_STRETCH_L",
+   "MOUTH_STRETCH_R",
+   "SMILE_L",
+   "SMILE_R",
+   "SNEER_L",
+   "SNEER_R",
+   "SQUINT_L",
+   "SQUINT_R",
+   "WIDE_L",
+   "WIDE_R"
+  ],
+  "BLINK": [
+   "BLINK_L",
+   "BLINK_R",
+   "BLINK_HALF_L",
+   "BLINK_HALF_R"
+  ],
+  "GAZE": [
+   "EYES_LOOK_LEFT",
+   "EYES_LOOK_RIGHT",
+   "EYES_LOOK_UP",
+   "EYES_LOOK_DOWN"
+  ],
+  "COUPLED": {
+   "JAW_OPEN_TEETH": "= JAW_OPEN"
+  },
+  "LIPSYNC_RESERVED_for_3C": [
+   "JAW_OPEN",
+   "LIPS_PART",
+   "MOUTH_SHIFT_L",
+   "MOUTH_SHIFT_R",
+   "MOUTH_STRETCH_L",
+   "MOUTH_STRETCH_R",
+   "LIP_PRESS"
+  ]
+ },
+ "priority": [
+  "LIPSYNC (3C, mouth channels only) > EXPRESSION",
+  "BLINK > EXPRESSION lid-shape keys (WIDE/LID_DROOP/SQUINT fade out while a blink fires)",
+  "GAZE independent",
+  "body clips (bones) never share channels with face clips (morph weights)"
+ ],
+ "restrictions": {
+  "jaw_sustained_max": 0.4,
+  "jaw_emphatic_max": 0.5,
+  "emphatic_max_seconds": 0.5,
+  "gaze_deg": {
+   "yaw": 16.0,
+   "up": 10.0,
+   "down": 12.0
+  },
+  "blink": "quick only: 0.10 s close + 0.17 s open (slow: 0.13 + 0.22); never held; arc-correct via BLINK_HALF",
+  "weights": "0..1 in every clip"
+ },
+ "clips": [
+  {
+   "name": "COMBO3_AWKWARD",
+   "kind": "BODY_COMBO",
+   "frames": 106,
+   "seconds": 3.53,
+   "seed": 3023,
+   "segments": [
+    "EXP_10_AWKWARD"
+   ],
+   "peak_frame": 75,
+   "peak_keys": {
+    "BROW_INNER_UP_L": 0.973,
+    "BROW_INNER_UP_R": 0.973,
+    "LID_DROOP_L": 0.242,
+    "LID_DROOP_R": 0.242,
+    "LIP_PRESS": 0.645,
+    "MOUTH_FROWN_R": 0.285,
+    "MOUTH_STRETCH_L": 0.577,
+    "MOUTH_STRETCH_R": 0.324,
+    "SMILE_L": 0.828
+   },
+   "blinks_s": [
+    1.1202
+   ],
+   "body": "approved stage1 clip SHIFT_LEFT (copied, unmodified)"
+  },
+  {
+   "name": "COMBO3_DISBELIEF",
+   "kind": "BODY_COMBO",
+   "frames": 97,
+   "seconds": 3.23,
+   "seed": 3020,
+   "segments": [
+    "EXP_05_DISBELIEF"
+   ],
+   "peak_frame": 29,
+   "peak_keys": {
+    "BROW_UP_L": 1.0,
+    "BROW_UP_R": 1.0,
+    "JAW_OPEN": 0.293,
+    "LIPS_PART": 0.607,
+    "MOUTH_FROWN_L": 0.45,
+    "MOUTH_FROWN_R": 0.45,
+    "WIDE_L": 0.621,
+    "WIDE_R": 0.621
+   },
+   "blinks_s": [
+    0.992,
+    1.1
+   ],
+   "body": "approved stage2 clip DISBELIEF_HANDS_OUT (copied, unmodified)"
+  },
+  {
+   "name": "COMBO3_FRUSTRATION",
+   "kind": "BODY_COMBO",
+   "frames": 91,
+   "seconds": 3.03,
+   "seed": 3021,
+   "segments": [
+    "EXP_07_ANGRY"
+   ],
+   "peak_frame": 64,
+   "peak_keys": {
+    "BROW_DOWN_L": 1.0,
+    "BROW_DOWN_R": 1.0,
+    "JAW_OPEN": 0.125,
+    "LIPS_PART": 0.538,
+    "MOUTH_FROWN_L": 0.289,
+    "MOUTH_FROWN_R": 0.289,
+    "MOUTH_STRETCH_L": 0.215,
+    "MOUTH_STRETCH_R": 0.215,
+    "SNEER_L": 0.545,
+    "SNEER_R": 0.545,
+    "SQUINT_L": 0.627,
+    "SQUINT_R": 0.627
+   },
+   "blinks_s": [],
+   "body": "approved stage2 clip ANGRY_BODY_LEAN (copied, unmodified)"
+  },
+  {
+   "name": "COMBO3_SARCASTIC_SHRUG",
+   "kind": "BODY_COMBO",
+   "frames": 118,
+   "seconds": 3.93,
+   "seed": 3019,
+   "segments": [
+    "EXP_02_DEADPAN",
+    "EXP_03_SARCASTIC_SMIRK"
+   ],
+   "peak_frame": 87,
+   "peak_keys": {
+    "BROW_DOWN_L": 0.321,
+    "BROW_UP_R": 0.964,
+    "LID_DROOP_L": 0.55,
+    "LID_DROOP_R": 0.45,
+    "MOUTH_SHIFT_L": 0.714,
+    "SMILE_L": 0.958,
+    "SQUINT_L": 0.45
+   },
+   "blinks_s": [
+    1.6
+   ],
+   "body": "approved stage2 clip SARC_SHRUG_FULL (copied, unmodified)"
+  },
+  {
+   "name": "COMBO3_SURPRISE",
+   "kind": "BODY_COMBO",
+   "frames": 91,
+   "seconds": 3.03,
+   "seed": 3022,
+   "segments": [
+    "EXP_08_SHOCKED"
+   ],
+   "peak_frame": 11,
+   "peak_keys": {
+    "BROW_INNER_UP_L": 0.223,
+    "BROW_INNER_UP_R": 0.223,
+    "BROW_UP_L": 0.978,
+    "BROW_UP_R": 0.978,
+    "JAW_OPEN": 0.49,
+    "LIPS_PART": 0.978,
+    "WIDE_L": 1.0,
+    "WIDE_R": 1.0
+   },
+   "blinks_s": [
+    1.76
+   ],
+   "body": "approved stage2 clip SURPRISE_RECOIL (copied, unmodified)"
+  },
+  {
+   "name": "EXP_01_NEUTRAL",
+   "kind": "EXPRESSION",
+   "frames": 97,
+   "seconds": 3.23,
+   "seed": 3001,
+   "segments": [
+    "EXP_01_NEUTRAL"
+   ],
+   "peak_frame": 0,
+   "peak_keys": {},
+   "blinks_s": [
+    0.8622
+   ],
+   "intent": "relaxed default"
+  },
+  {
+   "name": "EXP_02_DEADPAN",
+   "kind": "EXPRESSION",
+   "frames": 109,
+   "seconds": 3.63,
+   "seed": 3002,
+   "segments": [
+    "EXP_02_DEADPAN"
+   ],
+   "peak_frame": 36,
+   "peak_keys": {
+    "BROW_DOWN_L": 0.143,
+    "BROW_DOWN_R": 0.143,
+    "LID_DROOP_L": 0.8,
+    "LID_DROOP_R": 0.8,
+    "LIP_PRESS": 0.714,
+    "MOUTH_FROWN_L": 0.25,
+    "MOUTH_FROWN_R": 0.25
+   },
+   "blinks_s": [
+    1.9
+   ],
+   "intent": "flat, heavy-lidded stare straight at camera; one slow deliberate blink"
+  },
+  {
+   "name": "EXP_03_SARCASTIC_SMIRK",
+   "kind": "EXPRESSION",
+   "frames": 93,
+   "seconds": 3.1,
+   "seed": 3003,
+   "segments": [
+    "EXP_03_SARCASTIC_SMIRK"
+   ],
+   "peak_frame": 50,
+   "peak_keys": {
+    "BROW_DOWN_L": 0.324,
+    "BROW_UP_R": 0.988,
+    "LID_DROOP_L": 0.555,
+    "LID_DROOP_R": 0.454,
+    "MOUTH_SHIFT_L": 0.748,
+    "SMILE_L": 0.997,
+    "SQUINT_L": 0.428
+   },
+   "blinks_s": [
+    1.1003
+   ],
+   "intent": "one-sided smirk, opposite brow up, eyes glance away then back"
+  },
+  {
+   "name": "EXP_04_CONFUSED",
+   "kind": "EXPRESSION",
+   "frames": 97,
+   "seconds": 3.23,
+   "seed": 3004,
+   "segments": [
+    "EXP_04_CONFUSED"
+   ],
+   "peak_frame": 31,
+   "peak_keys": {
+    "BROW_DOWN_R": 0.961,
+    "BROW_INNER_UP_L": 0.973,
+    "BROW_UP_L": 0.58,
+    "LIP_PRESS": 0.507,
+    "MOUTH_FROWN_R": 0.429,
+    "MOUTH_SHIFT_R": 0.929,
+    "SQUINT_R": 0.609
+   },
+   "blinks_s": [
+    1.0452
+   ],
+   "intent": "uneven brows (one up, one knitted), mouth pulled aside, eyes up-left"
+  },
+  {
+   "name": "EXP_05_DISBELIEF",
+   "kind": "EXPRESSION",
+   "frames": 93,
+   "seconds": 3.1,
+   "seed": 3005,
+   "segments": [
+    "EXP_05_DISBELIEF"
+   ],
+   "peak_frame": 50,
+   "peak_keys": {
+    "BROW_UP_L": 1.0,
+    "BROW_UP_R": 1.0,
+    "JAW_OPEN": 0.289,
+    "LIPS_PART": 0.624,
+    "MOUTH_FROWN_L": 0.431,
+    "MOUTH_FROWN_R": 0.431,
+    "WIDE_L": 0.617,
+    "WIDE_R": 0.617
+   },
+   "blinks_s": [
+    1.15,
+    1.2558
+   ],
+   "intent": "both brows high, eyes widened, small open mouth, mouth corners down"
+  },
+  {
+   "name": "EXP_06_ANNOYED",
+   "kind": "EXPRESSION",
+   "frames": 99,
+   "seconds": 3.3,
+   "seed": 3006,
+   "segments": [
+    "EXP_06_ANNOYED"
+   ],
+   "peak_frame": 68,
+   "peak_keys": {
+    "BROW_DOWN_L": 0.658,
+    "BROW_DOWN_R": 0.658,
+    "LID_DROOP_L": 0.768,
+    "LID_DROOP_R": 0.768,
+    "LIP_PRESS": 0.932,
+    "MOUTH_FROWN_L": 0.748,
+    "MOUTH_FROWN_R": 0.748,
+    "MOUTH_SHIFT_L": 0.523
+   },
+   "blinks_s": [],
+   "intent": "eye-roll, lowered brows, heavy lids, pressed flat mouth"
+  },
+  {
+   "name": "EXP_07_ANGRY",
+   "kind": "EXPRESSION",
+   "frames": 95,
+   "seconds": 3.17,
+   "seed": 3007,
+   "segments": [
+    "EXP_07_ANGRY"
+   ],
+   "peak_frame": 19,
+   "peak_keys": {
+    "BROW_DOWN_L": 1.0,
+    "BROW_DOWN_R": 1.0,
+    "JAW_OPEN": 0.115,
+    "LIPS_PART": 0.564,
+    "MOUTH_FROWN_L": 0.288,
+    "MOUTH_FROWN_R": 0.288,
+    "MOUTH_STRETCH_L": 0.222,
+    "MOUTH_STRETCH_R": 0.222,
+    "SNEER_L": 0.595,
+    "SNEER_R": 0.595,
+    "SQUINT_L": 0.577,
+    "SQUINT_R": 0.577
+   },
+   "blinks_s": [],
+   "intent": "hard brow-down, narrowed eyes, bared upper teeth, fixed stare (no blink)"
+  },
+  {
+   "name": "EXP_08_SHOCKED",
+   "kind": "EXPRESSION",
+   "frames": 87,
+   "seconds": 2.9,
+   "seed": 3008,
+   "segments": [
+    "EXP_08_SHOCKED"
+   ],
+   "peak_frame": 19,
+   "peak_keys": {
+    "BROW_INNER_UP_L": 0.218,
+    "BROW_INNER_UP_R": 0.218,
+    "BROW_UP_L": 1.0,
+    "BROW_UP_R": 1.0,
+    "JAW_OPEN": 0.498,
+    "LIPS_PART": 1.0,
+    "WIDE_L": 0.98,
+    "WIDE_R": 0.98
+   },
+   "blinks_s": [
+    2.01
+   ],
+   "intent": "wide eyes, brows high, jaw drops (short full-open accent), recovery blink"
+  },
+  {
+   "name": "EXP_09_PANIC",
+   "kind": "EXPRESSION",
+   "frames": 99,
+   "seconds": 3.3,
+   "seed": 3009,
+   "segments": [
+    "EXP_09_PANIC"
+   ],
+   "peak_frame": 25,
+   "peak_keys": {
+    "BROW_INNER_UP_L": 1.0,
+    "BROW_INNER_UP_R": 1.0,
+    "BROW_UP_L": 0.318,
+    "BROW_UP_R": 0.318,
+    "JAW_OPEN": 0.351,
+    "LIPS_PART": 0.692,
+    "MOUTH_STRETCH_L": 0.971,
+    "MOUTH_STRETCH_R": 0.971,
+    "WIDE_L": 0.851,
+    "WIDE_R": 0.851
+   },
+   "blinks_s": [
+    0.55,
+    0.85
+   ],
+   "intent": "worried inner brows, wide eyes darting left/right, stretched grimace, quick double blink"
+  },
+  {
+   "name": "EXP_10_AWKWARD",
+   "kind": "EXPRESSION",
+   "frames": 103,
+   "seconds": 3.43,
+   "seed": 3010,
+   "segments": [
+    "EXP_10_AWKWARD"
+   ],
+   "peak_frame": 35,
+   "peak_keys": {
+    "BROW_INNER_UP_L": 0.979,
+    "BROW_INNER_UP_R": 0.979,
+    "LID_DROOP_L": 0.247,
+    "LID_DROOP_R": 0.247,
+    "LIP_PRESS": 0.648,
+    "MOUTH_FROWN_R": 0.273,
+    "MOUTH_STRETCH_L": 0.58,
+    "MOUTH_STRETCH_R": 0.326,
+    "SMILE_L": 0.784
+   },
+   "blinks_s": [
+    1.1819
+   ],
+   "intent": "uneven tight half-smile, worried brows, side glance down and away"
+  },
+  {
+   "name": "EXP_11_LAUGHING",
+   "kind": "EXPRESSION",
+   "frames": 103,
+   "seconds": 3.43,
+   "seed": 3011,
+   "segments": [
+    "EXP_11_LAUGHING"
+   ],
+   "peak_frame": 68,
+   "peak_keys": {
+    "BROW_INNER_UP_L": 0.434,
+    "BROW_INNER_UP_R": 0.434,
+    "BROW_UP_L": 0.406,
+    "BROW_UP_R": 0.406,
+    "JAW_OPEN": 0.377,
+    "LIPS_PART": 0.925,
+    "SMILE_L": 0.994,
+    "SMILE_R": 0.994,
+    "SQUINT_L": 0.985,
+    "SQUINT_R": 0.985
+   },
+   "blinks_s": [],
+   "intent": "full smile, cheeks squeeze the eyes, rhythmic open-mouth laugh pulses"
+  },
+  {
+   "name": "EXP_12_DISGUSTED",
+   "kind": "EXPRESSION",
+   "frames": 95,
+   "seconds": 3.17,
+   "seed": 3012,
+   "segments": [
+    "EXP_12_DISGUSTED"
+   ],
+   "peak_frame": 69,
+   "peak_keys": {
+    "BROW_DOWN_L": 0.665,
+    "BROW_DOWN_R": 0.961,
+    "MOUTH_FROWN_L": 0.613,
+    "MOUTH_FROWN_R": 0.613,
+    "MOUTH_SHIFT_L": 0.476,
+    "SNEER_L": 0.981,
+    "SNEER_R": 0.245,
+    "SQUINT_L": 0.942,
+    "SQUINT_R": 0.366
+   },
+   "blinks_s": [
+    0.8393
+   ],
+   "intent": "one-sided sneer (nose and upper lip), knitted brows, squint, look down and away"
+  },
+  {
+   "name": "TR_ANNOYED_TO_ANGRY",
+   "kind": "TRANSITION",
+   "frames": 139,
+   "seconds": 4.63,
+   "seed": 3016,
+   "segments": [
+    "EXP_06_ANNOYED",
+    "EXP_07_ANGRY"
+   ],
+   "peak_frame": 64,
+   "peak_keys": {
+    "BROW_DOWN_L": 1.0,
+    "BROW_DOWN_R": 1.0,
+    "LID_DROOP_L": 0.649,
+    "LID_DROOP_R": 0.649,
+    "LIPS_PART": 0.074,
+    "LIP_PRESS": 0.803,
+    "MOUTH_FROWN_L": 0.656,
+    "MOUTH_FROWN_R": 0.656,
+    "MOUTH_SHIFT_L": 0.433,
+    "SNEER_L": 0.077,
+    "SNEER_R": 0.077,
+    "SQUINT_L": 0.081,
+    "SQUINT_R": 0.081
+   },
+   "blinks_s": []
+  },
+  {
+   "name": "TR_CONFUSED_TO_SHOCKED",
+   "kind": "TRANSITION",
+   "frames": 129,
+   "seconds": 4.3,
+   "seed": 3015,
+   "segments": [
+    "EXP_04_CONFUSED",
+    "EXP_08_SHOCKED"
+   ],
+   "peak_frame": 61,
+   "peak_keys": {
+    "BROW_INNER_UP_L": 0.247,
+    "BROW_INNER_UP_R": 0.214,
+    "BROW_UP_L": 1.0,
+    "BROW_UP_R": 1.0,
+    "JAW_OPEN": 0.303,
+    "LIPS_PART": 0.758,
+    "LIP_PRESS": 0.497,
+    "MOUTH_FROWN_R": 0.426,
+    "MOUTH_SHIFT_R": 0.924,
+    "WIDE_L": 0.965,
+    "WIDE_R": 0.965
+   },
+   "blinks_s": [
+    1.2517,
+    3.61
+   ]
+  },
+  {
+   "name": "TR_DEADPAN_TO_SMIRK",
+   "kind": "TRANSITION",
+   "frames": 147,
+   "seconds": 4.9,
+   "seed": 3014,
+   "segments": [
+    "EXP_02_DEADPAN",
+    "EXP_03_SARCASTIC_SMIRK"
+   ],
+   "peak_frame": 84,
+   "peak_keys": {
+    "BROW_DOWN_L": 0.331,
+    "BROW_UP_R": 0.944,
+    "LID_DROOP_L": 0.567,
+    "LID_DROOP_R": 0.464,
+    "LIP_PRESS": 0.074,
+    "MOUTH_SHIFT_L": 0.665,
+    "SMILE_L": 0.905,
+    "SQUINT_L": 0.457
+   },
+   "blinks_s": [
+    1.8,
+    4.2887
+   ]
+  },
+  {
+   "name": "TR_NEUTRAL_TO_DISBELIEF",
+   "kind": "TRANSITION",
+   "frames": 129,
+   "seconds": 4.3,
+   "seed": 3013,
+   "segments": [
+    "EXP_01_NEUTRAL",
+    "EXP_05_DISBELIEF"
+   ],
+   "peak_frame": 93,
+   "peak_keys": {
+    "BROW_UP_L": 0.995,
+    "BROW_UP_R": 0.995,
+    "JAW_OPEN": 0.304,
+    "LIPS_PART": 0.597,
+    "MOUTH_FROWN_L": 0.421,
+    "MOUTH_FROWN_R": 0.421,
+    "WIDE_L": 0.623,
+    "WIDE_R": 0.623
+   },
+   "blinks_s": [
+    1.2155,
+    2.45
+   ]
+  },
+  {
+   "name": "TR_PANIC_TO_RECOVERY",
+   "kind": "TRANSITION",
+   "frames": 133,
+   "seconds": 4.43,
+   "seed": 3017,
+   "segments": [
+    "EXP_09_PANIC",
+    "RELIEF"
+   ],
+   "peak_frame": 41,
+   "peak_keys": {
+    "BROW_INNER_UP_L": 1.0,
+    "BROW_INNER_UP_R": 1.0,
+    "BROW_UP_L": 0.308,
+    "BROW_UP_R": 0.308,
+    "JAW_OPEN": 0.374,
+    "LIPS_PART": 0.671,
+    "MOUTH_STRETCH_L": 0.932,
+    "MOUTH_STRETCH_R": 0.932,
+    "WIDE_L": 0.892,
+    "WIDE_R": 0.892
+   },
+   "blinks_s": [
+    0.45,
+    0.75,
+    3.0,
+    3.611
+   ]
+  },
+  {
+   "name": "TR_SMIRK_TO_NEUTRAL",
+   "kind": "TRANSITION",
+   "frames": 124,
+   "seconds": 4.13,
+   "seed": 3018,
+   "segments": [
+    "EXP_03_SARCASTIC_SMIRK",
+    "EXP_01_NEUTRAL"
+   ],
+   "peak_frame": 24,
+   "peak_keys": {
+    "BROW_DOWN_L": 0.336,
+    "BROW_UP_R": 0.958,
+    "LID_DROOP_L": 0.575,
+    "LID_DROOP_R": 0.471,
+    "MOUTH_SHIFT_L": 0.704,
+    "SMILE_L": 0.952,
+    "SQUINT_L": 0.458
+   },
+   "blinks_s": [
+    0.9846
+   ]
+  }
+ ]
+}

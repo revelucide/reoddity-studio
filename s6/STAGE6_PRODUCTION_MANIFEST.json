@@ -1,0 +1,186 @@
+{
+ "schema": "stage6_production_manifest/1",
+ "engine_version": "e277a493913480ec871a540f22d7018093aca7cf86bc36a1f10e82296ac1beb6",
+ "episode": "EP000_FIXTURE",
+ "episode_status": "STOPPED_AT_PREVIEW_REVIEW",
+ "acceptance": "NOT ACCEPTED: engineering fixture (proposed script, synthetic narration). Final tier not run.",
+ "dependencies": {
+  "env_release": "ENV_WARM_STUDIO_v1.0",
+  "frozen": [
+   "mc01_v3_master",
+   "stage1_approved",
+   "accepted_loco",
+   "stage3b_candidate",
+   "stage4_approved",
+   "stage4_1_approved",
+   "stage5_approved"
+  ],
+  "approved_code": {
+   "narration": "fe94a420d90bb19b0f3d94ea2afbdbf1c12905246b383ea039d46e6e658a4677",
+   "analyzer": "0cf5bbfd81bda31fe5ef5bc22ed0eb0619a09fc1630f32c5b6bf8512be729f50",
+   "planner": "6113c3e8ac21820c1af1c8c6d5f4a61f69d0ec9eab69537ae4afeaa5c19efa49",
+   "compiler41": "f14337148bc3394ef7b14f6c3c30aad2da2adaf05846bd698dfed6281b4f062f",
+   "camera41": "9a364b706bf37e04372ad3ce3132e4d772f68fdfaa6f601533467a4b56361c92",
+   "rules41": "7d62dc8d456e9298856b4c9789c0e812be7495416cf2d12f575f2cc409f52d61",
+   "registry41": "421f00546f363904fe2cc487619a4e96d413bd214499215584bc3ae0bcb8180e",
+   "lexicon5": "63115452f4d8d97e65d6797c407b1eb66b2027659bf3c5d9ed0ffbeb17e2a190",
+   "blocking5": "d653310dca31657e6ae01ad99532fd5937e915d3a2649210dfc00d8fe74913ba",
+   "path5": "bcd5bc0c5808524e7974112d3db139cea43fd7b7937e8d1200be8bb14a473788",
+   "compiler5": "e5f12fc35cfd48557cbe0958e8ff0eec4cf907abed937152de45cccfff98a56f",
+   "camera5": "ca3da986d427991ae9a6ab1982d47244a2c05863e4d8e270843c213717601eb5",
+   "style": "c9293f609565c0dc3024234d33737374920bce621f4561b46fafc52774b6b35c",
+   "lighting51": "2691c3d28fdd257ec94199a6083e539b4c005f8d2af4f337930e74325328ceab",
+   "materials51": "ccecf8bb343beb6a9e186a925cf172214c7d058c24d02b9977b8f7be50a3a4cf"
+  }
+ },
+ "stages": {
+  "INPUT_VALIDATION": {
+   "status": "done",
+   "key": "6ac7faa24a2dad68b9d6e028b60d3eafcd5201905d622f9d82da6dc31213bb13",
+   "seconds": 0.4
+  },
+  "ASSET_RESOLUTION": {
+   "status": "done",
+   "key": "ec36355022c2f954516e19f3c91efd9ffb6919137ff59b3eca13dcc5874507bb",
+   "seconds": 1.9
+  },
+  "NARRATION_ALIGNMENT": {
+   "status": "done",
+   "key": "2f8aa8c6f2ceb4c6898762b2d62ae962654ed44eb90a75b1f57d20397ad73e6c",
+   "seconds": 0.9
+  },
+  "STORY_PLANNING": {
+   "status": "done",
+   "key": "f62d432f1d9cb460db07602b727295be69e9e47b9ccc0f28b2934e798f8893c3",
+   "seconds": 0.0
+  },
+  "SCENE_ASSEMBLY": {
+   "status": "done",
+   "key": "983f56bab1c988f5abf1690d6a3debfb58bee7034b3703e8afbd8ad1010821c7",
+   "seconds": 22.6
+  },
+  "ANIMATION_COMPILATION": {
+   "status": "done",
+   "key": "5d48ebe0f68c6cb64935e5efacd12f8b27fd06441c9654e52406df7b87583f72",
+   "seconds": 68.7
+  },
+  "CAMERA_VALIDATION": {
+   "status": "done",
+   "key": "177970c79acda9f69e588165980966449f7aea144d0469ba3d9c6f4ccadc8490",
+   "seconds": 0.1
+  },
+  "TECHNICAL_QC": {
+   "status": "done",
+   "key": "fdcb19b343e4d434447990c5d814b3d3cd167f8dffb2789cdd9bcfd4993fe501",
+   "seconds": 1.6
+  },
+  "PREVIEW_RENDER": {
+   "status": "done",
+   "key": "8d98f570a2a6cba0e569d0f0b5f5199fc1789f85ee434df369a1ce9fd30c3940",
+   "seconds": 2353.0
+  },
+  "PREVIEW_REVIEW": {
+   "status": "blocked",
+   "key": "6dc9e13c3ed7a68b568bead04a2ab9c4c053b48defa0afdbaab09b31fdb81030",
+   "seconds": null
+  }
+ },
+ "scenes": {
+  "SC1": {
+   "PASS": true,
+   "frames": 408,
+   "take": "PASS",
+   "face": true,
+   "head_in_frame": 1.0
+  },
+  "SC2": {
+   "PASS": true,
+   "frames": 529,
+   "take": "PASS",
+   "face": true,
+   "head_in_frame": 1.0
+  },
+  "SC3": {
+   "PASS": true,
+   "frames": 416,
+   "take": "PASS",
+   "face": true,
+   "head_in_frame": 1.0
+  }
+ },
+ "preview": {
+  "sha256": "14ab305ba6d8b62ccd765b60b88c9b3737c8a5b983abd0d58ead0b6a9e5232b5",
+  "media": {
+   "width": 540,
+   "height": 960,
+   "fps": "30/1",
+   "vcodec": "h264",
+   "pix_fmt": "yuv420p",
+   "frames": 1353,
+   "duration": 45.1,
+   "acodec": "aac",
+   "channels": 2,
+   "sample_rate": 48000,
+   "decode_errors": ""
+  },
+  "audio": {
+   "narration_correlation": 0.981,
+   "integrated_lufs": -14.4,
+   "true_peak_dbtp": -1.5,
+   "duration_s": 45.1,
+   "longest_silence_s": 0.7,
+   "PASS": true
+  },
+  "captions": {
+   "groups": 31,
+   "events": 95,
+   "all_word_timed": true,
+   "text_matches_narration": true,
+   "markup_errors": [],
+   "lines_too_wide": [],
+   "PASS": true,
+   "max_lines": 2,
+   "moved_to_top": [
+    15,
+    16,
+    17
+   ],
+   "face_overlap_remaining": 0
+  }
+ },
+ "render_measured": {
+  "tierA_s_per_frame": "5.3 office / 7-8 gym",
+  "tierB_s_per_frame": 42,
+  "memory": "~30 MB/frame growth; 100-frame process chunks"
+ },
+ "repairs": [
+  "R1 2026-11-30: take failed stance float (two 75-deg in-place turns to final facing). Start moved south of the stop, heading 172 (walk direction), leaving one 78-deg turn.",
+  "R3 2026-11-30: chair as over-the-shoulder stimulus is unresolvable (desk box 1.2 m between Joe and chair, chair 1.05 m). Fallback: validated simpler shot - look (4.1 reveal framing) then hard cut to the chair insert.",
+  "R2 2026-11-30: take failed stance float (two in-place turns, arrival heading ~90 -> final 260). Final facing 20 (one 70-deg turn), facing into the room.",
+  "R4 2026-11-30 (visual review): the R2 final facing (20 deg) made Joe turn away to profile during the payoff line. Final facing removed: he keeps his arrival heading toward the camera side, no in-place turn."
+ ],
+ "files": {
+  "engine/stage6_audio_mixer.py": "8832121784e65aac5be0fe90f22fde7d323e0f9388b851f5c8878bce4da6098d",
+  "engine/stage6_caption_generator.py": "3346e429f0c0f52e601625c477b811a96dc65409b1eb0fdc50d5d2ec5de9c05a",
+  "engine/stage6_dependency_manager.py": "e1399803f9bb5a32bf38c4d46e5d9775e1f5399a4bf5cf05c657246d0a122cac",
+  "engine/stage6_episode_planner.py": "bbe6489302cc8e77fd5270bd94f9cc7af4576c934bcacccca9a0322597db4e0f",
+  "engine/stage6_episode_runner.py": "e4bf2edf7bea61a471f4c9d50b57cc156e915b7210aea33ae24a398ddca7e080",
+  "engine/stage6_episode_schema.json": "b5c7f9df61d78c63dee1d07e666822bb3f0cd65188c39744772373f509b630cf",
+  "engine/stage6_qc.py": "13407625da0b6f9ef2aeb37ead0525f079622bcf1c7d581b08be52ea7541c6fd",
+  "engine/stage6_render_manager.py": "5e407d27f449d7974568ed6760e4d874cff6e033522c3cbd4f8e4e679a8f0c43",
+  "engine/stage6_scene_assembler.py": "06fd8daf982417aedbfadf95898300b8dfe2ad3c0f9f60f41da96f6fb52cce4f",
+  "engine/stage6_timeline_compiler.py": "1aa0d2a577472bce9e3b7a33d5cfb882508a57a666d2a811e5549f7a8787edf7",
+  "episodes/EP000_FIXTURE/plan/MC01_STAGE6_EP000_FIXTURE_Timeline.json": "a0d469090ff8592c01adcbdc8b12307824a447f5620d61a3786d131164cbbd4d",
+  "episodes/EP000_FIXTURE/plan/MC01_STAGE6_EP000_FIXTURE_PerformancePlan.json": "1a17e824f3ee479f81ee0a56a1e53d8ac4f699cb24e31f2a987f1f05da6cdae3",
+  "episodes/EP000_FIXTURE/captions/MC01_STAGE6_EP000_FIXTURE_Captions_preview.ass": "00ae6b7070d65f55487c1ed58b28956e0a32aa276e081d6cdf772c6b38899ed8",
+  "episodes/EP000_FIXTURE/previews/MC01_STAGE6_EP000_FIXTURE_Preview.mp4": "14ab305ba6d8b62ccd765b60b88c9b3737c8a5b983abd0d58ead0b6a9e5232b5",
+  "episodes/EP000_FIXTURE/previews/MC01_STAGE6_EP000_FIXTURE_ContactSheet.png": "193f95b5bef193558cd6b871de7b156a713c8d921255346fac261cb70786cd3d",
+  "episodes/EP000_FIXTURE/episode.json": "decf088d8eab7c7f59480e0e62334efd466bc4005bcdf7e46b00579977abea06",
+  "episodes/EP000_FIXTURE/inputs/script.txt": "e522a31fb664e0292625962d139920a6cb2f26962e03a427320a81a5beeabd3c",
+  "episodes/EP000_FIXTURE/audio/narration_SYNTHETIC_TEST.wav": "8f0b7332eadcdc087795fa3dbe6aab3d91b431187dffca72ba518e2409efd86c",
+  "episodes/EP000_FIXTURE/audio/episode_mix.wav": "4e90d5ba6c0bd65b15bedeeb8f3120c7829c7dfe93f5d1394637b70f82e00fc7",
+  "episodes/EP000_FIXTURE/scenes/SC1/SC1.blend": "e59a3563ee734434a02209e3c36bd892864ce0009823bfbdd42a57a759b0df5b",
+  "episodes/EP000_FIXTURE/scenes/SC2/SC2.blend": "ac9ba88c10dd822a73e9a43d6a3877e5691950d182afb9af5067444562f597a2",
+  "episodes/EP000_FIXTURE/scenes/SC3/SC3.blend": "4fe4e87f6baa8628c6ce4df4c71baf417b92464900e5f31744b0a7e1d6637e22"
+ }
+}

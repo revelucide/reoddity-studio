@@ -1,0 +1,9 @@
+# TEST TRANSCRIPT (original) - "Gym Day", Stage 5 scene version. Synthetic narration for engineering tests only.
+Monday morning. The gym. || pause=0.3
+Joe walked in like he owned the place. || pause=0.3
+Past the treadmills. Past the weights. || pause=0.4
+Then he saw the sign. || pause=0.6
+*Leg* day. *Every* day. || pause=0.7
+Joe *stared* at it. || pause=0.9
+He thought about it. || pause=0.4
+Then he *turned* around and walked right back out the door. || pause=0.5

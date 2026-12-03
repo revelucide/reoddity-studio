@@ -1,0 +1,5 @@
+00:00.351  blend            | Read blend: "/home/claude/work/MC01_v3/MC01_v3_Joe_rigged.blend"
+v2 whole shirt: max edge weight change 0.53  p99 0.30  (natural transitions elsewhere on the shirt)
+v2 hem band edges:      max 0.18  p95 0.10
+v3 hem band edges:      max 0.52  p95 0.47   band-top boundary edges: max 0.52 mean 0.36
+unchanged outside band: True

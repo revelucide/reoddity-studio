@@ -1,0 +1,637 @@
+{
+ "source": "demo_narration_TEST.wav",
+ "engine_version": "4.1",
+ "alignment_scope": "per-phrase",
+ "method": "PocketSphinx HMM forced alignment (en-us, CMUdict) cross-checked by MFCC-DTW against an espeak rendering (both local, free)",
+ "is_real_narration": null,
+ "duration": 18.668,
+ "phrases": [
+  {
+   "id": 0,
+   "text": "This is Joe. Joe finally made it to the gym.",
+   "start": 0.245,
+   "end": 3.63,
+   "words": [
+    {
+     "word": "This",
+     "start": 0.245,
+     "end": 0.55,
+     "emphasis": false,
+     "confidence": "aligned-uncertain",
+     "hmm": 0.15,
+     "crosscheck_dtw": 0.15,
+     "acoustic_onset": 0.245,
+     "onset_rise_db": 24.6,
+     "disagreement": 0.0
+    },
+    {
+     "word": "is",
+     "start": 0.525,
+     "end": 0.84,
+     "emphasis": false,
+     "confidence": "aligned-uncertain",
+     "hmm": 0.55,
+     "crosscheck_dtw": 0.55,
+     "acoustic_onset": 0.525,
+     "onset_rise_db": 13.8,
+     "disagreement": 0.0
+    },
+    {
+     "word": "Joe.",
+     "start": 0.84,
+     "end": 1.53,
+     "emphasis": false,
+     "confidence": "aligned-uncertain",
+     "hmm": 0.84,
+     "crosscheck_dtw": 0.84,
+     "acoustic_onset": 0.84,
+     "onset_rise_db": 13.1,
+     "disagreement": 0.0
+    },
+    {
+     "word": "Joe",
+     "start": 1.53,
+     "end": 1.83,
+     "emphasis": false,
+     "confidence": "aligned-uncertain",
+     "hmm": 1.53,
+     "crosscheck_dtw": 1.53,
+     "acoustic_onset": 1.53,
+     "onset_rise_db": 12.7,
+     "disagreement": 0.0
+    },
+    {
+     "word": "finally",
+     "start": 1.847,
+     "end": 2.31,
+     "emphasis": false,
+     "confidence": "aligned-uncertain",
+     "hmm": 1.83,
+     "crosscheck_dtw": 1.83,
+     "acoustic_onset": 1.847,
+     "onset_rise_db": 14.2,
+     "disagreement": 0.0
+    },
+    {
+     "word": "made",
+     "start": 2.317,
+     "end": 2.65,
+     "emphasis": false,
+     "confidence": "aligned-uncertain",
+     "hmm": 2.31,
+     "crosscheck_dtw": 2.31,
+     "acoustic_onset": 2.317,
+     "onset_rise_db": 16.3,
+     "disagreement": 0.0
+    },
+    {
+     "word": "it",
+     "start": 2.623,
+     "end": 2.83,
+     "emphasis": false,
+     "confidence": "aligned-uncertain",
+     "hmm": 2.65,
+     "crosscheck_dtw": 2.65,
+     "acoustic_onset": 2.623,
+     "onset_rise_db": 12.9,
+     "disagreement": 0.0
+    },
+    {
+     "word": "to",
+     "start": 2.82,
+     "end": 3.15,
+     "emphasis": false,
+     "confidence": "aligned-uncertain",
+     "hmm": 2.83,
+     "crosscheck_dtw": 2.83,
+     "acoustic_onset": 2.82,
+     "onset_rise_db": 59.9,
+     "disagreement": 0.0
+    },
+    {
+     "word": "the",
+     "start": 3.152,
+     "end": 3.31,
+     "emphasis": false,
+     "confidence": "aligned-uncertain",
+     "hmm": 3.15,
+     "crosscheck_dtw": 3.15,
+     "acoustic_onset": 3.152,
+     "onset_rise_db": 50.2,
+     "disagreement": 0.0
+    },
+    {
+     "word": "gym.",
+     "start": 3.322,
+     "end": 3.63,
+     "emphasis": false,
+     "confidence": "aligned-uncertain",
+     "hmm": 3.31,
+     "crosscheck_dtw": 3.31,
+     "acoustic_onset": 3.322,
+     "onset_rise_db": 15.3,
+     "disagreement": 0.0
+    }
+   ],
+   "pause_after": 0.3,
+   "confidence": "aligned"
+  },
+  {
+   "id": 1,
+   "text": "He walked in like he owned the place.",
+   "start": 3.817,
+   "end": 6.31,
+   "words": [
+    {
+     "word": "He",
+     "start": 3.817,
+     "end": 4.11,
+     "emphasis": false,
+     "confidence": "aligned-uncertain",
+     "hmm": 3.73,
+     "crosscheck_dtw": 3.73,
+     "acoustic_onset": 3.817,
+     "onset_rise_db": 64.1,
+     "disagreement": 0.0
+    },
+    {
+     "word": "walked",
+     "start": 4.08,
+     "end": 4.29,
+     "emphasis": false,
+     "confidence": "aligned-uncertain",
+     "hmm": 4.11,
+     "crosscheck_dtw": 4.11,
+     "acoustic_onset": 4.08,
+     "onset_rise_db": 13.5,
+     "disagreement": 0.0
+    },
+    {
+     "word": "in",
+     "start": 4.315,
+     "end": 4.77,
+     "emphasis": false,
+     "confidence": "aligned-uncertain",
+     "hmm": 4.29,
+     "crosscheck_dtw": 4.29,
+     "acoustic_onset": 4.315,
+     "onset_rise_db": 56.4,
+     "disagreement": 0.0
+    },
+    {
+     "word": "like",
+     "start": 4.707,
+     "end": 4.95,
+     "emphasis": false,
+     "confidence": "aligned-uncertain",
+     "hmm": 4.77,
+     "crosscheck_dtw": 4.77,
+     "acoustic_onset": 4.707,
+     "onset_rise_db": 12.4,
+     "disagreement": 0.0
+    },
+    {
+     "word": "he",
+     "start": 4.975,
+     "end": 5.26,
+     "emphasis": false,
+     "confidence": "aligned-uncertain",
+     "hmm": 4.95,
+     "crosscheck_dtw": 4.95,
+     "acoustic_onset": 4.975,
+     "onset_rise_db": 52.3,
+     "disagreement": 0.0
+    },
+    {
+     "word": "owned",
+     "start": 5.262,
+     "end": 5.57,
+     "emphasis": false,
+     "confidence": "aligned-uncertain",
+     "hmm": 5.26,
+     "crosscheck_dtw": 5.26,
+     "acoustic_onset": 5.262,
+     "onset_rise_db": 12.9,
+     "disagreement": 0.0
+    },
+    {
+     "word": "the",
+     "start": 5.59,
+     "end": 5.82,
+     "emphasis": false,
+     "confidence": "aligned-uncertain",
+     "hmm": 5.57,
+     "crosscheck_dtw": 5.57,
+     "acoustic_onset": 5.59,
+     "onset_rise_db": 16.2,
+     "disagreement": 0.0
+    },
+    {
+     "word": "place.",
+     "start": 5.84,
+     "end": 6.31,
+     "emphasis": false,
+     "confidence": "aligned-uncertain",
+     "hmm": 5.82,
+     "crosscheck_dtw": 5.82,
+     "acoustic_onset": 5.84,
+     "onset_rise_db": 12.9,
+     "disagreement": 0.0
+    }
+   ],
+   "pause_after": 0.45,
+   "confidence": "aligned"
+  },
+  {
+   "id": 2,
+   "text": "Then he saw the sign.",
+   "start": 6.64,
+   "end": 8.36,
+   "words": [
+    {
+     "word": "Then",
+     "start": 6.64,
+     "end": 7.02,
+     "emphasis": false,
+     "confidence": "aligned-uncertain",
+     "hmm": 6.56,
+     "crosscheck_dtw": 6.56,
+     "acoustic_onset": 6.64,
+     "onset_rise_db": 53.0,
+     "disagreement": 0.0
+    },
+    {
+     "word": "he",
+     "start": 7.008,
+     "end": 7.26,
+     "emphasis": false,
+     "confidence": "aligned-uncertain",
+     "hmm": 7.02,
+     "crosscheck_dtw": 7.02,
+     "acoustic_onset": 7.008,
+     "onset_rise_db": 40.5,
+     "disagreement": 0.0
+    },
+    {
+     "word": "saw",
+     "start": 7.237,
+     "end": 7.65,
+     "emphasis": false,
+     "confidence": "aligned-uncertain",
+     "hmm": 7.26,
+     "crosscheck_dtw": 7.26,
+     "acoustic_onset": 7.237,
+     "onset_rise_db": 62.2,
+     "disagreement": 0.0
+    },
+    {
+     "word": "the",
+     "start": 7.647,
+     "end": 7.84,
+     "emphasis": false,
+     "confidence": "aligned-uncertain",
+     "hmm": 7.65,
+     "crosscheck_dtw": 7.65,
+     "acoustic_onset": 7.647,
+     "onset_rise_db": 16.8,
+     "disagreement": 0.0
+    },
+    {
+     "word": "sign.",
+     "start": 7.893,
+     "end": 8.36,
+     "emphasis": false,
+     "confidence": "aligned-uncertain",
+     "hmm": 7.84,
+     "crosscheck_dtw": 7.84,
+     "acoustic_onset": 7.893,
+     "onset_rise_db": 12.5,
+     "disagreement": 0.0
+    }
+   ],
+   "pause_after": 0.7,
+   "confidence": "aligned"
+  },
+  {
+   "id": 3,
+   "text": "Leg day. Every day.",
+   "start": 8.938,
+   "end": 10.88,
+   "words": [
+    {
+     "word": "Leg",
+     "start": 8.938,
+     "end": 9.28,
+     "emphasis": true,
+     "confidence": "aligned-uncertain",
+     "hmm": 8.86,
+     "crosscheck_dtw": 8.86,
+     "acoustic_onset": 8.938,
+     "onset_rise_db": 69.1,
+     "disagreement": 0.0
+    },
+    {
+     "word": "day.",
+     "start": 9.287,
+     "end": 10.09,
+     "emphasis": false,
+     "confidence": "aligned-uncertain",
+     "hmm": 9.28,
+     "crosscheck_dtw": 9.28,
+     "acoustic_onset": 9.287,
+     "onset_rise_db": 20.5,
+     "disagreement": 0.0
+    },
+    {
+     "word": "Every",
+     "start": 10.095,
+     "end": 10.49,
+     "emphasis": true,
+     "confidence": "aligned-uncertain",
+     "hmm": 10.09,
+     "crosscheck_dtw": 10.09,
+     "acoustic_onset": 10.095,
+     "onset_rise_db": 12.9,
+     "disagreement": 0.0
+    },
+    {
+     "word": "day.",
+     "start": 10.49,
+     "end": 10.88,
+     "emphasis": false,
+     "confidence": "aligned-uncertain",
+     "hmm": 10.49,
+     "crosscheck_dtw": 10.49,
+     "acoustic_onset": 10.49,
+     "onset_rise_db": 13.0,
+     "disagreement": 0.0
+    }
+   ],
+   "pause_after": 0.8,
+   "confidence": "aligned"
+  },
+  {
+   "id": 4,
+   "text": "Joe stared at it.",
+   "start": 11.55,
+   "end": 12.85,
+   "words": [
+    {
+     "word": "Joe",
+     "start": 11.55,
+     "end": 11.92,
+     "emphasis": false,
+     "confidence": "aligned-uncertain",
+     "hmm": 11.48,
+     "crosscheck_dtw": 11.48,
+     "acoustic_onset": 11.55,
+     "onset_rise_db": 68.2,
+     "disagreement": 0.0
+    },
+    {
+     "word": "stared",
+     "start": 11.935,
+     "end": 12.3,
+     "emphasis": true,
+     "confidence": "aligned-uncertain",
+     "hmm": 11.92,
+     "crosscheck_dtw": 11.92,
+     "acoustic_onset": 11.935,
+     "onset_rise_db": 55.4,
+     "disagreement": 0.0
+    },
+    {
+     "word": "at",
+     "start": 12.328,
+     "end": 12.52,
+     "emphasis": false,
+     "confidence": "aligned-uncertain",
+     "hmm": 12.3,
+     "crosscheck_dtw": 12.3,
+     "acoustic_onset": 12.328,
+     "onset_rise_db": 43.3,
+     "disagreement": 0.0
+    },
+    {
+     "word": "it.",
+     "start": 12.54,
+     "end": 12.85,
+     "emphasis": false,
+     "confidence": "aligned-uncertain",
+     "hmm": 12.52,
+     "crosscheck_dtw": 12.52,
+     "acoustic_onset": 12.54,
+     "onset_rise_db": 19.8,
+     "disagreement": 0.0
+    }
+   ],
+   "pause_after": 1.0,
+   "confidence": "aligned"
+  },
+  {
+   "id": 5,
+   "text": "He thought about it.",
+   "start": 13.713,
+   "end": 15.09,
+   "words": [
+    {
+     "word": "He",
+     "start": 13.713,
+     "end": 14.01,
+     "emphasis": false,
+     "confidence": "aligned-uncertain",
+     "hmm": 13.64,
+     "crosscheck_dtw": 13.64,
+     "acoustic_onset": 13.713,
+     "onset_rise_db": 60.5,
+     "disagreement": 0.0
+    },
+    {
+     "word": "thought",
+     "start": 14.012,
+     "end": 14.23,
+     "emphasis": false,
+     "confidence": "aligned-uncertain",
+     "hmm": 14.01,
+     "crosscheck_dtw": 14.01,
+     "acoustic_onset": 14.012,
+     "onset_rise_db": 16.5,
+     "disagreement": 0.0
+    },
+    {
+     "word": "about",
+     "start": 14.205,
+     "end": 14.7,
+     "emphasis": false,
+     "confidence": "aligned-uncertain",
+     "hmm": 14.23,
+     "crosscheck_dtw": 14.23,
+     "acoustic_onset": 14.205,
+     "onset_rise_db": 12.4,
+     "disagreement": 0.0
+    },
+    {
+     "word": "it.",
+     "start": 14.7,
+     "end": 15.09,
+     "emphasis": false,
+     "confidence": "aligned-uncertain",
+     "hmm": 14.7,
+     "crosscheck_dtw": 14.7,
+     "acoustic_onset": 14.7,
+     "onset_rise_db": 57.3,
+     "disagreement": 0.0
+    }
+   ],
+   "pause_after": 0.5,
+   "confidence": "aligned"
+  },
+  {
+   "id": 6,
+   "text": "Then he turned around and went home.",
+   "start": 15.453,
+   "end": 18.21,
+   "words": [
+    {
+     "word": "Then",
+     "start": 15.453,
+     "end": 15.84,
+     "emphasis": false,
+     "confidence": "aligned-uncertain",
+     "hmm": 15.39,
+     "crosscheck_dtw": 15.39,
+     "acoustic_onset": 15.453,
+     "onset_rise_db": 53.5,
+     "disagreement": 0.0
+    },
+    {
+     "word": "he",
+     "start": 15.82,
+     "end": 16.07,
+     "emphasis": false,
+     "confidence": "aligned-uncertain",
+     "hmm": 15.84,
+     "crosscheck_dtw": 15.84,
+     "acoustic_onset": 15.82,
+     "onset_rise_db": 47.6,
+     "disagreement": 0.0
+    },
+    {
+     "word": "turned",
+     "start": 16.09,
+     "end": 16.5,
+     "emphasis": true,
+     "confidence": "aligned-uncertain",
+     "hmm": 16.07,
+     "crosscheck_dtw": 16.07,
+     "acoustic_onset": 16.09,
+     "onset_rise_db": 59.8,
+     "disagreement": 0.0
+    },
+    {
+     "word": "around",
+     "start": 16.495,
+     "end": 16.95,
+     "emphasis": false,
+     "confidence": "aligned-uncertain",
+     "hmm": 16.5,
+     "crosscheck_dtw": 16.5,
+     "acoustic_onset": 16.495,
+     "onset_rise_db": 12.5,
+     "disagreement": 0.0
+    },
+    {
+     "word": "and",
+     "start": 17.035,
+     "end": 17.2,
+     "emphasis": false,
+     "confidence": "aligned-uncertain",
+     "hmm": 16.95,
+     "crosscheck_dtw": 16.95,
+     "acoustic_onset": 17.035,
+     "onset_rise_db": 40.8,
+     "disagreement": 0.0
+    },
+    {
+     "word": "went",
+     "start": 17.185,
+     "end": 17.67,
+     "emphasis": false,
+     "confidence": "aligned-uncertain",
+     "hmm": 17.2,
+     "crosscheck_dtw": 17.2,
+     "acoustic_onset": 17.185,
+     "onset_rise_db": 15.2,
+     "disagreement": 0.0
+    },
+    {
+     "word": "home.",
+     "start": 17.677,
+     "end": 18.21,
+     "emphasis": false,
+     "confidence": "aligned-uncertain",
+     "hmm": 17.67,
+     "crosscheck_dtw": 17.67,
+     "acoustic_onset": 17.677,
+     "onset_rise_db": 14.4,
+     "disagreement": 0.0
+    }
+   ],
+   "pause_after": 0.4,
+   "confidence": "aligned"
+  }
+ ],
+ "flags": [
+  "HMM alignment failed for phrase \"This is Joe. Joe finally made it to the gym.\": DTW-only, all its words uncertain",
+  "HMM alignment failed for phrase \"He walked in like he owned the place.\": DTW-only, all its words uncertain",
+  "HMM alignment failed for phrase \"Then he saw the sign.\": DTW-only, all its words uncertain",
+  "HMM alignment failed for phrase \"Leg day. Every day.\": DTW-only, all its words uncertain",
+  "HMM alignment failed for phrase \"Joe stared at it.\": DTW-only, all its words uncertain",
+  "HMM alignment failed for phrase \"He thought about it.\": DTW-only, all its words uncertain",
+  "HMM alignment failed for phrase \"Then he turned around and went home.\": DTW-only, all its words uncertain",
+  "phrase 3 \"Leg\": emphasis anchor UNCERTAIN (HMM 8.938s vs DTW 8.860s) -> add a correction or the planner will fall back to phrase level",
+  "phrase 3 \"Every\": emphasis anchor UNCERTAIN (HMM 10.095s vs DTW 10.090s) -> add a correction or the planner will fall back to phrase level",
+  "phrase 4 \"stared\": emphasis anchor UNCERTAIN (HMM 11.935s vs DTW 11.920s) -> add a correction or the planner will fall back to phrase level",
+  "phrase 6 \"turned\": emphasis anchor UNCERTAIN (HMM 16.090s vs DTW 16.070s) -> add a correction or the planner will fall back to phrase level"
+ ],
+ "out_of_dictionary": [],
+ "agree_threshold_s": 0.08,
+ "audio_sha256": "b3b2579f9be3f3012026b9bad7872df710871dbc3577044fde96877100139794",
+ "pauses": [
+  {
+   "after_phrase": 0,
+   "start": 3.63,
+   "end": 3.817
+  },
+  {
+   "after_phrase": 1,
+   "start": 6.31,
+   "end": 6.64
+  },
+  {
+   "after_phrase": 2,
+   "start": 8.36,
+   "end": 8.938
+  },
+  {
+   "after_phrase": 3,
+   "start": 10.88,
+   "end": 11.55
+  },
+  {
+   "after_phrase": 4,
+   "start": 12.85,
+   "end": 13.713
+  },
+  {
+   "after_phrase": 5,
+   "start": 15.09,
+   "end": 15.453
+  },
+  {
+   "after_phrase": 6,
+   "start": 18.21,
+   "end": 18.668
+  }
+ ]
+}

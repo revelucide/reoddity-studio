@@ -1,0 +1,703 @@
+{
+ "schema": "stage5_scene_config/1",
+ "_note": "Scene configuration (data only). Environments are layouts of registered assets; a new room is a new entry here, not new code. Wall items use 'at' = world x on N/S walls, world y on E/W walls. Heading 0 = facing -Y, + = turn left.",
+ "asset_requests": {
+  "treadmill_std": {
+   "type": "treadmill",
+   "params": {
+    "body": "#3b4252",
+    "accent": "#ff6b4a",
+    "tags": [
+     "cardio"
+    ]
+   }
+  },
+  "dumbbell_rack_180": {
+   "type": "dumbbell_rack",
+   "params": {
+    "width": 1.8,
+    "frame": "#4c566a"
+   }
+  },
+  "bench_red": {
+   "type": "weight_bench",
+   "params": {
+    "pad": "#e0475b"
+   }
+  },
+  "plate_tree_std": {
+   "type": "plate_tree",
+   "params": {}
+  },
+  "ball_green": {
+   "type": "ball",
+   "params": {
+    "color": "#4ad295",
+    "r": 0.33
+   }
+  },
+  "kettlebells_3": {
+   "type": "kettlebells",
+   "params": {}
+  },
+  "sign_legday": {
+   "type": "wall_sign",
+   "params": {
+    "lines": [
+     "LEG DAY",
+     "EVERY DAY"
+    ],
+    "sizes": [
+     0.36,
+     0.25
+    ],
+    "width": 1.8,
+    "height": 1.1,
+    "z": 1.8,
+    "board": "#ffd23f",
+    "ink": [
+     "#d7263d",
+     "#1b1b1e"
+    ]
+   }
+  },
+  "poster_strong": {
+   "type": "poster",
+   "params": {
+    "word": "STRONG",
+    "color": "#4aa3ff",
+    "shapes": [
+     "#ffc845",
+     "#ff6b4a"
+    ],
+    "z": 1.75
+   }
+  },
+  "poster_cardio": {
+   "type": "poster",
+   "params": {
+    "word": "CARDIO",
+    "color": "#b17bff",
+    "shapes": [
+     "#4ad295",
+     "#ffc845"
+    ],
+    "z": 1.75
+   }
+  },
+  "poster_focus": {
+   "type": "poster",
+   "params": {
+    "word": "FOCUS",
+    "color": "#4ad295",
+    "shapes": [
+     "#4aa3ff",
+     "#ffffff"
+    ],
+    "z": 1.6,
+    "width": 0.6,
+    "height": 0.85
+   }
+  },
+  "window_city": {
+   "type": "window",
+   "params": {
+    "width": 2.2,
+    "height": 1.4,
+    "z": 1.75,
+    "scene": "city"
+   }
+  },
+  "door_gym": {
+   "type": "door",
+   "params": {
+    "width": 1.3,
+    "height": 2.3,
+    "leaf": "#ff6b4a",
+    "header_sign": "GYM",
+    "open_deg": 100,
+    "swing": "in"
+   }
+  },
+  "door_office": {
+   "type": "door",
+   "params": {
+    "width": 1.1,
+    "height": 2.2,
+    "leaf": "#5e81ac",
+    "open_deg": 95,
+    "swing": "in"
+   }
+  },
+  "plant_std": {
+   "type": "plant",
+   "params": {
+    "scale": 1.0,
+    "pot": "#e07a5f"
+   }
+  },
+  "mirror_wide": {
+   "type": "mirror",
+   "params": {
+    "width": 3.0,
+    "height": 1.7,
+    "z": 1.35
+   }
+  },
+  "ceiling_panel": {
+   "type": "ceiling_light",
+   "params": {
+    "width": 1.4,
+    "z": 3.15
+   }
+  },
+  "desk_std": {
+   "type": "desk",
+   "params": {
+    "width": 1.4
+   }
+  },
+  "chair_blue": {
+   "type": "chair",
+   "params": {
+    "color": "#4aa3ff"
+   }
+  },
+  "bookshelf_std": {
+   "type": "bookshelf",
+   "params": {
+    "width": 1.0
+   }
+  },
+  "rug_blue": {
+   "type": "rug",
+   "params": {
+    "width": 2.4,
+    "depth": 1.6,
+    "color": "#5e81ac"
+   }
+  }
+ },
+ "lighting_presets": {
+  "gym_day": {
+   "engine": "BLENDER_WORKBENCH",
+   "light": "STUDIO",
+   "studio_light": "studio.sl",
+   "studiolight_rotate_z_deg": 35,
+   "shadows": true,
+   "shadow_intensity": 0.32,
+   "light_direction": [
+    0.45,
+    -0.35,
+    0.82
+   ],
+   "shadow_focus": 0.25,
+   "cavity": true,
+   "cavity_ridge": 0.6,
+   "cavity_valley": 0.9,
+   "specular": false,
+   "background": "#fff1dc",
+   "color_type": "TEXTURE"
+  },
+  "office_warm": {
+   "engine": "BLENDER_WORKBENCH",
+   "light": "STUDIO",
+   "studio_light": "studio.sl",
+   "studiolight_rotate_z_deg": -40,
+   "shadows": true,
+   "shadow_intensity": 0.3,
+   "light_direction": [
+    -0.4,
+    -0.3,
+    0.85
+   ],
+   "shadow_focus": 0.3,
+   "cavity": true,
+   "cavity_ridge": 0.5,
+   "cavity_valley": 0.8,
+   "specular": false,
+   "background": "#ffeccc",
+   "color_type": "TEXTURE"
+  }
+ },
+ "environments": {
+  "gym": {
+   "room": {
+    "width": 8.0,
+    "depth": 9.0,
+    "height": 3.2,
+    "center": [
+     0,
+     -0.5
+    ]
+   },
+   "style": {
+    "floor": {
+     "kind": "floor_tiles",
+     "color": "#5f86ab",
+     "line": "#36506d",
+     "speckle": "#d6e6f5",
+     "tiles": 2,
+     "size": 512
+    },
+    "floor_tile_m": 2.0,
+    "wall": {
+     "kind": "wall",
+     "color": "#fdf6e3",
+     "top": "#fff8ea",
+     "bottom": "#f3e3c8",
+     "band": "#ff6b4a",
+     "band_y": [
+      0.6,
+      0.66
+     ],
+     "size": 512
+    },
+    "baseboard": "#2e3440",
+    "ceiling": "#f7f4ee"
+   },
+   "exterior": {
+    "width": 4.5,
+    "depth": 3.2,
+    "floor": {
+     "kind": "wood",
+     "color": "#c8925a",
+     "size": 512
+    },
+    "backdrop": {
+     "kind": "wall",
+     "color": "#cfe3d4",
+     "top": "#e3f1e6",
+     "bottom": "#b9d6c0",
+     "band": "#4aa3ff",
+     "band_y": [
+      0.55,
+      0.6
+     ],
+     "size": 512
+    }
+   },
+   "doors": [
+    {
+     "id": "entrance",
+     "asset": "door_gym",
+     "wall": "N",
+     "at": -1.5
+    }
+   ],
+   "windows": [
+    {
+     "id": "window_S1",
+     "asset": "window_city",
+     "wall": "S",
+     "at": 1.8
+    },
+    {
+     "id": "window_W1",
+     "asset": "window_city",
+     "wall": "W",
+     "at": -2.6
+    }
+   ],
+   "props": [
+    {
+     "id": "treadmill_1",
+     "asset": "treadmill_std",
+     "pos": [
+      -2.95,
+      2.75
+     ],
+     "rot": -90
+    },
+    {
+     "id": "treadmill_2",
+     "asset": "treadmill_std",
+     "pos": [
+      -2.95,
+      1.55
+     ],
+     "rot": -90
+    },
+    {
+     "id": "treadmill_3",
+     "asset": "treadmill_std",
+     "pos": [
+      -2.95,
+      0.35
+     ],
+     "rot": -90
+    },
+    {
+     "id": "dumbbell_rack",
+     "asset": "dumbbell_rack_180",
+     "pos": [
+      3.6,
+      2.3
+     ],
+     "rot": -90
+    },
+    {
+     "id": "bench_1",
+     "asset": "bench_red",
+     "pos": [
+      1.3,
+      1.6
+     ],
+     "rot": 20
+    },
+    {
+     "id": "plate_tree",
+     "asset": "plate_tree_std",
+     "pos": [
+      2.6,
+      0.2
+     ],
+     "rot": 0
+    },
+    {
+     "id": "ball_1",
+     "asset": "ball_green",
+     "pos": [
+      -0.9,
+      -4.2
+     ],
+     "rot": 0
+    },
+    {
+     "id": "kettlebells",
+     "asset": "kettlebells_3",
+     "pos": [
+      -2.8,
+      -4.45
+     ],
+     "rot": 0
+    },
+    {
+     "id": "plant_1",
+     "asset": "plant_std",
+     "pos": [
+      3.55,
+      3.55
+     ],
+     "rot": 0
+    },
+    {
+     "id": "plant_2",
+     "asset": "plant_std",
+     "pos": [
+      -3.55,
+      -4.55
+     ],
+     "rot": 0
+    },
+    {
+     "id": "sign_legday",
+     "asset": "sign_legday",
+     "wall": "E",
+     "at": -1.4
+    },
+    {
+     "id": "poster_1",
+     "asset": "poster_strong",
+     "wall": "N",
+     "at": 0.8
+    },
+    {
+     "id": "poster_2",
+     "asset": "poster_cardio",
+     "wall": "N",
+     "at": 2.3
+    },
+    {
+     "id": "mirror",
+     "asset": "mirror_wide",
+     "wall": "S",
+     "at": -1.6
+    }
+   ],
+   "marks": {
+    "outside_start": [
+     -1.5,
+     4.95
+    ],
+    "inside_door": [
+     -1.5,
+     1.6
+    ],
+    "sign_mark": [
+     0.6,
+     -0.9
+    ],
+    "outside_exit": [
+     -1.5,
+     4.9
+    ]
+   },
+   "lighting": {
+    "engine": "BLENDER_WORKBENCH",
+    "light": "STUDIO",
+    "studio_light": "studio.sl",
+    "studiolight_rotate_z_deg": 35,
+    "shadows": true,
+    "shadow_intensity": 0.32,
+    "light_direction": [
+     0.45,
+     -0.35,
+     0.82
+    ],
+    "shadow_focus": 0.25,
+    "cavity": true,
+    "cavity_ridge": 0.6,
+    "cavity_valley": 0.9,
+    "specular": false,
+    "background": "#fff1dc",
+    "color_type": "TEXTURE"
+   },
+   "stimulus": {
+    "prop": "sign_legday",
+    "anchor": "read_center"
+   }
+  },
+  "office": {
+   "room": {
+    "width": 6.0,
+    "depth": 5.0,
+    "height": 2.9,
+    "center": [
+     0,
+     0
+    ]
+   },
+   "style": {
+    "floor": {
+     "kind": "wood",
+     "color": "#d4a373",
+     "size": 512
+    },
+    "floor_tile_m": 1.5,
+    "wall": {
+     "kind": "wall",
+     "color": "#e8eef5",
+     "top": "#f1f5fa",
+     "bottom": "#d9e3ef",
+     "band": "#5e81ac",
+     "band_y": [
+      0.7,
+      0.73
+     ],
+     "size": 512
+    },
+    "baseboard": "#4c566a",
+    "ceiling": "#fbfbfb"
+   },
+   "exterior": {
+    "width": 3.6,
+    "depth": 2.6,
+    "floor": {
+     "kind": "floor_tiles",
+     "color": "#8a9bb0",
+     "line": "#5c6b7e",
+     "speckle": "#d8dee9",
+     "tiles": 2,
+     "size": 512
+    },
+    "backdrop": {
+     "kind": "wall",
+     "color": "#f2e6cf",
+     "top": "#f8efdf",
+     "bottom": "#e6d3b3",
+     "size": 512
+    }
+   },
+   "doors": [
+    {
+     "id": "office_door",
+     "asset": "door_office",
+     "wall": "W",
+     "at": -1.2
+    }
+   ],
+   "windows": [
+    {
+     "id": "window_N1",
+     "asset": "window_city",
+     "wall": "N",
+     "at": 0.8
+    }
+   ],
+   "props": [
+    {
+     "id": "desk",
+     "asset": "desk_std",
+     "pos": [
+      1.0,
+      0.9
+     ],
+     "rot": 180
+    },
+    {
+     "id": "chair",
+     "asset": "chair_blue",
+     "pos": [
+      1.0,
+      1.65
+     ],
+     "rot": 180
+    },
+    {
+     "id": "bookshelf",
+     "asset": "bookshelf_std",
+     "pos": [
+      2.7,
+      -1.6
+     ],
+     "rot": -90
+    },
+    {
+     "id": "plant",
+     "asset": "plant_std",
+     "pos": [
+      -2.55,
+      2.05
+     ],
+     "rot": 0
+    },
+    {
+     "id": "rug",
+     "asset": "rug_blue",
+     "pos": [
+      0.2,
+      -0.6
+     ],
+     "rot": 0
+    },
+    {
+     "id": "poster",
+     "asset": "poster_focus",
+     "wall": "S",
+     "at": 0.6
+    }
+   ],
+   "marks": {
+    "outside_door": [
+     -4.2,
+     -1.2
+    ],
+    "desk_front": [
+     1.0,
+     -0.4
+    ]
+   },
+   "lighting": {
+    "engine": "BLENDER_WORKBENCH",
+    "light": "STUDIO",
+    "studio_light": "studio.sl",
+    "studiolight_rotate_z_deg": -40,
+    "shadows": true,
+    "shadow_intensity": 0.3,
+    "light_direction": [
+     -0.4,
+     -0.3,
+     0.85
+    ],
+    "shadow_focus": 0.3,
+    "cavity": true,
+    "cavity_ridge": 0.5,
+    "cavity_valley": 0.8,
+    "specular": false,
+    "background": "#ffeccc",
+    "color_type": "TEXTURE"
+   }
+  }
+ },
+ "stories": {
+  "gymday": {
+   "environment": "gym",
+   "performance_plan": "story/gymday_s5_plan41.json",
+   "timing": "story/gymday_s5_timing.json",
+   "start_mark": "outside_start",
+   "start_heading": 0,
+   "legs": [
+    {
+     "name": "entry",
+     "via": [
+      "inside_door"
+     ],
+     "stop": "sign_mark",
+     "speed": 1.1,
+     "mark_tolerance": 0.3,
+     "settle_by": "first_still_beat",
+     "settle_margin_s": 0.3
+    },
+    {
+     "name": "exit",
+     "start_on": "leave_word",
+     "via": [
+      "inside_door"
+     ],
+     "stop": "outside_exit",
+     "speed": 1.1,
+     "mark_tolerance": 0.3
+    }
+   ],
+   "stimulus": {
+    "prop": "sign_legday",
+    "anchor": "read_center"
+   },
+   "end": {
+    "after": "exit_crosses_door",
+    "tail_s": 1.2,
+    "max_s": 30.5
+   },
+   "viewpoints": {
+    "gym_corner_SE": [
+     3.5,
+     -4.6,
+     2.5
+    ],
+    "gym_corner_SW": [
+     -3.5,
+     -4.6,
+     2.4
+    ],
+    "gym_mid_E": [
+     3.4,
+     0.8,
+     1.9
+    ],
+    "gym_near_sign": [
+     2.8,
+     -3.6,
+     1.7
+    ]
+   },
+   "establishing_viewpoint": "gym_corner_SE",
+   "follow_viewpoint": "gym_mid_E",
+   "exit_viewpoint": "gym_near_sign"
+  },
+  "office_test": {
+   "environment": "office",
+   "start_mark": "outside_door",
+   "start_heading": 90,
+   "legs": [
+    {
+     "name": "enter_office",
+     "via": [
+      [
+       -1.6,
+       -1.2
+      ]
+     ],
+     "stop": "desk_front",
+     "speed": 1.1,
+     "mark_tolerance": 0.3,
+     "t_start": 1.0,
+     "face_point": [
+      1.0,
+      0.9
+     ]
+    }
+   ]
+  }
+ }
+}

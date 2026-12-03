@@ -1,0 +1,592 @@
+{
+ "hashes": {
+  "masters": "3/3",
+  "stage1_frozen": "15/15",
+  "stage1_package": "4/4",
+  "locomotion_scripts": "9/9",
+  "locomotion_take": "True",
+  "stage2": "47/47",
+  "stage3b": "35/35",
+  "stage3b_candidate": "1/1",
+  "compile_input_candidate": "True",
+  "metadata_sources": "5/5",
+  "all_match": true
+ },
+ "plan": {
+  "schema_valid": true,
+  "replan_identical": true,
+  "frames": 594,
+  "duration": 19.792,
+  "engine_version": "4.1",
+  "narration_is_real": false,
+  "gestures": [
+   "COMEDY_DOUBLE_TAKE",
+   "CONFUSED_SMALL",
+   "SARC_SHRUG_SMALL"
+  ],
+  "direction_file_used": false,
+  "rejected_in_planning": []
+ },
+ "regression_v40": {
+  "frozen_files_verified": true,
+  "frozen_manifest_entries": 24,
+  "v40_replan_identical_to_approved": true
+ },
+ "synthetic_fixture": {
+  "wav_identical": true,
+  "timing_identical": true
+ },
+ "alignment_validation": {
+  "dataset": "Free Spoken Digit Dataset (6 speakers, real recordings), spliced; truth = source-clip voiced onsets",
+  "all_words_hmm": {
+   "n": 138,
+   "median": 0.0495,
+   "p90": 0.1457,
+   "p95": 0.1902,
+   "max": 0.3302,
+   "within_67ms": 0.623,
+   "within_100ms": 0.819
+  },
+  "validated_anchors": {
+   "n": 26,
+   "median": 0.0121,
+   "p90": 0.0519,
+   "p95": 0.0522,
+   "max": 0.0532,
+   "within_67ms": 1.0,
+   "within_100ms": 1.0
+  },
+  "uncertain_anchors": {
+   "n": 112,
+   "median": 0.0294,
+   "p90": 0.2516,
+   "p95": 0.2892,
+   "max": 0.3352,
+   "within_67ms": 0.768,
+   "within_100ms": 0.777
+  },
+  "validated_share": 0.188,
+  "bad_anchors_passed_as_validated": 0,
+  "emphasis_validated": "0/36"
+ },
+ "anchor_policy": {
+  "uncertain_timing_flags": 8,
+  "uncertain_fallbacks": [
+   [
+    "turned",
+    "leave/turn",
+    "phrase-onset"
+   ],
+   [
+    "owned",
+    "confident face",
+    "phrase-onset"
+   ],
+   [
+    "Leg",
+    "double-take snap",
+    "phrase-onset"
+   ],
+   [
+    "Every",
+    "punchline reaction",
+    "phrase-onset"
+   ],
+   [
+    "stared",
+    "deadpan hold",
+    "phrase-onset"
+   ],
+   [
+    "thought",
+    "confused face",
+    "phrase-onset"
+   ],
+   [
+    "turned",
+    "recovery face",
+    "phrase-onset"
+   ],
+   [
+    "went",
+    "payoff gesture",
+    "phrase-onset"
+   ]
+  ],
+  "strict_mode": "blocked: \"turned\" (leave/turn) has aligned-uncertain timing: add a correction",
+  "with_corrections_flags": 0,
+  "with_corrections_anchors": [
+   [
+    "B_DOUBLE_TAKE",
+    "Leg",
+    8.94,
+    "manual"
+   ],
+   [
+    "F_EXAGGERATED_SURPRISE",
+    "Every",
+    9.646,
+    "manual"
+   ],
+   [
+    "A_DEADPAN",
+    "stared",
+    11.924,
+    "manual"
+   ],
+   [
+    "E_AWKWARD_PAUSE",
+    "Then",
+    15.456,
+    "phrase"
+   ]
+  ]
+ },
+ "storytelling": {
+  "demo_choices": [
+   [
+    "B00",
+    null,
+    null,
+    "stillness: intention \"move\" keeps approved walk/idle arms"
+   ],
+   [
+    "B01",
+    null,
+    null,
+    "stillness: intention \"move\" keeps approved walk/idle arms"
+   ],
+   [
+    "B04",
+    null,
+    null,
+    "protected stillness (deadpan hold)"
+   ],
+   [
+    "B05",
+    "CONFUSED_SMALL",
+    6.0,
+    null
+   ],
+   [
+    "B06",
+    "SARC_SHRUG_SMALL",
+    9.0,
+    null
+   ]
+  ],
+  "stress_story_choices": [
+   [
+    "B00",
+    null,
+    "stillness: intention \"introduce\" keeps approved walk/idle arms"
+   ],
+   [
+    "B01",
+    "CONFUSED_SMALL",
+    null
+   ],
+   [
+    "B02",
+    null,
+    "no gesture scored above threshold (stillness preferred)"
+   ],
+   [
+    "B03",
+    "CONFUSED_LOOKAROUND",
+    null
+   ],
+   [
+    "B04",
+    null,
+    "no gesture scored above threshold (stillness preferred)"
+   ],
+   [
+    "B05",
+    "SURPRISE_SMALL",
+    null
+   ],
+   [
+    "B06",
+    null,
+    "protected stillness (deadpan hold)"
+   ],
+   [
+    "B07",
+    "SARC_SHRUG_SMALL",
+    null
+   ]
+  ],
+  "stress_no_preset_repeated": true,
+  "stress_stillness_kept": [
+   "B00",
+   "B02",
+   "B04",
+   "B06"
+  ]
+ },
+ "rejection_tests": {
+  "SHIFT-based preset on locomotion base (SURPRISE_RECOIL)": "rejected: body combination rejected: SURPRISE_RECOIL: weight shift (SHIFT_BACK) is owned by locomoti",
+  "overlapping arm gestures (SURPRISE_SMALL during double take)": "rejected: body combination rejected: SURPRISE_SMALL overlaps COMEDY_DOUBLE_TAKE on channels ['L.Arm.",
+  "lip-sync request (visemes)": "rejected: {'constraints': {'jaw_emphatic_max': 0.5, 'jaw_sustain_max': 0.4}, 'gaze_events': [{'dur':",
+  "retimed locomotion (approved take must play 1:1)": "rejected: APPROACH_TAIL: retiming not supported (approved take plays 1:1); hidden position jump: loc",
+  "hold on a mid-stride locomotion frame": "rejected: hold on non-standing loco frame 400; hidden position jump: loco frame 438 -> 400 at out fr",
+  "hidden world-space jump between locomotion pieces (v4.0-style splice)": "rejected: hidden position jump: loco frame 438 -> 430 at out frame 482 (declare location_cut with an",
+  "unknown facial expression": "rejected: unknown expression EXP_99_WINK",
+  "gaze beyond approved range": "rejected: 25 is greater than the maximum of 16\n\nFailed validating 'maximum' in schema['properties'][",
+  "unsupported camera preset": "rejected: 'dutch_drone_orbit' is not one of ['establishing_pan', 'full_body_wide', 'medium_full', 'w"
+ },
+ "rejection_all_ok": true,
+ "timing": {
+  "anchors": [
+   {
+    "pattern": "B_DOUBLE_TAKE",
+    "word": "Leg",
+    "word_t": 8.94,
+    "confidence": "exact-synthetic"
+   },
+   {
+    "pattern": "F_EXAGGERATED_SURPRISE",
+    "word": "Every",
+    "word_t": 9.646,
+    "confidence": "exact-synthetic"
+   },
+   {
+    "pattern": "A_DEADPAN",
+    "word": "stared",
+    "word_t": 11.924,
+    "confidence": "exact-synthetic"
+   },
+   {
+    "pattern": "E_AWKWARD_PAUSE",
+    "word": "Then",
+    "word_t": 15.456,
+    "confidence": "phrase"
+   }
+  ],
+  "reaction_zoom_cut_vs_Every_s": -0.05,
+  "shocked_face_full_vs_Every_s": 0.08,
+  "double_take_snap_vs_Leg_s": 0.0,
+  "turn_start_vs_turned_s": -0.005,
+  "deadpan_hold_s": 1.792,
+  "phrase_cuts": [
+   [
+    "S00",
+    0.0
+   ],
+   [
+    "S01",
+    3.671
+   ],
+   [
+    "S02",
+    6.419
+   ],
+   [
+    "S03",
+    8.59
+   ],
+   [
+    "S04",
+    9.596
+   ],
+   [
+    "S05",
+    11.153
+   ],
+   [
+    "S06",
+    13.216
+   ],
+   [
+    "S07",
+    15.206
+   ],
+   [
+    "S08",
+    16.667
+   ]
+  ],
+  "note": "synthetic narration: word onsets are exact for the synthetic audio (measured from synthesis), not a real-voice alignment; v4.1 resolved camera",
+  "all_within_tolerance": true
+ },
+ "animation": {
+  "foot_drift_during_holds_mm": 0.0,
+  "hips_jumps_over_6cm": [],
+  "max_hips_step_m": 0.037,
+  "continuity": "continuous: no world-space jumps",
+  "min_path_to_prop_m": 2.297,
+  "leg_bones_written_by_gestures": "none (asserted per frame in compiler)"
+ },
+ "face": {
+  "jaw_sustain_max": 0.4,
+  "jaw_emphatic_max": 0.5,
+  "emphatic_windows_s": [
+   0.4666666666666667
+  ],
+  "gaze_yaw_range": [
+   -13.063,
+   14.431
+  ],
+  "gaze_pitch_range": [
+   -8.514,
+   8.011
+  ],
+  "blink_count": 8,
+  "blink_max_duration_s": 0.3,
+  "max_simultaneous_expressions": 2,
+  "lipsync_keys_written": 0,
+  "weights_in_0_1": true,
+  "deterministic": true,
+  "ok": true
+ },
+ "camera": {
+  "shots": {
+   "S00": {
+    "preset": "establishing_pan",
+    "frames": 110,
+    "face_px": [
+     92,
+     92
+    ],
+    "head_in_frame": "110/110",
+    "seconds": 3.67
+   },
+   "S01": {
+    "preset": "lateral_tracking",
+    "frames": 83,
+    "face_px": [
+     155,
+     155
+    ],
+    "head_in_frame": "83/83",
+    "seconds": 2.77
+   },
+   "S02": {
+    "preset": "reveal",
+    "frames": 65,
+    "face_px": [
+     94,
+     156
+    ],
+    "head_in_frame": "65/65",
+    "seconds": 2.17
+   },
+   "S03": {
+    "preset": "waist_up",
+    "frames": 30,
+    "face_px": [
+     265,
+     265
+    ],
+    "head_in_frame": "30/30",
+    "seconds": 1.0
+   },
+   "S04": {
+    "preset": "quick_reaction_zoom",
+    "frames": 47,
+    "face_px": [
+     389,
+     537
+    ],
+    "head_in_frame": "47/47",
+    "seconds": 1.57
+   },
+   "S05": {
+    "preset": "static_deadpan_hold",
+    "frames": 61,
+    "face_px": [
+     490,
+     490
+    ],
+    "head_in_frame": "61/61",
+    "seconds": 2.03
+   },
+   "S06": {
+    "preset": "slow_push_in",
+    "frames": 60,
+    "face_px": [
+     265,
+     389
+    ],
+    "head_in_frame": "60/60",
+    "seconds": 2.0
+   },
+   "S07": {
+    "preset": "medium_full",
+    "frames": 44,
+    "face_px": [
+     146,
+     146
+    ],
+    "head_in_frame": "44/44",
+    "seconds": 1.47
+   },
+   "S08": {
+    "preset": "medium_full",
+    "frames": 94,
+    "face_px": [
+     155,
+     155
+    ],
+    "head_in_frame": "94/94",
+    "seconds": 3.13
+   }
+  },
+  "min_shot_s": 1.0,
+  "hard_cuts": 8,
+  "face_shots_readable": true,
+  "expression_readability": [
+   {
+    "expr": "EXP_03_SARCASTIC_SMIRK",
+    "t": 5.066,
+    "cls": "important",
+    "readable_s": 0.97,
+    "required_s": 0.72,
+    "ok": true
+   },
+   {
+    "expr": "EXP_05_DISBELIEF",
+    "t": 8.74,
+    "cls": "important",
+    "readable_s": 0.5,
+    "required_s": 0.3,
+    "ok": true
+   },
+   {
+    "expr": "EXP_08_SHOCKED",
+    "t": 9.566,
+    "cls": "important",
+    "readable_s": 1.73,
+    "required_s": 1.0,
+    "ok": true
+   },
+   {
+    "expr": "EXP_02_DEADPAN",
+    "t": 11.424,
+    "cls": "important",
+    "readable_s": 1.7,
+    "required_s": 1.0,
+    "ok": true
+   },
+   {
+    "expr": "EXP_04_CONFUSED",
+    "t": 13.814,
+    "cls": "important",
+    "readable_s": 0.9,
+    "required_s": 0.66,
+    "ok": true
+   },
+   {
+    "expr": "EXP_10_AWKWARD",
+    "t": 15.356,
+    "cls": "transitional",
+    "readable_s": 0.0,
+    "required_s": 0.32,
+    "ok": true
+   },
+   {
+    "expr": "EXP_03_SARCASTIC_SMIRK",
+    "t": 16.372,
+    "cls": "important",
+    "readable_s": 3.03,
+    "required_s": 1.0,
+    "ok": true
+   }
+  ],
+  "important_expressions_readable": true,
+  "hands_in_frame_frames": {
+   "S00": "110/110",
+   "S01": "83/83",
+   "S02": "28/65",
+   "S03": "0/30",
+   "S04": "0/47",
+   "S05": "0/61",
+   "S06": "0/60",
+   "S07": "44/44",
+   "S08": "93/94"
+  },
+  "resolver_report": [
+   {
+    "expr": "EXP_03_SARCASTIC_SMIRK",
+    "fix": "rotate@25",
+    "readable_s": 0.97,
+    "shot": "S01",
+    "t": 5.066,
+    "was_s": 0.0
+   },
+   {
+    "expr": "EXP_05_DISBELIEF",
+    "fix": null,
+    "readable_s": 0.5,
+    "t": 8.74
+   },
+   {
+    "expr": "EXP_08_SHOCKED",
+    "fix": null,
+    "readable_s": 1.73,
+    "t": 9.566
+   },
+   {
+    "expr": "EXP_02_DEADPAN",
+    "fix": null,
+    "readable_s": 1.7,
+    "t": 11.424
+   },
+   {
+    "expr": "EXP_04_CONFUSED",
+    "fix": null,
+    "readable_s": 0.9,
+    "t": 13.814
+   },
+   {
+    "class_": "transitional (best effort)",
+    "expr": "EXP_10_AWKWARD",
+    "fix": null,
+    "readable_s": 0.0,
+    "t": 15.356
+   },
+   {
+    "expr": "EXP_03_SARCASTIC_SMIRK",
+    "fix": "cut@40",
+    "readable_s": 3.03,
+    "shot": "S07",
+    "t": 16.372,
+    "was_s": 0.0
+   }
+  ],
+  "head_always_in_frame": true
+ },
+ "determinism": {
+  "plan_rebuild_identical": true,
+  "face_rebuild_identical": true,
+  "body_rebuild_max_abs_diff": 0.0,
+  "body_identical": true
+ },
+ "export_mp4": {
+  "size": "540x960",
+  "fps": "30/1",
+  "codec": "h264",
+  "frames": 594,
+  "duration": 19.8,
+  "audio": true,
+  "audio_codec": "aac",
+  "sha256": "a3f8d744157502cde8a0923bf7189e3af7f46fc95a1f622b277b9db91d818074"
+ },
+ "export_glb": {
+  "validator": "MC01_STAGE4_1_Performance.glb | errors 0 warnings 28 | animations 5 skins true maxInfluences 4",
+  "animations": 5,
+  "duration_s": 19.767,
+  "morph_samples_checked": 18,
+  "morph_max_abs_error": 1e-05,
+  "head_rotation_max_abs_error": 0.0,
+  "head_samples_checked": 6,
+  "cameras": 1,
+  "morph_targets": {
+   "Eyes": 4,
+   "Face": 29,
+   "Mouth": 1
+  },
+  "ok": true
+ }
+}

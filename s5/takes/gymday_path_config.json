@@ -1,0 +1,40 @@
+{
+ "start": [
+  -1.5,
+  4.95
+ ],
+ "start_heading": 0,
+ "legs": [
+  {
+   "waypoints": [
+    [
+     -1.5,
+     1.6
+    ],
+    [
+     0.6,
+     -0.9
+    ]
+   ],
+   "speed": 1.1,
+   "mark_tolerance": 0.3,
+   "t_start": 1.0
+  },
+  {
+   "waypoints": [
+    [
+     -1.5,
+     1.6
+    ],
+    [
+     -1.5,
+     4.9
+    ]
+   ],
+   "speed": 1.1,
+   "mark_tolerance": 0.3,
+   "t_start": 17.4
+  }
+ ],
+ "name": "gymday_take"
+}

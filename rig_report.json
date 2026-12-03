@@ -1,0 +1,85 @@
+{
+ "asset": {
+  "bones": 22,
+  "mixamo_names": true,
+  "root": [
+   "mixamorig:Hips"
+  ],
+  "max_influences": 4,
+  "unweighted_verts": 0,
+  "weight_sum_min_max": [
+   1.0,
+   1.0
+  ],
+  "verts": 30177
+ },
+ "sections": {
+  "A_turn": {
+   "stretch_max": "39.6%",
+   "compress_max": "57.7%",
+   "edges_over_30pct": 132,
+   "poke": {
+    "Arms->TShirt": "37/273 verts",
+    "Legs->Shorts": "2/190 verts",
+    "Face->TShirt": "0/408 verts"
+   },
+   "worst": "Arms stretch @f11",
+   "ground_min_z_mm": -0.0
+  },
+  "B_arms": {
+   "stretch_max": "150.4%",
+   "compress_max": "72.7%",
+   "edges_over_30pct": 322,
+   "poke": {
+    "Arms->TShirt": "40/273 verts",
+    "Legs->Shorts": "0/190 verts",
+    "Face->TShirt": "0/408 verts"
+   },
+   "worst": "TShirt stretch @f110",
+   "ground_min_z_mm": 0.0
+  },
+  "C_legs": {
+   "stretch_max": "142.6%",
+   "compress_max": "80.0%",
+   "edges_over_30pct": 530,
+   "poke": {
+    "Arms->TShirt": "38/273 verts",
+    "Legs->Shorts": "2/190 verts",
+    "Face->TShirt": "0/408 verts"
+   },
+   "worst": "Shorts stretch @f195",
+   "ground_min_z_mm": -0.0
+  },
+  "D_walk": {
+   "stretch_max": "89.2%",
+   "compress_max": "75.8%",
+   "edges_over_30pct": 148,
+   "poke": {
+    "Arms->TShirt": "36/273 verts",
+    "Legs->Shorts": "2/190 verts",
+    "Face->TShirt": "0/408 verts"
+   },
+   "worst": "Shorts stretch @f308",
+   "ground_min_z_mm": -0.0
+  }
+ },
+ "walk": {
+  "planted_foot_slip_mm_per_frame": {
+   "mean": 1.17,
+   "p95": 1.63,
+   "max": 63.32,
+   "samples": 112
+  },
+  "distance_m": 4.4,
+  "speed_m_s": 1.11
+ },
+ "roundtrip": {
+  "action": "RigTest",
+  "frames": [
+   0,
+   389
+  ],
+  "max_joint_error_mm": 0.0,
+  "glb_mb": 4.71
+ }
+}

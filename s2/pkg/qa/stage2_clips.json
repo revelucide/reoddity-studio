@@ -1,0 +1,1536 @@
+{
+ "clips": [
+  {
+   "arm_channel_range": {
+    "LeftArm.across": [
+     -8.0,
+     0.0
+    ],
+    "LeftArm.fwd": [
+     -1.35,
+     0.38
+    ],
+    "LeftArm.side": [
+     0.0,
+     5.0
+    ],
+    "LeftForeArm.bend": [
+     0.0,
+     40.0
+    ],
+    "LeftForeArm.sup": [
+     0.0,
+     60.0
+    ],
+    "RightArm.across": [
+     -8.0,
+     0.0
+    ],
+    "RightArm.fwd": [
+     -1.35,
+     0.38
+    ],
+    "RightArm.side": [
+     0.0,
+     5.0
+    ],
+    "RightForeArm.bend": [
+     0.0,
+     40.0
+    ],
+    "RightForeArm.sup": [
+     0.0,
+     60.0
+    ]
+   },
+   "base": "STANCE",
+   "family": "A_SARCASTIC",
+   "frames": 73,
+   "name": "SARC_SHRUG_SMALL",
+   "start": 0
+  },
+  {
+   "arm_channel_range": {
+    "LeftArm.across": [
+     -16.0,
+     0.0
+    ],
+    "LeftArm.fwd": [
+     0.0,
+     3.18
+    ],
+    "LeftArm.side": [
+     0.0,
+     12.0
+    ],
+    "LeftForeArm.bend": [
+     0.0,
+     62.0
+    ],
+    "LeftForeArm.sup": [
+     0.0,
+     100.0
+    ],
+    "LeftHand.ext": [
+     -8.0,
+     0.0
+    ],
+    "RightArm.across": [
+     -16.0,
+     0.0
+    ],
+    "RightArm.fwd": [
+     0.0,
+     2.13
+    ],
+    "RightArm.side": [
+     0.0,
+     12.0
+    ],
+    "RightForeArm.bend": [
+     0.0,
+     62.0
+    ],
+    "RightForeArm.sup": [
+     0.0,
+     100.0
+    ],
+    "RightHand.ext": [
+     -8.0,
+     0.0
+    ]
+   },
+   "base": "STANCE",
+   "family": "A_SARCASTIC",
+   "frames": 91,
+   "name": "SARC_SHRUG_FULL",
+   "start": 132
+  },
+  {
+   "arm_channel_range": {
+    "LeftArm.fwd": [
+     -0.36,
+     6.71
+    ],
+    "LeftArm.side": [
+     0.0,
+     5.0
+    ],
+    "LeftForeArm.bend": [
+     0.0,
+     45.0
+    ],
+    "LeftForeArm.sup": [
+     0.0,
+     75.0
+    ],
+    "RightArm.across": [
+     -10.0,
+     0.0
+    ],
+    "RightArm.fwd": [
+     0.0,
+     20.65
+    ],
+    "RightArm.side": [
+     0.0,
+     10.0
+    ],
+    "RightForeArm.bend": [
+     0.0,
+     62.0
+    ],
+    "RightForeArm.sup": [
+     0.0,
+     100.0
+    ],
+    "RightHand.ext": [
+     -6.0,
+     0.0
+    ]
+   },
+   "base": "STANCE",
+   "family": "A_SARCASTIC",
+   "frames": 85,
+   "name": "SARC_PALMS_UP",
+   "start": 282
+  },
+  {
+   "arm_channel_range": {
+    "LeftArm.fwd": [
+     0.0,
+     0.0
+    ],
+    "RightArm.across": [
+     -14.0,
+     10.0
+    ],
+    "RightArm.fwd": [
+     0.0,
+     14.0
+    ],
+    "RightArm.side": [
+     0.0,
+     22.0
+    ],
+    "RightForeArm.bend": [
+     0.0,
+     60.0
+    ],
+    "RightForeArm.sup": [
+     0.0,
+     95.0
+    ],
+    "RightHand.ext": [
+     -12.0,
+     0.0
+    ]
+   },
+   "base": "STANCE",
+   "family": "A_SARCASTIC",
+   "frames": 85,
+   "name": "SARC_DISMISSIVE",
+   "start": 426
+  },
+  {
+   "arm_channel_range": {
+    "LeftArm.fwd": [
+     0.0,
+     0.0
+    ],
+    "RightArm.fwd": [
+     0.0,
+     8.0
+    ],
+    "RightArm.side": [
+     0.0,
+     4.0
+    ],
+    "RightForeArm.bend": [
+     0.0,
+     50.0
+    ],
+    "RightForeArm.sup": [
+     0.0,
+     85.0
+    ],
+    "RightHand.ext": [
+     -5.0,
+     0.0
+    ]
+   },
+   "base": "STANCE",
+   "family": "B_CONFUSION",
+   "frames": 91,
+   "name": "CONFUSED_SMALL",
+   "start": 570
+  },
+  {
+   "arm_channel_range": {
+    "LeftArm.fwd": [
+     -0.0,
+     6.0
+    ],
+    "LeftArm.side": [
+     -0.0,
+     10.0
+    ],
+    "LeftForeArm.bend": [
+     -0.0,
+     50.0
+    ],
+    "LeftForeArm.sup": [
+     -0.0,
+     80.0
+    ],
+    "RightArm.fwd": [
+     0.0,
+     6.0
+    ],
+    "RightArm.side": [
+     0.0,
+     10.0
+    ],
+    "RightForeArm.bend": [
+     0.0,
+     50.0
+    ],
+    "RightForeArm.sup": [
+     0.0,
+     80.0
+    ]
+   },
+   "base": "STANCE",
+   "family": "B_CONFUSION",
+   "frames": 133,
+   "name": "CONFUSED_LOOKAROUND",
+   "start": 720
+  },
+  {
+   "arm_channel_range": {
+    "LeftArm.fwd": [
+     0.0,
+     8.32
+    ],
+    "LeftArm.side": [
+     0.0,
+     9.0
+    ],
+    "LeftForeArm.bend": [
+     0.0,
+     62.0
+    ],
+    "LeftForeArm.sup": [
+     0.0,
+     70.0
+    ],
+    "LeftHand.ext": [
+     -10.0,
+     0.0
+    ],
+    "RightArm.fwd": [
+     0.0,
+     7.92
+    ],
+    "RightArm.side": [
+     0.0,
+     9.0
+    ],
+    "RightForeArm.bend": [
+     0.0,
+     62.0
+    ],
+    "RightForeArm.sup": [
+     0.0,
+     70.0
+    ],
+    "RightHand.ext": [
+     -10.0,
+     0.0
+    ]
+   },
+   "base": "STANCE",
+   "family": "B_CONFUSION",
+   "frames": 103,
+   "name": "DISBELIEF_BACKOFF",
+   "start": 912
+  },
+  {
+   "arm_channel_range": {
+    "LeftArm.across": [
+     -10.0,
+     0.0
+    ],
+    "LeftArm.fwd": [
+     -0.1,
+     10.2
+    ],
+    "LeftArm.side": [
+     0.0,
+     26.0
+    ],
+    "LeftForeArm.bend": [
+     0.0,
+     40.0
+    ],
+    "LeftForeArm.sup": [
+     0.0,
+     95.0
+    ],
+    "LeftHand.ext": [
+     -8.0,
+     0.0
+    ],
+    "RightArm.across": [
+     -10.0,
+     0.0
+    ],
+    "RightArm.fwd": [
+     0.0,
+     10.2
+    ],
+    "RightArm.side": [
+     0.0,
+     26.0
+    ],
+    "RightForeArm.bend": [
+     0.0,
+     40.0
+    ],
+    "RightForeArm.sup": [
+     0.0,
+     95.0
+    ],
+    "RightHand.ext": [
+     -8.0,
+     0.0
+    ]
+   },
+   "base": "STANCE",
+   "family": "B_CONFUSION",
+   "frames": 97,
+   "name": "DISBELIEF_HANDS_OUT",
+   "start": 1074
+  },
+  {
+   "arm_channel_range": {
+    "LeftArm.fwd": [
+     0.0,
+     0.0
+    ],
+    "RightArm.fwd": [
+     0.0,
+     12.0
+    ],
+    "RightArm.side": [
+     0.0,
+     8.0
+    ],
+    "RightForeArm.bend": [
+     0.0,
+     61.99
+    ],
+    "RightForeArm.sup": [
+     0.0,
+     80.0
+    ],
+    "RightHand.ext": [
+     -10.0,
+     0.0
+    ]
+   },
+   "base": "STANCE",
+   "family": "C_CONVERSATION",
+   "frames": 103,
+   "name": "TALK_EXPLAIN_SMALL",
+   "start": 1230
+  },
+  {
+   "arm_channel_range": {
+    "LeftArm.fwd": [
+     0.0,
+     14.0
+    ],
+    "LeftArm.side": [
+     0.0,
+     13.0
+    ],
+    "LeftForeArm.bend": [
+     0.0,
+     63.0
+    ],
+    "LeftForeArm.sup": [
+     0.0,
+     90.0
+    ],
+    "LeftHand.ext": [
+     -8.0,
+     0.0
+    ],
+    "RightArm.fwd": [
+     0.0,
+     14.0
+    ],
+    "RightArm.side": [
+     0.0,
+     13.0
+    ],
+    "RightForeArm.bend": [
+     0.0,
+     63.0
+    ],
+    "RightForeArm.sup": [
+     0.0,
+     90.0
+    ],
+    "RightHand.ext": [
+     -8.0,
+     0.0
+    ]
+   },
+   "base": "STANCE",
+   "family": "C_CONVERSATION",
+   "frames": 109,
+   "name": "TALK_EXPLAIN_TWO_HAND",
+   "start": 1392
+  },
+  {
+   "arm_channel_range": {
+    "LeftArm.across": [
+     -6.0,
+     0.0
+    ],
+    "LeftArm.fwd": [
+     0.0,
+     22.0
+    ],
+    "LeftArm.side": [
+     0.0,
+     28.0
+    ],
+    "LeftForeArm.bend": [
+     0.0,
+     22.0
+    ],
+    "LeftForeArm.sup": [
+     0.0,
+     95.0
+    ],
+    "LeftHand.ext": [
+     -8.0,
+     0.0
+    ],
+    "RightArm.fwd": [
+     0.0,
+     0.0
+    ]
+   },
+   "base": "STANCE",
+   "family": "C_CONVERSATION",
+   "frames": 91,
+   "name": "TALK_INDICATE_LEFT",
+   "start": 1560
+  },
+  {
+   "arm_channel_range": {
+    "LeftArm.fwd": [
+     0.0,
+     0.0
+    ],
+    "RightArm.across": [
+     -6.0,
+     0.0
+    ],
+    "RightArm.fwd": [
+     0.0,
+     22.0
+    ],
+    "RightArm.side": [
+     0.0,
+     28.0
+    ],
+    "RightForeArm.bend": [
+     0.0,
+     22.0
+    ],
+    "RightForeArm.sup": [
+     0.0,
+     95.0
+    ],
+    "RightHand.ext": [
+     -8.0,
+     0.0
+    ]
+   },
+   "base": "STANCE",
+   "family": "C_CONVERSATION",
+   "frames": 91,
+   "name": "TALK_INDICATE_RIGHT",
+   "start": 1710
+  },
+  {
+   "arm_channel_range": {
+    "LeftArm.fwd": [
+     -0.49,
+     11.9
+    ],
+    "LeftArm.side": [
+     0.0,
+     2.25
+    ],
+    "LeftForeArm.bend": [
+     0.0,
+     14.0
+    ],
+    "RightArm.fwd": [
+     -0.25,
+     11.9
+    ],
+    "RightArm.side": [
+     0.0,
+     2.25
+    ],
+    "RightForeArm.bend": [
+     0.0,
+     14.0
+    ]
+   },
+   "base": "STANCE",
+   "family": "D_FRUSTRATION",
+   "frames": 103,
+   "name": "FRUSTRATED_SIGH",
+   "start": 1860
+  },
+  {
+   "arm_channel_range": {
+    "LeftArm.across": [
+     -8.0,
+     0.0
+    ],
+    "LeftArm.fwd": [
+     0.0,
+     18.2
+    ],
+    "LeftArm.side": [
+     0.0,
+     14.0
+    ],
+    "LeftForeArm.bend": [
+     0.0,
+     70.0
+    ],
+    "LeftForeArm.sup": [
+     0.0,
+     88.0
+    ],
+    "LeftHand.ext": [
+     -10.0,
+     3.0
+    ],
+    "RightArm.across": [
+     -8.0,
+     0.0
+    ],
+    "RightArm.fwd": [
+     -0.01,
+     18.28
+    ],
+    "RightArm.side": [
+     0.0,
+     14.0
+    ],
+    "RightForeArm.bend": [
+     0.0,
+     70.0
+    ],
+    "RightForeArm.sup": [
+     0.0,
+     88.0
+    ],
+    "RightHand.ext": [
+     -10.0,
+     3.0
+    ]
+   },
+   "base": "STANCE",
+   "family": "D_FRUSTRATION",
+   "frames": 91,
+   "name": "FRUSTRATED_HAND_DROP",
+   "start": 2022
+  },
+  {
+   "arm_channel_range": {
+    "LeftArm.fwd": [
+     -0.0,
+     18.95
+    ],
+    "LeftArm.side": [
+     0.0,
+     7.0
+    ],
+    "LeftForeArm.bend": [
+     0.0,
+     28.0
+    ],
+    "LeftHand.ext": [
+     -6.0,
+     0.0
+    ],
+    "RightArm.fwd": [
+     -0.0,
+     18.95
+    ],
+    "RightArm.side": [
+     0.0,
+     7.0
+    ],
+    "RightForeArm.bend": [
+     0.0,
+     28.0
+    ],
+    "RightHand.ext": [
+     -6.0,
+     0.0
+    ]
+   },
+   "base": "STANCE",
+   "family": "D_FRUSTRATION",
+   "frames": 91,
+   "name": "ANGRY_BODY_LEAN",
+   "start": 2172
+  },
+  {
+   "arm_channel_range": {
+    "LeftArm.fwd": [
+     0.0,
+     0.0
+    ],
+    "RightArm.across": [
+     -12.0,
+     14.0
+    ],
+    "RightArm.fwd": [
+     0.0,
+     16.0
+    ],
+    "RightArm.side": [
+     0.0,
+     24.0
+    ],
+    "RightForeArm.bend": [
+     0.0,
+     62.0
+    ],
+    "RightForeArm.sup": [
+     0.0,
+     90.0
+    ],
+    "RightHand.ext": [
+     -12.0,
+     0.0
+    ]
+   },
+   "base": "STANCE",
+   "family": "D_FRUSTRATION",
+   "frames": 91,
+   "name": "ANGRY_DISMISSIVE",
+   "start": 2322
+  },
+  {
+   "arm_channel_range": {
+    "LeftArm.fwd": [
+     0.0,
+     1.53
+    ],
+    "LeftArm.side": [
+     0.0,
+     7.0
+    ],
+    "LeftForeArm.bend": [
+     0.0,
+     35.0
+    ],
+    "LeftForeArm.sup": [
+     0.0,
+     75.0
+    ],
+    "LeftHand.ext": [
+     -8.0,
+     0.0
+    ],
+    "RightArm.fwd": [
+     0.0,
+     0.79
+    ],
+    "RightArm.side": [
+     0.0,
+     7.0
+    ],
+    "RightForeArm.bend": [
+     0.0,
+     35.0
+    ],
+    "RightForeArm.sup": [
+     0.0,
+     75.0
+    ],
+    "RightHand.ext": [
+     -8.0,
+     0.0
+    ]
+   },
+   "base": "STANCE",
+   "family": "E_SURPRISE",
+   "frames": 79,
+   "name": "SURPRISE_SMALL",
+   "start": 2472
+  },
+  {
+   "arm_channel_range": {
+    "LeftArm.fwd": [
+     0.0,
+     8.27
+    ],
+    "LeftArm.side": [
+     0.0,
+     10.0
+    ],
+    "LeftForeArm.bend": [
+     0.0,
+     66.0
+    ],
+    "LeftForeArm.sup": [
+     0.0,
+     95.0
+    ],
+    "LeftHand.ext": [
+     -10.0,
+     0.0
+    ],
+    "RightArm.fwd": [
+     0.0,
+     8.15
+    ],
+    "RightArm.side": [
+     0.0,
+     10.0
+    ],
+    "RightForeArm.bend": [
+     0.0,
+     66.0
+    ],
+    "RightForeArm.sup": [
+     0.0,
+     95.0
+    ],
+    "RightHand.ext": [
+     -10.0,
+     0.0
+    ]
+   },
+   "base": "STANCE",
+   "family": "E_SURPRISE",
+   "frames": 91,
+   "name": "SURPRISE_RECOIL",
+   "start": 2610
+  },
+  {
+   "arm_channel_range": {
+    "LeftArm.fwd": [
+     0.0,
+     5.48
+    ],
+    "LeftArm.side": [
+     0.0,
+     12.0
+    ],
+    "LeftForeArm.bend": [
+     0.0,
+     72.0
+    ],
+    "LeftForeArm.sup": [
+     0.0,
+     100.0
+    ],
+    "LeftHand.ext": [
+     -12.0,
+     0.0
+    ],
+    "RightArm.fwd": [
+     0.0,
+     5.84
+    ],
+    "RightArm.side": [
+     0.0,
+     12.0
+    ],
+    "RightForeArm.bend": [
+     0.0,
+     72.0
+    ],
+    "RightForeArm.sup": [
+     0.0,
+     100.0
+    ],
+    "RightHand.ext": [
+     -12.0,
+     0.0
+    ]
+   },
+   "base": "STANCE",
+   "family": "E_SURPRISE",
+   "frames": 109,
+   "name": "SHOCK_BACKOFF",
+   "start": 2760
+  },
+  {
+   "arm_channel_range": {
+    "LeftArm.fwd": [
+     0.0,
+     2.74
+    ],
+    "LeftArm.side": [
+     0.0,
+     7.0
+    ],
+    "LeftForeArm.bend": [
+     0.0,
+     35.0
+    ],
+    "LeftForeArm.sup": [
+     0.0,
+     75.0
+    ],
+    "LeftHand.ext": [
+     -8.0,
+     0.0
+    ],
+    "RightArm.fwd": [
+     -0.43,
+     2.7
+    ],
+    "RightArm.side": [
+     0.0,
+     7.0
+    ],
+    "RightForeArm.bend": [
+     0.0,
+     35.0
+    ],
+    "RightForeArm.sup": [
+     0.0,
+     75.0
+    ],
+    "RightHand.ext": [
+     -8.0,
+     0.0
+    ]
+   },
+   "base": "STANCE",
+   "family": "E_SURPRISE",
+   "frames": 79,
+   "name": "REACTION_RECOVER",
+   "start": 2928
+  },
+  {
+   "arm_channel_range": {
+    "LeftArm.fwd": [
+     -7.85,
+     10.05
+    ],
+    "LeftArm.side": [
+     0.0,
+     4.0
+    ],
+    "LeftForeArm.bend": [
+     0.0,
+     22.0
+    ],
+    "RightArm.fwd": [
+     -7.85,
+     10.05
+    ],
+    "RightArm.side": [
+     0.0,
+     4.0
+    ],
+    "RightForeArm.bend": [
+     0.0,
+     22.0
+    ]
+   },
+   "base": "STANCE",
+   "family": "F_TIMING",
+   "frames": 79,
+   "name": "COMEDY_ANTICIPATION",
+   "start": 3066
+  },
+  {
+   "arm_channel_range": {
+    "LeftArm.fwd": [
+     -0.9,
+     0.0
+    ],
+    "RightArm.fwd": [
+     -0.9,
+     0.0
+    ]
+   },
+   "base": "STANCE",
+   "family": "F_TIMING",
+   "frames": 103,
+   "name": "COMEDY_HOLD",
+   "start": 3204
+  },
+  {
+   "arm_channel_range": {
+    "LeftArm.fwd": [
+     -2.7,
+     0.0
+    ],
+    "LeftArm.side": [
+     0.0,
+     6.16
+    ],
+    "LeftForeArm.bend": [
+     0.0,
+     25.0
+    ],
+    "LeftForeArm.sup": [
+     0.0,
+     70.0
+    ],
+    "RightArm.fwd": [
+     -2.7,
+     0.0
+    ],
+    "RightArm.side": [
+     0.0,
+     6.16
+    ],
+    "RightForeArm.bend": [
+     0.0,
+     25.0
+    ],
+    "RightForeArm.sup": [
+     0.0,
+     70.0
+    ]
+   },
+   "base": "STANCE",
+   "family": "F_TIMING",
+   "frames": 103,
+   "name": "COMEDY_DOUBLE_TAKE",
+   "start": 3366
+  },
+  {
+   "arm_channel_range": {
+    "LeftArm.across": [
+     0.0,
+     8.0
+    ],
+    "LeftArm.fwd": [
+     -2.7,
+     6.65
+    ],
+    "LeftArm.side": [
+     0.0,
+     0.75
+    ],
+    "LeftForeArm.bend": [
+     0.0,
+     50.0
+    ],
+    "LeftForeArm.sup": [
+     0.0,
+     40.0
+    ],
+    "RightArm.across": [
+     0.0,
+     8.0
+    ],
+    "RightArm.fwd": [
+     -2.7,
+     6.65
+    ],
+    "RightArm.side": [
+     0.0,
+     0.75
+    ],
+    "RightForeArm.bend": [
+     0.0,
+     50.0
+    ],
+    "RightForeArm.sup": [
+     0.0,
+     40.0
+    ]
+   },
+   "base": "STANCE",
+   "family": "F_TIMING",
+   "frames": 91,
+   "name": "COMEDY_RECOVERY",
+   "start": 3528
+  },
+  {
+   "arm_channel_range": {
+    "LeftArm.across": [
+     -16.0,
+     0.0
+    ],
+    "LeftArm.fwd": [
+     0.0,
+     3.18
+    ],
+    "LeftArm.side": [
+     0.0,
+     12.0
+    ],
+    "LeftForeArm.bend": [
+     0.0,
+     62.0
+    ],
+    "LeftForeArm.sup": [
+     0.0,
+     100.0
+    ],
+    "LeftHand.ext": [
+     -8.0,
+     0.0
+    ],
+    "RightArm.across": [
+     -16.0,
+     0.0
+    ],
+    "RightArm.fwd": [
+     0.0,
+     2.13
+    ],
+    "RightArm.side": [
+     0.0,
+     12.0
+    ],
+    "RightForeArm.bend": [
+     0.0,
+     62.0
+    ],
+    "RightForeArm.sup": [
+     0.0,
+     100.0
+    ],
+    "RightHand.ext": [
+     -8.0,
+     0.0
+    ]
+   },
+   "base": "STANCE",
+   "family": "COMBO",
+   "frames": 181,
+   "name": "COMBO2_IDLE_SHRUG",
+   "start": 3678
+  },
+  {
+   "arm_channel_range": {
+    "LeftArm.fwd": [
+     0.0,
+     0.0
+    ],
+    "RightArm.fwd": [
+     0.0,
+     0.0
+    ]
+   },
+   "base": "STANCE",
+   "family": "REF",
+   "frames": 181,
+   "name": "_REF_COMBO2_IDLE_SHRUG",
+   "start": 3918
+  },
+  {
+   "arm_channel_range": {
+    "LeftArm.fwd": [
+     0.0,
+     0.0
+    ],
+    "RightArm.fwd": [
+     0.0,
+     8.0
+    ],
+    "RightArm.side": [
+     0.0,
+     4.0
+    ],
+    "RightForeArm.bend": [
+     0.0,
+     50.0
+    ],
+    "RightForeArm.sup": [
+     0.0,
+     85.0
+    ],
+    "RightHand.ext": [
+     -5.0,
+     0.0
+    ]
+   },
+   "base": "STANCE",
+   "family": "COMBO",
+   "frames": 211,
+   "name": "COMBO2_SHIFT_CONFUSED",
+   "start": 4158
+  },
+  {
+   "arm_channel_range": {
+    "LeftArm.fwd": [
+     0.0,
+     0.0
+    ],
+    "RightArm.fwd": [
+     0.0,
+     0.0
+    ]
+   },
+   "base": "STANCE",
+   "family": "REF",
+   "frames": 211,
+   "name": "_REF_COMBO2_SHIFT_CONFUSED",
+   "start": 4428
+  },
+  {
+   "arm_channel_range": {
+    "LeftArm.fwd": [
+     0.0,
+     14.0
+    ],
+    "LeftArm.side": [
+     0.0,
+     13.0
+    ],
+    "LeftForeArm.bend": [
+     0.0,
+     63.0
+    ],
+    "LeftForeArm.sup": [
+     0.0,
+     90.0
+    ],
+    "LeftHand.ext": [
+     -8.0,
+     0.0
+    ],
+    "RightArm.fwd": [
+     0.0,
+     14.0
+    ],
+    "RightArm.side": [
+     0.0,
+     13.0
+    ],
+    "RightForeArm.bend": [
+     0.0,
+     63.0
+    ],
+    "RightForeArm.sup": [
+     0.0,
+     90.0
+    ],
+    "RightHand.ext": [
+     -10.0,
+     0.0
+    ]
+   },
+   "base": "STANCE",
+   "family": "COMBO",
+   "frames": 211,
+   "name": "COMBO2_TALK_LOOK",
+   "start": 4698
+  },
+  {
+   "arm_channel_range": {
+    "LeftArm.fwd": [
+     0.0,
+     0.0
+    ],
+    "RightArm.fwd": [
+     0.0,
+     0.0
+    ]
+   },
+   "base": "STANCE",
+   "family": "REF",
+   "frames": 211,
+   "name": "_REF_COMBO2_TALK_LOOK",
+   "start": 4968
+  },
+  {
+   "arm_channel_range": {
+    "LeftArm.fwd": [
+     -0.49,
+     11.9
+    ],
+    "LeftArm.side": [
+     0.0,
+     2.25
+    ],
+    "LeftForeArm.bend": [
+     0.0,
+     14.0
+    ],
+    "RightArm.fwd": [
+     -0.25,
+     11.9
+    ],
+    "RightArm.side": [
+     0.0,
+     2.25
+    ],
+    "RightForeArm.bend": [
+     0.0,
+     14.0
+    ]
+   },
+   "base": "STANCE",
+   "family": "COMBO",
+   "frames": 211,
+   "name": "COMBO2_FRUSTRATED_IDLE",
+   "start": 5238
+  },
+  {
+   "arm_channel_range": {
+    "LeftArm.fwd": [
+     0.0,
+     0.0
+    ],
+    "RightArm.fwd": [
+     0.0,
+     0.0
+    ]
+   },
+   "base": "STANCE",
+   "family": "REF",
+   "frames": 211,
+   "name": "_REF_COMBO2_FRUSTRATED_IDLE",
+   "start": 5508
+  },
+  {
+   "arm_channel_range": {
+    "LeftArm.across": [
+     -16.0,
+     0.0
+    ],
+    "LeftArm.fwd": [
+     -2.7,
+     22.0
+    ],
+    "LeftArm.side": [
+     0.0,
+     28.0
+    ],
+    "LeftForeArm.bend": [
+     0.0,
+     62.0
+    ],
+    "LeftForeArm.sup": [
+     0.0,
+     100.0
+    ],
+    "LeftHand.ext": [
+     -8.0,
+     0.0
+    ],
+    "RightArm.across": [
+     -16.0,
+     0.0
+    ],
+    "RightArm.fwd": [
+     -2.7,
+     12.0
+    ],
+    "RightArm.side": [
+     0.0,
+     12.0
+    ],
+    "RightForeArm.bend": [
+     0.0,
+     62.0
+    ],
+    "RightForeArm.sup": [
+     0.0,
+     100.0
+    ],
+    "RightHand.ext": [
+     -10.0,
+     0.0
+    ]
+   },
+   "base": "STANCE",
+   "family": "COMBO",
+   "frames": 409,
+   "name": "PERF2_CONTINUOUS",
+   "start": 5778
+  },
+  {
+   "arm_channel_range": {
+    "LeftArm.fwd": [
+     0.0,
+     0.0
+    ],
+    "RightArm.fwd": [
+     0.0,
+     0.0
+    ]
+   },
+   "base": "STANCE",
+   "family": "REF",
+   "frames": 409,
+   "name": "_REF_PERF2_CONTINUOUS",
+   "start": 6246
+  },
+  {
+   "arm_channel_range": {
+    "LeftArm.fwd": [
+     0.0,
+     0.0
+    ],
+    "RightArm.fwd": [
+     0.0,
+     12.0
+    ],
+    "RightArm.side": [
+     0.0,
+     8.0
+    ],
+    "RightForeArm.bend": [
+     0.0,
+     61.99
+    ],
+    "RightForeArm.sup": [
+     0.0,
+     80.0
+    ],
+    "RightHand.ext": [
+     -10.0,
+     0.0
+    ]
+   },
+   "base": "WALK",
+   "family": "WALK",
+   "frames": 151,
+   "loco_frames": [
+    66,
+    216
+   ],
+   "name": "WALK2_TALK_CRUISE",
+   "start": 0
+  },
+  {
+   "arm_channel_range": {
+    "LeftArm.fwd": [
+     0.0,
+     1.53
+    ],
+    "LeftArm.side": [
+     0.0,
+     7.0
+    ],
+    "LeftForeArm.bend": [
+     0.0,
+     35.0
+    ],
+    "LeftForeArm.sup": [
+     0.0,
+     75.0
+    ],
+    "LeftHand.ext": [
+     -8.0,
+     0.0
+    ],
+    "RightArm.fwd": [
+     0.0,
+     0.79
+    ],
+    "RightArm.side": [
+     0.0,
+     7.0
+    ],
+    "RightForeArm.bend": [
+     0.0,
+     35.0
+    ],
+    "RightForeArm.sup": [
+     0.0,
+     75.0
+    ],
+    "RightHand.ext": [
+     -8.0,
+     0.0
+    ]
+   },
+   "base": "WALK",
+   "family": "WALK",
+   "frames": 151,
+   "loco_frames": [
+    150,
+    300
+   ],
+   "name": "WALK2_SURPRISE_DECEL",
+   "start": 0
+  },
+  {
+   "arm_channel_range": {
+    "LeftArm.across": [
+     -8.0,
+     0.0
+    ],
+    "LeftArm.fwd": [
+     -1.35,
+     0.38
+    ],
+    "LeftArm.side": [
+     0.0,
+     5.0
+    ],
+    "LeftForeArm.bend": [
+     0.0,
+     40.0
+    ],
+    "LeftForeArm.sup": [
+     0.0,
+     60.0
+    ],
+    "RightArm.across": [
+     -8.0,
+     0.0
+    ],
+    "RightArm.fwd": [
+     -1.35,
+     0.38
+    ],
+    "RightArm.side": [
+     0.0,
+     5.0
+    ],
+    "RightForeArm.bend": [
+     0.0,
+     40.0
+    ],
+    "RightForeArm.sup": [
+     0.0,
+     60.0
+    ]
+   },
+   "base": "WALK",
+   "family": "WALK",
+   "frames": 141,
+   "loco_frames": [
+    360,
+    500
+   ],
+   "name": "WALK2_STOP_SHRUG",
+   "start": 0
+  },
+  {
+   "arm_channel_range": {
+    "LeftArm.fwd": [
+     0.0,
+     0.0
+    ],
+    "RightArm.fwd": [
+     0.0,
+     12.0
+    ],
+    "RightArm.side": [
+     0.0,
+     8.0
+    ],
+    "RightForeArm.bend": [
+     0.0,
+     61.99
+    ],
+    "RightForeArm.sup": [
+     0.0,
+     80.0
+    ],
+    "RightHand.ext": [
+     -10.0,
+     0.0
+    ]
+   },
+   "base": "WALK",
+   "family": "WALK",
+   "frames": 112,
+   "loco_frames": [
+    420,
+    531
+   ],
+   "name": "WALK2_TURN_EXPLAIN",
+   "start": 0
+  }
+ ],
+ "fps": 30,
+ "pole_angle": {
+  "L": -93.5,
+  "R": -86.5
+ },
+ "stance_frames": 6655
+}

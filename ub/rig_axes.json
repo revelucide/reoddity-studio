@@ -1,0 +1,326 @@
+{
+ "Hips": {
+  "parent": null,
+  "head": [
+   0.0,
+   0.01,
+   0.93
+  ],
+  "length": 0.09,
+  "x_axis": "-X(char R) (1.00)",
+  "y_axis": "+Z(up) (1.00)",
+  "z_axis": "+Y(back) (1.00)",
+  "rot_mode": "QUATERNION",
+  "locks": [
+   [
+    false,
+    false,
+    false
+   ],
+   [
+    false,
+    false,
+    false
+   ]
+  ],
+  "constraints": [],
+  "connect": false
+ },
+ "Spine": {
+  "parent": "Hips",
+  "head": [
+   0.0,
+   0.01,
+   1.02
+  ],
+  "length": 0.12,
+  "x_axis": "-X(char R) (1.00)",
+  "y_axis": "+Z(up) (1.00)",
+  "z_axis": "+Y(back) (1.00)",
+  "rot_mode": "QUATERNION",
+  "locks": [
+   [
+    false,
+    false,
+    false
+   ],
+   [
+    false,
+    false,
+    false
+   ]
+  ],
+  "constraints": [],
+  "connect": true
+ },
+ "Spine1": {
+  "parent": "Spine",
+  "head": [
+   0.0,
+   0.005,
+   1.14
+  ],
+  "length": 0.13,
+  "x_axis": "-X(char R) (1.00)",
+  "y_axis": "+Z(up) (1.00)",
+  "z_axis": "+Y(back) (1.00)",
+  "rot_mode": "QUATERNION",
+  "locks": [
+   [
+    false,
+    false,
+    false
+   ],
+   [
+    false,
+    false,
+    false
+   ]
+  ],
+  "constraints": [],
+  "connect": true
+ },
+ "Spine2": {
+  "parent": "Spine1",
+  "head": [
+   -0.0,
+   -0.0,
+   1.27
+  ],
+  "length": 0.16,
+  "x_axis": "-X(char R) (1.00)",
+  "y_axis": "+Z(up) (1.00)",
+  "z_axis": "+Y(back) (1.00)",
+  "rot_mode": "QUATERNION",
+  "locks": [
+   [
+    false,
+    false,
+    false
+   ],
+   [
+    false,
+    false,
+    false
+   ]
+  ],
+  "constraints": [],
+  "connect": true
+ },
+ "Neck": {
+  "parent": "Spine2",
+  "head": [
+   -0.0,
+   -0.0,
+   1.43
+  ],
+  "length": 0.11,
+  "x_axis": "-X(char R) (1.00)",
+  "y_axis": "+Z(up) (1.00)",
+  "z_axis": "+Y(back) (1.00)",
+  "rot_mode": "QUATERNION",
+  "locks": [
+   [
+    false,
+    false,
+    false
+   ],
+   [
+    false,
+    false,
+    false
+   ]
+  ],
+  "constraints": [],
+  "connect": true
+ },
+ "Head": {
+  "parent": "Neck",
+  "head": [
+   0.0,
+   -0.01,
+   1.54
+  ],
+  "length": 0.19,
+  "x_axis": "-X(char R) (1.00)",
+  "y_axis": "+Z(up) (1.00)",
+  "z_axis": "+Y(back) (1.00)",
+  "rot_mode": "QUATERNION",
+  "locks": [
+   [
+    false,
+    false,
+    false
+   ],
+   [
+    false,
+    false,
+    false
+   ]
+  ],
+  "constraints": [],
+  "connect": true
+ },
+ "LeftShoulder": {
+  "parent": "Spine2",
+  "head": [
+   0.03,
+   -0.0,
+   1.4
+  ],
+  "length": 0.143,
+  "x_axis": "+Y(back) (1.00)",
+  "y_axis": "+X(char L) (0.95)",
+  "z_axis": "-Z(down) (0.95)",
+  "rot_mode": "QUATERNION",
+  "locks": [
+   [
+    false,
+    false,
+    false
+   ],
+   [
+    false,
+    false,
+    false
+   ]
+  ],
+  "constraints": [],
+  "connect": false
+ },
+ "RightShoulder": {
+  "parent": "Spine2",
+  "head": [
+   -0.03,
+   -0.0,
+   1.4
+  ],
+  "length": 0.143,
+  "x_axis": "-Y(fwd) (1.00)",
+  "y_axis": "-X(char R) (0.95)",
+  "z_axis": "-Z(down) (0.95)",
+  "rot_mode": "QUATERNION",
+  "locks": [
+   [
+    false,
+    false,
+    false
+   ],
+   [
+    false,
+    false,
+    false
+   ]
+  ],
+  "constraints": [],
+  "connect": false
+ },
+ "LeftArm": {
+  "parent": "LeftShoulder",
+  "head": [
+   0.165,
+   0.01,
+   1.355
+  ],
+  "length": 0.217,
+  "x_axis": "+Y(back) (1.00)",
+  "y_axis": "-Z(down) (0.83)",
+  "z_axis": "-X(char R) (0.83)",
+  "rot_mode": "QUATERNION",
+  "locks": [
+   [
+    false,
+    false,
+    false
+   ],
+   [
+    false,
+    false,
+    false
+   ]
+  ],
+  "constraints": [],
+  "connect": true
+ },
+ "RightArm": {
+  "parent": "RightShoulder",
+  "head": [
+   -0.165,
+   0.01,
+   1.355
+  ],
+  "length": 0.217,
+  "x_axis": "-Y(fwd) (1.00)",
+  "y_axis": "-Z(down) (0.83)",
+  "z_axis": "+X(char L) (0.83)",
+  "rot_mode": "QUATERNION",
+  "locks": [
+   [
+    false,
+    false,
+    false
+   ],
+   [
+    false,
+    false,
+    false
+   ]
+  ],
+  "constraints": [],
+  "connect": true
+ },
+ "LeftForeArm": {
+  "parent": "LeftArm",
+  "head": [
+   0.285,
+   0.02,
+   1.175
+  ],
+  "length": 0.176,
+  "x_axis": "+Y(back) (0.82)",
+  "y_axis": "-Z(down) (0.77)",
+  "z_axis": "-Z(down) (0.64)",
+  "rot_mode": "QUATERNION",
+  "locks": [
+   [
+    false,
+    false,
+    false
+   ],
+   [
+    false,
+    false,
+    false
+   ]
+  ],
+  "constraints": [],
+  "connect": true
+ },
+ "LeftHand": {
+  "parent": "LeftForeArm",
+  "head": [
+   0.378,
+   -0.045,
+   1.04
+  ],
+  "length": 0.148,
+  "x_axis": "+X(char L) (0.85)",
+  "y_axis": "-Z(down) (0.74)",
+  "z_axis": "-Z(down) (0.67)",
+  "rot_mode": "QUATERNION",
+  "locks": [
+   [
+    false,
+    false,
+    false
+   ],
+   [
+    false,
+    false,
+    false
+   ]
+  ],
+  "constraints": [],
+  "connect": true
+ }
+}

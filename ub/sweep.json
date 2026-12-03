@@ -1,0 +1,1206 @@
+{
+ "baseline_intersections": {
+  "Face-TShirt": 148,
+  "Hair-TShirt": 0,
+  "Arms-TShirt": 788,
+  "Face-Arms": 0,
+  "Hair-Arms": 0
+ },
+ "baseline": {
+  "Face": 0,
+  "TShirt": 0,
+  "Arms": 0,
+  "skin_poke": 0,
+  "new_ix": {}
+ },
+ "tests": {
+  "Head.yaw": [
+   {
+    "Face": 0,
+    "TShirt": 0,
+    "Arms": 0,
+    "skin_poke": 0,
+    "new_ix": {},
+    "deg": 0
+   },
+   {
+    "Face": 12,
+    "TShirt": 0,
+    "Arms": 0,
+    "skin_poke": 0,
+    "new_ix": {},
+    "deg": 5
+   },
+   {
+    "Face": 47,
+    "TShirt": 0,
+    "Arms": 0,
+    "skin_poke": 0,
+    "new_ix": {},
+    "deg": 10
+   },
+   {
+    "Face": 59,
+    "TShirt": 0,
+    "Arms": 0,
+    "skin_poke": 0,
+    "new_ix": {},
+    "deg": 15
+   },
+   {
+    "Face": 61,
+    "TShirt": 0,
+    "Arms": 0,
+    "skin_poke": 0,
+    "new_ix": {},
+    "deg": 20
+   },
+   {
+    "Face": 128,
+    "TShirt": 0,
+    "Arms": 0,
+    "skin_poke": 0,
+    "new_ix": {},
+    "deg": 25
+   },
+   {
+    "Face": 230,
+    "TShirt": 0,
+    "Arms": 0,
+    "skin_poke": 0,
+    "new_ix": {},
+    "deg": 30
+   },
+   {
+    "Face": 299,
+    "TShirt": 0,
+    "Arms": 0,
+    "skin_poke": 0,
+    "new_ix": {},
+    "deg": 35
+   },
+   {
+    "Face": 362,
+    "TShirt": 0,
+    "Arms": 0,
+    "skin_poke": 0,
+    "new_ix": {},
+    "deg": 40
+   },
+   {
+    "Face": 422,
+    "TShirt": 0,
+    "Arms": 0,
+    "skin_poke": 0,
+    "new_ix": {},
+    "deg": 45
+   },
+   {
+    "Face": 493,
+    "TShirt": 0,
+    "Arms": 0,
+    "skin_poke": 0,
+    "new_ix": {},
+    "deg": 50
+   },
+   {
+    "Face": 541,
+    "TShirt": 0,
+    "Arms": 0,
+    "skin_poke": 0,
+    "new_ix": {},
+    "deg": 55
+   },
+   {
+    "Face": 587,
+    "TShirt": 0,
+    "Arms": 0,
+    "skin_poke": 0,
+    "new_ix": {},
+    "deg": 60
+   },
+   {
+    "Face": 624,
+    "TShirt": 0,
+    "Arms": 0,
+    "skin_poke": 0,
+    "new_ix": {},
+    "deg": 65
+   },
+   {
+    "Face": 663,
+    "TShirt": 0,
+    "Arms": 0,
+    "skin_poke": 0,
+    "new_ix": {},
+    "deg": 70
+   }
+  ],
+  "Head.pitch_down": [
+   {
+    "Face": 0,
+    "TShirt": 0,
+    "Arms": 0,
+    "skin_poke": 0,
+    "new_ix": {},
+    "deg": 0
+   },
+   {
+    "Face": 22,
+    "TShirt": 0,
+    "Arms": 0,
+    "skin_poke": 0,
+    "new_ix": {},
+    "deg": 5
+   },
+   {
+    "Face": 88,
+    "TShirt": 0,
+    "Arms": 0,
+    "skin_poke": 0,
+    "new_ix": {},
+    "deg": 10
+   },
+   {
+    "Face": 178,
+    "TShirt": 0,
+    "Arms": 0,
+    "skin_poke": 0,
+    "new_ix": {},
+    "deg": 15
+   },
+   {
+    "Face": 252,
+    "TShirt": 0,
+    "Arms": 0,
+    "skin_poke": 0,
+    "new_ix": {},
+    "deg": 20
+   },
+   {
+    "Face": 293,
+    "TShirt": 0,
+    "Arms": 0,
+    "skin_poke": 0,
+    "new_ix": {},
+    "deg": 25
+   },
+   {
+    "Face": 328,
+    "TShirt": 0,
+    "Arms": 0,
+    "skin_poke": 0,
+    "new_ix": {},
+    "deg": 30
+   },
+   {
+    "Face": 329,
+    "TShirt": 0,
+    "Arms": 0,
+    "skin_poke": 0,
+    "new_ix": {},
+    "deg": 35
+   },
+   {
+    "Face": 311,
+    "TShirt": 0,
+    "Arms": 0,
+    "skin_poke": 0,
+    "new_ix": {},
+    "deg": 40
+   },
+   {
+    "Face": 311,
+    "TShirt": 0,
+    "Arms": 0,
+    "skin_poke": 0,
+    "new_ix": {},
+    "deg": 45
+   },
+   {
+    "Face": 335,
+    "TShirt": 0,
+    "Arms": 0,
+    "skin_poke": 0,
+    "new_ix": {},
+    "deg": 50
+   }
+  ],
+  "Head.pitch_up": [
+   {
+    "Face": 0,
+    "TShirt": 0,
+    "Arms": 0,
+    "skin_poke": 0,
+    "new_ix": {},
+    "deg": 0
+   },
+   {
+    "Face": 15,
+    "TShirt": 0,
+    "Arms": 0,
+    "skin_poke": 0,
+    "new_ix": {},
+    "deg": -5
+   },
+   {
+    "Face": 83,
+    "TShirt": 0,
+    "Arms": 0,
+    "skin_poke": 0,
+    "new_ix": {},
+    "deg": -10
+   },
+   {
+    "Face": 245,
+    "TShirt": 0,
+    "Arms": 0,
+    "skin_poke": 0,
+    "new_ix": {},
+    "deg": -15
+   },
+   {
+    "Face": 383,
+    "TShirt": 0,
+    "Arms": 0,
+    "skin_poke": 0,
+    "new_ix": {},
+    "deg": -20
+   },
+   {
+    "Face": 470,
+    "TShirt": 0,
+    "Arms": 0,
+    "skin_poke": 0,
+    "new_ix": {},
+    "deg": -25
+   },
+   {
+    "Face": 529,
+    "TShirt": 0,
+    "Arms": 0,
+    "skin_poke": 0,
+    "new_ix": {},
+    "deg": -30
+   },
+   {
+    "Face": 576,
+    "TShirt": 0,
+    "Arms": 0,
+    "skin_poke": 0,
+    "new_ix": {},
+    "deg": -35
+   },
+   {
+    "Face": 614,
+    "TShirt": 0,
+    "Arms": 0,
+    "skin_poke": 0,
+    "new_ix": {},
+    "deg": -40
+   }
+  ],
+  "Head.roll": [
+   {
+    "Face": 0,
+    "TShirt": 0,
+    "Arms": 0,
+    "skin_poke": 0,
+    "new_ix": {},
+    "deg": 0
+   },
+   {
+    "Face": 20,
+    "TShirt": 0,
+    "Arms": 0,
+    "skin_poke": 0,
+    "new_ix": {},
+    "deg": 5
+   },
+   {
+    "Face": 43,
+    "TShirt": 0,
+    "Arms": 0,
+    "skin_poke": 0,
+    "new_ix": {},
+    "deg": 10
+   },
+   {
+    "Face": 101,
+    "TShirt": 0,
+    "Arms": 0,
+    "skin_poke": 0,
+    "new_ix": {},
+    "deg": 15
+   },
+   {
+    "Face": 156,
+    "TShirt": 0,
+    "Arms": 0,
+    "skin_poke": 0,
+    "new_ix": {},
+    "deg": 20
+   },
+   {
+    "Face": 211,
+    "TShirt": 0,
+    "Arms": 0,
+    "skin_poke": 0,
+    "new_ix": {},
+    "deg": 25
+   },
+   {
+    "Face": 261,
+    "TShirt": 0,
+    "Arms": 0,
+    "skin_poke": 0,
+    "new_ix": {},
+    "deg": 30
+   },
+   {
+    "Face": 313,
+    "TShirt": 0,
+    "Arms": 0,
+    "skin_poke": 0,
+    "new_ix": {},
+    "deg": 35
+   }
+  ],
+  "Neck.yaw": [
+   {
+    "Face": 0,
+    "TShirt": 0,
+    "Arms": 0,
+    "skin_poke": 0,
+    "new_ix": {},
+    "deg": 0
+   },
+   {
+    "Face": 0,
+    "TShirt": 0,
+    "Arms": 0,
+    "skin_poke": 1,
+    "new_ix": {},
+    "deg": 5
+   },
+   {
+    "Face": 0,
+    "TShirt": 0,
+    "Arms": 0,
+    "skin_poke": 0,
+    "new_ix": {},
+    "deg": 10
+   },
+   {
+    "Face": 0,
+    "TShirt": 0,
+    "Arms": 0,
+    "skin_poke": 2,
+    "new_ix": {},
+    "deg": 15
+   },
+   {
+    "Face": 8,
+    "TShirt": 0,
+    "Arms": 0,
+    "skin_poke": 1,
+    "new_ix": {},
+    "deg": 20
+   },
+   {
+    "Face": 18,
+    "TShirt": 0,
+    "Arms": 0,
+    "skin_poke": 2,
+    "new_ix": {},
+    "deg": 25
+   },
+   {
+    "Face": 39,
+    "TShirt": 0,
+    "Arms": 0,
+    "skin_poke": 1,
+    "new_ix": {},
+    "deg": 30
+   },
+   {
+    "Face": 68,
+    "TShirt": 0,
+    "Arms": 0,
+    "skin_poke": 2,
+    "new_ix": {},
+    "deg": 35
+   },
+   {
+    "Face": 102,
+    "TShirt": 0,
+    "Arms": 0,
+    "skin_poke": 2,
+    "new_ix": {},
+    "deg": 40
+   },
+   {
+    "Face": 141,
+    "TShirt": 0,
+    "Arms": 0,
+    "skin_poke": 3,
+    "new_ix": {},
+    "deg": 45
+   },
+   {
+    "Face": 187,
+    "TShirt": 0,
+    "Arms": 0,
+    "skin_poke": 3,
+    "new_ix": {},
+    "deg": 50
+   }
+  ],
+  "Neck.pitch_down": [
+   {
+    "Face": 0,
+    "TShirt": 0,
+    "Arms": 0,
+    "skin_poke": 0,
+    "new_ix": {},
+    "deg": 0
+   },
+   {
+    "Face": 0,
+    "TShirt": 0,
+    "Arms": 0,
+    "skin_poke": 0,
+    "new_ix": {},
+    "deg": 5
+   },
+   {
+    "Face": 0,
+    "TShirt": 0,
+    "Arms": 0,
+    "skin_poke": 0,
+    "new_ix": {},
+    "deg": 10
+   },
+   {
+    "Face": 0,
+    "TShirt": 0,
+    "Arms": 0,
+    "skin_poke": 2,
+    "new_ix": {},
+    "deg": 15
+   },
+   {
+    "Face": 30,
+    "TShirt": 0,
+    "Arms": 0,
+    "skin_poke": 0,
+    "new_ix": {},
+    "deg": 20
+   },
+   {
+    "Face": 64,
+    "TShirt": 0,
+    "Arms": 0,
+    "skin_poke": 1,
+    "new_ix": {},
+    "deg": 25
+   },
+   {
+    "Face": 111,
+    "TShirt": 0,
+    "Arms": 0,
+    "skin_poke": 2,
+    "new_ix": {},
+    "deg": 30
+   },
+   {
+    "Face": 186,
+    "TShirt": 0,
+    "Arms": 0,
+    "skin_poke": 2,
+    "new_ix": {},
+    "deg": 35
+   },
+   {
+    "Face": 250,
+    "TShirt": 0,
+    "Arms": 0,
+    "skin_poke": 4,
+    "new_ix": {},
+    "deg": 40
+   }
+  ],
+  "Neck.pitch_up": [
+   {
+    "Face": 0,
+    "TShirt": 0,
+    "Arms": 0,
+    "skin_poke": 0,
+    "new_ix": {},
+    "deg": 0
+   },
+   {
+    "Face": 0,
+    "TShirt": 0,
+    "Arms": 0,
+    "skin_poke": 0,
+    "new_ix": {},
+    "deg": -5
+   },
+   {
+    "Face": 0,
+    "TShirt": 0,
+    "Arms": 0,
+    "skin_poke": 4,
+    "new_ix": {},
+    "deg": -10
+   },
+   {
+    "Face": 6,
+    "TShirt": 0,
+    "Arms": 0,
+    "skin_poke": 4,
+    "new_ix": {},
+    "deg": -15
+   },
+   {
+    "Face": 31,
+    "TShirt": 0,
+    "Arms": 0,
+    "skin_poke": 3,
+    "new_ix": {},
+    "deg": -20
+   },
+   {
+    "Face": 53,
+    "TShirt": 0,
+    "Arms": 0,
+    "skin_poke": 6,
+    "new_ix": {},
+    "deg": -25
+   },
+   {
+    "Face": 112,
+    "TShirt": 0,
+    "Arms": 0,
+    "skin_poke": 5,
+    "new_ix": {},
+    "deg": -30
+   },
+   {
+    "Face": 215,
+    "TShirt": 0,
+    "Arms": 0,
+    "skin_poke": 6,
+    "new_ix": {},
+    "deg": -35
+   }
+  ],
+  "Neck.roll": [
+   {
+    "Face": 0,
+    "TShirt": 0,
+    "Arms": 0,
+    "skin_poke": 0,
+    "new_ix": {},
+    "deg": 0
+   },
+   {
+    "Face": 0,
+    "TShirt": 0,
+    "Arms": 0,
+    "skin_poke": 2,
+    "new_ix": {},
+    "deg": 5
+   },
+   {
+    "Face": 1,
+    "TShirt": 0,
+    "Arms": 0,
+    "skin_poke": 5,
+    "new_ix": {},
+    "deg": 10
+   },
+   {
+    "Face": 3,
+    "TShirt": 0,
+    "Arms": 0,
+    "skin_poke": 11,
+    "new_ix": {},
+    "deg": 15
+   },
+   {
+    "Face": 20,
+    "TShirt": 0,
+    "Arms": 0,
+    "skin_poke": 9,
+    "new_ix": {},
+    "deg": 20
+   },
+   {
+    "Face": 79,
+    "TShirt": 0,
+    "Arms": 0,
+    "skin_poke": 9,
+    "new_ix": {},
+    "deg": 25
+   },
+   {
+    "Face": 127,
+    "TShirt": 0,
+    "Arms": 0,
+    "skin_poke": 9,
+    "new_ix": {},
+    "deg": 30
+   }
+  ],
+  "Spine2.yaw": [
+   {
+    "Face": 0,
+    "TShirt": 0,
+    "Arms": 0,
+    "skin_poke": 0,
+    "new_ix": {},
+    "deg": 0
+   },
+   {
+    "Face": 0,
+    "TShirt": 0,
+    "Arms": 0,
+    "skin_poke": 0,
+    "new_ix": {},
+    "deg": 5
+   },
+   {
+    "Face": 0,
+    "TShirt": 0,
+    "Arms": 0,
+    "skin_poke": 0,
+    "new_ix": {},
+    "deg": 10
+   },
+   {
+    "Face": 0,
+    "TShirt": 2,
+    "Arms": 0,
+    "skin_poke": 0,
+    "new_ix": {},
+    "deg": 15
+   },
+   {
+    "Face": 0,
+    "TShirt": 19,
+    "Arms": 0,
+    "skin_poke": 1,
+    "new_ix": {},
+    "deg": 20
+   },
+   {
+    "Face": 0,
+    "TShirt": 55,
+    "Arms": 0,
+    "skin_poke": 0,
+    "new_ix": {},
+    "deg": 25
+   },
+   {
+    "Face": 0,
+    "TShirt": 84,
+    "Arms": 0,
+    "skin_poke": 0,
+    "new_ix": {},
+    "deg": 30
+   },
+   {
+    "Face": 0,
+    "TShirt": 112,
+    "Arms": 0,
+    "skin_poke": 1,
+    "new_ix": {},
+    "deg": 35
+   }
+  ],
+  "Spine1.yaw": [
+   {
+    "Face": 0,
+    "TShirt": 0,
+    "Arms": 0,
+    "skin_poke": 0,
+    "new_ix": {},
+    "deg": 0
+   },
+   {
+    "Face": 0,
+    "TShirt": 0,
+    "Arms": 0,
+    "skin_poke": 0,
+    "new_ix": {},
+    "deg": 5
+   },
+   {
+    "Face": 0,
+    "TShirt": 0,
+    "Arms": 0,
+    "skin_poke": 0,
+    "new_ix": {},
+    "deg": 10
+   },
+   {
+    "Face": 0,
+    "TShirt": 0,
+    "Arms": 0,
+    "skin_poke": 0,
+    "new_ix": {},
+    "deg": 15
+   },
+   {
+    "Face": 0,
+    "TShirt": 0,
+    "Arms": 0,
+    "skin_poke": 0,
+    "new_ix": {},
+    "deg": 20
+   },
+   {
+    "Face": 0,
+    "TShirt": 5,
+    "Arms": 0,
+    "skin_poke": 0,
+    "new_ix": {},
+    "deg": 25
+   },
+   {
+    "Face": 0,
+    "TShirt": 9,
+    "Arms": 0,
+    "skin_poke": 0,
+    "new_ix": {},
+    "deg": 30
+   },
+   {
+    "Face": 0,
+    "TShirt": 20,
+    "Arms": 0,
+    "skin_poke": 0,
+    "new_ix": {},
+    "deg": 35
+   }
+  ],
+  "Spine.yaw": [
+   {
+    "Face": 0,
+    "TShirt": 0,
+    "Arms": 0,
+    "skin_poke": 0,
+    "new_ix": {},
+    "deg": 0
+   },
+   {
+    "Face": 0,
+    "TShirt": 0,
+    "Arms": 0,
+    "skin_poke": 0,
+    "new_ix": {},
+    "deg": 5
+   },
+   {
+    "Face": 0,
+    "TShirt": 0,
+    "Arms": 0,
+    "skin_poke": 0,
+    "new_ix": {},
+    "deg": 10
+   },
+   {
+    "Face": 0,
+    "TShirt": 0,
+    "Arms": 0,
+    "skin_poke": 0,
+    "new_ix": {},
+    "deg": 15
+   },
+   {
+    "Face": 0,
+    "TShirt": 0,
+    "Arms": 0,
+    "skin_poke": 0,
+    "new_ix": {},
+    "deg": 20
+   },
+   {
+    "Face": 0,
+    "TShirt": 1,
+    "Arms": 0,
+    "skin_poke": 0,
+    "new_ix": {},
+    "deg": 25
+   },
+   {
+    "Face": 0,
+    "TShirt": 22,
+    "Arms": 0,
+    "skin_poke": 0,
+    "new_ix": {},
+    "deg": 30
+   },
+   {
+    "Face": 0,
+    "TShirt": 27,
+    "Arms": 0,
+    "skin_poke": 0,
+    "new_ix": {},
+    "deg": 35
+   }
+  ],
+  "Spine2.flex": [
+   {
+    "Face": 0,
+    "TShirt": 0,
+    "Arms": 0,
+    "skin_poke": 0,
+    "new_ix": {},
+    "deg": 0
+   },
+   {
+    "Face": 0,
+    "TShirt": 0,
+    "Arms": 0,
+    "skin_poke": 0,
+    "new_ix": {},
+    "deg": 5
+   },
+   {
+    "Face": 0,
+    "TShirt": 0,
+    "Arms": 0,
+    "skin_poke": 0,
+    "new_ix": {},
+    "deg": 10
+   },
+   {
+    "Face": 0,
+    "TShirt": 0,
+    "Arms": 0,
+    "skin_poke": 0,
+    "new_ix": {},
+    "deg": 15
+   },
+   {
+    "Face": 0,
+    "TShirt": 12,
+    "Arms": 0,
+    "skin_poke": 0,
+    "new_ix": {},
+    "deg": 20
+   },
+   {
+    "Face": 0,
+    "TShirt": 28,
+    "Arms": 0,
+    "skin_poke": 3,
+    "new_ix": {},
+    "deg": 25
+   }
+  ],
+  "Spine2.extend": [
+   {
+    "Face": 0,
+    "TShirt": 0,
+    "Arms": 0,
+    "skin_poke": 0,
+    "new_ix": {},
+    "deg": 0
+   },
+   {
+    "Face": 0,
+    "TShirt": 0,
+    "Arms": 0,
+    "skin_poke": 1,
+    "new_ix": {},
+    "deg": -5
+   },
+   {
+    "Face": 0,
+    "TShirt": 0,
+    "Arms": 0,
+    "skin_poke": 0,
+    "new_ix": {},
+    "deg": -10
+   },
+   {
+    "Face": 0,
+    "TShirt": 0,
+    "Arms": 0,
+    "skin_poke": 0,
+    "new_ix": {},
+    "deg": -15
+   },
+   {
+    "Face": 0,
+    "TShirt": 12,
+    "Arms": 0,
+    "skin_poke": 1,
+    "new_ix": {},
+    "deg": -20
+   },
+   {
+    "Face": 0,
+    "TShirt": 23,
+    "Arms": 0,
+    "skin_poke": 0,
+    "new_ix": {},
+    "deg": -25
+   }
+  ],
+  "Spine1.flex": [
+   {
+    "Face": 0,
+    "TShirt": 0,
+    "Arms": 0,
+    "skin_poke": 0,
+    "new_ix": {},
+    "deg": 0
+   },
+   {
+    "Face": 0,
+    "TShirt": 0,
+    "Arms": 0,
+    "skin_poke": 0,
+    "new_ix": {},
+    "deg": 5
+   },
+   {
+    "Face": 0,
+    "TShirt": 0,
+    "Arms": 0,
+    "skin_poke": 0,
+    "new_ix": {},
+    "deg": 10
+   },
+   {
+    "Face": 0,
+    "TShirt": 0,
+    "Arms": 0,
+    "skin_poke": 0,
+    "new_ix": {},
+    "deg": 15
+   },
+   {
+    "Face": 0,
+    "TShirt": 5,
+    "Arms": 0,
+    "skin_poke": 0,
+    "new_ix": {},
+    "deg": 20
+   },
+   {
+    "Face": 0,
+    "TShirt": 16,
+    "Arms": 0,
+    "skin_poke": 0,
+    "new_ix": {},
+    "deg": 25
+   }
+  ],
+  "Spine1.side": [
+   {
+    "Face": 0,
+    "TShirt": 0,
+    "Arms": 0,
+    "skin_poke": 0,
+    "new_ix": {},
+    "deg": 0
+   },
+   {
+    "Face": 0,
+    "TShirt": 0,
+    "Arms": 0,
+    "skin_poke": 0,
+    "new_ix": {},
+    "deg": 5
+   },
+   {
+    "Face": 0,
+    "TShirt": 3,
+    "Arms": 0,
+    "skin_poke": 0,
+    "new_ix": {},
+    "deg": 10
+   },
+   {
+    "Face": 0,
+    "TShirt": 8,
+    "Arms": 0,
+    "skin_poke": 0,
+    "new_ix": {},
+    "deg": 15
+   },
+   {
+    "Face": 0,
+    "TShirt": 9,
+    "Arms": 0,
+    "skin_poke": 0,
+    "new_ix": {},
+    "deg": 20
+   },
+   {
+    "Face": 0,
+    "TShirt": 30,
+    "Arms": 0,
+    "skin_poke": 0,
+    "new_ix": {},
+    "deg": 25
+   }
+  ],
+  "LeftShoulder.elevate": [
+   {
+    "Face": 0,
+    "TShirt": 0,
+    "Arms": 0,
+    "skin_poke": 0,
+    "new_ix": {},
+    "deg": 0
+   },
+   {
+    "Face": 0,
+    "TShirt": 0,
+    "Arms": 0,
+    "skin_poke": 1,
+    "new_ix": {},
+    "deg": -5
+   },
+   {
+    "Face": 0,
+    "TShirt": 0,
+    "Arms": 0,
+    "skin_poke": 2,
+    "new_ix": {},
+    "deg": -10
+   },
+   {
+    "Face": 0,
+    "TShirt": 26,
+    "Arms": 0,
+    "skin_poke": 4,
+    "new_ix": {},
+    "deg": -15
+   },
+   {
+    "Face": 3,
+    "TShirt": 53,
+    "Arms": 0,
+    "skin_poke": 3,
+    "new_ix": {},
+    "deg": -20
+   },
+   {
+    "Face": 23,
+    "TShirt": 78,
+    "Arms": 0,
+    "skin_poke": 7,
+    "new_ix": {},
+    "deg": -25
+   }
+  ],
+  "LeftShoulder.protract": [
+   {
+    "Face": 0,
+    "TShirt": 0,
+    "Arms": 0,
+    "skin_poke": 0,
+    "new_ix": {},
+    "deg": 0
+   },
+   {
+    "Face": 0,
+    "TShirt": 0,
+    "Arms": 0,
+    "skin_poke": 0,
+    "new_ix": {},
+    "deg": 5
+   },
+   {
+    "Face": 1,
+    "TShirt": 0,
+    "Arms": 0,
+    "skin_poke": 0,
+    "new_ix": {},
+    "deg": 10
+   },
+   {
+    "Face": 3,
+    "TShirt": 3,
+    "Arms": 0,
+    "skin_poke": 0,
+    "new_ix": {},
+    "deg": 15
+   },
+   {
+    "Face": 4,
+    "TShirt": 9,
+    "Arms": 0,
+    "skin_poke": 0,
+    "new_ix": {},
+    "deg": 20
+   },
+   {
+    "Face": 11,
+    "TShirt": 23,
+    "Arms": 0,
+    "skin_poke": 0,
+    "new_ix": {},
+    "deg": 25
+   }
+  ],
+  "LeftShoulder.retract": [
+   {
+    "Face": 0,
+    "TShirt": 0,
+    "Arms": 0,
+    "skin_poke": 0,
+    "new_ix": {},
+    "deg": 0
+   },
+   {
+    "Face": 0,
+    "TShirt": 0,
+    "Arms": 0,
+    "skin_poke": 0,
+    "new_ix": {},
+    "deg": -5
+   },
+   {
+    "Face": 0,
+    "TShirt": 0,
+    "Arms": 0,
+    "skin_poke": 0,
+    "new_ix": {},
+    "deg": -10
+   },
+   {
+    "Face": 1,
+    "TShirt": 2,
+    "Arms": 0,
+    "skin_poke": 0,
+    "new_ix": {},
+    "deg": -15
+   },
+   {
+    "Face": 3,
+    "TShirt": 8,
+    "Arms": 0,
+    "skin_poke": 1,
+    "new_ix": {},
+    "deg": -20
+   },
+   {
+    "Face": 16,
+    "TShirt": 15,
+    "Arms": 0,
+    "skin_poke": 2,
+    "new_ix": {},
+    "deg": -25
+   }
+  ]
+ }
+}

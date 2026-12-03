@@ -1,0 +1,422 @@
+{
+ "sources": {
+  "locomotion_blend_sha256": "b590f3191e50f455dc189a795392b4e94bd365e1108bd35c193617ae564765b8",
+  "stage2_meta": {
+   "path": "s2/pkg/stage2_clips_meta.json",
+   "sha256": "919042c2ad97c4c855d37ad92aa0c0ea3f27e798732f6aa269073db37a5c6308"
+  },
+  "stage2_presets": {
+   "path": "s2/pkg/stage2_presets.json",
+   "sha256": "d9bd575705f7850cd9d9dc240c9218a994f2db30635a5de3d42d1bd7f729aa2f"
+  },
+  "stage3b_meta": {
+   "path": "s3b/pkg/stage3b_clips_meta.json",
+   "sha256": "591bc19f704ea3c67347962e94b6e52344379294a9bba779d75761ab1a1d9a1d"
+  },
+  "stage3b_expressions": {
+   "path": "s3b/pkg/stage3b_expressions.json",
+   "sha256": "8899913748005b92f8c5fa1a7792fd145f141c0f5ef07f01f78923e938973732"
+  },
+  "stage1_clips": {
+   "path": "stage1_approved/clips.json",
+   "sha256": "1ef8b3bfdcbbc8fe65b0002b2a6599791e6262f1de33b922a555f50e93dcd2c7"
+  }
+ },
+ "locomotion": {
+  "blend": "v3/final/v3_ik.blend",
+  "action": "Loco_IK",
+  "fps": 30,
+  "segments": [
+   {
+    "name": "Idle",
+    "start": 0.0,
+    "end": 1.0
+   },
+   {
+    "name": "Start",
+    "start": 1.0,
+    "end": 2.2
+   },
+   {
+    "name": "Cruise",
+    "start": 2.2,
+    "end": 3.7
+   },
+   {
+    "name": "Accelerate",
+    "start": 3.7,
+    "end": 4.7
+   },
+   {
+    "name": "Fast cruise",
+    "start": 4.7,
+    "end": 5.7
+   },
+   {
+    "name": "Decelerate",
+    "start": 5.7,
+    "end": 6.5
+   },
+   {
+    "name": "Curve turn 90 L",
+    "start": 6.5,
+    "end": 9.0
+   },
+   {
+    "name": "Slow down",
+    "start": 9.0,
+    "end": 9.6
+   },
+   {
+    "name": "Direction change 120 R",
+    "start": 9.6,
+    "end": 10.6
+   },
+   {
+    "name": "Re-accelerate",
+    "start": 10.6,
+    "end": 11.4
+   },
+   {
+    "name": "Cruise",
+    "start": 11.4,
+    "end": 12.6
+   },
+   {
+    "name": "Stop",
+    "start": 12.6,
+    "end": 13.6
+   },
+   {
+    "name": "Settle",
+    "start": 13.6,
+    "end": 14.6
+   },
+   {
+    "name": "Turn in place 90 L",
+    "start": 14.6,
+    "end": 16.4
+   },
+   {
+    "name": "Settle",
+    "start": 16.4,
+    "end": 17.4
+   }
+  ],
+  "note": "accepted foot-locked take; the approved loco.py hardcodes this scenario, so new paths need an approved loco extension. Supported here: play approved ranges, hold a settled standing frame (feet stay planted).",
+  "standing_frames": [
+   {
+    "name": "Idle",
+    "start": 0.0,
+    "end": 1.0
+   },
+   {
+    "name": "Settle",
+    "start": 13.6,
+    "end": 14.6
+   },
+   {
+    "name": "Settle",
+    "start": 16.4,
+    "end": 17.4
+   }
+  ]
+ },
+ "stage1": {
+  "events": {
+   "IDLE_NEUTRAL": "breathing",
+   "IDLE_RELAXED": "breathing + relaxed posture",
+   "IDLE_ATTENTIVE": "breathing + upright attentive posture",
+   "LOOK": "head-led look (yaw +left, pitch +down/-up, roll +tilt left, torso)",
+   "SHIFT_LEFT/RIGHT/FORWARD/BACK": "stance only (owned by locomotion when walking)"
+  },
+  "look_limits": {
+   "head_yaw_rel_chest": 24,
+   "total_yaw": 76,
+   "look_up": 23,
+   "look_down": 26,
+   "tilt": 12
+  },
+  "clips": [
+   "IDLE_NEUTRAL",
+   "IDLE_RELAXED",
+   "IDLE_ATTENTIVE",
+   "SHIFT_LEFT",
+   "SHIFT_RIGHT",
+   "SHIFT_FORWARD",
+   "SHIFT_BACK",
+   "RETURN_NEUTRAL",
+   "LOOK_LEFT",
+   "LOOK_RIGHT",
+   "LOOK_UP",
+   "LOOK_DOWN",
+   "HEAD_TILT",
+   "TORSO_TURN_LEFT",
+   "TORSO_TURN_RIGHT",
+   "LOOK_RETURN_NEUTRAL",
+   "COMBO_IDLE_LOOK",
+   "COMBO_IDLE_SHIFT",
+   "COMBO_RELAXED_LOOKAROUND",
+   "COMBO_WALK_HEAD",
+   "COMBO_WALK_TORSO"
+  ]
+ },
+ "stage2": {
+  "SARC_SHRUG_SMALL": {
+   "family": "A_SARCASTIC",
+   "seconds": 2.43,
+   "intent": "quick 'whatever' shrug",
+   "walk_compatible": true
+  },
+  "SARC_SHRUG_FULL": {
+   "family": "A_SARCASTIC",
+   "seconds": 3.03,
+   "intent": "big sarcastic shrug, palms turned up, head tilt",
+   "walk_compatible": true
+  },
+  "SARC_PALMS_UP": {
+   "family": "A_SARCASTIC",
+   "seconds": 2.83,
+   "intent": "one-hand-led 'oh, obviously' presentation",
+   "walk_compatible": true
+  },
+  "SARC_DISMISSIVE": {
+   "family": "A_SARCASTIC",
+   "seconds": 2.83,
+   "intent": "look away + backhand flick 'sure, whatever'",
+   "walk_compatible": true
+  },
+  "CONFUSED_SMALL": {
+   "family": "B_CONFUSION",
+   "seconds": 3.03,
+   "intent": "head tilt + small open hand 'huh?'",
+   "walk_compatible": true
+  },
+  "CONFUSED_LOOKAROUND": {
+   "family": "B_CONFUSION",
+   "seconds": 4.43,
+   "intent": "looks left, right, then tilts 'what is going on?'",
+   "walk_compatible": true
+  },
+  "DISBELIEF_BACKOFF": {
+   "family": "B_CONFUSION",
+   "seconds": 3.43,
+   "intent": "weight goes back, chest pulls away, hands up 'no way'",
+   "walk_compatible": false
+  },
+  "DISBELIEF_HANDS_OUT": {
+   "family": "B_CONFUSION",
+   "seconds": 3.23,
+   "intent": "hands open to the sides + slow head shake",
+   "walk_compatible": true
+  },
+  "TALK_EXPLAIN_SMALL": {
+   "family": "C_CONVERSATION",
+   "seconds": 3.43,
+   "intent": "one-hand narration beats",
+   "walk_compatible": true
+  },
+  "TALK_EXPLAIN_TWO_HAND": {
+   "family": "C_CONVERSATION",
+   "seconds": 3.63,
+   "intent": "two-hand explaining, alternating emphasis",
+   "walk_compatible": true
+  },
+  "TALK_INDICATE_LEFT": {
+   "family": "C_CONVERSATION",
+   "seconds": 3.03,
+   "intent": "whole-arm open-palm indicate to his left",
+   "walk_compatible": true
+  },
+  "TALK_INDICATE_RIGHT": {
+   "family": "C_CONVERSATION",
+   "seconds": 3.03,
+   "intent": "whole-arm open-palm indicate to his right",
+   "walk_compatible": true
+  },
+  "FRUSTRATED_SIGH": {
+   "family": "D_FRUSTRATION",
+   "seconds": 3.43,
+   "intent": "big inhale, then deflate and slump",
+   "walk_compatible": true
+  },
+  "FRUSTRATED_HAND_DROP": {
+   "family": "D_FRUSTRATION",
+   "seconds": 3.03,
+   "intent": "hands up in exasperation, then let them fall",
+   "walk_compatible": true
+  },
+  "ANGRY_BODY_LEAN": {
+   "family": "D_FRUSTRATION",
+   "seconds": 3.03,
+   "intent": "tense forward lean, shoulders up, elbows out",
+   "walk_compatible": false
+  },
+  "ANGRY_DISMISSIVE": {
+   "family": "D_FRUSTRATION",
+   "seconds": 3.03,
+   "intent": "sharp turn away + wave-off",
+   "walk_compatible": true
+  },
+  "SURPRISE_SMALL": {
+   "family": "E_SURPRISE",
+   "seconds": 2.63,
+   "intent": "small startle, chest up, hands lift",
+   "walk_compatible": true
+  },
+  "SURPRISE_RECOIL": {
+   "family": "E_SURPRISE",
+   "seconds": 3.03,
+   "intent": "startle with weight back and defensive hands",
+   "walk_compatible": false
+  },
+  "SHOCK_BACKOFF": {
+   "family": "E_SURPRISE",
+   "seconds": 3.63,
+   "intent": "strong shock, full weight back, hands up, held",
+   "walk_compatible": false
+  },
+  "REACTION_RECOVER": {
+   "family": "E_SURPRISE",
+   "seconds": 2.63,
+   "intent": "from a startled pose: exhale and settle back",
+   "walk_compatible": true
+  },
+  "COMEDY_ANTICIPATION": {
+   "family": "F_TIMING",
+   "seconds": 2.63,
+   "intent": "slow wind-up, held tension, release",
+   "walk_compatible": true
+  },
+  "COMEDY_HOLD": {
+   "family": "F_TIMING",
+   "seconds": 3.43,
+   "intent": "deadpan freeze toward camera, long still beat",
+   "walk_compatible": true
+  },
+  "COMEDY_DOUBLE_TAKE": {
+   "family": "F_TIMING",
+   "seconds": 3.43,
+   "intent": "glance, look back, beat, snap back + startle",
+   "walk_compatible": true
+  },
+  "COMEDY_RECOVERY": {
+   "family": "F_TIMING",
+   "seconds": 3.03,
+   "intent": "compose yourself: straighten up, shoulders back, tidy hands",
+   "walk_compatible": true
+  }
+ },
+ "stage3b": {
+  "EXP_01_NEUTRAL": {
+   "intent": "relaxed default",
+   "onset": 0.4,
+   "hold": 1.8,
+   "release": 0.4,
+   "mobile_read": "n/a"
+  },
+  "EXP_02_DEADPAN": {
+   "intent": "flat, heavy-lidded stare straight at camera; one slow deliberate blink",
+   "onset": 0.7,
+   "hold": 1.8,
+   "release": 0.5,
+   "mobile_read": "clear"
+  },
+  "EXP_03_SARCASTIC_SMIRK": {
+   "intent": "one-sided smirk, opposite brow up, eyes glance away then back",
+   "onset": 0.4,
+   "hold": 1.6,
+   "release": 0.45,
+   "mobile_read": "moderate"
+  },
+  "EXP_04_CONFUSED": {
+   "intent": "uneven brows (one up, one knitted), mouth pulled aside, eyes up-left",
+   "onset": 0.5,
+   "hold": 1.6,
+   "release": 0.5,
+   "mobile_read": "clear"
+  },
+  "EXP_05_DISBELIEF": {
+   "intent": "both brows high, eyes widened, small open mouth, mouth corners down",
+   "onset": 0.35,
+   "hold": 1.6,
+   "release": 0.5,
+   "mobile_read": "clear"
+  },
+  "EXP_06_ANNOYED": {
+   "intent": "eye-roll, lowered brows, heavy lids, pressed flat mouth",
+   "onset": 0.45,
+   "hold": 1.7,
+   "release": 0.5,
+   "mobile_read": "moderate"
+  },
+  "EXP_07_ANGRY": {
+   "intent": "hard brow-down, narrowed eyes, bared upper teeth, fixed stare (no blink)",
+   "onset": 0.3,
+   "hold": 1.7,
+   "release": 0.55,
+   "mobile_read": "clear"
+  },
+  "EXP_08_SHOCKED": {
+   "intent": "wide eyes, brows high, jaw drops (short full-open accent), recovery blink",
+   "onset": 0.16,
+   "hold": 1.5,
+   "release": 0.6,
+   "mobile_read": "clear"
+  },
+  "EXP_09_PANIC": {
+   "intent": "worried inner brows, wide eyes darting left/right, stretched grimace, quick double blink",
+   "onset": 0.2,
+   "hold": 1.9,
+   "release": 0.55,
+   "mobile_read": "clear"
+  },
+  "EXP_10_AWKWARD": {
+   "intent": "uneven tight half-smile, worried brows, side glance down and away",
+   "onset": 0.5,
+   "hold": 1.8,
+   "release": 0.5,
+   "mobile_read": "moderate"
+  },
+  "EXP_11_LAUGHING": {
+   "intent": "full smile, cheeks squeeze the eyes, rhythmic open-mouth laugh pulses",
+   "onset": 0.3,
+   "hold": 1.9,
+   "release": 0.6,
+   "mobile_read": "clear"
+  },
+  "EXP_12_DISGUSTED": {
+   "intent": "one-sided sneer (nose and upper lip), knitted brows, squint, look down and away",
+   "onset": 0.35,
+   "hold": 1.7,
+   "release": 0.5,
+   "mobile_read": "moderate"
+  },
+  "RELIEF": {
+   "intent": "exhale after panic: brows relax, lids lower briefly",
+   "onset": 0.5,
+   "hold": 0.6,
+   "release": 0.7,
+   "mobile_read": "clear"
+  }
+ },
+ "constraints": {
+  "jaw_sustain_max": 0.4,
+  "jaw_emphatic_max": 0.5,
+  "blink": "quick only",
+  "gaze_deg": {
+   "yaw": 16,
+   "up": 10,
+   "down": 12
+  },
+  "unsupported": [
+   "finger gestures (no finger bones)",
+   "hand-to-face contact",
+   "true backward step",
+   "lip-sync (not wanted)",
+   "Stage 2 weight-shift presets on a locomotion base (DISBELIEF_BACKOFF, SURPRISE_RECOIL, SHOCK_BACKOFF, ANGRY_BODY_LEAN)"
+  ],
+  "face_min_px_for_subtle": 150,
+  "face_px_unreadable": 30
+ }
+}

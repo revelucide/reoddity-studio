@@ -1,0 +1,8 @@
+# Every change to protected or production paths needs the owner's review.
+*                 @revelucide
+/frozen/          @revelucide
+/assets.lock.json @revelucide
+/releases/        @revelucide
+/MC01_v3/         @revelucide
+/s4/ /s41/ /s5/   @revelucide
+/STUDIO/          @revelucide

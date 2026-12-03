@@ -1,0 +1,1591 @@
+{
+ "assets": {
+  "ball_green": {
+   "anchors": {
+    "look_at": [
+     0,
+     0,
+     0.33
+    ]
+   },
+   "approval_status": "quarantined-candidate",
+   "category": "equipment",
+   "collision": {
+    "extra": [],
+    "footprint": [
+     [
+      -0.33,
+      -0.33
+     ],
+     [
+      0.33,
+      -0.33
+     ],
+     [
+      0.33,
+      0.33
+     ],
+     [
+      -0.33,
+      0.33
+     ]
+    ],
+    "height": 0.66,
+    "mounted": "floor"
+   },
+   "content_sha256": "20510540152050976cc5b587506e56de5bfabae599f80f7fcba8143c76c6a312",
+   "coordinate_system": "Z-up, metres; origin = centre of footprint on the floor (z=0); asset front faces -Y",
+   "dependencies": {
+    "builder": "5.0.0",
+    "painter": "stage5_painter.py",
+    "textures": [
+     {
+      "file": "flat_84799af856f2ebad.png",
+      "sha256": "fc700afab3ca7a2abc20fb033bc134fe0cee13e70686659a27ba332cd976d24f"
+     }
+    ]
+   },
+   "dimensions_m": [
+    0.66,
+    0.66,
+    0.66
+   ],
+   "generator": "stage5_environment_builder.g_ball (5.0.0)",
+   "id": "ball_green",
+   "materials": [
+    "ball_#4ad295"
+   ],
+   "opening": null,
+   "param_hash": "25af3bafeeebd4ad",
+   "params": {
+    "color": "#4ad295",
+    "r": 0.33
+   },
+   "sha256": "06e940b4183dc106b8a6571dabc2da7d6e670a7af758cca1d09b756a7902244b",
+   "source_path": "/home/claude/work/s5/assets/candidates/ball_green_v1.blend",
+   "supersedes": null,
+   "tags": [],
+   "text": null,
+   "type": "ball",
+   "version": 1
+  },
+  "bench_red": {
+   "anchors": {
+    "look_at": [
+     0,
+     0,
+     0.5
+    ],
+    "stand_side": [
+     0.6,
+     0,
+     0
+    ]
+   },
+   "approval_status": "quarantined-candidate",
+   "category": "equipment",
+   "collision": {
+    "extra": [],
+    "footprint": [
+     [
+      -0.2,
+      -0.62
+     ],
+     [
+      0.2,
+      -0.62
+     ],
+     [
+      0.2,
+      0.62
+     ],
+     [
+      -0.2,
+      0.62
+     ]
+    ],
+    "height": 0.52,
+    "mounted": "floor"
+   },
+   "content_sha256": "843f056b2cc57729487016894aa75f905677045ee16efd360ea3a5d3e18ba81f",
+   "coordinate_system": "Z-up, metres; origin = centre of footprint on the floor (z=0); asset front faces -Y",
+   "dependencies": {
+    "builder": "5.0.0",
+    "painter": "stage5_painter.py",
+    "textures": [
+     {
+      "file": "flat_d501cfd7fb600160.png",
+      "sha256": "8e424be6b68f69fa3532aafb5c9e0d8a70443845d26ca582472a35cd4283327a"
+     }
+    ]
+   },
+   "dimensions_m": [
+    0.36,
+    1.2,
+    0.52
+   ],
+   "generator": "stage5_environment_builder.g_weight_bench (5.0.0)",
+   "id": "bench_red",
+   "materials": [
+    "bench_frame",
+    "bench_pad"
+   ],
+   "opening": null,
+   "param_hash": "1fb00cf1def1ead7",
+   "params": {
+    "pad": "#e0475b"
+   },
+   "sha256": "b6f79134cd44cfd5695c526144daf65dd82890f3ddfeba7e9416955cbfa895b7",
+   "source_path": "/home/claude/work/s5/assets/candidates/bench_red_v1.blend",
+   "supersedes": null,
+   "tags": [],
+   "text": null,
+   "type": "weight_bench",
+   "version": 1
+  },
+  "bookshelf_std": {
+   "anchors": {
+    "look_at": [
+     0,
+     0,
+     1.2
+    ]
+   },
+   "approval_status": "quarantined-candidate",
+   "category": "furniture",
+   "collision": {
+    "extra": [],
+    "footprint": [
+     [
+      -0.5,
+      -0.18
+     ],
+     [
+      0.5,
+      -0.18
+     ],
+     [
+      0.5,
+      0.18
+     ],
+     [
+      -0.5,
+      0.18
+     ]
+    ],
+    "height": 1.8,
+    "mounted": "floor"
+   },
+   "content_sha256": "c621f133c6e3afe508a853eb01b5dd7f48116b2d01d8b57996f9e038a1892c96",
+   "coordinate_system": "Z-up, metres; origin = centre of footprint on the floor (z=0); asset front faces -Y",
+   "dependencies": {
+    "builder": "5.0.0",
+    "painter": "stage5_painter.py",
+    "textures": [
+     {
+      "file": "flat_137073ee596cf95a.png",
+      "sha256": "fe09e036616f42e1ab31a5cacc595114e54588ba80e9c6cc2074e40b0ee161ec"
+     },
+     {
+      "file": "flat_19fc45996d8991c8.png",
+      "sha256": "58ef058a630fac319a7673415083deeb07bac0191474c24f0dd388b9e18d6e29"
+     },
+     {
+      "file": "flat_2e9804050d9e070a.png",
+      "sha256": "550de3c4dfb90dc057cb0e7399155240a58c030b6e43b5e91465e94795632823"
+     },
+     {
+      "file": "flat_44e7a377617b1993.png",
+      "sha256": "1579adea16558317b70a05882e81d1f9fc919bb0cff114ce643611314fb24536"
+     },
+     {
+      "file": "flat_7d37398d13eb71cf.png",
+      "sha256": "9abc687d744cf64766fca9341b4086d1c166138498664cdba6f3f83fa8ca5e0e"
+     },
+     {
+      "file": "flat_ca69c263856f0aa9.png",
+      "sha256": "09aa2e67aba0926d17811e982e7d2f416745eca8a1bfa9082f66d8141f75fe04"
+     }
+    ]
+   },
+   "dimensions_m": [
+    1.0,
+    0.34,
+    1.8
+   ],
+   "generator": "stage5_environment_builder.g_bookshelf (5.0.0)",
+   "id": "bookshelf_std",
+   "materials": [
+    "book0",
+    "book1",
+    "book2",
+    "book3",
+    "book4",
+    "shelf"
+   ],
+   "opening": null,
+   "param_hash": "8a29a20bec30f13b",
+   "params": {
+    "width": 1.0
+   },
+   "sha256": "22ad6589dcf1b9635ddc6ee7eecde6b8e68d37e2757c586402e7cc5d6caea10b",
+   "source_path": "/home/claude/work/s5/assets/candidates/bookshelf_std_v1.blend",
+   "supersedes": null,
+   "tags": [],
+   "text": null,
+   "type": "bookshelf",
+   "version": 1
+  },
+  "chair_blue": {
+   "anchors": {
+    "look_at": [
+     0,
+     0,
+     0.6
+    ]
+   },
+   "approval_status": "quarantined-candidate",
+   "category": "furniture",
+   "collision": {
+    "extra": [],
+    "footprint": [
+     [
+      -0.3,
+      -0.3
+     ],
+     [
+      0.3,
+      -0.3
+     ],
+     [
+      0.3,
+      0.3
+     ],
+     [
+      -0.3,
+      0.3
+     ]
+    ],
+    "height": 1.05,
+    "mounted": "floor"
+   },
+   "content_sha256": "f640a8d652121362c4a8809fa3b27357f3ede81ad02140b82c434cff3d63bf6a",
+   "coordinate_system": "Z-up, metres; origin = centre of footprint on the floor (z=0); asset front faces -Y",
+   "dependencies": {
+    "builder": "5.0.0",
+    "painter": "stage5_painter.py",
+    "textures": [
+     {
+      "file": "flat_19fc45996d8991c8.png",
+      "sha256": "58ef058a630fac319a7673415083deeb07bac0191474c24f0dd388b9e18d6e29"
+     }
+    ]
+   },
+   "dimensions_m": [
+    0.6,
+    0.6,
+    1.05
+   ],
+   "generator": "stage5_environment_builder.g_chair (5.0.0)",
+   "id": "chair_blue",
+   "materials": [
+    "chair",
+    "chair_base"
+   ],
+   "opening": null,
+   "param_hash": "9d60070aa663c1a2",
+   "params": {
+    "color": "#4aa3ff"
+   },
+   "sha256": "772f16e428b29632cd8f92d2509776f559b32d61c8b1012dfed7513e6073feb1",
+   "source_path": "/home/claude/work/s5/assets/candidates/chair_blue_v1.blend",
+   "supersedes": null,
+   "tags": [],
+   "text": null,
+   "type": "chair",
+   "version": 1
+  },
+  "desk_std": {
+   "anchors": {
+    "look_at": [
+     0,
+     0.15,
+     1.0
+    ],
+    "stand_front": [
+     0,
+     -0.8,
+     0
+    ]
+   },
+   "approval_status": "quarantined-candidate",
+   "category": "furniture",
+   "collision": {
+    "extra": [],
+    "footprint": [
+     [
+      -0.7,
+      -0.36
+     ],
+     [
+      0.7,
+      -0.36
+     ],
+     [
+      0.7,
+      0.36
+     ],
+     [
+      -0.7,
+      0.36
+     ]
+    ],
+    "height": 1.2,
+    "mounted": "floor"
+   },
+   "content_sha256": "10c6b3f215a62f0d64f1887e5762df4ea174cbb706365d9d50696736c54714bb",
+   "coordinate_system": "Z-up, metres; origin = centre of footprint on the floor (z=0); asset front faces -Y",
+   "dependencies": {
+    "builder": "5.0.0",
+    "painter": "stage5_painter.py",
+    "textures": [
+     {
+      "file": "flat_e7b52f6f8811bd83.png",
+      "sha256": "aed1910b96bc1c335b8c863068700e9b248819a8bc085a2d43a2e5e801c762ca"
+     },
+     {
+      "file": "wood_3f033aa832fbce52.png",
+      "sha256": "ebb62f0780f3df7be5770276947f50c353eab55c34cb954e44f3a0e9c110c542"
+     }
+    ]
+   },
+   "dimensions_m": [
+    1.4,
+    0.7,
+    1.2
+   ],
+   "generator": "stage5_environment_builder.g_desk (5.0.0)",
+   "id": "desk_std",
+   "materials": [
+    "desk_leg",
+    "desk_top",
+    "laptop",
+    "monitor"
+   ],
+   "opening": null,
+   "param_hash": "e5d4e77aee97bc18",
+   "params": {
+    "width": 1.4
+   },
+   "sha256": "20f5a42dcfa478441be24cf6d48372df53ece0528f736183162214029b58f411",
+   "source_path": "/home/claude/work/s5/assets/candidates/desk_std_v1.blend",
+   "supersedes": null,
+   "tags": [],
+   "text": null,
+   "type": "desk",
+   "version": 1
+  },
+  "door_gym": {
+   "anchors": {
+    "inside": [
+     0,
+     -1.4,
+     0
+    ],
+    "outside": [
+     0,
+     1.4,
+     0
+    ],
+    "threshold": [
+     0,
+     0,
+     0
+    ]
+   },
+   "approval_status": "quarantined-candidate",
+   "category": "architecture",
+   "collision": {
+    "extra": [
+     {
+      "id": "door_leaf",
+      "seg": [
+       [
+        -0.65,
+        0
+       ],
+       [
+        -0.8757426309670094,
+        -1.2802500789158704
+       ]
+      ],
+      "thick": 0.06
+     },
+     {
+      "id": "jamb_R",
+      "poly": [
+       [
+        0.65,
+        -0.11
+       ],
+       [
+        0.75,
+        -0.11
+       ],
+       [
+        0.75,
+        0.11
+       ],
+       [
+        0.65,
+        0.11
+       ]
+      ]
+     }
+    ],
+    "footprint": [
+     [
+      -0.75,
+      -0.11
+     ],
+     [
+      -0.65,
+      -0.11
+     ],
+     [
+      -0.65,
+      0.11
+     ],
+     [
+      -0.75,
+      0.11
+     ]
+    ],
+    "height": 2.8,
+    "mounted": "opening"
+   },
+   "content_sha256": "e069ce459adf612f4e0e23930580d4a79fc52c00c89ce0fa55e48c91d369de01",
+   "coordinate_system": "Z-up, metres; origin = centre of footprint on the floor (z=0); asset front faces -Y",
+   "dependencies": {
+    "builder": "5.0.0",
+    "painter": "stage5_painter.py",
+    "textures": [
+     {
+      "file": "flat_ca69c263856f0aa9.png",
+      "sha256": "09aa2e67aba0926d17811e982e7d2f416745eca8a1bfa9082f66d8141f75fe04"
+     },
+     {
+      "file": "flat_faf32bd09301e830.png",
+      "sha256": "9dcb367625ec3a39060a8ebcef247dd326413aeb157f13738f86b09f697b3c07"
+     },
+     {
+      "file": "sign_cb89017e4f34d51f.png",
+      "sha256": "c90597c41f0150c003c377c4b97c89d28db6186cf6f0dc7852ed6d43ca5440aa"
+     }
+    ]
+   },
+   "dimensions_m": [
+    1.5,
+    0.22,
+    2.8
+   ],
+   "generator": "stage5_environment_builder.g_door (5.0.0)",
+   "id": "door_gym",
+   "materials": [
+    "door_frame",
+    "door_leaf",
+    "doorsign_GYM"
+   ],
+   "opening": 1.3,
+   "param_hash": "91a1eecefd28936b",
+   "params": {
+    "header_sign": "GYM",
+    "height": 2.3,
+    "leaf": "#ff6b4a",
+    "open_deg": 100,
+    "swing": "in",
+    "width": 1.3
+   },
+   "sha256": "6ba4c4135e57919bb9f3650e77888ca0f1a366d84dc51eb03f501b089a8dcfc7",
+   "source_path": "/home/claude/work/s5/assets/candidates/door_gym_v1.blend",
+   "supersedes": null,
+   "tags": [],
+   "text": null,
+   "type": "door",
+   "version": 1
+  },
+  "door_office": {
+   "anchors": {
+    "inside": [
+     0,
+     -1.4,
+     0
+    ],
+    "outside": [
+     0,
+     1.4,
+     0
+    ],
+    "threshold": [
+     0,
+     0,
+     0
+    ]
+   },
+   "approval_status": "quarantined-candidate",
+   "category": "architecture",
+   "collision": {
+    "extra": [
+     {
+      "id": "door_leaf",
+      "seg": [
+       [
+        -0.55,
+        0
+       ],
+       [
+        -0.6458713170224241,
+        -1.0958141679009201
+       ]
+      ],
+      "thick": 0.06
+     },
+     {
+      "id": "jamb_R",
+      "poly": [
+       [
+        0.55,
+        -0.11
+       ],
+       [
+        0.65,
+        -0.11
+       ],
+       [
+        0.65,
+        0.11
+       ],
+       [
+        0.55,
+        0.11
+       ]
+      ]
+     }
+    ],
+    "footprint": [
+     [
+      -0.65,
+      -0.11
+     ],
+     [
+      -0.55,
+      -0.11
+     ],
+     [
+      -0.55,
+      0.11
+     ],
+     [
+      -0.65,
+      0.11
+     ]
+    ],
+    "height": 2.7,
+    "mounted": "opening"
+   },
+   "content_sha256": "da069ead67042eac72b3bf6bd907bf2095e1ecf47cca7be8505172248edc001a",
+   "coordinate_system": "Z-up, metres; origin = centre of footprint on the floor (z=0); asset front faces -Y",
+   "dependencies": {
+    "builder": "5.0.0",
+    "painter": "stage5_painter.py",
+    "textures": [
+     {
+      "file": "flat_9671d25f63db8c08.png",
+      "sha256": "8109dc3b844b0b6c36d7b49f13fb8151afe8a9a5819ab3c1847ce8cddd45061f"
+     },
+     {
+      "file": "flat_faf32bd09301e830.png",
+      "sha256": "9dcb367625ec3a39060a8ebcef247dd326413aeb157f13738f86b09f697b3c07"
+     }
+    ]
+   },
+   "dimensions_m": [
+    1.3,
+    0.22,
+    2.7
+   ],
+   "generator": "stage5_environment_builder.g_door (5.0.0)",
+   "id": "door_office",
+   "materials": [
+    "door_frame",
+    "door_leaf"
+   ],
+   "opening": 1.1,
+   "param_hash": "67256de8825193ec",
+   "params": {
+    "height": 2.2,
+    "leaf": "#5e81ac",
+    "open_deg": 95,
+    "swing": "in",
+    "width": 1.1
+   },
+   "sha256": "50526e299fd71b6f645fa7bfe923d0b11dd25ae6e6dda732b996d1ca49f9de91",
+   "source_path": "/home/claude/work/s5/assets/candidates/door_office_v1.blend",
+   "supersedes": null,
+   "tags": [],
+   "text": null,
+   "type": "door",
+   "version": 1
+  },
+  "dumbbell_rack_180": {
+   "anchors": {
+    "look_at": [
+     0,
+     -0.1,
+     0.8
+    ],
+    "stand_front": [
+     0,
+     -0.8,
+     0
+    ]
+   },
+   "approval_status": "quarantined-candidate",
+   "category": "equipment",
+   "collision": {
+    "extra": [],
+    "footprint": [
+     [
+      -0.9,
+      -0.28
+     ],
+     [
+      0.9,
+      -0.28
+     ],
+     [
+      0.9,
+      0.28
+     ],
+     [
+      -0.9,
+      0.28
+     ]
+    ],
+    "height": 0.95,
+    "mounted": "floor"
+   },
+   "content_sha256": "a891702bb72f80f14c2934ad21c3f949b20d5a932920cfb35622311b460a2824",
+   "coordinate_system": "Z-up, metres; origin = centre of footprint on the floor (z=0); asset front faces -Y",
+   "dependencies": {
+    "builder": "5.0.0",
+    "painter": "stage5_painter.py",
+    "textures": [
+     {
+      "file": "flat_137073ee596cf95a.png",
+      "sha256": "fe09e036616f42e1ab31a5cacc595114e54588ba80e9c6cc2074e40b0ee161ec"
+     },
+     {
+      "file": "flat_19fc45996d8991c8.png",
+      "sha256": "58ef058a630fac319a7673415083deeb07bac0191474c24f0dd388b9e18d6e29"
+     },
+     {
+      "file": "flat_2e9804050d9e070a.png",
+      "sha256": "550de3c4dfb90dc057cb0e7399155240a58c030b6e43b5e91465e94795632823"
+     },
+     {
+      "file": "flat_7d37398d13eb71cf.png",
+      "sha256": "9abc687d744cf64766fca9341b4086d1c166138498664cdba6f3f83fa8ca5e0e"
+     },
+     {
+      "file": "flat_82af2a3e668a8ea2.png",
+      "sha256": "47c4e7da18b6054342f6a375c74a60d5972676e905c2622d2c69e347aee28265"
+     },
+     {
+      "file": "flat_b1514846b2b7d884.png",
+      "sha256": "e7f9d8eabf55fb5484405dd385486eb95690d8ba4f0b69c77c56cc63539634a7"
+     },
+     {
+      "file": "flat_ca69c263856f0aa9.png",
+      "sha256": "09aa2e67aba0926d17811e982e7d2f416745eca8a1bfa9082f66d8141f75fe04"
+     }
+    ]
+   },
+   "dimensions_m": [
+    1.8,
+    0.5,
+    0.95
+   ],
+   "generator": "stage5_environment_builder.g_dumbbell_rack (5.0.0)",
+   "id": "dumbbell_rack_180",
+   "materials": [
+    "db0",
+    "db1",
+    "db2",
+    "db3",
+    "db4",
+    "db5",
+    "rack",
+    "tm_steel"
+   ],
+   "opening": null,
+   "param_hash": "a2762b29a49507e9",
+   "params": {
+    "frame": "#4c566a",
+    "width": 1.8
+   },
+   "sha256": "6cbf8ab79e6e8838c67021d76ea3e255771f450e4524a4d278bf35ecb30b04bd",
+   "source_path": "/home/claude/work/s5/assets/candidates/dumbbell_rack_180_v1.blend",
+   "supersedes": null,
+   "tags": [],
+   "text": null,
+   "type": "dumbbell_rack",
+   "version": 1
+  },
+  "kettlebells_3": {
+   "anchors": {
+    "look_at": [
+     0,
+     0,
+     0.15
+    ]
+   },
+   "approval_status": "quarantined-candidate",
+   "category": "equipment",
+   "collision": {
+    "extra": [],
+    "footprint": [
+     [
+      -0.45,
+      -0.18
+     ],
+     [
+      0.45,
+      -0.18
+     ],
+     [
+      0.45,
+      0.18
+     ],
+     [
+      -0.45,
+      0.18
+     ]
+    ],
+    "height": 0.35,
+    "mounted": "floor"
+   },
+   "content_sha256": "5c683a693d00564127dbf65fea88f83daa7ae3ac79f495aeb2e59ad976d69a99",
+   "coordinate_system": "Z-up, metres; origin = centre of footprint on the floor (z=0); asset front faces -Y",
+   "dependencies": {
+    "builder": "5.0.0",
+    "painter": "stage5_painter.py",
+    "textures": [
+     {
+      "file": "flat_19fc45996d8991c8.png",
+      "sha256": "58ef058a630fac319a7673415083deeb07bac0191474c24f0dd388b9e18d6e29"
+     },
+     {
+      "file": "flat_ca69c263856f0aa9.png",
+      "sha256": "09aa2e67aba0926d17811e982e7d2f416745eca8a1bfa9082f66d8141f75fe04"
+     },
+     {
+      "file": "flat_ff51a43cbc55d389.png",
+      "sha256": "151fcc56fba4d5a281d3b570b8979d3e4ab6f65abc62b4b1aeee434eeb8c64b5"
+     }
+    ]
+   },
+   "dimensions_m": [
+    0.9,
+    0.3,
+    0.35
+   ],
+   "generator": "stage5_environment_builder.g_kettlebells (5.0.0)",
+   "id": "kettlebells_3",
+   "materials": [
+    "kb0",
+    "kb1",
+    "kb2"
+   ],
+   "opening": null,
+   "param_hash": "58b8a20b4a6dfd53",
+   "params": {},
+   "sha256": "4e2d61bb9643f239015dfa0cf32037d9e03acb2711c621709c8e774e10c13566",
+   "source_path": "/home/claude/work/s5/assets/candidates/kettlebells_3_v1.blend",
+   "supersedes": null,
+   "tags": [],
+   "text": null,
+   "type": "kettlebells",
+   "version": 1
+  },
+  "mirror_wide": {
+   "anchors": {
+    "look_at": [
+     0,
+     0,
+     1.3
+    ]
+   },
+   "approval_status": "quarantined-candidate",
+   "category": "decor",
+   "collision": {
+    "extra": [],
+    "footprint": [
+     [
+      -1.5,
+      -0.02
+     ],
+     [
+      1.5,
+      -0.02
+     ],
+     [
+      1.5,
+      0.0
+     ],
+     [
+      -1.5,
+      0.0
+     ]
+    ],
+    "height": 1.76,
+    "mounted": "wall"
+   },
+   "content_sha256": "9d5ff3620d81e3583c47f2313f96ab68bb90f00df74de4a2b18fabfcb111124b",
+   "coordinate_system": "Z-up, metres; origin = centre of footprint on the floor (z=0); asset front faces -Y",
+   "dependencies": {
+    "builder": "5.0.0",
+    "painter": "stage5_painter.py",
+    "textures": [
+     {
+      "file": "mirror_9e21e05abb7c4ef0.png",
+      "sha256": "3e80825f39245865bbc18923475f247fa533ac31547d5cfd3d354c2d0e31704e"
+     }
+    ]
+   },
+   "dimensions_m": [
+    3.06,
+    0.02,
+    1.76
+   ],
+   "generator": "stage5_environment_builder.g_mirror (5.0.0)",
+   "id": "mirror_wide",
+   "materials": [
+    "mframe",
+    "mirror"
+   ],
+   "opening": null,
+   "param_hash": "2b677b6a75449c78",
+   "params": {
+    "height": 1.7,
+    "width": 3.0,
+    "z": 1.35
+   },
+   "sha256": "4cb5e008956fa1f014d1dcced7eb3761f7b116f22acc879b1ab9966cba0309e1",
+   "source_path": "/home/claude/work/s5/assets/candidates/mirror_wide_v1.blend",
+   "supersedes": null,
+   "tags": [],
+   "text": null,
+   "type": "mirror",
+   "version": 1
+  },
+  "plant_std": {
+   "anchors": {
+    "look_at": [
+     0,
+     0,
+     0.8
+    ]
+   },
+   "approval_status": "quarantined-candidate",
+   "category": "decor",
+   "collision": {
+    "extra": [],
+    "footprint": [
+     [
+      -0.25,
+      -0.25
+     ],
+     [
+      0.25,
+      -0.25
+     ],
+     [
+      0.25,
+      0.25
+     ],
+     [
+      -0.25,
+      0.25
+     ]
+    ],
+    "height": 1.25,
+    "mounted": "floor"
+   },
+   "content_sha256": "7b06039dd19ce3bbc415482c293df8c8d6612e03c4747d62cabeb79928681a43",
+   "coordinate_system": "Z-up, metres; origin = centre of footprint on the floor (z=0); asset front faces -Y",
+   "dependencies": {
+    "builder": "5.0.0",
+    "painter": "stage5_painter.py",
+    "textures": [
+     {
+      "file": "flat_69a224a242c60f61.png",
+      "sha256": "c184ccd3983b4befc8f282f6009c673922228bfdc0a7a24579ed64b5fa626721"
+     },
+     {
+      "file": "flat_e2e486415e29f419.png",
+      "sha256": "2925c6932464bfc1f67df2edf19bfd68892da044ff28fd2cd89ebbb90209b84f"
+     }
+    ]
+   },
+   "dimensions_m": [
+    0.6,
+    0.6,
+    1.25
+   ],
+   "generator": "stage5_environment_builder.g_plant (5.0.0)",
+   "id": "plant_std",
+   "materials": [
+    "leaf",
+    "pot"
+   ],
+   "opening": null,
+   "param_hash": "761c0db03bdab3d4",
+   "params": {
+    "pot": "#e07a5f",
+    "scale": 1.0
+   },
+   "sha256": "60260643c8beac74eb558457e6849db639ba4965887d04df5106eadfc628a96e",
+   "source_path": "/home/claude/work/s5/assets/candidates/plant_std_v1.blend",
+   "supersedes": null,
+   "tags": [],
+   "text": null,
+   "type": "plant",
+   "version": 1
+  },
+  "plate_tree_std": {
+   "anchors": {
+    "look_at": [
+     0,
+     0,
+     0.6
+    ]
+   },
+   "approval_status": "quarantined-candidate",
+   "category": "equipment",
+   "collision": {
+    "extra": [],
+    "footprint": [
+     [
+      -0.32,
+      -0.32
+     ],
+     [
+      0.32,
+      -0.32
+     ],
+     [
+      0.32,
+      0.32
+     ],
+     [
+      -0.32,
+      0.32
+     ]
+    ],
+    "height": 1.15,
+    "mounted": "floor"
+   },
+   "content_sha256": "6e34655a8d2136189182b01a37237a150a6a93857dffb42617c7ee3b93e03c46",
+   "coordinate_system": "Z-up, metres; origin = centre of footprint on the floor (z=0); asset front faces -Y",
+   "dependencies": {
+    "builder": "5.0.0",
+    "painter": "stage5_painter.py",
+    "textures": [
+     {
+      "file": "flat_137073ee596cf95a.png",
+      "sha256": "fe09e036616f42e1ab31a5cacc595114e54588ba80e9c6cc2074e40b0ee161ec"
+     },
+     {
+      "file": "flat_19fc45996d8991c8.png",
+      "sha256": "58ef058a630fac319a7673415083deeb07bac0191474c24f0dd388b9e18d6e29"
+     },
+     {
+      "file": "flat_2e9804050d9e070a.png",
+      "sha256": "550de3c4dfb90dc057cb0e7399155240a58c030b6e43b5e91465e94795632823"
+     }
+    ]
+   },
+   "dimensions_m": [
+    0.6,
+    0.6,
+    1.15
+   ],
+   "generator": "stage5_environment_builder.g_plate_tree (5.0.0)",
+   "id": "plate_tree_std",
+   "materials": [
+    "plate0",
+    "plate1",
+    "plate2",
+    "plate_frame"
+   ],
+   "opening": null,
+   "param_hash": "a1bd5d2b0b96ff16",
+   "params": {},
+   "sha256": "861a52ee2608f13b4a338603208c5b1ef8de4f987ec7e842a7471189e34312a2",
+   "source_path": "/home/claude/work/s5/assets/candidates/plate_tree_std_v1.blend",
+   "supersedes": null,
+   "tags": [],
+   "text": null,
+   "type": "plate_tree",
+   "version": 1
+  },
+  "poster_cardio": {
+   "anchors": {
+    "look_at": [
+     0,
+     -0.01,
+     1.75
+    ]
+   },
+   "approval_status": "quarantined-candidate",
+   "category": "decor",
+   "collision": {
+    "extra": [],
+    "footprint": [
+     [
+      -0.35,
+      -0.02
+     ],
+     [
+      0.35,
+      -0.02
+     ],
+     [
+      0.35,
+      0.0
+     ],
+     [
+      -0.35,
+      0.0
+     ]
+    ],
+    "height": 1.0,
+    "mounted": "wall"
+   },
+   "content_sha256": "4b31bf748c05483f980583eda5d30631860f98b55fcb4a6e7095fb525ea61c98",
+   "coordinate_system": "Z-up, metres; origin = centre of footprint on the floor (z=0); asset front faces -Y",
+   "dependencies": {
+    "builder": "5.0.0",
+    "painter": "stage5_painter.py",
+    "textures": [
+     {
+      "file": "poster_c737e192c55110df.png",
+      "sha256": "ba8f1a9b959453c3e66c2edf1aff1f96430778b1543a8af2398c5589c7ee5144"
+     }
+    ]
+   },
+   "dimensions_m": [
+    0.7,
+    0.02,
+    1.0
+   ],
+   "generator": "stage5_environment_builder.g_poster (5.0.0)",
+   "id": "poster_cardio",
+   "materials": [
+    "poster_3dab6176678b1e3a"
+   ],
+   "opening": null,
+   "param_hash": "3dab6176678b1e3a",
+   "params": {
+    "color": "#b17bff",
+    "shapes": [
+     "#4ad295",
+     "#ffc845"
+    ],
+    "word": "CARDIO",
+    "z": 1.75
+   },
+   "sha256": "66f864a30d891f1f31773da273278fc923db7082ad71dd6f2bea832b5d38c9a5",
+   "source_path": "/home/claude/work/s5/assets/candidates/poster_cardio_v1.blend",
+   "supersedes": null,
+   "tags": [],
+   "text": null,
+   "type": "poster",
+   "version": 1
+  },
+  "poster_focus": {
+   "anchors": {
+    "look_at": [
+     0,
+     -0.01,
+     1.6
+    ]
+   },
+   "approval_status": "quarantined-candidate",
+   "category": "decor",
+   "collision": {
+    "extra": [],
+    "footprint": [
+     [
+      -0.3,
+      -0.02
+     ],
+     [
+      0.3,
+      -0.02
+     ],
+     [
+      0.3,
+      0.0
+     ],
+     [
+      -0.3,
+      0.0
+     ]
+    ],
+    "height": 0.85,
+    "mounted": "wall"
+   },
+   "content_sha256": "a4e3c4e4221744f7be48fd6935bc2f4f2cfd5d105370af7b2abb70d99d33dd97",
+   "coordinate_system": "Z-up, metres; origin = centre of footprint on the floor (z=0); asset front faces -Y",
+   "dependencies": {
+    "builder": "5.0.0",
+    "painter": "stage5_painter.py",
+    "textures": [
+     {
+      "file": "poster_10c995ff38afe604.png",
+      "sha256": "cac89f5278ec7c0efd149cc9752652d213eceaadf9967631175bbdaab578afaa"
+     }
+    ]
+   },
+   "dimensions_m": [
+    0.6,
+    0.02,
+    0.85
+   ],
+   "generator": "stage5_environment_builder.g_poster (5.0.0)",
+   "id": "poster_focus",
+   "materials": [
+    "poster_487eab59410ce4b9"
+   ],
+   "opening": null,
+   "param_hash": "487eab59410ce4b9",
+   "params": {
+    "color": "#4ad295",
+    "height": 0.85,
+    "shapes": [
+     "#4aa3ff",
+     "#ffffff"
+    ],
+    "width": 0.6,
+    "word": "FOCUS",
+    "z": 1.6
+   },
+   "sha256": "f6616c47169d63c286ae5befa5c919d1ca17d6389a26ed9234ed8ca535eb802a",
+   "source_path": "/home/claude/work/s5/assets/candidates/poster_focus_v1.blend",
+   "supersedes": null,
+   "tags": [],
+   "text": null,
+   "type": "poster",
+   "version": 1
+  },
+  "poster_strong": {
+   "anchors": {
+    "look_at": [
+     0,
+     -0.01,
+     1.75
+    ]
+   },
+   "approval_status": "quarantined-candidate",
+   "category": "decor",
+   "collision": {
+    "extra": [],
+    "footprint": [
+     [
+      -0.35,
+      -0.02
+     ],
+     [
+      0.35,
+      -0.02
+     ],
+     [
+      0.35,
+      0.0
+     ],
+     [
+      -0.35,
+      0.0
+     ]
+    ],
+    "height": 1.0,
+    "mounted": "wall"
+   },
+   "content_sha256": "ec408b5e63d75475552e8f39a678c784dd2c116623ab5ab26c21dacb9b7d2248",
+   "coordinate_system": "Z-up, metres; origin = centre of footprint on the floor (z=0); asset front faces -Y",
+   "dependencies": {
+    "builder": "5.0.0",
+    "painter": "stage5_painter.py",
+    "textures": [
+     {
+      "file": "poster_08c56f7a70c4551e.png",
+      "sha256": "7f5d06a406ac74c2ef5525d37d556180b979cf67e785cda62bab505079dddb0a"
+     }
+    ]
+   },
+   "dimensions_m": [
+    0.7,
+    0.02,
+    1.0
+   ],
+   "generator": "stage5_environment_builder.g_poster (5.0.0)",
+   "id": "poster_strong",
+   "materials": [
+    "poster_4edb009060bf35d1"
+   ],
+   "opening": null,
+   "param_hash": "4edb009060bf35d1",
+   "params": {
+    "color": "#4aa3ff",
+    "shapes": [
+     "#ffc845",
+     "#ff6b4a"
+    ],
+    "word": "STRONG",
+    "z": 1.75
+   },
+   "sha256": "d071285e66acabdf1ca8c0faa8afd880e0501e682b18c046a99fe783c27c32fe",
+   "source_path": "/home/claude/work/s5/assets/candidates/poster_strong_v1.blend",
+   "supersedes": null,
+   "tags": [],
+   "text": null,
+   "type": "poster",
+   "version": 1
+  },
+  "rug_blue": {
+   "anchors": {},
+   "approval_status": "quarantined-candidate",
+   "category": "decor",
+   "collision": {
+    "extra": [],
+    "footprint": null,
+    "height": 0.01,
+    "mounted": "floor-decal"
+   },
+   "content_sha256": "a2e32598e6a895550030b46aaf0e04578141b236499902b897a772fce54dd8bd",
+   "coordinate_system": "Z-up, metres; origin = centre of footprint on the floor (z=0); asset front faces -Y",
+   "dependencies": {
+    "builder": "5.0.0",
+    "painter": "stage5_painter.py",
+    "textures": [
+     {
+      "file": "flat_9ef0f09095352c99.png",
+      "sha256": "8b3631a10f915464e67986516f41dbfae8ebbaf386d7f3db698b26f579df41c3"
+     }
+    ]
+   },
+   "dimensions_m": [
+    2.4,
+    1.6,
+    0.01
+   ],
+   "generator": "stage5_environment_builder.g_rug (5.0.0)",
+   "id": "rug_blue",
+   "materials": [
+    "rug_#5e81ac"
+   ],
+   "opening": null,
+   "param_hash": "6bb4dd6d6742fbe1",
+   "params": {
+    "color": "#5e81ac",
+    "depth": 1.6,
+    "width": 2.4
+   },
+   "sha256": "e6fa66ed7dc7c4085023f406485fc143dab2c52cd90b64513f0c98a92310d38e",
+   "source_path": "/home/claude/work/s5/assets/candidates/rug_blue_v1.blend",
+   "supersedes": null,
+   "tags": [],
+   "text": null,
+   "type": "rug",
+   "version": 1
+  },
+  "sign_legday": {
+   "anchors": {
+    "look_at": [
+     0,
+     -0.03,
+     1.8
+    ],
+    "read_center": [
+     0,
+     -0.03,
+     1.8
+    ]
+   },
+   "approval_status": "quarantined-candidate",
+   "category": "signage",
+   "collision": {
+    "extra": [],
+    "footprint": [
+     [
+      -0.9,
+      -0.03
+     ],
+     [
+      0.9,
+      -0.03
+     ],
+     [
+      0.9,
+      0.02
+     ],
+     [
+      -0.9,
+      0.02
+     ]
+    ],
+    "height": 1.1600000000000001,
+    "mounted": "wall"
+   },
+   "content_sha256": "0fe069051ecea961047cf16d340e05c720261be15bae86944c1e5409e358446e",
+   "coordinate_system": "Z-up, metres; origin = centre of footprint on the floor (z=0); asset front faces -Y",
+   "dependencies": {
+    "builder": "5.0.0",
+    "painter": "stage5_painter.py",
+    "textures": [
+     {
+      "file": "sign_3e0453e6e8b8c109.png",
+      "sha256": "9e2bffa56a66e1c711e50b614e4a53a9f06ba9c5efddce50fc3ed78fa31be9a5"
+     }
+    ]
+   },
+   "dimensions_m": [
+    1.86,
+    0.05,
+    1.16
+   ],
+   "generator": "stage5_environment_builder.g_wall_sign (5.0.0)",
+   "id": "sign_legday",
+   "materials": [
+    "sign_180ae76d23119f4a",
+    "sign_backing"
+   ],
+   "opening": null,
+   "param_hash": "c1c3d2dc58f35e2b",
+   "params": {
+    "board": "#ffd23f",
+    "height": 1.1,
+    "ink": [
+     "#d7263d",
+     "#1b1b1e"
+    ],
+    "lines": [
+     "LEG DAY",
+     "EVERY DAY"
+    ],
+    "sizes": [
+     0.36,
+     0.25
+    ],
+    "width": 1.8,
+    "z": 1.8
+   },
+   "sha256": "09ab7b9ec0ec4e60705b95b84a00310081a060bd3a330fe42dd2349298e5faa2",
+   "source_path": "/home/claude/work/s5/assets/candidates/sign_legday_v1.blend",
+   "supersedes": null,
+   "tags": [],
+   "text": {
+    "cap_height_m": 0.198,
+    "lines": [
+     "LEG DAY",
+     "EVERY DAY"
+    ]
+   },
+   "type": "wall_sign",
+   "version": 1
+  },
+  "treadmill_std": {
+   "anchors": {
+    "look_at": [
+     0,
+     -0.9,
+     1.3
+    ],
+    "stand_on": [
+     0,
+     0.2,
+     0.23
+    ]
+   },
+   "approval_status": "quarantined-candidate",
+   "category": "equipment",
+   "collision": {
+    "extra": [],
+    "footprint": [
+     [
+      -0.42,
+      -1.05
+     ],
+     [
+      0.42,
+      -1.05
+     ],
+     [
+      0.42,
+      0.95
+     ],
+     [
+      -0.42,
+      0.95
+     ]
+    ],
+    "height": 1.5,
+    "mounted": "floor"
+   },
+   "content_sha256": "3ce0d9649bd6193c2c73a68c09d6626d3008ac7f5e0503846f3d03d26996a7bd",
+   "coordinate_system": "Z-up, metres; origin = centre of footprint on the floor (z=0); asset front faces -Y",
+   "dependencies": {
+    "builder": "5.0.0",
+    "painter": "stage5_painter.py",
+    "textures": [
+     {
+      "file": "belt_767d43872f0d3fc8.png",
+      "sha256": "1563655f1e5ded1a3deecf410e5b80701095a5cf1b0a38cbe519e2f88fa6616f"
+     },
+     {
+      "file": "flat_ca69c263856f0aa9.png",
+      "sha256": "09aa2e67aba0926d17811e982e7d2f416745eca8a1bfa9082f66d8141f75fe04"
+     },
+     {
+      "file": "flat_ee189bccb0a82bc4.png",
+      "sha256": "0eee42d937bc81b578c48d540916dc68bb8fbfa245ae671aaa1f81b2de6ba98e"
+     },
+     {
+      "file": "flat_ff51a43cbc55d389.png",
+      "sha256": "151fcc56fba4d5a281d3b570b8979d3e4ab6f65abc62b4b1aeee434eeb8c64b5"
+     }
+    ]
+   },
+   "dimensions_m": [
+    0.82,
+    2.0,
+    1.5
+   ],
+   "generator": "stage5_environment_builder.g_treadmill (5.0.0)",
+   "id": "treadmill_std",
+   "materials": [
+    "tm_belt",
+    "tm_body",
+    "tm_console",
+    "tm_rail",
+    "tm_screen",
+    "tm_steel"
+   ],
+   "opening": null,
+   "param_hash": "cf13f0ce42233d9a",
+   "params": {
+    "accent": "#ff6b4a",
+    "body": "#3b4252",
+    "tags": [
+     "cardio"
+    ]
+   },
+   "sha256": "7bf31960b48740ac1d80e6dbce84f5e3d434c30f97addc38244b9b7420bc5942",
+   "source_path": "/home/claude/work/s5/assets/candidates/treadmill_std_v1.blend",
+   "supersedes": null,
+   "tags": [
+    "cardio"
+   ],
+   "text": null,
+   "type": "treadmill",
+   "version": 1
+  },
+  "window_city": {
+   "anchors": {
+    "look_at": [
+     0,
+     0,
+     1.75
+    ]
+   },
+   "approval_status": "quarantined-candidate",
+   "category": "architecture",
+   "collision": {
+    "extra": [],
+    "footprint": [
+     [
+      -1.1,
+      -0.09
+     ],
+     [
+      1.1,
+      -0.09
+     ],
+     [
+      1.1,
+      0.0
+     ],
+     [
+      -1.1,
+      0.0
+     ]
+    ],
+    "height": 1.5,
+    "mounted": "wall"
+   },
+   "content_sha256": "289dddb03531ff8074c41092f2e0ad3d64162575ddca6e1ee7814a4e8057e016",
+   "coordinate_system": "Z-up, metres; origin = centre of footprint on the floor (z=0); asset front faces -Y",
+   "dependencies": {
+    "builder": "5.0.0",
+    "painter": "stage5_painter.py",
+    "textures": [
+     {
+      "file": "flat_44e7a377617b1993.png",
+      "sha256": "1579adea16558317b70a05882e81d1f9fc919bb0cff114ce643611314fb24536"
+     },
+     {
+      "file": "sky_city_61eea352a81419c6.png",
+      "sha256": "fed034a05b65e70a161ecd218924bf8a98caf1b6a30fe0b224e317faab41ba62"
+     }
+    ]
+   },
+   "dimensions_m": [
+    2.3,
+    0.16,
+    1.5
+   ],
+   "generator": "stage5_environment_builder.g_window (5.0.0)",
+   "id": "window_city",
+   "materials": [
+    "view_city",
+    "win_frame"
+   ],
+   "opening": null,
+   "param_hash": "cfb33ff6f2cc1960",
+   "params": {
+    "height": 1.4,
+    "scene": "city",
+    "width": 2.2,
+    "z": 1.75
+   },
+   "sha256": "aa9ccf9aabf6dd2387abbbf2948e6bf65ba606e4113846b3ceaaa0aaeb7a706b",
+   "source_path": "/home/claude/work/s5/assets/candidates/window_city_v1.blend",
+   "supersedes": null,
+   "tags": [],
+   "text": null,
+   "type": "window",
+   "version": 1
+  }
+ },
+ "coordinate_system": "Z-up, metres; origin = centre of footprint on the floor (z=0); asset front faces -Y",
+ "lookup_order": [
+  "exact approved",
+  "compatible approved",
+  "approved modular component",
+  "procedural generation (cached)",
+  "quarantined candidate"
+ ],
+ "schema": "stage5_asset_registry/1"
+}

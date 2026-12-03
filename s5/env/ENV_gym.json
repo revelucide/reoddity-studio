@@ -1,0 +1,1299 @@
+{
+ "name": "gym",
+ "builder": "5.0.0",
+ "room": {
+  "bounds": [
+   -4.0,
+   -5.0,
+   4.0,
+   4.0
+  ],
+  "height": 3.2
+ },
+ "walkable": [
+  [
+   [
+    -3.98,
+    -4.98
+   ],
+   [
+    3.98,
+    -4.98
+   ],
+   [
+    3.98,
+    3.98
+   ],
+   [
+    -3.98,
+    3.98
+   ]
+  ],
+  [
+   [
+    -2.15,
+    3.8
+   ],
+   [
+    -0.85,
+    3.8
+   ],
+   [
+    -0.85,
+    4.35
+   ],
+   [
+    -2.15,
+    4.35
+   ]
+  ],
+  [
+   [
+    0.75,
+    7.35
+   ],
+   [
+    -3.75,
+    7.3500000000000005
+   ],
+   [
+    -3.75,
+    4.15
+   ],
+   [
+    0.75,
+    4.1499999999999995
+   ]
+  ]
+ ],
+ "camera_space": [
+  [
+   [
+    -3.98,
+    -4.98
+   ],
+   [
+    3.98,
+    -4.98
+   ],
+   [
+    3.98,
+    3.98
+   ],
+   [
+    -3.98,
+    3.98
+   ]
+  ],
+  [
+   [
+    0.75,
+    7.35
+   ],
+   [
+    -3.75,
+    7.3500000000000005
+   ],
+   [
+    -3.75,
+    4.15
+   ],
+   [
+    0.75,
+    4.1499999999999995
+   ]
+  ]
+ ],
+ "obstacles": [
+  {
+   "id": "wall_S0",
+   "poly": [
+    [
+     -4.0,
+     -5.0
+    ],
+    [
+     4.0,
+     -5.0
+    ],
+    [
+     4.0,
+     -5.15
+    ],
+    [
+     -4.0,
+     -5.15
+    ]
+   ]
+  },
+  {
+   "id": "wall_E0",
+   "poly": [
+    [
+     4.0,
+     -5.0
+    ],
+    [
+     4.0,
+     4.0
+    ],
+    [
+     4.15,
+     4.0
+    ],
+    [
+     4.15,
+     -5.0
+    ]
+   ]
+  },
+  {
+   "id": "wall_N0",
+   "poly": [
+    [
+     4.0,
+     4.0
+    ],
+    [
+     -0.75,
+     4.0
+    ],
+    [
+     -0.75,
+     4.15
+    ],
+    [
+     4.0,
+     4.15
+    ]
+   ]
+  },
+  {
+   "id": "wall_N1",
+   "poly": [
+    [
+     -2.25,
+     4.0
+    ],
+    [
+     -4.0,
+     4.0
+    ],
+    [
+     -4.0,
+     4.15
+    ],
+    [
+     -2.25,
+     4.15
+    ]
+   ]
+  },
+  {
+   "id": "wall_W0",
+   "poly": [
+    [
+     -4.0,
+     4.0
+    ],
+    [
+     -4.0,
+     -5.0
+    ],
+    [
+     -4.15,
+     -5.0
+    ],
+    [
+     -4.15,
+     4.0
+    ]
+   ]
+  },
+  {
+   "id": "entrance.door_leaf",
+   "poly": [
+    [
+     -2.179544232590366,
+     4.005209445330008
+    ],
+    [
+     -2.405286863557376,
+     2.724959366414138
+    ],
+    [
+     -2.346198398376644,
+     2.7145404757541223
+    ],
+    [
+     -2.120455767409634,
+     3.994790554669992
+    ]
+   ]
+  },
+  {
+   "id": "entrance.jamb_R",
+   "poly": [
+    [
+     -0.85,
+     3.8899999999999997
+    ],
+    [
+     -0.75,
+     3.8899999999999997
+    ],
+    [
+     -0.75,
+     4.109999999999999
+    ],
+    [
+     -0.85,
+     4.109999999999999
+    ]
+   ]
+  },
+  {
+   "id": "treadmill_1",
+   "poly": [
+    [
+     -4.0,
+     3.17
+    ],
+    [
+     -4.0,
+     2.33
+    ],
+    [
+     -2.0,
+     2.33
+    ],
+    [
+     -2.0,
+     3.17
+    ]
+   ]
+  },
+  {
+   "id": "treadmill_2",
+   "poly": [
+    [
+     -4.0,
+     1.97
+    ],
+    [
+     -4.0,
+     1.13
+    ],
+    [
+     -2.0,
+     1.1300000000000001
+    ],
+    [
+     -2.0,
+     1.9700000000000002
+    ]
+   ]
+  },
+  {
+   "id": "treadmill_3",
+   "poly": [
+    [
+     -4.0,
+     0.7699999999999999
+    ],
+    [
+     -4.0,
+     -0.07000000000000006
+    ],
+    [
+     -2.0,
+     -0.06999999999999995
+    ],
+    [
+     -2.0,
+     0.77
+    ]
+   ]
+  },
+  {
+   "id": "dumbbell_rack",
+   "poly": [
+    [
+     3.32,
+     3.1999999999999997
+    ],
+    [
+     3.3200000000000003,
+     1.4
+    ],
+    [
+     3.8800000000000003,
+     1.4
+    ],
+    [
+     3.88,
+     3.1999999999999997
+    ]
+   ]
+  },
+  {
+   "id": "bench_1",
+   "poly": [
+    [
+     1.3241139647047329,
+     0.9489865464476032
+    ],
+    [
+     1.6999910130190963,
+     1.0857946037778707
+    ],
+    [
+     1.2758860352952672,
+     2.251013453552397
+    ],
+    [
+     0.9000089869809037,
+     2.1142053962221294
+    ]
+   ]
+  },
+  {
+   "id": "plate_tree",
+   "poly": [
+    [
+     2.2800000000000002,
+     -0.12
+    ],
+    [
+     2.92,
+     -0.12
+    ],
+    [
+     2.92,
+     0.52
+    ],
+    [
+     2.2800000000000002,
+     0.52
+    ]
+   ]
+  },
+  {
+   "id": "ball_1",
+   "poly": [
+    [
+     -1.23,
+     -4.53
+    ],
+    [
+     -0.5700000000000001,
+     -4.53
+    ],
+    [
+     -0.5700000000000001,
+     -3.87
+    ],
+    [
+     -1.23,
+     -3.87
+    ]
+   ]
+  },
+  {
+   "id": "kettlebells",
+   "poly": [
+    [
+     -3.25,
+     -4.63
+    ],
+    [
+     -2.3499999999999996,
+     -4.63
+    ],
+    [
+     -2.3499999999999996,
+     -4.2700000000000005
+    ],
+    [
+     -3.25,
+     -4.2700000000000005
+    ]
+   ]
+  },
+  {
+   "id": "plant_1",
+   "poly": [
+    [
+     3.3,
+     3.3
+    ],
+    [
+     3.8,
+     3.3
+    ],
+    [
+     3.8,
+     3.8
+    ],
+    [
+     3.3,
+     3.8
+    ]
+   ]
+  },
+  {
+   "id": "plant_2",
+   "poly": [
+    [
+     -3.8,
+     -4.8
+    ],
+    [
+     -3.3,
+     -4.8
+    ],
+    [
+     -3.3,
+     -4.3
+    ],
+    [
+     -3.8,
+     -4.3
+    ]
+   ]
+  }
+ ],
+ "props": [
+  {
+   "id": "entrance",
+   "asset": "door_gym",
+   "asset_version": 1,
+   "approval_status": "quarantined-candidate",
+   "pos": [
+    -1.5,
+    4.0,
+    0.0
+   ],
+   "rot_deg": 360.0,
+   "footprint_world": [
+    [
+     -2.25,
+     3.89
+    ],
+    [
+     -2.15,
+     3.89
+    ],
+    [
+     -2.15,
+     4.11
+    ],
+    [
+     -2.25,
+     4.11
+    ]
+   ],
+   "height": 2.8,
+   "mounted": "opening",
+   "anchors": {
+    "inside": [
+     -1.5,
+     2.6,
+     0.0
+    ],
+    "outside": [
+     -1.5,
+     5.4,
+     0.0
+    ],
+    "threshold": [
+     -1.5,
+     4.0,
+     0.0
+    ]
+   },
+   "text": null
+  },
+  {
+   "id": "window_S1",
+   "asset": "window_city",
+   "asset_version": 1,
+   "approval_status": "quarantined-candidate",
+   "pos": [
+    1.8,
+    -5.0,
+    0.0
+   ],
+   "rot_deg": 180.0,
+   "footprint_world": [
+    [
+     2.9,
+     -4.91
+    ],
+    [
+     0.6999999999999997,
+     -4.91
+    ],
+    [
+     0.6999999999999997,
+     -5.0
+    ],
+    [
+     2.9,
+     -5.0
+    ]
+   ],
+   "height": 1.5,
+   "mounted": "wall",
+   "anchors": {
+    "look_at": [
+     1.8,
+     -5.0,
+     1.75
+    ]
+   },
+   "text": null
+  },
+  {
+   "id": "window_W1",
+   "asset": "window_city",
+   "asset_version": 1,
+   "approval_status": "quarantined-candidate",
+   "pos": [
+    -4.0,
+    -2.6,
+    0.0
+   ],
+   "rot_deg": 90.0,
+   "footprint_world": [
+    [
+     -3.91,
+     -3.6999999999999997
+    ],
+    [
+     -3.91,
+     -1.4999999999999996
+    ],
+    [
+     -4.0,
+     -1.4999999999999996
+    ],
+    [
+     -4.0,
+     -3.6999999999999997
+    ]
+   ],
+   "height": 1.5,
+   "mounted": "wall",
+   "anchors": {
+    "look_at": [
+     -4.0,
+     -2.6,
+     1.75
+    ]
+   },
+   "text": null
+  },
+  {
+   "id": "treadmill_1",
+   "asset": "treadmill_std",
+   "asset_version": 1,
+   "approval_status": "quarantined-candidate",
+   "pos": [
+    -2.95,
+    2.75,
+    0.0
+   ],
+   "rot_deg": -90.0,
+   "footprint_world": [
+    [
+     -4.0,
+     3.17
+    ],
+    [
+     -4.0,
+     2.33
+    ],
+    [
+     -2.0,
+     2.33
+    ],
+    [
+     -2.0,
+     3.17
+    ]
+   ],
+   "height": 1.5,
+   "mounted": "floor",
+   "anchors": {
+    "look_at": [
+     -3.85,
+     2.75,
+     1.3
+    ],
+    "stand_on": [
+     -2.75,
+     2.75,
+     0.23
+    ]
+   },
+   "text": null
+  },
+  {
+   "id": "treadmill_2",
+   "asset": "treadmill_std",
+   "asset_version": 1,
+   "approval_status": "quarantined-candidate",
+   "pos": [
+    -2.95,
+    1.55,
+    0.0
+   ],
+   "rot_deg": -90.0,
+   "footprint_world": [
+    [
+     -4.0,
+     1.97
+    ],
+    [
+     -4.0,
+     1.13
+    ],
+    [
+     -2.0,
+     1.1300000000000001
+    ],
+    [
+     -2.0,
+     1.9700000000000002
+    ]
+   ],
+   "height": 1.5,
+   "mounted": "floor",
+   "anchors": {
+    "look_at": [
+     -3.85,
+     1.55,
+     1.3
+    ],
+    "stand_on": [
+     -2.75,
+     1.55,
+     0.23
+    ]
+   },
+   "text": null
+  },
+  {
+   "id": "treadmill_3",
+   "asset": "treadmill_std",
+   "asset_version": 1,
+   "approval_status": "quarantined-candidate",
+   "pos": [
+    -2.95,
+    0.35,
+    0.0
+   ],
+   "rot_deg": -90.0,
+   "footprint_world": [
+    [
+     -4.0,
+     0.7699999999999999
+    ],
+    [
+     -4.0,
+     -0.07000000000000006
+    ],
+    [
+     -2.0,
+     -0.06999999999999995
+    ],
+    [
+     -2.0,
+     0.77
+    ]
+   ],
+   "height": 1.5,
+   "mounted": "floor",
+   "anchors": {
+    "look_at": [
+     -3.85,
+     0.35,
+     1.3
+    ],
+    "stand_on": [
+     -2.75,
+     0.35,
+     0.23
+    ]
+   },
+   "text": null
+  },
+  {
+   "id": "dumbbell_rack",
+   "asset": "dumbbell_rack_180",
+   "asset_version": 1,
+   "approval_status": "quarantined-candidate",
+   "pos": [
+    3.6,
+    2.3,
+    0.0
+   ],
+   "rot_deg": -90.0,
+   "footprint_world": [
+    [
+     3.32,
+     3.1999999999999997
+    ],
+    [
+     3.3200000000000003,
+     1.4
+    ],
+    [
+     3.8800000000000003,
+     1.4
+    ],
+    [
+     3.88,
+     3.1999999999999997
+    ]
+   ],
+   "height": 0.95,
+   "mounted": "floor",
+   "anchors": {
+    "look_at": [
+     3.5,
+     2.3,
+     0.8
+    ],
+    "stand_front": [
+     2.8,
+     2.3,
+     0.0
+    ]
+   },
+   "text": null
+  },
+  {
+   "id": "bench_1",
+   "asset": "bench_red",
+   "asset_version": 1,
+   "approval_status": "quarantined-candidate",
+   "pos": [
+    1.3,
+    1.6,
+    0.0
+   ],
+   "rot_deg": 20.0,
+   "footprint_world": [
+    [
+     1.3241139647047329,
+     0.9489865464476032
+    ],
+    [
+     1.6999910130190963,
+     1.0857946037778707
+    ],
+    [
+     1.2758860352952672,
+     2.251013453552397
+    ],
+    [
+     0.9000089869809037,
+     2.1142053962221294
+    ]
+   ],
+   "height": 0.52,
+   "mounted": "floor",
+   "anchors": {
+    "look_at": [
+     1.3,
+     1.6,
+     0.5
+    ],
+    "stand_side": [
+     1.8638,
+     1.8052,
+     0.0
+    ]
+   },
+   "text": null
+  },
+  {
+   "id": "plate_tree",
+   "asset": "plate_tree_std",
+   "asset_version": 1,
+   "approval_status": "quarantined-candidate",
+   "pos": [
+    2.6,
+    0.2,
+    0.0
+   ],
+   "rot_deg": 0.0,
+   "footprint_world": [
+    [
+     2.2800000000000002,
+     -0.12
+    ],
+    [
+     2.92,
+     -0.12
+    ],
+    [
+     2.92,
+     0.52
+    ],
+    [
+     2.2800000000000002,
+     0.52
+    ]
+   ],
+   "height": 1.15,
+   "mounted": "floor",
+   "anchors": {
+    "look_at": [
+     2.6,
+     0.2,
+     0.6
+    ]
+   },
+   "text": null
+  },
+  {
+   "id": "ball_1",
+   "asset": "ball_green",
+   "asset_version": 1,
+   "approval_status": "quarantined-candidate",
+   "pos": [
+    -0.9,
+    -4.2,
+    0.0
+   ],
+   "rot_deg": 0.0,
+   "footprint_world": [
+    [
+     -1.23,
+     -4.53
+    ],
+    [
+     -0.5700000000000001,
+     -4.53
+    ],
+    [
+     -0.5700000000000001,
+     -3.87
+    ],
+    [
+     -1.23,
+     -3.87
+    ]
+   ],
+   "height": 0.66,
+   "mounted": "floor",
+   "anchors": {
+    "look_at": [
+     -0.9,
+     -4.2,
+     0.33
+    ]
+   },
+   "text": null
+  },
+  {
+   "id": "kettlebells",
+   "asset": "kettlebells_3",
+   "asset_version": 1,
+   "approval_status": "quarantined-candidate",
+   "pos": [
+    -2.8,
+    -4.45,
+    0.0
+   ],
+   "rot_deg": 0.0,
+   "footprint_world": [
+    [
+     -3.25,
+     -4.63
+    ],
+    [
+     -2.3499999999999996,
+     -4.63
+    ],
+    [
+     -2.3499999999999996,
+     -4.2700000000000005
+    ],
+    [
+     -3.25,
+     -4.2700000000000005
+    ]
+   ],
+   "height": 0.35,
+   "mounted": "floor",
+   "anchors": {
+    "look_at": [
+     -2.8,
+     -4.45,
+     0.15
+    ]
+   },
+   "text": null
+  },
+  {
+   "id": "plant_1",
+   "asset": "plant_std",
+   "asset_version": 1,
+   "approval_status": "quarantined-candidate",
+   "pos": [
+    3.55,
+    3.55,
+    0.0
+   ],
+   "rot_deg": 0.0,
+   "footprint_world": [
+    [
+     3.3,
+     3.3
+    ],
+    [
+     3.8,
+     3.3
+    ],
+    [
+     3.8,
+     3.8
+    ],
+    [
+     3.3,
+     3.8
+    ]
+   ],
+   "height": 1.25,
+   "mounted": "floor",
+   "anchors": {
+    "look_at": [
+     3.55,
+     3.55,
+     0.8
+    ]
+   },
+   "text": null
+  },
+  {
+   "id": "plant_2",
+   "asset": "plant_std",
+   "asset_version": 1,
+   "approval_status": "quarantined-candidate",
+   "pos": [
+    -3.55,
+    -4.55,
+    0.0
+   ],
+   "rot_deg": 0.0,
+   "footprint_world": [
+    [
+     -3.8,
+     -4.8
+    ],
+    [
+     -3.3,
+     -4.8
+    ],
+    [
+     -3.3,
+     -4.3
+    ],
+    [
+     -3.8,
+     -4.3
+    ]
+   ],
+   "height": 1.25,
+   "mounted": "floor",
+   "anchors": {
+    "look_at": [
+     -3.55,
+     -4.55,
+     0.8
+    ]
+   },
+   "text": null
+  },
+  {
+   "id": "sign_legday",
+   "asset": "sign_legday",
+   "asset_version": 1,
+   "approval_status": "quarantined-candidate",
+   "pos": [
+    4.0,
+    -1.4,
+    0.0
+   ],
+   "rot_deg": 270.0,
+   "footprint_world": [
+    [
+     3.97,
+     -0.4999999999999999
+    ],
+    [
+     3.9699999999999998,
+     -2.3
+    ],
+    [
+     4.02,
+     -2.3
+    ],
+    [
+     4.0200000000000005,
+     -0.4999999999999999
+    ]
+   ],
+   "height": 1.1600000000000001,
+   "mounted": "wall",
+   "anchors": {
+    "look_at": [
+     3.97,
+     -1.4,
+     1.8
+    ],
+    "read_center": [
+     3.97,
+     -1.4,
+     1.8
+    ]
+   },
+   "text": {
+    "cap_height_m": 0.198,
+    "lines": [
+     "LEG DAY",
+     "EVERY DAY"
+    ]
+   }
+  },
+  {
+   "id": "poster_1",
+   "asset": "poster_strong",
+   "asset_version": 1,
+   "approval_status": "quarantined-candidate",
+   "pos": [
+    0.8,
+    4.0,
+    0.0
+   ],
+   "rot_deg": 360.0,
+   "footprint_world": [
+    [
+     0.44999999999999984,
+     3.98
+    ],
+    [
+     1.15,
+     3.98
+    ],
+    [
+     1.15,
+     4.0
+    ],
+    [
+     0.44999999999999984,
+     4.0
+    ]
+   ],
+   "height": 1.0,
+   "mounted": "wall",
+   "anchors": {
+    "look_at": [
+     0.8,
+     3.99,
+     1.75
+    ]
+   },
+   "text": null
+  },
+  {
+   "id": "poster_2",
+   "asset": "poster_cardio",
+   "asset_version": 1,
+   "approval_status": "quarantined-candidate",
+   "pos": [
+    2.3,
+    4.0,
+    0.0
+   ],
+   "rot_deg": 360.0,
+   "footprint_world": [
+    [
+     1.9499999999999997,
+     3.98
+    ],
+    [
+     2.65,
+     3.98
+    ],
+    [
+     2.65,
+     4.0
+    ],
+    [
+     1.9499999999999997,
+     4.0
+    ]
+   ],
+   "height": 1.0,
+   "mounted": "wall",
+   "anchors": {
+    "look_at": [
+     2.3,
+     3.99,
+     1.75
+    ]
+   },
+   "text": null
+  },
+  {
+   "id": "mirror",
+   "asset": "mirror_wide",
+   "asset_version": 1,
+   "approval_status": "quarantined-candidate",
+   "pos": [
+    -1.6,
+    -5.0,
+    0.0
+   ],
+   "rot_deg": 180.0,
+   "footprint_world": [
+    [
+     -0.10000000000000009,
+     -4.98
+    ],
+    [
+     -3.1,
+     -4.9799999999999995
+    ],
+    [
+     -3.1,
+     -5.0
+    ],
+    [
+     -0.10000000000000009,
+     -5.0
+    ]
+   ],
+   "height": 1.76,
+   "mounted": "wall",
+   "anchors": {
+    "look_at": [
+     -1.6,
+     -5.0,
+     1.3
+    ]
+   },
+   "text": null
+  }
+ ],
+ "marks": {
+  "outside_start": [
+   -1.5,
+   4.95
+  ],
+  "inside_door": [
+   -1.5,
+   1.6
+  ],
+  "sign_mark": [
+   0.6,
+   -0.9
+  ],
+  "outside_exit": [
+   -1.5,
+   4.9
+  ]
+ },
+ "lighting": {
+  "engine": "BLENDER_WORKBENCH",
+  "light": "STUDIO",
+  "studio_light": "studio.sl",
+  "studiolight_rotate_z_deg": 35,
+  "shadows": true,
+  "shadow_intensity": 0.32,
+  "light_direction": [
+   0.45,
+   -0.35,
+   0.82
+  ],
+  "shadow_focus": 0.25,
+  "cavity": true,
+  "cavity_ridge": 0.6,
+  "cavity_valley": 0.9,
+  "specular": false,
+  "background": "#fff1dc",
+  "color_type": "TEXTURE"
+ },
+ "asset_resolution": [
+  {
+   "asset": "ball_green",
+   "resolved": "ball_green",
+   "via": "procedural (cache hit)"
+  },
+  {
+   "asset": "bench_red",
+   "resolved": "bench_red",
+   "via": "procedural (cache hit)"
+  },
+  {
+   "asset": "door_gym",
+   "resolved": "door_gym",
+   "via": "procedural (cache hit)"
+  },
+  {
+   "asset": "dumbbell_rack_180",
+   "resolved": "dumbbell_rack_180",
+   "via": "procedural (cache hit)"
+  },
+  {
+   "asset": "kettlebells_3",
+   "resolved": "kettlebells_3",
+   "via": "procedural (cache hit)"
+  },
+  {
+   "asset": "mirror_wide",
+   "resolved": "mirror_wide",
+   "via": "procedural (cache hit)"
+  },
+  {
+   "asset": "plant_std",
+   "resolved": "plant_std",
+   "via": "procedural (cache hit)"
+  },
+  {
+   "asset": "plate_tree_std",
+   "resolved": "plate_tree_std",
+   "via": "procedural (cache hit)"
+  },
+  {
+   "asset": "poster_cardio",
+   "resolved": "poster_cardio",
+   "via": "procedural (cache hit)"
+  },
+  {
+   "asset": "poster_strong",
+   "resolved": "poster_strong",
+   "via": "procedural (cache hit)"
+  },
+  {
+   "asset": "sign_legday",
+   "resolved": "sign_legday",
+   "via": "procedural (cache hit)"
+  },
+  {
+   "asset": "treadmill_std",
+   "resolved": "treadmill_std",
+   "via": "procedural (cache hit)"
+  },
+  {
+   "asset": "window_city",
+   "resolved": "window_city",
+   "via": "procedural (cache hit)"
+  }
+ ]
+}

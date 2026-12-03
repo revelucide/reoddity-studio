@@ -1,0 +1,1240 @@
+{
+ "schema": "stage5_continuity_state/1",
+ "scene": "gym",
+ "take": {
+  "blend": "gymday_take_ik.blend",
+  "sha256": "2fd39f3af006046e3b60f4804c444c295ec1cd3bbf72e4e2dafe5871584a2c86",
+  "plays": "1:1 from frame 0"
+ },
+ "scene_boundaries": {
+  "room_bounds": [
+   -4.0,
+   -5.0,
+   4.0,
+   4.0
+  ],
+  "walkable": [
+   [
+    [
+     -3.98,
+     -4.98
+    ],
+    [
+     3.98,
+     -4.98
+    ],
+    [
+     3.98,
+     3.98
+    ],
+    [
+     -3.98,
+     3.98
+    ]
+   ],
+   [
+    [
+     -2.15,
+     3.8
+    ],
+    [
+     -0.85,
+     3.8
+    ],
+    [
+     -0.85,
+     4.35
+    ],
+    [
+     -2.15,
+     4.35
+    ]
+   ],
+   [
+    [
+     0.75,
+     7.35
+    ],
+    [
+     -3.75,
+     7.3500000000000005
+    ],
+    [
+     -3.75,
+     4.15
+    ],
+    [
+     0.75,
+     4.1499999999999995
+    ]
+   ]
+  ],
+  "camera_space": [
+   [
+    [
+     -3.98,
+     -4.98
+    ],
+    [
+     3.98,
+     -4.98
+    ],
+    [
+     3.98,
+     3.98
+    ],
+    [
+     -3.98,
+     3.98
+    ]
+   ],
+   [
+    [
+     0.75,
+     7.35
+    ],
+    [
+     -3.75,
+     7.3500000000000005
+    ],
+    [
+     -3.75,
+     4.15
+    ],
+    [
+     0.75,
+     4.1499999999999995
+    ]
+   ]
+  ]
+ },
+ "lighting": {
+  "engine": "BLENDER_WORKBENCH",
+  "light": "STUDIO",
+  "studio_light": "studio.sl",
+  "studiolight_rotate_z_deg": 35,
+  "shadows": true,
+  "shadow_intensity": 0.32,
+  "light_direction": [
+   0.45,
+   -0.35,
+   0.82
+  ],
+  "shadow_focus": 0.25,
+  "cavity": true,
+  "cavity_ridge": 0.6,
+  "cavity_valley": 0.9,
+  "specular": false,
+  "background": "#fff1dc",
+  "color_type": "TEXTURE"
+ },
+ "props": {
+  "entrance": {
+   "asset": "door_gym",
+   "version": 1,
+   "pos": [
+    -1.5,
+    4.0,
+    0.0
+   ],
+   "rot_deg": 360.0,
+   "mounted": "opening",
+   "anchors": {
+    "inside": [
+     -1.5,
+     2.6,
+     0.0
+    ],
+    "outside": [
+     -1.5,
+     5.4,
+     0.0
+    ],
+    "threshold": [
+     -1.5,
+     4.0,
+     0.0
+    ]
+   },
+   "static": true
+  },
+  "window_S1": {
+   "asset": "window_city",
+   "version": 1,
+   "pos": [
+    1.8,
+    -5.0,
+    0.0
+   ],
+   "rot_deg": 180.0,
+   "mounted": "wall",
+   "anchors": {
+    "look_at": [
+     1.8,
+     -5.0,
+     1.75
+    ]
+   },
+   "static": true
+  },
+  "window_W1": {
+   "asset": "window_city",
+   "version": 1,
+   "pos": [
+    -4.0,
+    -2.6,
+    0.0
+   ],
+   "rot_deg": 90.0,
+   "mounted": "wall",
+   "anchors": {
+    "look_at": [
+     -4.0,
+     -2.6,
+     1.75
+    ]
+   },
+   "static": true
+  },
+  "treadmill_1": {
+   "asset": "treadmill_std",
+   "version": 1,
+   "pos": [
+    -2.95,
+    2.75,
+    0.0
+   ],
+   "rot_deg": -90.0,
+   "mounted": "floor",
+   "anchors": {
+    "look_at": [
+     -3.85,
+     2.75,
+     1.3
+    ],
+    "stand_on": [
+     -2.75,
+     2.75,
+     0.23
+    ]
+   },
+   "static": true
+  },
+  "treadmill_2": {
+   "asset": "treadmill_std",
+   "version": 1,
+   "pos": [
+    -2.95,
+    1.55,
+    0.0
+   ],
+   "rot_deg": -90.0,
+   "mounted": "floor",
+   "anchors": {
+    "look_at": [
+     -3.85,
+     1.55,
+     1.3
+    ],
+    "stand_on": [
+     -2.75,
+     1.55,
+     0.23
+    ]
+   },
+   "static": true
+  },
+  "treadmill_3": {
+   "asset": "treadmill_std",
+   "version": 1,
+   "pos": [
+    -2.95,
+    0.35,
+    0.0
+   ],
+   "rot_deg": -90.0,
+   "mounted": "floor",
+   "anchors": {
+    "look_at": [
+     -3.85,
+     0.35,
+     1.3
+    ],
+    "stand_on": [
+     -2.75,
+     0.35,
+     0.23
+    ]
+   },
+   "static": true
+  },
+  "dumbbell_rack": {
+   "asset": "dumbbell_rack_180",
+   "version": 1,
+   "pos": [
+    3.6,
+    2.3,
+    0.0
+   ],
+   "rot_deg": -90.0,
+   "mounted": "floor",
+   "anchors": {
+    "look_at": [
+     3.5,
+     2.3,
+     0.8
+    ],
+    "stand_front": [
+     2.8,
+     2.3,
+     0.0
+    ]
+   },
+   "static": true
+  },
+  "bench_1": {
+   "asset": "bench_red",
+   "version": 1,
+   "pos": [
+    1.3,
+    1.6,
+    0.0
+   ],
+   "rot_deg": 20.0,
+   "mounted": "floor",
+   "anchors": {
+    "look_at": [
+     1.3,
+     1.6,
+     0.5
+    ],
+    "stand_side": [
+     1.8638,
+     1.8052,
+     0.0
+    ]
+   },
+   "static": true
+  },
+  "plate_tree": {
+   "asset": "plate_tree_std",
+   "version": 1,
+   "pos": [
+    2.6,
+    0.2,
+    0.0
+   ],
+   "rot_deg": 0.0,
+   "mounted": "floor",
+   "anchors": {
+    "look_at": [
+     2.6,
+     0.2,
+     0.6
+    ]
+   },
+   "static": true
+  },
+  "ball_1": {
+   "asset": "ball_green",
+   "version": 1,
+   "pos": [
+    -0.9,
+    -4.2,
+    0.0
+   ],
+   "rot_deg": 0.0,
+   "mounted": "floor",
+   "anchors": {
+    "look_at": [
+     -0.9,
+     -4.2,
+     0.33
+    ]
+   },
+   "static": true
+  },
+  "kettlebells": {
+   "asset": "kettlebells_3",
+   "version": 1,
+   "pos": [
+    -2.8,
+    -4.45,
+    0.0
+   ],
+   "rot_deg": 0.0,
+   "mounted": "floor",
+   "anchors": {
+    "look_at": [
+     -2.8,
+     -4.45,
+     0.15
+    ]
+   },
+   "static": true
+  },
+  "plant_1": {
+   "asset": "plant_std",
+   "version": 1,
+   "pos": [
+    3.55,
+    3.55,
+    0.0
+   ],
+   "rot_deg": 0.0,
+   "mounted": "floor",
+   "anchors": {
+    "look_at": [
+     3.55,
+     3.55,
+     0.8
+    ]
+   },
+   "static": true
+  },
+  "plant_2": {
+   "asset": "plant_std",
+   "version": 1,
+   "pos": [
+    -3.55,
+    -4.55,
+    0.0
+   ],
+   "rot_deg": 0.0,
+   "mounted": "floor",
+   "anchors": {
+    "look_at": [
+     -3.55,
+     -4.55,
+     0.8
+    ]
+   },
+   "static": true
+  },
+  "sign_legday": {
+   "asset": "sign_legday",
+   "version": 1,
+   "pos": [
+    4.0,
+    -1.4,
+    0.0
+   ],
+   "rot_deg": 270.0,
+   "mounted": "wall",
+   "anchors": {
+    "look_at": [
+     3.97,
+     -1.4,
+     1.8
+    ],
+    "read_center": [
+     3.97,
+     -1.4,
+     1.8
+    ]
+   },
+   "static": true
+  },
+  "poster_1": {
+   "asset": "poster_strong",
+   "version": 1,
+   "pos": [
+    0.8,
+    4.0,
+    0.0
+   ],
+   "rot_deg": 360.0,
+   "mounted": "wall",
+   "anchors": {
+    "look_at": [
+     0.8,
+     3.99,
+     1.75
+    ]
+   },
+   "static": true
+  },
+  "poster_2": {
+   "asset": "poster_cardio",
+   "version": 1,
+   "pos": [
+    2.3,
+    4.0,
+    0.0
+   ],
+   "rot_deg": 360.0,
+   "mounted": "wall",
+   "anchors": {
+    "look_at": [
+     2.3,
+     3.99,
+     1.75
+    ]
+   },
+   "static": true
+  },
+  "mirror": {
+   "asset": "mirror_wide",
+   "version": 1,
+   "pos": [
+    -1.6,
+    -5.0,
+    0.0
+   ],
+   "rot_deg": 180.0,
+   "mounted": "wall",
+   "anchors": {
+    "look_at": [
+     -1.6,
+     -5.0,
+     1.3
+    ]
+   },
+   "static": true
+  }
+ },
+ "marks": {
+  "outside_start": [
+   -1.5,
+   4.95
+  ],
+  "inside_door": [
+   -1.5,
+   1.6
+  ],
+  "sign_mark": [
+   0.6,
+   -0.9
+  ],
+  "outside_exit": [
+   -1.5,
+   4.9
+  ]
+ },
+ "shots": [
+  {
+   "shot": "S00",
+   "preset": "env_establishing",
+   "frames": [
+    0,
+    68
+   ],
+   "start": {
+    "frame": 0,
+    "character": {
+     "hips": [
+      -1.5,
+      4.95,
+      0.9208
+     ],
+     "heading_deg": -0.0,
+     "locomotion": "Idle",
+     "room": "exterior/doorway"
+    },
+    "camera": {
+     "loc": [
+      3.5,
+      -4.6,
+      2.5
+     ],
+     "target": [
+      -1.5,
+      4.809,
+      1.1
+     ],
+     "lens_mm": 35.0
+    }
+   },
+   "end": {
+    "frame": 68,
+    "character": {
+     "hips": [
+      -1.4919,
+      4.2167,
+      0.8992
+     ],
+     "heading_deg": -4.77,
+     "locomotion": "Cruise",
+     "room": "exterior/doorway"
+    },
+    "camera": {
+     "loc": [
+      3.5,
+      -4.6,
+      2.5
+     ],
+     "target": [
+      -1.5,
+      4.809,
+      1.1
+     ],
+     "lens_mm": 35.0
+    }
+   }
+  },
+  {
+   "shot": "S01",
+   "preset": "env_follow",
+   "frames": [
+    69,
+    123
+   ],
+   "start": {
+    "frame": 69,
+    "character": {
+     "hips": [
+      -1.4905,
+      4.18,
+      0.8996
+     ],
+     "heading_deg": -5.57,
+     "locomotion": "Cruise",
+     "room": "exterior/doorway"
+    },
+    "camera": {
+     "loc": [
+      3.4,
+      0.8,
+      1.9
+     ],
+     "target": [
+      -1.492,
+      3.997,
+      1.0
+     ],
+     "lens_mm": 70.0
+    }
+   },
+   "end": {
+    "frame": 123,
+    "character": {
+     "hips": [
+      -1.4921,
+      2.2002,
+      0.8913
+     ],
+     "heading_deg": 3.7,
+     "locomotion": "Curve +40",
+     "room": "gym"
+    },
+    "camera": {
+     "loc": [
+      3.4,
+      0.8,
+      1.9
+     ],
+     "target": [
+      -1.506,
+      2.383,
+      1.0
+     ],
+     "lens_mm": 70.0
+    }
+   }
+  },
+  {
+   "shot": "S02",
+   "preset": "medium_full",
+   "frames": [
+    124,
+    153
+   ],
+   "start": {
+    "frame": 124,
+    "character": {
+     "hips": [
+      -1.487,
+      2.1638,
+      0.8934
+     ],
+     "heading_deg": 2.98,
+     "locomotion": "Curve +40",
+     "room": "gym"
+    },
+    "camera": {
+     "loc": [
+      -0.231,
+      0.97,
+      1.205
+     ],
+     "target": [
+      -1.463,
+      2.019,
+      1.12
+     ],
+     "lens_mm": 40
+    }
+   },
+   "end": {
+    "frame": 153,
+    "character": {
+     "hips": [
+      -1.1238,
+      1.1828,
+      0.897
+     ],
+     "heading_deg": 30.09,
+     "locomotion": "Curve +40",
+     "room": "gym"
+    },
+    "camera": {
+     "loc": [
+      0.021,
+      0.251,
+      1.205
+     ],
+     "target": [
+      -1.212,
+      1.3,
+      1.12
+     ],
+     "lens_mm": 40
+    }
+   }
+  },
+  {
+   "shot": "S03",
+   "preset": "lateral_tracking",
+   "frames": [
+    154,
+    244
+   ],
+   "start": {
+    "frame": 154,
+    "character": {
+     "hips": [
+      -1.1014,
+      1.1539,
+      0.8962
+     ],
+     "heading_deg": 30.13,
+     "locomotion": "Curve +40",
+     "room": "gym"
+    },
+    "camera": {
+     "loc": [
+      0.646,
+      1.57,
+      1.18
+     ],
+     "target": [
+      -0.97,
+      0.978,
+      1.12
+     ],
+     "lens_mm": 40
+    }
+   },
+   "end": {
+    "frame": 244,
+    "character": {
+     "hips": [
+      0.6,
+      -0.9,
+      0.9205
+     ],
+     "heading_deg": 40.03,
+     "locomotion": "Settle",
+     "room": "gym"
+    },
+    "camera": {
+     "loc": [
+      2.209,
+      -0.304,
+      1.18
+     ],
+     "target": [
+      0.593,
+      -0.896,
+      1.12
+     ],
+     "lens_mm": 40
+    }
+   }
+  },
+  {
+   "shot": "S04",
+   "preset": "env_reveal",
+   "frames": [
+    245,
+    307
+   ],
+   "start": {
+    "frame": 245,
+    "character": {
+     "hips": [
+      0.6,
+      -0.9,
+      0.9206
+     ],
+     "heading_deg": 40.03,
+     "locomotion": "Settle",
+     "room": "gym"
+    },
+    "camera": {
+     "loc": [
+      -0.713,
+      -1.35,
+      1.651
+     ],
+     "target": [
+      1.62,
+      -1.06,
+      1.611
+     ],
+     "lens_mm": 47.89
+    }
+   },
+   "end": {
+    "frame": 307,
+    "character": {
+     "hips": [
+      0.6,
+      -0.9,
+      0.9208
+     ],
+     "heading_deg": 40.03,
+     "locomotion": "Hold",
+     "room": "gym"
+    },
+    "camera": {
+     "loc": [
+      -0.713,
+      -1.35,
+      1.651
+     ],
+     "target": [
+      2.694,
+      -1.216,
+      1.698
+     ],
+     "lens_mm": 32.85
+    }
+   }
+  },
+  {
+   "shot": "S05",
+   "preset": "quick_reaction_zoom",
+   "frames": [
+    308,
+    381
+   ],
+   "start": {
+    "frame": 308,
+    "character": {
+     "hips": [
+      0.6,
+      -0.9,
+      0.9208
+     ],
+     "heading_deg": 40.03,
+     "locomotion": "Hold",
+     "room": "gym"
+    },
+    "camera": {
+     "loc": [
+      1.412,
+      -1.683,
+      1.571
+     ],
+     "target": [
+      0.6,
+      -0.9,
+      1.551
+     ],
+     "lens_mm": 70
+    }
+   },
+   "end": {
+    "frame": 381,
+    "character": {
+     "hips": [
+      0.6,
+      -0.9,
+      0.9208
+     ],
+     "heading_deg": 40.03,
+     "locomotion": "Hold",
+     "room": "gym"
+    },
+    "camera": {
+     "loc": [
+      1.188,
+      -1.467,
+      1.645
+     ],
+     "target": [
+      0.6,
+      -0.9,
+      1.631
+     ],
+     "lens_mm": 70
+    }
+   }
+  },
+  {
+   "shot": "S06",
+   "preset": "static_deadpan_hold",
+   "frames": [
+    382,
+    440
+   ],
+   "start": {
+    "frame": 382,
+    "character": {
+     "hips": [
+      0.6,
+      -0.9,
+      0.9208
+     ],
+     "heading_deg": 40.03,
+     "locomotion": "Hold",
+     "room": "gym"
+    },
+    "camera": {
+     "loc": [
+      1.299,
+      -1.732,
+      1.621
+     ],
+     "target": [
+      0.6,
+      -0.9,
+      1.621
+     ],
+     "lens_mm": 85
+    }
+   },
+   "end": {
+    "frame": 440,
+    "character": {
+     "hips": [
+      0.6,
+      -0.9,
+      0.9208
+     ],
+     "heading_deg": 40.03,
+     "locomotion": "Hold",
+     "room": "gym"
+    },
+    "camera": {
+     "loc": [
+      1.299,
+      -1.732,
+      1.621
+     ],
+     "target": [
+      0.6,
+      -0.9,
+      1.621
+     ],
+     "lens_mm": 85
+    }
+   }
+  },
+  {
+   "shot": "S07",
+   "preset": "slow_push_in",
+   "frames": [
+    441,
+    497
+   ],
+   "start": {
+    "frame": 441,
+    "character": {
+     "hips": [
+      0.6,
+      -0.9,
+      0.9208
+     ],
+     "heading_deg": 40.03,
+     "locomotion": "Hold",
+     "room": "gym"
+    },
+    "camera": {
+     "loc": [
+      1.555,
+      -1.593,
+      1.522
+     ],
+     "target": [
+      0.6,
+      -0.9,
+      1.481
+     ],
+     "lens_mm": 50
+    }
+   },
+   "end": {
+    "frame": 497,
+    "character": {
+     "hips": [
+      0.6,
+      -0.9,
+      0.9208
+     ],
+     "heading_deg": 40.03,
+     "locomotion": "Hold",
+     "room": "gym"
+    },
+    "camera": {
+     "loc": [
+      1.252,
+      -1.373,
+      1.579
+     ],
+     "target": [
+      0.6,
+      -0.9,
+      1.551
+     ],
+     "lens_mm": 50
+    }
+   }
+  },
+  {
+   "shot": "S08",
+   "preset": "medium_full",
+   "frames": [
+    498,
+    539
+   ],
+   "start": {
+    "frame": 498,
+    "character": {
+     "hips": [
+      0.6,
+      -0.9,
+      0.9208
+     ],
+     "heading_deg": 40.03,
+     "locomotion": "Hold",
+     "room": "gym"
+    },
+    "camera": {
+     "loc": [
+      2.059,
+      -1.811,
+      1.21
+     ],
+     "target": [
+      0.6,
+      -0.9,
+      1.12
+     ],
+     "lens_mm": 40
+    }
+   },
+   "end": {
+    "frame": 539,
+    "character": {
+     "hips": [
+      0.6021,
+      -0.8962,
+      0.9204
+     ],
+     "heading_deg": 61.17,
+     "locomotion": "Turn to path +90",
+     "room": "gym"
+    },
+    "camera": {
+     "loc": [
+      2.06,
+      -1.809,
+      1.21
+     ],
+     "target": [
+      0.601,
+      -0.899,
+      1.12
+     ],
+     "lens_mm": 40
+    }
+   }
+  },
+  {
+   "shot": "S09",
+   "preset": "medium_full",
+   "frames": [
+    540,
+    689
+   ],
+   "start": {
+    "frame": 540,
+    "character": {
+     "hips": [
+      0.6021,
+      -0.8959,
+      0.9205
+     ],
+     "heading_deg": 63.36,
+     "locomotion": "Turn to path +90",
+     "room": "gym"
+    },
+    "camera": {
+     "loc": [
+      1.794,
+      0.198,
+      1.205
+     ],
+     "target": [
+      0.601,
+      -0.897,
+      1.12
+     ],
+     "lens_mm": 40
+    }
+   },
+   "end": {
+    "frame": 689,
+    "character": {
+     "hips": [
+      0.5828,
+      -0.8728,
+      0.9049
+     ],
+     "heading_deg": -138.98,
+     "locomotion": "Start",
+     "room": "gym"
+    },
+    "camera": {
+     "loc": [
+      1.788,
+      0.207,
+      1.205
+     ],
+     "target": [
+      0.596,
+      -0.888,
+      1.12
+     ],
+     "lens_mm": 40
+    }
+   }
+  },
+  {
+   "shot": "S10",
+   "preset": "env_follow",
+   "frames": [
+    690,
+    890
+   ],
+   "start": {
+    "frame": 690,
+    "character": {
+     "hips": [
+      0.5768,
+      -0.8663,
+      0.9027
+     ],
+     "heading_deg": -138.89,
+     "locomotion": "Start",
+     "room": "gym"
+    },
+    "camera": {
+     "loc": [
+      2.8,
+      -3.6,
+      1.7
+     ],
+     "target": [
+      0.527,
+      -0.813,
+      1.0
+     ],
+     "lens_mm": 50.73
+    }
+   },
+   "end": {
+    "frame": 890,
+    "character": {
+     "hips": [
+      -1.5,
+      4.9,
+      0.9207
+     ],
+     "heading_deg": 180.0,
+     "locomotion": "Settle",
+     "room": "exterior/doorway"
+    },
+    "camera": {
+     "loc": [
+      2.8,
+      -3.6,
+      1.7
+     ],
+     "target": [
+      -1.503,
+      4.895,
+      1.0
+     ],
+     "lens_mm": 70.0
+    }
+   }
+  }
+ ],
+ "cuts": [
+  {
+   "cut": "S00->S01",
+   "character_moved_m": 0.0367,
+   "heading_change_deg": 0.8,
+   "transition": "continuous (same take, same room)"
+  },
+  {
+   "cut": "S01->S02",
+   "character_moved_m": 0.0368,
+   "heading_change_deg": 0.72,
+   "transition": "continuous (same take, same room)"
+  },
+  {
+   "cut": "S02->S03",
+   "character_moved_m": 0.0366,
+   "heading_change_deg": 0.04,
+   "transition": "continuous (same take, same room)"
+  },
+  {
+   "cut": "S03->S04",
+   "character_moved_m": 0.0001,
+   "heading_change_deg": 0.0,
+   "transition": "continuous (same take, same room)"
+  },
+  {
+   "cut": "S04->S05",
+   "character_moved_m": 0.0,
+   "heading_change_deg": 0.0,
+   "transition": "continuous (same take, same room)"
+  },
+  {
+   "cut": "S05->S06",
+   "character_moved_m": 0.0,
+   "heading_change_deg": 0.0,
+   "transition": "continuous (same take, same room)"
+  },
+  {
+   "cut": "S06->S07",
+   "character_moved_m": 0.0,
+   "heading_change_deg": 0.0,
+   "transition": "continuous (same take, same room)"
+  },
+  {
+   "cut": "S07->S08",
+   "character_moved_m": 0.0,
+   "heading_change_deg": 0.0,
+   "transition": "continuous (same take, same room)"
+  },
+  {
+   "cut": "S08->S09",
+   "character_moved_m": 0.0003,
+   "heading_change_deg": 2.19,
+   "transition": "continuous (same take, same room)"
+  },
+  {
+   "cut": "S09->S10",
+   "character_moved_m": 0.0091,
+   "heading_change_deg": 0.09,
+   "transition": "continuous (same take, same room)"
+  }
+ ],
+ "transitions": [],
+ "max_cut_jump_m": 0.0368
+}

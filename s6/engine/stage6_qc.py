@@ -1,0 +1,79 @@
+# MC_01 Stage 6 — scene- and episode-level QC. Every check is a numeric comparison that returns PASS/FAIL; nothing passes by printing.
+# Facial limits use the Stage 4.1 QA criteria (same thresholds, same face_frames output). Visual quality and comedy are NOT judged here:
+# a technically passing episode still needs a human (and Claude) review of representative frames.
+import os, sys, json, math, subprocess
+W = '/home/claude/work'; sys.path[:0] = [os.path.dirname(os.path.abspath(__file__)), f'{W}/s41', f'{W}/s5', f'{W}/s2', f'{W}/stage1_approved', f'{W}/s3b']
+import numpy as np
+FPS = 30
+def face_limits(P):
+    import stage4_animation_compiler as C
+    faces, info, _ = C.face_frames(P); NF = P['frames']
+    jaw_s = max([w['JAW_OPEN'] for w, i in zip(faces, info) if not i['emphatic']] or [0]); jaw_e = max([w['JAW_OPEN'] for w, i in zip(faces, info) if i['emphatic']] or [0])
+    emph, run = [], 0
+    for i in info:
+        if i['emphatic']: run += 1
+        elif run: emph.append(run / FPS); run = 0
+    bl, run = [], 0
+    for i in info:
+        if i['blink'] > 0.02: run += 1
+        elif run: bl.append(run / FPS); run = 0
+    gz = [i['gaze'] for i in info]
+    over = max(sum(1 for s in P['face']['segments'] if s['t'] <= f / FPS <= s['t'] + s['onset_s'] + s['hold'] + (s.get('release_s') or 0)) for f in range(NF))
+    r = dict(jaw_sustain_max=round(jaw_s, 3), jaw_emphatic_max=round(jaw_e, 3), emphatic_max_s=round(max(emph or [0]), 3), gaze_yaw=[min(g[0] for g in gz), max(g[0] for g in gz)],
+             gaze_pitch=[min(g[1] for g in gz), max(g[1] for g in gz)], blink_max_s=round(max(bl or [0]), 3), max_simultaneous_expressions=over,
+             weights_in_0_1=all(0 <= v <= 1 + 1e-6 for w in faces for v in w.values()), lipsync_keys=0)
+    r['PASS'] = (jaw_s <= 0.4 + 1e-9 and jaw_e <= 0.5 + 1e-9 and r['emphatic_max_s'] <= 0.5 + 1e-9 and r['gaze_yaw'][0] >= -16 and r['gaze_yaw'][1] <= 16
+                 and r['gaze_pitch'][0] >= -12 and r['gaze_pitch'][1] <= 10 and r['blink_max_s'] <= 0.35 and over <= 2 and r['weights_in_0_1'])
+    return r
+def in_frame(c, p, W=540, H=960):
+    from stage6_caption_generator import project
+    q = project(c, p, W, H); return q is not None and 0 <= q[0] <= W and 0 <= q[1] <= H
+def qc_scene(scene_dir, sid):
+    P = json.load(open(f'{scene_dir}/{sid}_plan_resolved.json')); TR = json.load(open(f'{scene_dir}/{sid}_tracks.json'))
+    C = json.load(open(f'{scene_dir}/{sid}_compile.json')); B = json.load(open(f'{scene_dir}/take/{sid}_blocking.json')); st = TR['states']; cams = TR['cams']; NF = P['frames']
+    steps = [math.dist(st[f]['hips'][:2], st[f - 1]['hips'][:2]) for f in range(1, NF)]; jumps = [(f + 1, round(d, 3)) for f, d in enumerate(steps) if d > 0.06]
+    unres = [r for r in P['camera']['readability'] if r.get('fix') == 'UNRESOLVED']; env_unres = [l for l in P['camera']['environment_log'] if 'UNRESOLVED' in l.get('note', '')]
+    vis = [in_frame(cams[f], st[f]['head']) for f in range(NF) if cams[f]['preset'] != 'prop_insert']
+    shots = P['camera']['shots']; short = [s['id'] for s in shots if s['end'] - s['start'] < 0.6 - 1e-6]
+    fl = face_limits(P)
+    # every frame's camera must belong to the shot that owns that frame (no stray frame from a replaced/neighbouring camera)
+    owner = lambda f: next((s['id'] for s in shots if int(round(s['start'] * FPS)) <= f < int(round(s['end'] * FPS))), shots[-1]['id'])
+    stray = [f for f in range(NF) if cams[f]['shot'] != owner(f)]
+    pres = {}
+    for f in range(NF): pres.setdefault(cams[f]['shot'], set()).add(cams[f]['preset'])
+    mixed = {k: sorted(v) for k, v in pres.items() if len(v) > 1}
+    r = dict(scene=sid, frames=NF, take=dict(status=B['status'], fails=B.get('fails'), collisions=B.get('collision_count'), checks=B.get('checks')),
+             continuity=dict(max_hips_step_m=round(max(steps), 4), jumps_over_6cm=jumps, PASS=not jumps),
+             character=dict(fingerprint_unchanged=C['character_fingerprint']['unchanged'], missing_images=C.get('missing_images', ['(not checked)']),
+                            PASS=C['character_fingerprint']['unchanged'] and C.get('missing_images', ['x']) == []),
+             face=fl, camera=dict(shots=len(shots), readability_unresolved=unres, environment_unresolved=env_unres, head_in_frame_frac=round(sum(vis) / max(1, len(vis)), 4),
+                                  inserts=C['inserts'], short_shots=short, stray_frames=stray[:20], mixed_preset_shots=mixed, PASS=not unres and not env_unres and not short and not stray and not mixed and sum(vis) / max(1, len(vis)) >= 0.97))
+    r['PASS'] = r['take']['status'] == 'PASS' and r['continuity']['PASS'] and r['character']['PASS'] and fl['PASS'] and r['camera']['PASS']
+    return r
+def probe(mp4):
+    js = json.loads(subprocess.run(['ffprobe', '-v', 'error', '-show_streams', '-show_format', '-of', 'json', mp4], capture_output=True, text=True).stdout)
+    v = next(s for s in js['streams'] if s['codec_type'] == 'video'); a = next((s for s in js['streams'] if s['codec_type'] == 'audio'), None)
+    nb = subprocess.run(['ffprobe', '-v', 'error', '-count_frames', '-select_streams', 'v:0', '-show_entries', 'stream=nb_read_frames', '-of', 'csv=p=0', mp4], capture_output=True, text=True).stdout.strip()
+    dec = subprocess.run(['ffmpeg', '-v', 'error', '-i', mp4, '-f', 'null', '-'], capture_output=True, text=True).stderr.strip()
+    return dict(width=v['width'], height=v['height'], fps=v['r_frame_rate'], vcodec=v['codec_name'], pix_fmt=v['pix_fmt'], frames=int(nb or 0), duration=float(js['format']['duration']),
+                acodec=a and a['codec_name'], channels=a and a['channels'], sample_rate=a and int(a['sample_rate']), decode_errors=dec[:300])
+def media_checks(mp4, timeline, W_, H_):
+    m = probe(mp4); raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', mp4, '-vf', 'scale=135:240', '-f', 'rawvideo', '-pix_fmt', 'gray', '-'], capture_output=True).stdout
+    Y = np.frombuffer(raw, np.uint8).reshape(-1, 240, 135).astype(float); L = Y.mean((1, 2)); black = [int(i) for i in np.where((L < 10) | (Y.std((1, 2)) < 2))[0]]
+    cutf = {c['frame'] for c in timeline['cuts']} | {int(round(s['start'] * FPS)) for s in timeline['shots']}
+    d = np.abs(np.diff(L)); near = lambda i: any(abs(i + 1 - c) <= 1 for c in cutf)
+    flick = [i for i in range(1, len(L) - 1) if not near(i) and not near(i - 1) and abs(L[i] - L[i - 1]) > 4 and abs(L[i] - L[i + 1]) > 4 and abs(L[i - 1] - L[i + 1]) < 1.5]
+    r = dict(probe=m, black_frames=black, single_frame_flicker=flick, max_non_cut_step=round(float(max([d[i] for i in range(len(d)) if not near(i)] or [0])), 2))
+    r['PASS'] = (m['width'] == W_ and m['height'] == H_ and m['fps'] == '30/1' and m['vcodec'] == 'h264' and m['acodec'] == 'aac' and m['channels'] == 2
+                 and m['frames'] == timeline['frames'] and abs(m['duration'] - timeline['duration']) < 0.1 and not m['decode_errors'] and not black and not flick)
+    return r
+def audio_checks(mix_wav, narration, duration):
+    def pcm(p, ch=1): return np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', p, '-ac', str(ch), '-ar', '16000', '-f', 's16le', '-'], capture_output=True).stdout, np.int16).astype(float) / 32768
+    a, n = pcm(mix_wav), pcm(narration); k = min(len(a), len(n)); corr = float(np.corrcoef(a[:k], n[:k])[0, 1])
+    r = subprocess.run(['ffmpeg', '-hide_banner', '-i', mix_wav, '-af', 'ebur128=peak=true', '-f', 'null', '-'], capture_output=True, text=True).stderr
+    I = float(r.split('Integrated loudness:')[1].split('I:')[1].split('LUFS')[0]); TP = float(r.split('True peak:')[1].split('Peak:')[1].split('dBFS')[0])
+    win = int(0.1 * 16000); rms = [float(np.sqrt(np.mean(a[i:i + win] ** 2))) for i in range(0, len(a) - win, win)]; longest = run = 0
+    for x in rms: run = run + 1 if x < 1e-4 else 0; longest = max(longest, run)
+    res = dict(narration_correlation=round(corr, 4), integrated_lufs=I, true_peak_dbtp=TP, duration_s=round(len(a) / 16000, 3), longest_silence_s=round(longest * 0.1, 1))
+    res['PASS'] = corr > 0.95 and TP <= -1.0 and abs(I - (-14)) <= 1.0 and abs(res['duration_s'] - duration) < 0.1 and res['longest_silence_s'] <= 1.5
+    return res

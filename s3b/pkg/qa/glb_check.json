@@ -1,0 +1,195 @@
+{
+ "animations": 23,
+ "morph_meshes": {
+  "Eyes": 4,
+  "Face": 29,
+  "Mouth": 1
+ },
+ "clips": {
+  "COMBO3_AWKWARD": {
+   "found": true,
+   "duration_s": 3.5,
+   "weight_channels": 3,
+   "body_channels": 66,
+   "max_weight_err": 0.0,
+   "expected_body": true
+  },
+  "COMBO3_DISBELIEF": {
+   "found": true,
+   "duration_s": 3.2,
+   "weight_channels": 3,
+   "body_channels": 66,
+   "max_weight_err": 0.0,
+   "expected_body": true
+  },
+  "COMBO3_FRUSTRATION": {
+   "found": true,
+   "duration_s": 3.0,
+   "weight_channels": 3,
+   "body_channels": 66,
+   "max_weight_err": 0.0,
+   "expected_body": true
+  },
+  "COMBO3_SARCASTIC_SHRUG": {
+   "found": true,
+   "duration_s": 3.9,
+   "weight_channels": 3,
+   "body_channels": 66,
+   "max_weight_err": 0.0,
+   "expected_body": true
+  },
+  "COMBO3_SURPRISE": {
+   "found": true,
+   "duration_s": 3.0,
+   "weight_channels": 3,
+   "body_channels": 66,
+   "max_weight_err": 0.0,
+   "expected_body": true
+  },
+  "EXP_01_NEUTRAL": {
+   "found": true,
+   "duration_s": 3.2,
+   "weight_channels": 3,
+   "body_channels": 0,
+   "max_weight_err": 0.0,
+   "expected_body": false
+  },
+  "EXP_02_DEADPAN": {
+   "found": true,
+   "duration_s": 3.6,
+   "weight_channels": 3,
+   "body_channels": 0,
+   "max_weight_err": 0.0,
+   "expected_body": false
+  },
+  "EXP_03_SARCASTIC_SMIRK": {
+   "found": true,
+   "duration_s": 3.067,
+   "weight_channels": 3,
+   "body_channels": 0,
+   "max_weight_err": 0.0,
+   "expected_body": false
+  },
+  "EXP_04_CONFUSED": {
+   "found": true,
+   "duration_s": 3.2,
+   "weight_channels": 3,
+   "body_channels": 0,
+   "max_weight_err": 0.0,
+   "expected_body": false
+  },
+  "EXP_05_DISBELIEF": {
+   "found": true,
+   "duration_s": 3.067,
+   "weight_channels": 3,
+   "body_channels": 0,
+   "max_weight_err": 0.0,
+   "expected_body": false
+  },
+  "EXP_06_ANNOYED": {
+   "found": true,
+   "duration_s": 3.267,
+   "weight_channels": 3,
+   "body_channels": 0,
+   "max_weight_err": 0.0,
+   "expected_body": false
+  },
+  "EXP_07_ANGRY": {
+   "found": true,
+   "duration_s": 3.133,
+   "weight_channels": 3,
+   "body_channels": 0,
+   "max_weight_err": 0.0,
+   "expected_body": false
+  },
+  "EXP_08_SHOCKED": {
+   "found": true,
+   "duration_s": 2.867,
+   "weight_channels": 3,
+   "body_channels": 0,
+   "max_weight_err": 0.0,
+   "expected_body": false
+  },
+  "EXP_09_PANIC": {
+   "found": true,
+   "duration_s": 3.267,
+   "weight_channels": 3,
+   "body_channels": 0,
+   "max_weight_err": 0.0,
+   "expected_body": false
+  },
+  "EXP_10_AWKWARD": {
+   "found": true,
+   "duration_s": 3.4,
+   "weight_channels": 3,
+   "body_channels": 0,
+   "max_weight_err": 0.0,
+   "expected_body": false
+  },
+  "EXP_11_LAUGHING": {
+   "found": true,
+   "duration_s": 3.4,
+   "weight_channels": 3,
+   "body_channels": 0,
+   "max_weight_err": 0.0,
+   "expected_body": false
+  },
+  "EXP_12_DISGUSTED": {
+   "found": true,
+   "duration_s": 3.133,
+   "weight_channels": 3,
+   "body_channels": 0,
+   "max_weight_err": 0.0,
+   "expected_body": false
+  },
+  "TR_ANNOYED_TO_ANGRY": {
+   "found": true,
+   "duration_s": 4.6,
+   "weight_channels": 3,
+   "body_channels": 0,
+   "max_weight_err": 0.0,
+   "expected_body": false
+  },
+  "TR_CONFUSED_TO_SHOCKED": {
+   "found": true,
+   "duration_s": 4.267,
+   "weight_channels": 3,
+   "body_channels": 0,
+   "max_weight_err": 0.0,
+   "expected_body": false
+  },
+  "TR_DEADPAN_TO_SMIRK": {
+   "found": true,
+   "duration_s": 4.867,
+   "weight_channels": 3,
+   "body_channels": 0,
+   "max_weight_err": 0.0,
+   "expected_body": false
+  },
+  "TR_NEUTRAL_TO_DISBELIEF": {
+   "found": true,
+   "duration_s": 4.267,
+   "weight_channels": 3,
+   "body_channels": 0,
+   "max_weight_err": 0.0,
+   "expected_body": false
+  },
+  "TR_PANIC_TO_RECOVERY": {
+   "found": true,
+   "duration_s": 4.4,
+   "weight_channels": 3,
+   "body_channels": 0,
+   "max_weight_err": 0.0,
+   "expected_body": false
+  },
+  "TR_SMIRK_TO_NEUTRAL": {
+   "found": true,
+   "duration_s": 4.1,
+   "weight_channels": 3,
+   "body_channels": 0,
+   "max_weight_err": 0.0,
+   "expected_body": false
+  }
+ },
+ "all_ok": true
+}

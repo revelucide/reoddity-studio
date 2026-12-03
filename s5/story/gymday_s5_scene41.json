@@ -1,0 +1,1 @@
+{"_note":"Stage 4.1 planner scene context for the Stage 5 demo: the stimulus (sign) is on his left at the stop mark.","props":[{"id":"sign_legday","type":"sign","text":["LEG DAY","EVERY DAY"],"anchor":"standing_hold","side":"left","azimuth_deg":42,"distance":3.2,"height":1.8,"width":1.8}],"stimulus_side":"left"}

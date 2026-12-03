@@ -1,0 +1,8 @@
+# TEST TRANSCRIPT (original) - "Gym Day". Synthetic narration for the Stage 4 technical demo only.
+This is Joe. Joe finally made it to the gym. || pause=0.3
+He walked in like he owned the place. || pause=0.45
+Then he saw the sign. || pause=0.7
+*Leg* day. *Every* day. || pause=0.8
+Joe *stared* at it. || pause=1.0
+He thought about it. || pause=0.5
+Then he *turned* around and went home. || pause=0.4

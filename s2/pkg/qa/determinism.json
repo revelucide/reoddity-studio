@@ -1,0 +1,13 @@
+{
+ "method": "Full clean rebuild (generator + accepted ik_lock.py) into a second folder; every f-curve key of every action compared with the approved Stage 1 repro_compare.py; clip specification hashed under PYTHONHASHSEED 0, 1, 12345.",
+ "stance_actions_max_key_diff": 0.0,
+ "walk_actions_max_key_diff": 0.0,
+ "foot_lock_log_identical": true,
+ "clip_metadata": "byte-identical across rebuilds (key order sorted; no hash-dependent set iteration)",
+ "spec_sha256_by_hashseed": {
+  "0": "774905058bf918341dd8d13d347c275c6558acbd611369c222eed23dbb7db2d5",
+  "1": "774905058bf918341dd8d13d347c275c6558acbd611369c222eed23dbb7db2d5",
+  "12345": "774905058bf918341dd8d13d347c275c6558acbd611369c222eed23dbb7db2d5"
+ },
+ "final_rebuild_after_order_fix": "Second clean rebuild with the final code: stance and walking actions max key difference 0.0; stage2_clips.json, lock.json and reject_tests.json byte-identical."
+}

@@ -1,0 +1,335 @@
+{
+ "_note": "Gate B path tests in a test room (door gap in the y=0 wall, bench obstacle). Heading 0 = facing -Y, + = turn left.",
+ "environment": {
+  "walkable": [
+   [
+    [
+     -4,
+     -11
+    ],
+    [
+     4,
+     -11
+    ],
+    [
+     4,
+     0.05
+    ],
+    [
+     -4,
+     0.05
+    ]
+   ],
+   [
+    [
+     -0.6,
+     -0.1
+    ],
+    [
+     0.6,
+     -0.1
+    ],
+    [
+     0.6,
+     0.2
+    ],
+    [
+     -0.6,
+     0.2
+    ]
+   ],
+   [
+    [
+     -2,
+     0.15
+    ],
+    [
+     2,
+     0.15
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     -2,
+     3
+    ]
+   ]
+  ],
+  "obstacles": [
+   {
+    "id": "wall_L",
+    "poly": [
+     [
+      -4.2,
+      -0.08
+     ],
+     [
+      -0.6,
+      -0.08
+     ],
+     [
+      -0.6,
+      0.08
+     ],
+     [
+      -4.2,
+      0.08
+     ]
+    ]
+   },
+   {
+    "id": "wall_R",
+    "poly": [
+     [
+      0.6,
+      -0.08
+     ],
+     [
+      4.2,
+      -0.08
+     ],
+     [
+      4.2,
+      0.08
+     ],
+     [
+      0.6,
+      0.08
+     ]
+    ]
+   },
+   {
+    "id": "bench",
+    "poly": [
+     [
+      1.7,
+      -4.8
+     ],
+     [
+      2.3,
+      -4.8
+     ],
+     [
+      2.3,
+      -3.2
+     ],
+     [
+      1.7,
+      -3.2
+     ]
+    ]
+   }
+  ]
+ },
+ "paths": [
+  {
+   "name": "T1_straight",
+   "start": [
+    -3,
+    -1.5
+   ],
+   "start_heading": 0,
+   "waypoints": [
+    [
+     -3,
+     -5.5
+    ]
+   ],
+   "speed": 1.1
+  },
+  {
+   "name": "T2_curved",
+   "start": [
+    -2.5,
+    -0.9
+   ],
+   "start_heading": 0,
+   "waypoints": [
+    [
+     -2.5,
+     -3.9
+    ],
+    [
+     0.3,
+     -6.9
+    ],
+    [
+     0.3,
+     -10.6
+    ]
+   ],
+   "speed": 1.1
+  },
+  {
+   "name": "T3_turn90",
+   "start": [
+    -3,
+    -0.9
+   ],
+   "start_heading": 0,
+   "waypoints": [
+    [
+     -3,
+     -5.2
+    ],
+    [
+     1.2,
+     -5.2
+    ]
+   ],
+   "speed": 1.1
+  },
+  {
+   "name": "T4_dirchange120",
+   "start": [
+    -3,
+    -0.9
+   ],
+   "start_heading": 0,
+   "waypoints": [
+    [
+     -3,
+     -4.6
+    ],
+    [
+     -0.06,
+     -2.9
+    ]
+   ],
+   "speed": 1.1
+  },
+  {
+   "name": "T5_walk_and_stop",
+   "start": [
+    3.2,
+    -1.2
+   ],
+   "start_heading": 0,
+   "waypoints": [
+    [
+     3.2,
+     -4.0
+    ]
+   ],
+   "speed": 1.1,
+   "mark_tolerance": 0.05
+  },
+  {
+   "name": "T6_stop_face_object",
+   "start": [
+    -0.5,
+    -1.2
+   ],
+   "start_heading": 0,
+   "waypoints": [
+    [
+     -0.5,
+     -4.0
+    ]
+   ],
+   "speed": 1.1,
+   "face_point": [
+    2.0,
+    -4.0
+   ]
+  },
+  {
+   "name": "T7_room_entry",
+   "start": [
+    0,
+    2.4
+   ],
+   "start_heading": 0,
+   "waypoints": [
+    [
+     0,
+     -1.6
+    ],
+    [
+     -2.2,
+     -3.8
+    ]
+   ],
+   "speed": 1.1
+  },
+  {
+   "name": "T8_exit_doorway",
+   "start": [
+    1.2,
+    -4.2
+   ],
+   "start_heading": 0,
+   "waypoints": [
+    [
+     0,
+     -1.6
+    ],
+    [
+     0,
+     2.2
+    ]
+   ],
+   "speed": 1.1
+  },
+  {
+   "name": "N1_through_wall",
+   "start": [
+    -2.5,
+    -1.5
+   ],
+   "start_heading": 180,
+   "waypoints": [
+    [
+     -2.5,
+     1.5
+    ]
+   ],
+   "speed": 1.1
+  },
+  {
+   "name": "N2_corner_150",
+   "start": [
+    -3,
+    -1.2
+   ],
+   "start_heading": 0,
+   "waypoints": [
+    [
+     -3,
+     -5
+    ],
+    [
+     -2.0,
+     -3.3
+    ]
+   ],
+   "speed": 1.1
+  },
+  {
+   "name": "N3_tight_curve",
+   "start": [
+    0,
+    -1.2
+   ],
+   "start_heading": 0,
+   "waypoints": [
+    [
+     0.2,
+     -2.8
+    ],
+    [
+     1.0,
+     -4.6
+    ],
+    [
+     0.8,
+     -6.6
+    ]
+   ],
+   "speed": 1.1
+  }
+ ],
+ "_history": "T2 re-spaced after the curve yaw-acceleration fix (same S-curve shape, longer legs); the single-curve fallback T2b was only needed while T2 failed and is retired."
+}
