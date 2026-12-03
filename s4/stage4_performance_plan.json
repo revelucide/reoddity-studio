@@ -1,0 +1,509 @@
+{
+ "beats": [
+  {
+   "beat_id": "B00",
+   "character_intention": "move",
+   "emotional_state": "confident",
+   "end": 3.521,
+   "narration": "This is Joe. Joe finally made it to the gym.",
+   "start": 0.25,
+   "story_role": "setup"
+  },
+  {
+   "beat_id": "B01",
+   "character_intention": "move",
+   "emotional_state": "confident",
+   "end": 6.194,
+   "narration": "He walked in like he owned the place.",
+   "start": 3.821,
+   "story_role": "development"
+  },
+  {
+   "beat_id": "B02",
+   "character_intention": "observe",
+   "emotional_state": "surprised",
+   "end": 8.24,
+   "narration": "Then he saw the sign.",
+   "start": 6.644,
+   "story_role": "development"
+  },
+  {
+   "beat_id": "B03",
+   "character_intention": "react",
+   "emotional_state": "surprised",
+   "end": 10.753,
+   "narration": "Leg day. Every day.",
+   "start": 8.94,
+   "story_role": "reveal/punchline"
+  },
+  {
+   "beat_id": "B04",
+   "character_intention": "hold",
+   "emotional_state": "deadpan",
+   "end": 12.716,
+   "narration": "Joe stared at it.",
+   "start": 11.553,
+   "story_role": "development"
+  },
+  {
+   "beat_id": "B05",
+   "character_intention": "think",
+   "emotional_state": "confused",
+   "end": 14.956,
+   "narration": "He thought about it.",
+   "start": 13.716,
+   "story_role": "development"
+  },
+  {
+   "beat_id": "B06",
+   "character_intention": "leave",
+   "emotional_state": "sarcastic",
+   "end": 18.068,
+   "narration": "Then he turned around and went home.",
+   "start": 15.456,
+   "story_role": "payoff"
+  }
+ ],
+ "body": {
+  "base": "WALK",
+  "placements": [
+   {
+    "preset": "COMEDY_DOUBLE_TAKE",
+    "t": 7.59
+   },
+   {
+    "preset": "CONFUSED_SMALL",
+    "t": 13.516
+   },
+   {
+    "preset": "SARC_SHRUG_SMALL",
+    "t": 17.042
+   }
+  ],
+  "rejected": [
+   {
+    "fallback": null,
+    "preset": "SURPRISE_SMALL",
+    "reason": "SURPRISE_SMALL overlaps COMEDY_DOUBLE_TAKE on channels ['L.Arm.side', 'L.ForeArm.bend', 'L.ForeArm.sup']...",
+    "t": 9.546
+   }
+  ],
+  "s1": [
+   [
+    "IDLE_NEUTRAL",
+    0,
+    0.01,
+    0.6
+   ]
+  ]
+ },
+ "camera": {
+  "height": 960,
+  "shots": [
+   {
+    "beat": "B00",
+    "end": 3.671,
+    "id": "S00",
+    "preset": "full_body_wide",
+    "start": 0.0,
+    "why": "move/setup"
+   },
+   {
+    "beat": "B01",
+    "end": 6.419,
+    "id": "S01",
+    "preset": "lateral_tracking",
+    "start": 3.671,
+    "why": "move/development"
+   },
+   {
+    "beat": "B02",
+    "end": 8.59,
+    "id": "S02",
+    "preset": "reveal",
+    "start": 6.419,
+    "why": "observe/development"
+   },
+   {
+    "beat": "B03",
+    "end": 9.596,
+    "id": "S03",
+    "preset": "waist_up",
+    "start": 8.59,
+    "why": "react/reveal/punchline + B_DOUBLE_TAKE"
+   },
+   {
+    "beat": "B03",
+    "end": 11.153,
+    "id": "S04",
+    "preset": "quick_reaction_zoom",
+    "start": 9.596,
+    "why": "F_EXAGGERATED_SURPRISE on \"Every\""
+   },
+   {
+    "beat": "B04",
+    "end": 13.216,
+    "id": "S05",
+    "preset": "static_deadpan_hold",
+    "start": 11.153,
+    "why": "hold/development"
+   },
+   {
+    "beat": "B05",
+    "end": 15.206,
+    "id": "S06",
+    "preset": "slow_push_in",
+    "start": 13.216,
+    "why": "think/development"
+   },
+   {
+    "az": 85,
+    "beat": "B06",
+    "end": 19.792,
+    "id": "S07",
+    "preset": "medium_full",
+    "start": 15.206,
+    "why": "leave/payoff"
+   }
+  ],
+  "width": 540
+ },
+ "duration": 19.792,
+ "face": {
+  "constraints": {
+   "jaw_emphatic_max": 0.5,
+   "jaw_sustain_max": 0.4
+  },
+  "gaze_events": [
+   {
+    "dur": 0.3,
+    "pitch": -0.0,
+    "src": "COMEDY_DOUBLE_TAKE",
+    "t": 7.57,
+    "yaw": 9.9
+   },
+   {
+    "dur": 0.25,
+    "pitch": -0.0,
+    "src": "COMEDY_DOUBLE_TAKE",
+    "t": 8.27,
+    "yaw": 0.0
+   },
+   {
+    "dur": 0.17,
+    "pitch": 1.6,
+    "src": "COMEDY_DOUBLE_TAKE",
+    "t": 8.82,
+    "yaw": 13.5
+   },
+   {
+    "dur": 0.4,
+    "pitch": -0.0,
+    "src": "COMEDY_DOUBLE_TAKE",
+    "t": 9.97,
+    "yaw": 0.0
+   },
+   {
+    "dur": 0.4,
+    "pitch": 0.8,
+    "src": "CONFUSED_SMALL",
+    "t": 13.596,
+    "yaw": 2.25
+   },
+   {
+    "dur": 0.4,
+    "pitch": -0.0,
+    "src": "CONFUSED_SMALL",
+    "t": 15.396,
+    "yaw": 0.0
+   },
+   {
+    "dur": 0.3,
+    "pitch": -0.0,
+    "src": "SARC_SHRUG_SMALL",
+    "t": 17.122,
+    "yaw": 1.8
+   },
+   {
+    "dur": 0.4,
+    "pitch": -0.0,
+    "src": "SARC_SHRUG_SMALL",
+    "t": 18.372,
+    "yaw": 0.0
+   }
+  ],
+  "segments": [
+   {
+    "anchor": null,
+    "expr": "EXP_01_NEUTRAL",
+    "hold": 4.666,
+    "onset_s": 0.4,
+    "release": true,
+    "release_s": 0.4,
+    "t": 0.0,
+    "why": "neutral intro"
+   },
+   {
+    "anchor": {
+     "confidence": "exact-synthetic",
+     "t": 5.266,
+     "word": "owned"
+    },
+    "expr": "EXP_03_SARCASTIC_SMIRK",
+    "hold": 1.178,
+    "onset_s": 0.4,
+    "release": true,
+    "release_s": 0.4,
+    "t": 5.066,
+    "why": "B01 confident on \"owned\""
+   },
+   {
+    "anchor": null,
+    "expr": "EXP_01_NEUTRAL",
+    "hold": 1.696,
+    "onset_s": 0.4,
+    "release": true,
+    "release_s": 0.35,
+    "t": 6.644,
+    "why": "B02 observe"
+   },
+   {
+    "anchor": {
+     "confidence": "exact-synthetic",
+     "t": 8.94,
+     "word": "Leg"
+    },
+    "expr": "EXP_05_DISBELIEF",
+    "hold": 0.476,
+    "onset_s": 0.35,
+    "release": true,
+    "release_s": 0.16,
+    "t": 8.74,
+    "why": "double-take snap on \"Leg\""
+   },
+   {
+    "anchor": {
+     "confidence": "exact-synthetic",
+     "t": 9.646,
+     "word": "Every"
+    },
+    "expr": "EXP_08_SHOCKED",
+    "hold": 1.698,
+    "onset_s": 0.16,
+    "release": true,
+    "release_s": 0.7,
+    "t": 9.566,
+    "why": "B03 exaggerated surprise on \"Every\""
+   },
+   {
+    "anchor": {
+     "confidence": "exact-synthetic",
+     "t": 11.924,
+     "word": "stared"
+    },
+    "expr": "EXP_02_DEADPAN",
+    "hold": 1.492,
+    "onset_s": 0.7,
+    "release": true,
+    "release_s": 0.5,
+    "t": 11.424,
+    "why": "B04 deadpan hold from \"stared\""
+   },
+   {
+    "anchor": null,
+    "expr": "EXP_04_CONFUSED",
+    "hold": 1.34,
+    "onset_s": 0.5,
+    "release": true,
+    "release_s": 0.5,
+    "t": 13.616,
+    "why": "B05 confused"
+   },
+   {
+    "anchor": null,
+    "expr": "EXP_10_AWKWARD",
+    "hold": 0.416,
+    "onset_s": 0.5,
+    "release": true,
+    "release_s": 0.4,
+    "t": 15.456,
+    "why": "B06 EXP_10_AWKWARD"
+   },
+   {
+    "anchor": {
+     "confidence": "exact-synthetic",
+     "t": 16.072,
+     "word": "turned"
+    },
+    "expr": "EXP_03_SARCASTIC_SMIRK",
+    "hold": 3.02,
+    "onset_s": 0.4,
+    "release": false,
+    "t": 16.372,
+    "why": "B06 recovery after \"turned\""
+   }
+  ]
+ },
+ "fps": 30,
+ "frames": 594,
+ "inputs": {
+  "beats": "36ff5f956ac0d7f4",
+  "direction": "547ea08f1e2a9485",
+  "registry": "6e2bc6f095d4d4d5",
+  "rules": "fbb7822b2d757e6b",
+  "timing": "c4ddd2242157078f"
+ },
+ "layers": {
+  "order": [
+   "LOCOMOTION",
+   "STAGE1_BASE",
+   "STAGE2_GESTURE",
+   "FACE_EXPRESSION",
+   "FACE_BLINK",
+   "FACE_GAZE",
+   "CAMERA"
+  ],
+  "ownership": {
+   "FACE_BLINK": "blink morphs; overrides lid-shape keys while firing",
+   "FACE_EXPRESSION": "face morphs (brows, lids shape, cheeks, mouth shapes, jaw capped)",
+   "FACE_GAZE": "eye morphs (s3b expression gaze + Stage 4 story gaze, clamped)",
+   "LIPSYNC": "RESERVED \u2014 not used (no lip-sync)",
+   "LOCOMOTION": "Hips, legs, feet, weight shift, root (approved Loco_IK)",
+   "STAGE1_BASE": "breathing + head/neck/spine looks on WALK base",
+   "STAGE2_GESTURE": "arms (envelope takeover from loco swing), shoulders, spine accents; never legs/hips"
+  }
+ },
+ "locomotion": {
+  "action": "Loco_IK",
+  "timeline": [
+   {
+    "clip": "INTRO_START",
+    "loco": [
+     0,
+     110
+    ],
+    "mode": "play",
+    "out": [
+     0,
+     110
+    ]
+   },
+   {
+    "clip": "APPROACH_STOP",
+    "loco": [
+     342,
+     438
+    ],
+    "mode": "play",
+    "out": [
+     110,
+     206
+    ]
+   },
+   {
+    "clip": "HOLD",
+    "loco": [
+     438,
+     438
+    ],
+    "mode": "hold",
+    "out": [
+     206,
+     482
+    ]
+   },
+   {
+    "anchor": {
+     "confidence": "exact-synthetic",
+     "t": 16.072,
+     "word": "turned"
+    },
+    "clip": "TURN_LEAVE",
+    "loco": [
+     438,
+     522
+    ],
+    "mode": "play",
+    "out": [
+     482,
+     566
+    ]
+   },
+   {
+    "clip": "HOLD",
+    "loco": [
+     522,
+     522
+    ],
+    "mode": "hold",
+    "out": [
+     566,
+     594
+    ]
+   }
+  ]
+ },
+ "log": [
+  "loco INTRO_START 0-3.671s",
+  "body COMEDY_DOUBLE_TAKE @7.59 (B02 double take, snap on \"Leg\")",
+  "body SURPRISE_SMALL @9.55 REJECTED -> none",
+  "body CONFUSED_SMALL @13.52 (B05 think)",
+  "body SARC_SHRUG_SMALL @17.04 (B06 gesture on \"went\")"
+ ],
+ "narration": {
+  "audio": "demo_narration_TEST.wav",
+  "audio_sha256": "b3b2579f9be3f3012026b9bad7872df710871dbc3577044fde96877100139794",
+  "duration": 18.668,
+  "is_real_narration": false,
+  "method": "SYNTHETIC TEST NARRATION (espeak-ng, local, free) - timing measured from the synthesis",
+  "source": "demo_narration_TEST.wav"
+ },
+ "patterns": [
+  {
+   "anchor": {
+    "confidence": "exact-synthetic",
+    "t": 8.94,
+    "word": "Leg"
+   },
+   "beat": "B02",
+   "pattern": "B_DOUBLE_TAKE"
+  },
+  {
+   "anchor": {
+    "confidence": "exact-synthetic",
+    "t": 9.646,
+    "word": "Every"
+   },
+   "beat": "B03",
+   "pattern": "F_EXAGGERATED_SURPRISE"
+  },
+  {
+   "anchor": {
+    "confidence": "exact-synthetic",
+    "t": 11.924,
+    "word": "stared"
+   },
+   "beat": "B04",
+   "hold_s": 1.792,
+   "pattern": "A_DEADPAN"
+  }
+ ],
+ "props": [
+  {
+   "anchor": "standing_hold",
+   "azimuth_deg": 42,
+   "distance": 2.3,
+   "height": 1.75,
+   "id": "SIGN",
+   "side": "left",
+   "text": [
+    "LEG DAY",
+    "EVERY DAY"
+   ],
+   "type": "sign",
+   "width": 1.25
+  }
+ ],
+ "schema": "stage4_performance_plan/1",
+ "seed": 40417
+}

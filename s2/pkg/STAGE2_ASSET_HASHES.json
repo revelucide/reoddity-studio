@@ -1,0 +1,185 @@
+{
+ "protected_MC01_v3_masters": {
+  "expected_from_brief": {
+   "MC01_v3_Joe_rigged.glb": "51fba7adb697c30d59b220871552285ff96e97b9972855dcb3a05f816bf001de",
+   "MC01_v3_Joe_rigged.blend": "9075078f90279dfd34b6fb310410c8a194e4a7751a4dd732e53cb558ffe3e5c7",
+   "MC01_v3_Joe_rigged.fbx": "a26756b0ca5c123aa55375b0b7d02732a3b6660cc8fc0a49bbffddc5621febcf"
+  },
+  "measured_after_stage2": {
+   "MC01_v3_Joe_rigged.glb": "51fba7adb697c30d59b220871552285ff96e97b9972855dcb3a05f816bf001de",
+   "MC01_v3_Joe_rigged.blend": "9075078f90279dfd34b6fb310410c8a194e4a7751a4dd732e53cb558ffe3e5c7",
+   "MC01_v3_Joe_rigged.fbx": "a26756b0ca5c123aa55375b0b7d02732a3b6660cc8fc0a49bbffddc5621febcf"
+  },
+  "match": true
+ },
+ "protected_stage1_package_manifest": {
+  "MC01_v3_UB_stage1_clips.blend": {
+   "manifest": "f1ead652d02aec978e7d3806a74e04fafc8472baea196994e7cea35640234a0a",
+   "measured": "f1ead652d02aec978e7d3806a74e04fafc8472baea196994e7cea35640234a0a"
+  },
+  "MC01_v3_UB_stage1_clips.glb": {
+   "manifest": "e997f83bba98d6674748051cd5d426183feb88fab2856054028a20e00f44c64e",
+   "measured": "e997f83bba98d6674748051cd5d426183feb88fab2856054028a20e00f44c64e"
+  },
+  "MC01_v3_UB_stage1_clips.json": {
+   "manifest": "6017097273fc6a1c8ae10cb1a4bf82ac18b6c2f0878d244a7922c7faf9a2cadc",
+   "measured": "6017097273fc6a1c8ae10cb1a4bf82ac18b6c2f0878d244a7922c7faf9a2cadc"
+  },
+  "MC01_v3_UB_stage1_review_reel.mp4": {
+   "manifest": "ee6e5b87f795d1311d51080ebbb1c19fb6cc5ca81ad0a51e0819d58a27d190df",
+   "measured": "ee6e5b87f795d1311d51080ebbb1c19fb6cc5ca81ad0a51e0819d58a27d190df"
+  }
+ },
+ "protected_stage1_frozen_set": {
+  "MC01_v3_UB_stage1_clips.blend": {
+   "recorded": "f1ead652d02aec978e7d3806a74e04fafc8472baea196994e7cea35640234a0a",
+   "measured": "f1ead652d02aec978e7d3806a74e04fafc8472baea196994e7cea35640234a0a"
+  },
+  "MC01_v3_UB_stage1_clips.glb": {
+   "recorded": "e997f83bba98d6674748051cd5d426183feb88fab2856054028a20e00f44c64e",
+   "measured": "e997f83bba98d6674748051cd5d426183feb88fab2856054028a20e00f44c64e"
+  },
+  "MC01_v3_UB_stage1_clips.json": {
+   "recorded": "6017097273fc6a1c8ae10cb1a4bf82ac18b6c2f0878d244a7922c7faf9a2cadc",
+   "measured": "6017097273fc6a1c8ae10cb1a4bf82ac18b6c2f0878d244a7922c7faf9a2cadc"
+  },
+  "clips.json": {
+   "recorded": "1ef8b3bfdcbbc8fe65b0002b2a6599791e6262f1de33b922a555f50e93dcd2c7",
+   "measured": "1ef8b3bfdcbbc8fe65b0002b2a6599791e6262f1de33b922a555f50e93dcd2c7"
+  },
+  "inspect_rig.py": {
+   "recorded": "cd25ac4629c9a4fd66c7badf28c8583983b9c89cacaed855bf0d94e90b5736e5",
+   "measured": "cd25ac4629c9a4fd66c7badf28c8583983b9c89cacaed855bf0d94e90b5736e5"
+  },
+  "repro_compare.py": {
+   "recorded": "bb3dd3861173dfe05feced0e6dcf1e7b2b93bcd3a390f9496078a5ffbf92de20",
+   "measured": "bb3dd3861173dfe05feced0e6dcf1e7b2b93bcd3a390f9496078a5ffbf92de20"
+  },
+  "repro_stage1.py": {
+   "recorded": "7d40fd4b40dbcdc1a437de0ec71a6a36f4589e2f72c66ff18ba8bd441c9ba131",
+   "measured": "7d40fd4b40dbcdc1a437de0ec71a6a36f4589e2f72c66ff18ba8bd441c9ba131"
+  },
+  "rig_axes.json": {
+   "recorded": "7a6ac124ecf9bf10592b350f03cfd40ffd94642d2f7c3706299641e26b9b4559",
+   "measured": "7a6ac124ecf9bf10592b350f03cfd40ffd94642d2f7c3706299641e26b9b4559"
+  },
+  "stage1_seeds.json": {
+   "recorded": "294e78aff10fbcbbfdedb66178c4068d225902b2e8f1ae6df65210178aef2436",
+   "measured": "294e78aff10fbcbbfdedb66178c4068d225902b2e8f1ae6df65210178aef2436"
+  },
+  "sweep.json": {
+   "recorded": "0e6da5c5f8fd5f79ab189ab098bd8c680a28a9418df8c77852ae6ed591fdd636",
+   "measured": "0e6da5c5f8fd5f79ab189ab098bd8c680a28a9418df8c77852ae6ed591fdd636"
+  },
+  "sweep_limits.py": {
+   "recorded": "010a7a3fe25b746032a65a721edbcddb9ba2da30c6e8061a407f475b381a21c1",
+   "measured": "010a7a3fe25b746032a65a721edbcddb9ba2da30c6e8061a407f475b381a21c1"
+  },
+  "ub_build.py": {
+   "recorded": "ff8f11b934ade5725dce80b779ec4c5d7c3d0260573da8c05929988475acbd1b",
+   "measured": "ff8f11b934ade5725dce80b779ec4c5d7c3d0260573da8c05929988475acbd1b"
+  },
+  "ub_export.py": {
+   "recorded": "b971d34d7e2be4ae581fe9eb004fc336efbe7824a63440107a62170f4b241a05",
+   "measured": "b971d34d7e2be4ae581fe9eb004fc336efbe7824a63440107a62170f4b241a05"
+  },
+  "ub_lib.py": {
+   "recorded": "915e7146ca296dadc408d989a7423cead3cbba7b559cd8466eb15ff25275949d",
+   "measured": "915e7146ca296dadc408d989a7423cead3cbba7b559cd8466eb15ff25275949d"
+  },
+  "ub_qc.py": {
+   "recorded": "40b2f238211b2df81cbf995a9912b3f5834430042a97eacfa4e36aa212d7e4ac",
+   "measured": "40b2f238211b2df81cbf995a9912b3f5834430042a97eacfa4e36aa212d7e4ac"
+  }
+ },
+ "protected_locomotion_scripts": {
+  "loco.py": {
+   "recorded": "7b67783c5c59df53e268ab3ff2a3ccc85e778a8219b746bcfb3850c34f60ad4a",
+   "measured": "7b67783c5c59df53e268ab3ff2a3ccc85e778a8219b746bcfb3850c34f60ad4a"
+  },
+  "ik_lock.py": {
+   "recorded": "80467ae6d21cc67dea360741d79e65cb314b7befdbedd1650a7838fe23c51ca7",
+   "measured": "80467ae6d21cc67dea360741d79e65cb314b7befdbedd1650a7838fe23c51ca7"
+  },
+  "loco_checks.py": {
+   "recorded": "b2ae598218ae7a748d80e73e37f580e1afbce8fecda52e39991bf42de538c2ef",
+   "measured": "b2ae598218ae7a748d80e73e37f580e1afbce8fecda52e39991bf42de538c2ef"
+  },
+  "loco_export.py": {
+   "recorded": "e6fea72ad97545f363f955c38b7c95bc9875ade31c8b09f8d161d192046fa603",
+   "measured": "e6fea72ad97545f363f955c38b7c95bc9875ade31c8b09f8d161d192046fa603"
+  },
+  "rsetup_loco.py": {
+   "recorded": "f39b212d296a418e9436f5d911f69fb6b7fc6ddf36d9a3e0adc8a4829f4d0e29",
+   "measured": "f39b212d296a418e9436f5d911f69fb6b7fc6ddf36d9a3e0adc8a4829f4d0e29"
+  },
+  "corr.py": {
+   "recorded": "f84bad34e1ce81f5c0548ad3be04312d7855bcc24a30051944ead40b4e9d7870",
+   "measured": "f84bad34e1ce81f5c0548ad3be04312d7855bcc24a30051944ead40b4e9d7870"
+  },
+  "fp_lib.py": {
+   "recorded": "50e17d185b6e6925da1f73b69a9d36837227a7397736f76fe27e65e39abcd2a8",
+   "measured": "50e17d185b6e6925da1f73b69a9d36837227a7397736f76fe27e65e39abcd2a8"
+  },
+  "hem_candidate.py": {
+   "recorded": "15a0f2201bd2b4b484bb8234beb21d1f45091e193778f6992f3dfc5ea62aa7aa",
+   "measured": "15a0f2201bd2b4b484bb8234beb21d1f45091e193778f6992f3dfc5ea62aa7aa"
+  },
+  "thigh.py": {
+   "recorded": "cc91e31a3618245b0a59a6ca71bb0bf33339661c816c7990d1fc7c460c66e828",
+   "measured": "cc91e31a3618245b0a59a6ca71bb0bf33339661c816c7990d1fc7c460c66e828"
+  }
+ },
+ "stage2_deliverables": {
+  "MC01_v3_UB_stage2.blend": "82e4123185abee26bc5947c2831405e141e20d8e6298b69b2ecae45622e1932e",
+  "MC01_v3_UB_stage2_clips.glb": "e34bc27629ede5c293030741a323ed9a6cced3d67600f7b3a4b231925e398192",
+  "MC01_v3_UB_stage2_contact_sheet.png": "2c985a0effa51450574c6fac60a48117423106e0cce1e267e0658ad026b1b21a",
+  "MC01_v3_UB_stage2_performance_test.mp4": "9237f6692f0ee22874f672fcf4d430f7e516d4f613be4e972ae5e91ba24b1f00",
+  "MC01_v3_UB_stage2_review_reel.mp4": "7c7315633a500e8259f44fd1045b3ea508e56888f6db41b4ef6878f993758e2f",
+  "README.md": "6df0b093d23741490844252892e11fe835cb21f686742c7088b388b42179ff6c",
+  "STAGE2_LIMITATIONS.md": "7a8d09132cd85ed2b232f00c57047d860c70bad73de0a2481f0864829e2018c7",
+  "STAGE2_QA_REPORT.md": "85115c0798eee8181affee0b49e71f8127e2c31291ac4719b16703042696df97",
+  "stage2_clips_meta.json": "919042c2ad97c4c855d37ad92aa0c0ea3f27e798732f6aa269073db37a5c6308",
+  "stage2_generator.py": "91181628134e6b16e4f958ef2efa4a985c8e60f72c7ff3141f0598f93dd862e2",
+  "stage2_presets.json": "d9bd575705f7850cd9d9dc240c9218a994f2db30635a5de3d42d1bd7f729aa2f",
+  "stage2_qa.py": "e32f52d03f685a1b2848071b26db8327fa46561f5f9e65652a3db51f60e3f455",
+  "stage2_seeds.json": "f16acca5cbf76f37ccd62693dfb6393754a4ef00de5fea8868e75d15d297ad96",
+  "scripts/baseline_probe.py": "68ff4f5fe2b06909901cf9d073be5d53acc250e05d83dd9c7dd75b99e67404b0",
+  "scripts/gate.sh": "5ebd66fe1a19f012b9f49d6dc1d1a0e28abebc806f4e845c594b036f3548a759",
+  "scripts/glb_roundtrip.py": "9a99a3ad5975666bc51f4676711af54a927663b074f3d315c336d05d1b639a1d",
+  "scripts/hand_view.py": "115f741c4062db535e3680fec36a0da16b24ec9faa747a54d314cdf9098a6a38",
+  "scripts/keysheet.py": "6c1dc4d6aeb5f414ac195680a0f0c0f2b6daf79a1bdb8f1aa66a6c67d36f2351",
+  "scripts/make_report.py": "59a946aea4f0b66ae4fa50f182518ebe102980c5cdb7335ad3107aa65eabcf79",
+  "scripts/reel_assemble.py": "ace51ca0387d684f1d4cedfd7660883e0870e491ec414e7d2e40dd599f3a890a",
+  "scripts/s2_lib.py": "7ae6a4aef993718952d85240756a7da9731bc10083bbaa69fe81dcd9a686c0fd",
+  "scripts/s2_reel.py": "6c69b31c24995dcc1b288055408ce33b76ff4b0555fd86ef72dfb4ccf5fcfff5",
+  "scripts/s2_rig.py": "c4030adb74f7966b114738ba166e1e5a8711080debddab5ad5d1c29334124e9a",
+  "scripts/sheet.py": "9a12b2cf3e8c434eea7eefb81fd0113c7e8e10735c3dc8e44e58b702e5f129b3",
+  "scripts/shoulder_view.py": "73255f33e22e46371642713154300c2f74099cbd6552d03d94a3c781f3863f6f",
+  "scripts/spec_hash.py": "29f64567ce85e5695748c50beee3a93a37cb4a6453cbb605e2b185109348d57c",
+  "scripts/stage2_export.py": "c57ab190a2c843825a2a182c4508bbfc81df43ec9ac824e1c7432fffd0a2de62",
+  "qa/baselines.json": "5bdccd450c38db51ab487c313b3f5d01563ad28416ce73bddb2887dc3b7cafe3",
+  "qa/determinism.json": "db50e0adebcdde85b7394ec4095e474acd4b20930ef19028ff633b05fa77e4f9",
+  "qa/gltf_validator.txt": "f9b87cd01b40a6e13bef83e1903062ebc676ea1c27465e01d7811d74f97b7ec3",
+  "qa/integrity.json": "bde193b85f363df72ad1ac921ee60306d4debe5c543400d4a6ac144999a52d5e",
+  "qa/lock.json": "8928d609197e170470e8dcc387e055aa4751fa60e92df6b5529595995f26ab43",
+  "qa/pass_fail.json": "10746c19da6bec9ac1cfc74bac755e88f1697d0a92d576f1310d12a16ca9d70e",
+  "qa/qa.json": "32e36dc52f7dfc06d4c4b34e028f98011d9e190352976911209f9c215a1cb11b",
+  "qa/reject_tests.json": "67c066ab285fc07b8910c266026ff05c6c054d433ea96b0bc0ab209c6b049f84",
+  "qa/roundtrip.json": "d4d330b1f571261ad1a1d997aef7cf15f0018e6e6c40ab60f8edda3f8b43accd",
+  "qa/stage2_clips.json": "3c6451fa3df79c8349b88445e078f5e624c5826498997effda201cf5a2eb6d73",
+  "qa/visual/approved_base_hand_contact.png": "83b297e0a86047ca737c78ed3330ec0582a04fc1e80210fa231874de32509023",
+  "qa/visual/sheetA.png": "da716211b494762daf29c27d79df09734ab3e8170551f035dc8056fd352d3f1d",
+  "qa/visual/sheetB.png": "40aa905e6b057368ff705fa7e565f25a92e44569f9f6a70c8e205125949561fa",
+  "qa/visual/sheetC.png": "a5aaf5b48ab761ccf00ca24e8582f13e62c8e744d9711179a379ab91d21f045c",
+  "qa/visual/sheetD.png": "c1560a771c8260ff03f6488a1844f3043b2a9e6bcc915dfd13955cacb3d912d2",
+  "qa/visual/sheetE.png": "427ec304fcd887f8b374461c9b11f133c95212bd8605e2ad418043dc09734878",
+  "qa/visual/sheetF.png": "486402152a40970131cf6bc977aeb43f22f6811db5484a72ab57d5ebee370194",
+  "qa/visual/sleeves_hanging_arm_clips.png": "40e8b6175169fd5e8dcc9c50d90fc61993d5e8828e5ea5ba63d8d8a3bff110e0",
+  "qa/visual/sleeves_shrugs_front_back.png": "d0695b1a7c24ba1fa72afd4d72c2859085cf18a82569c2df08907c8827f9150c",
+  "qa/visual/walking_sleeves_and_hands.png": "07a1731e3c141aa46851fbf2d0d15b2ce2de98c6688eaf9bf72e42142df0cb59"
+ },
+ "protected_stage1_package_manifest_all_match": true,
+ "protected_stage1_frozen_set_all_match": true,
+ "protected_locomotion_scripts_all_match": true
+}

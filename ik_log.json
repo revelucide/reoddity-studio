@@ -1,0 +1,18 @@
+{
+ "pole_angle_deg": {
+  "L": -90.5,
+  "R": -88.5
+ },
+ "max_reach_error_mm": {
+  "L": 0.0,
+  "R": 0.0
+ },
+ "max_correction_mm": {
+  "L": 11.9,
+  "R": 100.9
+ },
+ "contact_frames": {
+  "L": 66,
+  "R": 66
+ }
+}

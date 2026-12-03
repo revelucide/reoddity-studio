@@ -1,0 +1,367 @@
+{
+ "source": "demo_narration_TEST.wav",
+ "method": "energy-based pause alignment (local); word times are syllable-proportional estimates",
+ "is_real_narration": null,
+ "duration": 18.668,
+ "phrases": [
+  {
+   "id": 0,
+   "text": "This is Joe. Joe finally made it to the gym.",
+   "start": 0.25,
+   "end": 3.53,
+   "words": [
+    {
+     "word": "This",
+     "start": 0.25,
+     "end": 0.502,
+     "emphasis": false,
+     "confidence": "estimated-syllable-proportional"
+    },
+    {
+     "word": "is",
+     "start": 0.502,
+     "end": 0.755,
+     "emphasis": false,
+     "confidence": "estimated-syllable-proportional"
+    },
+    {
+     "word": "Joe.",
+     "start": 0.755,
+     "end": 1.007,
+     "emphasis": false,
+     "confidence": "estimated-syllable-proportional"
+    },
+    {
+     "word": "Joe",
+     "start": 1.007,
+     "end": 1.259,
+     "emphasis": false,
+     "confidence": "estimated-syllable-proportional"
+    },
+    {
+     "word": "finally",
+     "start": 1.259,
+     "end": 2.016,
+     "emphasis": false,
+     "confidence": "estimated-syllable-proportional"
+    },
+    {
+     "word": "made",
+     "start": 2.016,
+     "end": 2.521,
+     "emphasis": false,
+     "confidence": "estimated-syllable-proportional"
+    },
+    {
+     "word": "it",
+     "start": 2.521,
+     "end": 2.773,
+     "emphasis": false,
+     "confidence": "estimated-syllable-proportional"
+    },
+    {
+     "word": "to",
+     "start": 2.773,
+     "end": 3.025,
+     "emphasis": false,
+     "confidence": "estimated-syllable-proportional"
+    },
+    {
+     "word": "the",
+     "start": 3.025,
+     "end": 3.278,
+     "emphasis": false,
+     "confidence": "estimated-syllable-proportional"
+    },
+    {
+     "word": "gym.",
+     "start": 3.278,
+     "end": 3.53,
+     "emphasis": false,
+     "confidence": "estimated-syllable-proportional"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": 1,
+   "text": "He walked in like he owned the place.",
+   "start": 3.83,
+   "end": 6.21,
+   "words": [
+    {
+     "word": "He",
+     "start": 3.83,
+     "end": 4.028,
+     "emphasis": false,
+     "confidence": "estimated-syllable-proportional"
+    },
+    {
+     "word": "walked",
+     "start": 4.028,
+     "end": 4.425,
+     "emphasis": false,
+     "confidence": "estimated-syllable-proportional"
+    },
+    {
+     "word": "in",
+     "start": 4.425,
+     "end": 4.623,
+     "emphasis": false,
+     "confidence": "estimated-syllable-proportional"
+    },
+    {
+     "word": "like",
+     "start": 4.623,
+     "end": 5.02,
+     "emphasis": false,
+     "confidence": "estimated-syllable-proportional"
+    },
+    {
+     "word": "he",
+     "start": 5.02,
+     "end": 5.218,
+     "emphasis": false,
+     "confidence": "estimated-syllable-proportional"
+    },
+    {
+     "word": "owned",
+     "start": 5.218,
+     "end": 5.615,
+     "emphasis": false,
+     "confidence": "estimated-syllable-proportional"
+    },
+    {
+     "word": "the",
+     "start": 5.615,
+     "end": 5.813,
+     "emphasis": false,
+     "confidence": "estimated-syllable-proportional"
+    },
+    {
+     "word": "place.",
+     "start": 5.813,
+     "end": 6.21,
+     "emphasis": false,
+     "confidence": "estimated-syllable-proportional"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": 2,
+   "text": "Then he saw the sign.",
+   "start": 6.66,
+   "end": 8.26,
+   "words": [
+    {
+     "word": "Then",
+     "start": 6.66,
+     "end": 6.98,
+     "emphasis": false,
+     "confidence": "estimated-syllable-proportional"
+    },
+    {
+     "word": "he",
+     "start": 6.98,
+     "end": 7.3,
+     "emphasis": false,
+     "confidence": "estimated-syllable-proportional"
+    },
+    {
+     "word": "saw",
+     "start": 7.3,
+     "end": 7.62,
+     "emphasis": false,
+     "confidence": "estimated-syllable-proportional"
+    },
+    {
+     "word": "the",
+     "start": 7.62,
+     "end": 7.94,
+     "emphasis": false,
+     "confidence": "estimated-syllable-proportional"
+    },
+    {
+     "word": "sign.",
+     "start": 7.94,
+     "end": 8.26,
+     "emphasis": false,
+     "confidence": "estimated-syllable-proportional"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": 3,
+   "text": "Leg day. Every day.",
+   "start": 8.96,
+   "end": 10.78,
+   "words": [
+    {
+     "word": "Leg",
+     "start": 8.96,
+     "end": 9.263,
+     "emphasis": true,
+     "confidence": "estimated-syllable-proportional"
+    },
+    {
+     "word": "day.",
+     "start": 9.263,
+     "end": 9.567,
+     "emphasis": false,
+     "confidence": "estimated-syllable-proportional"
+    },
+    {
+     "word": "Every",
+     "start": 9.567,
+     "end": 10.477,
+     "emphasis": true,
+     "confidence": "estimated-syllable-proportional"
+    },
+    {
+     "word": "day.",
+     "start": 10.477,
+     "end": 10.78,
+     "emphasis": false,
+     "confidence": "estimated-syllable-proportional"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": 4,
+   "text": "Joe stared at it.",
+   "start": 11.58,
+   "end": 12.75,
+   "words": [
+    {
+     "word": "Joe",
+     "start": 11.58,
+     "end": 11.814,
+     "emphasis": false,
+     "confidence": "estimated-syllable-proportional"
+    },
+    {
+     "word": "stared",
+     "start": 11.814,
+     "end": 12.282,
+     "emphasis": true,
+     "confidence": "estimated-syllable-proportional"
+    },
+    {
+     "word": "at",
+     "start": 12.282,
+     "end": 12.516,
+     "emphasis": false,
+     "confidence": "estimated-syllable-proportional"
+    },
+    {
+     "word": "it.",
+     "start": 12.516,
+     "end": 12.75,
+     "emphasis": false,
+     "confidence": "estimated-syllable-proportional"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": 5,
+   "text": "He thought about it.",
+   "start": 13.74,
+   "end": 14.99,
+   "words": [
+    {
+     "word": "He",
+     "start": 13.74,
+     "end": 13.99,
+     "emphasis": false,
+     "confidence": "estimated-syllable-proportional"
+    },
+    {
+     "word": "thought",
+     "start": 13.99,
+     "end": 14.24,
+     "emphasis": false,
+     "confidence": "estimated-syllable-proportional"
+    },
+    {
+     "word": "about",
+     "start": 14.24,
+     "end": 14.74,
+     "emphasis": false,
+     "confidence": "estimated-syllable-proportional"
+    },
+    {
+     "word": "it.",
+     "start": 14.74,
+     "end": 14.99,
+     "emphasis": false,
+     "confidence": "estimated-syllable-proportional"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": 6,
+   "text": "Then he turned around and went home.",
+   "start": 15.49,
+   "end": 18.11,
+   "words": [
+    {
+     "word": "Then",
+     "start": 15.49,
+     "end": 15.752,
+     "emphasis": false,
+     "confidence": "estimated-syllable-proportional"
+    },
+    {
+     "word": "he",
+     "start": 15.752,
+     "end": 16.014,
+     "emphasis": false,
+     "confidence": "estimated-syllable-proportional"
+    },
+    {
+     "word": "turned",
+     "start": 16.014,
+     "end": 16.538,
+     "emphasis": true,
+     "confidence": "estimated-syllable-proportional"
+    },
+    {
+     "word": "around",
+     "start": 16.538,
+     "end": 17.062,
+     "emphasis": false,
+     "confidence": "estimated-syllable-proportional"
+    },
+    {
+     "word": "and",
+     "start": 17.062,
+     "end": 17.324,
+     "emphasis": false,
+     "confidence": "estimated-syllable-proportional"
+    },
+    {
+     "word": "went",
+     "start": 17.324,
+     "end": 17.586,
+     "emphasis": false,
+     "confidence": "estimated-syllable-proportional"
+    },
+    {
+     "word": "home.",
+     "start": 17.586,
+     "end": 18.11,
+     "emphasis": false,
+     "confidence": "estimated-syllable-proportional"
+    }
+   ],
+   "confidence": "high"
+  }
+ ],
+ "flags": [],
+ "low_confidence_note": "Word-level times are NOT exact. Punchline/reaction anchors should be checked or corrected manually (timing override file)."
+}

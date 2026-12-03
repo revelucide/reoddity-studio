@@ -1,0 +1,38 @@
+{
+ "masters": {
+  "MC01_v3_Joe_rigged.glb": {
+   "expected": "51fba7adb697c30d59b220871552285ff96e97b9972855dcb3a05f816bf001de",
+   "measured": "51fba7adb697c30d59b220871552285ff96e97b9972855dcb3a05f816bf001de",
+   "match": true
+  },
+  "MC01_v3_Joe_rigged.blend": {
+   "expected": "9075078f90279dfd34b6fb310410c8a194e4a7751a4dd732e53cb558ffe3e5c7",
+   "measured": "9075078f90279dfd34b6fb310410c8a194e4a7751a4dd732e53cb558ffe3e5c7",
+   "match": true
+  },
+  "MC01_v3_Joe_rigged.fbx": {
+   "expected": "a26756b0ca5c123aa55375b0b7d02732a3b6660cc8fc0a49bbffddc5621febcf",
+   "measured": "a26756b0ca5c123aa55375b0b7d02732a3b6660cc8fc0a49bbffddc5621febcf",
+   "match": true
+  }
+ },
+ "stage1_package_manifest": {
+  "files": 4,
+  "all_match": true
+ },
+ "stage1_frozen_set_incl_seeds": {
+  "files": 15,
+  "all_match": true
+ },
+ "locomotion_and_ik_scripts": {
+  "files": 9,
+  "all_match": true
+ },
+ "stage2_package": {
+  "files": 47,
+  "all_match": true
+ },
+ "stage3a_candidate_frozen": {
+  "all_match": true
+ }
+}

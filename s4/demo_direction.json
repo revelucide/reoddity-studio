@@ -1,0 +1,74 @@
+{
+ "_note": "Story-specific direction overlay for the 'Gym Day' TEST demo (data, not engine). Optional: the planner runs from rules alone; this only picks patterns and props.",
+ "story": "Gym Day (original test story)",
+ "props": [
+  {
+   "id": "SIGN",
+   "type": "sign",
+   "text": [
+    "LEG DAY",
+    "EVERY DAY"
+   ],
+   "anchor": "standing_hold",
+   "side": "left",
+   "azimuth_deg": 42,
+   "distance": 2.3,
+   "height": 1.75,
+   "width": 1.25
+  }
+ ],
+ "stimulus_side": "left",
+ "beats": {
+  "B01": {
+   "face_at_word": [
+    "owned",
+    "EXP_03_SARCASTIC_SMIRK"
+   ]
+  },
+  "B02": {
+   "pattern": "B_DOUBLE_TAKE",
+   "punch_word_beat": "B03",
+   "punch_word": "Leg"
+  },
+  "B03": {
+   "pattern": "F_EXAGGERATED_SURPRISE",
+   "word": "Every",
+   "body": "none (double take still playing)"
+  },
+  "B04": {
+   "pattern": "A_DEADPAN",
+   "word": "stared"
+  },
+  "B05": {
+   "face": "EXP_04_CONFUSED",
+   "body": "CONFUSED_SMALL",
+   "camera": "slow_push_in"
+  },
+  "B06": {
+   "leave_word": "turned",
+   "faces": [
+    [
+     "EXP_10_AWKWARD",
+     0.0
+    ],
+    [
+     "EXP_03_SARCASTIC_SMIRK",
+     "turned"
+    ]
+   ],
+   "body_at_word": [
+    "went",
+    "SARC_SHRUG_SMALL"
+   ]
+  }
+ },
+ "camera_overrides": {
+  "B00": "full_body_wide",
+  "B01": "lateral_tracking",
+  "B02": "reveal",
+  "B06": {
+   "preset": "medium_full",
+   "az": 85
+  }
+ }
+}

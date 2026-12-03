@@ -1,0 +1,1126 @@
+{
+ "clips": {
+  "SARC_SHRUG_SMALL": {
+   "family": "A_SARCASTIC",
+   "sole_motion_mm": 0.0,
+   "pelvis_xy_range_mm": 0.0,
+   "knee_deg": [
+    166.4,
+    166.4
+   ],
+   "knee_flips": 0,
+   "deform_max": {
+    "Face": 2,
+    "TShirt": 5,
+    "Arms": 190,
+    "collar_poke": 2,
+    "hem_poke": 0
+   },
+   "extra_max": {
+    "sleeve_poke": 1,
+    "hand_pen_new": 0,
+    "hand_pen_new_max_mm": 0.0,
+    "hand_face_min_mm": 250.0,
+    "arm_stretch40_vs_bind": 42,
+    "shoe_min_z_mm": 0.23
+   },
+   "invalid_bone_samples": 0,
+   "body_within_stage1_limits": true,
+   "arm_channel_limit_violations": [],
+   "arm_caution_band": [],
+   "max_ang_vel": 310.7,
+   "max_speed_jump": 78.0,
+   "worst_bone": "RightForeArm",
+   "end_dev_deg": 0.06,
+   "start_dev_deg": 0.04
+  },
+  "SARC_SHRUG_FULL": {
+   "family": "A_SARCASTIC",
+   "sole_motion_mm": 0.0,
+   "pelvis_xy_range_mm": 0.0,
+   "knee_deg": [
+    166.4,
+    166.4
+   ],
+   "knee_flips": 0,
+   "deform_max": {
+    "Face": 15,
+    "TShirt": 29,
+    "Arms": 332,
+    "collar_poke": 3,
+    "hem_poke": 0
+   },
+   "extra_max": {
+    "sleeve_poke": 0,
+    "hand_pen_new": 0,
+    "hand_pen_new_max_mm": 0.0,
+    "hand_face_min_mm": 239.4,
+    "arm_stretch40_vs_bind": 62,
+    "shoe_min_z_mm": 0.23
+   },
+   "invalid_bone_samples": 0,
+   "body_within_stage1_limits": true,
+   "arm_channel_limit_violations": [],
+   "arm_caution_band": [],
+   "max_ang_vel": 329.9,
+   "max_speed_jump": 67.1,
+   "worst_bone": "LeftForeArm",
+   "end_dev_deg": 0.04,
+   "start_dev_deg": 0.04
+  },
+  "SARC_PALMS_UP": {
+   "family": "A_SARCASTIC",
+   "sole_motion_mm": 0.0,
+   "pelvis_xy_range_mm": 0.0,
+   "knee_deg": [
+    166.4,
+    166.4
+   ],
+   "knee_flips": 0,
+   "deform_max": {
+    "Face": 8,
+    "TShirt": 21,
+    "Arms": 280,
+    "collar_poke": 3,
+    "hem_poke": 0
+   },
+   "extra_max": {
+    "sleeve_poke": 2,
+    "hand_pen_new": 0,
+    "hand_pen_new_max_mm": 0.0,
+    "hand_face_min_mm": 213.5,
+    "arm_stretch40_vs_bind": 48,
+    "shoe_min_z_mm": 0.23
+   },
+   "invalid_bone_samples": 0,
+   "body_within_stage1_limits": true,
+   "arm_channel_limit_violations": [],
+   "arm_caution_band": [],
+   "max_ang_vel": 404.3,
+   "max_speed_jump": 82.2,
+   "worst_bone": "RightForeArm",
+   "end_dev_deg": 0.06,
+   "start_dev_deg": 0.04
+  },
+  "SARC_DISMISSIVE": {
+   "family": "A_SARCASTIC",
+   "sole_motion_mm": 0.0,
+   "pelvis_xy_range_mm": 0.0,
+   "knee_deg": [
+    166.4,
+    166.4
+   ],
+   "knee_flips": 0,
+   "deform_max": {
+    "Face": 13,
+    "TShirt": 26,
+    "Arms": 126,
+    "collar_poke": 2,
+    "hem_poke": 0
+   },
+   "extra_max": {
+    "sleeve_poke": 2,
+    "hand_pen_new": 0,
+    "hand_pen_new_max_mm": 0.0,
+    "hand_face_min_mm": 202.0,
+    "arm_stretch40_vs_bind": 52,
+    "shoe_min_z_mm": 0.23
+   },
+   "invalid_bone_samples": 0,
+   "body_within_stage1_limits": true,
+   "arm_channel_limit_violations": [],
+   "arm_caution_band": [],
+   "max_ang_vel": 519.3,
+   "max_speed_jump": 172.4,
+   "worst_bone": "RightForeArm",
+   "end_dev_deg": 0.04,
+   "start_dev_deg": 0.04
+  },
+  "CONFUSED_SMALL": {
+   "family": "B_CONFUSION",
+   "sole_motion_mm": 0.0,
+   "pelvis_xy_range_mm": 0.0,
+   "knee_deg": [
+    166.4,
+    166.4
+   ],
+   "knee_flips": 0,
+   "deform_max": {
+    "Face": 14,
+    "TShirt": 4,
+    "Arms": 124,
+    "collar_poke": 3,
+    "hem_poke": 0
+   },
+   "extra_max": {
+    "sleeve_poke": 1,
+    "hand_pen_new": 0,
+    "hand_pen_new_max_mm": 0.0,
+    "hand_face_min_mm": 247.0,
+    "arm_stretch40_vs_bind": 42,
+    "shoe_min_z_mm": 0.23
+   },
+   "invalid_bone_samples": 0,
+   "body_within_stage1_limits": true,
+   "arm_channel_limit_violations": [],
+   "arm_caution_band": [],
+   "max_ang_vel": 331.2,
+   "max_speed_jump": 61.4,
+   "worst_bone": "RightForeArm",
+   "end_dev_deg": 0.04,
+   "start_dev_deg": 0.04
+  },
+  "CONFUSED_LOOKAROUND": {
+   "family": "B_CONFUSION",
+   "sole_motion_mm": 0.0,
+   "pelvis_xy_range_mm": 0.0,
+   "knee_deg": [
+    166.4,
+    166.4
+   ],
+   "knee_flips": 0,
+   "deform_max": {
+    "Face": 22,
+    "TShirt": 15,
+    "Arms": 236,
+    "collar_poke": 3,
+    "hem_poke": 0
+   },
+   "extra_max": {
+    "sleeve_poke": 0,
+    "hand_pen_new": 0,
+    "hand_pen_new_max_mm": 0.0,
+    "hand_face_min_mm": 250.0,
+    "arm_stretch40_vs_bind": 51,
+    "shoe_min_z_mm": 0.23
+   },
+   "invalid_bone_samples": 0,
+   "body_within_stage1_limits": true,
+   "arm_channel_limit_violations": [],
+   "arm_caution_band": [],
+   "max_ang_vel": 277.3,
+   "max_speed_jump": 47.3,
+   "worst_bone": "LeftForeArm",
+   "end_dev_deg": 0.04,
+   "start_dev_deg": 0.04
+  },
+  "DISBELIEF_BACKOFF": {
+   "family": "B_CONFUSION",
+   "sole_motion_mm": 0.72,
+   "pelvis_xy_range_mm": 19.8,
+   "knee_deg": [
+    166.4,
+    166.4
+   ],
+   "knee_flips": 0,
+   "deform_max": {
+    "Face": 0,
+    "TShirt": 16,
+    "Arms": 254,
+    "collar_poke": 1,
+    "hem_poke": 0
+   },
+   "extra_max": {
+    "sleeve_poke": 0,
+    "hand_pen_new": 0,
+    "hand_pen_new_max_mm": 0.0,
+    "hand_face_min_mm": 210.8,
+    "arm_stretch40_vs_bind": 62,
+    "shoe_min_z_mm": -0.21
+   },
+   "invalid_bone_samples": 0,
+   "body_within_stage1_limits": true,
+   "arm_channel_limit_violations": [],
+   "arm_caution_band": [],
+   "max_ang_vel": 337.2,
+   "max_speed_jump": 70.5,
+   "worst_bone": "LeftForeArm",
+   "end_dev_deg": 0.04,
+   "start_dev_deg": 0.04
+  },
+  "DISBELIEF_HANDS_OUT": {
+   "family": "B_CONFUSION",
+   "sole_motion_mm": 0.0,
+   "pelvis_xy_range_mm": 0.0,
+   "knee_deg": [
+    166.4,
+    166.4
+   ],
+   "knee_flips": 0,
+   "deform_max": {
+    "Face": 0,
+    "TShirt": 53,
+    "Arms": 256,
+    "collar_poke": 3,
+    "hem_poke": 0
+   },
+   "extra_max": {
+    "sleeve_poke": 0,
+    "hand_pen_new": 0,
+    "hand_pen_new_max_mm": 0.0,
+    "hand_face_min_mm": 250.0,
+    "arm_stretch40_vs_bind": 42,
+    "shoe_min_z_mm": 0.23
+   },
+   "invalid_bone_samples": 0,
+   "body_within_stage1_limits": true,
+   "arm_channel_limit_violations": [],
+   "arm_caution_band": [],
+   "max_ang_vel": 382.1,
+   "max_speed_jump": 77.4,
+   "worst_bone": "RightForeArm",
+   "end_dev_deg": 0.04,
+   "start_dev_deg": 0.04
+  },
+  "TALK_EXPLAIN_SMALL": {
+   "family": "C_CONVERSATION",
+   "sole_motion_mm": 0.0,
+   "pelvis_xy_range_mm": 0.0,
+   "knee_deg": [
+    166.4,
+    166.4
+   ],
+   "knee_flips": 0,
+   "deform_max": {
+    "Face": 0,
+    "TShirt": 8,
+    "Arms": 132,
+    "collar_poke": 1,
+    "hem_poke": 0
+   },
+   "extra_max": {
+    "sleeve_poke": 2,
+    "hand_pen_new": 8,
+    "hand_pen_new_max_mm": 5.6,
+    "hand_face_min_mm": 208.8,
+    "arm_stretch40_vs_bind": 52,
+    "shoe_min_z_mm": 0.23
+   },
+   "invalid_bone_samples": 0,
+   "body_within_stage1_limits": true,
+   "arm_channel_limit_violations": [],
+   "arm_caution_band": [],
+   "max_ang_vel": 429.3,
+   "max_speed_jump": 107.3,
+   "worst_bone": "RightForeArm",
+   "end_dev_deg": 0.04,
+   "start_dev_deg": 0.04
+  },
+  "TALK_EXPLAIN_TWO_HAND": {
+   "family": "C_CONVERSATION",
+   "sole_motion_mm": 0.0,
+   "pelvis_xy_range_mm": 0.0,
+   "knee_deg": [
+    166.4,
+    166.4
+   ],
+   "knee_flips": 0,
+   "deform_max": {
+    "Face": 0,
+    "TShirt": 24,
+    "Arms": 279,
+    "collar_poke": 1,
+    "hem_poke": 0
+   },
+   "extra_max": {
+    "sleeve_poke": 2,
+    "hand_pen_new": 0,
+    "hand_pen_new_max_mm": 0.0,
+    "hand_face_min_mm": 203.9,
+    "arm_stretch40_vs_bind": 58,
+    "shoe_min_z_mm": 0.23
+   },
+   "invalid_bone_samples": 0,
+   "body_within_stage1_limits": true,
+   "arm_channel_limit_violations": [],
+   "arm_caution_band": [],
+   "max_ang_vel": 373.2,
+   "max_speed_jump": 84.1,
+   "worst_bone": "RightForeArm",
+   "end_dev_deg": 0.04,
+   "start_dev_deg": 0.04
+  },
+  "TALK_INDICATE_LEFT": {
+   "family": "C_CONVERSATION",
+   "sole_motion_mm": 0.0,
+   "pelvis_xy_range_mm": 0.0,
+   "knee_deg": [
+    166.4,
+    166.4
+   ],
+   "knee_flips": 0,
+   "deform_max": {
+    "Face": 18,
+    "TShirt": 38,
+    "Arms": 110,
+    "collar_poke": 1,
+    "hem_poke": 0
+   },
+   "extra_max": {
+    "sleeve_poke": 2,
+    "hand_pen_new": 0,
+    "hand_pen_new_max_mm": 0.0,
+    "hand_face_min_mm": 250.0,
+    "arm_stretch40_vs_bind": 46,
+    "shoe_min_z_mm": 0.23
+   },
+   "invalid_bone_samples": 0,
+   "body_within_stage1_limits": true,
+   "arm_channel_limit_violations": [],
+   "arm_caution_band": [],
+   "max_ang_vel": 277.2,
+   "max_speed_jump": 64.6,
+   "worst_bone": "LeftForeArm",
+   "end_dev_deg": 0.04,
+   "start_dev_deg": 0.04
+  },
+  "TALK_INDICATE_RIGHT": {
+   "family": "C_CONVERSATION",
+   "sole_motion_mm": 0.0,
+   "pelvis_xy_range_mm": 0.0,
+   "knee_deg": [
+    166.4,
+    166.4
+   ],
+   "knee_flips": 0,
+   "deform_max": {
+    "Face": 17,
+    "TShirt": 36,
+    "Arms": 110,
+    "collar_poke": 1,
+    "hem_poke": 0
+   },
+   "extra_max": {
+    "sleeve_poke": 0,
+    "hand_pen_new": 0,
+    "hand_pen_new_max_mm": 0.0,
+    "hand_face_min_mm": 250.0,
+    "arm_stretch40_vs_bind": 46,
+    "shoe_min_z_mm": 0.23
+   },
+   "invalid_bone_samples": 0,
+   "body_within_stage1_limits": true,
+   "arm_channel_limit_violations": [],
+   "arm_caution_band": [],
+   "max_ang_vel": 277.1,
+   "max_speed_jump": 64.6,
+   "worst_bone": "RightForeArm",
+   "end_dev_deg": 0.04,
+   "start_dev_deg": 0.04
+  },
+  "FRUSTRATED_SIGH": {
+   "family": "D_FRUSTRATION",
+   "sole_motion_mm": 0.0,
+   "pelvis_xy_range_mm": 0.0,
+   "knee_deg": [
+    166.4,
+    166.4
+   ],
+   "knee_flips": 0,
+   "deform_max": {
+    "Face": 0,
+    "TShirt": 4,
+    "Arms": 0,
+    "collar_poke": 1,
+    "hem_poke": 0
+   },
+   "extra_max": {
+    "sleeve_poke": 13,
+    "hand_pen_new": 5,
+    "hand_pen_new_max_mm": 5.0,
+    "hand_face_min_mm": 250.0,
+    "arm_stretch40_vs_bind": 62,
+    "shoe_min_z_mm": 0.23
+   },
+   "invalid_bone_samples": 0,
+   "body_within_stage1_limits": true,
+   "arm_channel_limit_violations": [],
+   "arm_caution_band": [],
+   "max_ang_vel": 34.8,
+   "max_speed_jump": 8.0,
+   "worst_bone": "RightArm",
+   "end_dev_deg": 0.08,
+   "start_dev_deg": 0.04
+  },
+  "FRUSTRATED_HAND_DROP": {
+   "family": "D_FRUSTRATION",
+   "sole_motion_mm": 0.0,
+   "pelvis_xy_range_mm": 0.0,
+   "knee_deg": [
+    166.4,
+    166.4
+   ],
+   "knee_flips": 0,
+   "deform_max": {
+    "Face": 0,
+    "TShirt": 44,
+    "Arms": 313,
+    "collar_poke": 2,
+    "hem_poke": 0
+   },
+   "extra_max": {
+    "sleeve_poke": 12,
+    "hand_pen_new": 3,
+    "hand_pen_new_max_mm": 4.6,
+    "hand_face_min_mm": 191.4,
+    "arm_stretch40_vs_bind": 64,
+    "shoe_min_z_mm": 0.23
+   },
+   "invalid_bone_samples": 0,
+   "body_within_stage1_limits": true,
+   "arm_channel_limit_violations": [],
+   "arm_caution_band": [],
+   "max_ang_vel": 486.1,
+   "max_speed_jump": 130.4,
+   "worst_bone": "LeftForeArm",
+   "end_dev_deg": 0.06,
+   "start_dev_deg": 0.04
+  },
+  "ANGRY_BODY_LEAN": {
+   "family": "D_FRUSTRATION",
+   "sole_motion_mm": 0.4,
+   "pelvis_xy_range_mm": 11.0,
+   "knee_deg": [
+    166.4,
+    166.4
+   ],
+   "knee_flips": 0,
+   "deform_max": {
+    "Face": 2,
+    "TShirt": 38,
+    "Arms": 14,
+    "collar_poke": 0,
+    "hem_poke": 0
+   },
+   "extra_max": {
+    "sleeve_poke": 2,
+    "hand_pen_new": 0,
+    "hand_pen_new_max_mm": 0.0,
+    "hand_face_min_mm": 250.0,
+    "arm_stretch40_vs_bind": 86,
+    "shoe_min_z_mm": 0.23
+   },
+   "invalid_bone_samples": 0,
+   "body_within_stage1_limits": true,
+   "arm_channel_limit_violations": [],
+   "arm_caution_band": [],
+   "max_ang_vel": 87.8,
+   "max_speed_jump": 15.9,
+   "worst_bone": "RightForeArm",
+   "end_dev_deg": 0.08,
+   "start_dev_deg": 0.04
+  },
+  "ANGRY_DISMISSIVE": {
+   "family": "D_FRUSTRATION",
+   "sole_motion_mm": 0.0,
+   "pelvis_xy_range_mm": 0.0,
+   "knee_deg": [
+    166.4,
+    166.4
+   ],
+   "knee_flips": 0,
+   "deform_max": {
+    "Face": 18,
+    "TShirt": 29,
+    "Arms": 112,
+    "collar_poke": 1,
+    "hem_poke": 0
+   },
+   "extra_max": {
+    "sleeve_poke": 0,
+    "hand_pen_new": 3,
+    "hand_pen_new_max_mm": 4.7,
+    "hand_face_min_mm": 186.5,
+    "arm_stretch40_vs_bind": 59,
+    "shoe_min_z_mm": 0.23
+   },
+   "invalid_bone_samples": 0,
+   "body_within_stage1_limits": true,
+   "arm_channel_limit_violations": [],
+   "arm_caution_band": [],
+   "max_ang_vel": 469.2,
+   "max_speed_jump": 165.3,
+   "worst_bone": "RightForeArm",
+   "end_dev_deg": 0.04,
+   "start_dev_deg": 0.04
+  },
+  "SURPRISE_SMALL": {
+   "family": "E_SURPRISE",
+   "sole_motion_mm": 0.0,
+   "pelvis_xy_range_mm": 0.0,
+   "knee_deg": [
+    166.4,
+    166.4
+   ],
+   "knee_flips": 0,
+   "deform_max": {
+    "Face": 0,
+    "TShirt": 10,
+    "Arms": 212,
+    "collar_poke": 1,
+    "hem_poke": 0
+   },
+   "extra_max": {
+    "sleeve_poke": 1,
+    "hand_pen_new": 0,
+    "hand_pen_new_max_mm": 0.0,
+    "hand_face_min_mm": 250.0,
+    "arm_stretch40_vs_bind": 42,
+    "shoe_min_z_mm": 0.23
+   },
+   "invalid_bone_samples": 0,
+   "body_within_stage1_limits": true,
+   "arm_channel_limit_violations": [],
+   "arm_caution_band": [],
+   "max_ang_vel": 379.2,
+   "max_speed_jump": 95.2,
+   "worst_bone": "RightForeArm",
+   "end_dev_deg": 0.04,
+   "start_dev_deg": 0.04
+  },
+  "SURPRISE_RECOIL": {
+   "family": "E_SURPRISE",
+   "sole_motion_mm": 0.48,
+   "pelvis_xy_range_mm": 13.2,
+   "knee_deg": [
+    166.4,
+    166.4
+   ],
+   "knee_flips": 0,
+   "deform_max": {
+    "Face": 2,
+    "TShirt": 24,
+    "Arms": 324,
+    "collar_poke": 1,
+    "hem_poke": 0
+   },
+   "extra_max": {
+    "sleeve_poke": 1,
+    "hand_pen_new": 0,
+    "hand_pen_new_max_mm": 0.0,
+    "hand_face_min_mm": 203.3,
+    "arm_stretch40_vs_bind": 65,
+    "shoe_min_z_mm": -0.07
+   },
+   "invalid_bone_samples": 0,
+   "body_within_stage1_limits": true,
+   "arm_channel_limit_violations": [],
+   "arm_caution_band": [],
+   "max_ang_vel": 485.1,
+   "max_speed_jump": 111.7,
+   "worst_bone": "RightForeArm",
+   "end_dev_deg": 0.04,
+   "start_dev_deg": 0.04
+  },
+  "SHOCK_BACKOFF": {
+   "family": "E_SURPRISE",
+   "sole_motion_mm": 0.79,
+   "pelvis_xy_range_mm": 22.0,
+   "knee_deg": [
+    166.4,
+    166.4
+   ],
+   "knee_flips": 0,
+   "deform_max": {
+    "Face": 5,
+    "TShirt": 27,
+    "Arms": 360,
+    "collar_poke": 2,
+    "hem_poke": 0
+   },
+   "extra_max": {
+    "sleeve_poke": 1,
+    "hand_pen_new": 0,
+    "hand_pen_new_max_mm": 0.0,
+    "hand_face_min_mm": 188.1,
+    "arm_stretch40_vs_bind": 72,
+    "shoe_min_z_mm": -0.26
+   },
+   "invalid_bone_samples": 0,
+   "body_within_stage1_limits": true,
+   "arm_channel_limit_violations": [],
+   "arm_caution_band": [],
+   "max_ang_vel": 455.3,
+   "max_speed_jump": 92.3,
+   "worst_bone": "RightForeArm",
+   "end_dev_deg": 0.04,
+   "start_dev_deg": 0.04
+  },
+  "REACTION_RECOVER": {
+   "family": "E_SURPRISE",
+   "sole_motion_mm": 0.0,
+   "pelvis_xy_range_mm": 0.0,
+   "knee_deg": [
+    166.4,
+    166.4
+   ],
+   "knee_flips": 0,
+   "deform_max": {
+    "Face": 0,
+    "TShirt": 13,
+    "Arms": 212,
+    "collar_poke": 1,
+    "hem_poke": 0
+   },
+   "extra_max": {
+    "sleeve_poke": 5,
+    "hand_pen_new": 0,
+    "hand_pen_new_max_mm": 0.0,
+    "hand_face_min_mm": 250.0,
+    "arm_stretch40_vs_bind": 42,
+    "shoe_min_z_mm": 0.23
+   },
+   "invalid_bone_samples": 0,
+   "body_within_stage1_limits": true,
+   "arm_channel_limit_violations": [],
+   "arm_caution_band": [],
+   "max_ang_vel": 138.6,
+   "max_speed_jump": 13.6,
+   "worst_bone": "RightForeArm",
+   "end_dev_deg": 0.04,
+   "start_dev_deg": 80.91
+  },
+  "COMEDY_ANTICIPATION": {
+   "family": "F_TIMING",
+   "sole_motion_mm": 0.0,
+   "pelvis_xy_range_mm": 0.0,
+   "knee_deg": [
+    166.4,
+    166.4
+   ],
+   "knee_flips": 0,
+   "deform_max": {
+    "Face": 0,
+    "TShirt": 8,
+    "Arms": 0,
+    "collar_poke": 1,
+    "hem_poke": 0
+   },
+   "extra_max": {
+    "sleeve_poke": 13,
+    "hand_pen_new": 5,
+    "hand_pen_new_max_mm": 4.5,
+    "hand_face_min_mm": 250.0,
+    "arm_stretch40_vs_bind": 76,
+    "shoe_min_z_mm": 0.23
+   },
+   "invalid_bone_samples": 0,
+   "body_within_stage1_limits": true,
+   "arm_channel_limit_violations": [],
+   "arm_caution_band": [],
+   "max_ang_vel": 158.4,
+   "max_speed_jump": 75.0,
+   "worst_bone": "LeftArm",
+   "end_dev_deg": 0.04,
+   "start_dev_deg": 0.04
+  },
+  "COMEDY_HOLD": {
+   "family": "F_TIMING",
+   "sole_motion_mm": 0.0,
+   "pelvis_xy_range_mm": 0.0,
+   "knee_deg": [
+    166.4,
+    166.4
+   ],
+   "knee_flips": 0,
+   "deform_max": {
+    "Face": 5,
+    "TShirt": 0,
+    "Arms": 0,
+    "collar_poke": 1,
+    "hem_poke": 0
+   },
+   "extra_max": {
+    "sleeve_poke": 0,
+    "hand_pen_new": 0,
+    "hand_pen_new_max_mm": 0.0,
+    "hand_face_min_mm": 250.0,
+    "arm_stretch40_vs_bind": 42,
+    "shoe_min_z_mm": 0.23
+   },
+   "invalid_bone_samples": 0,
+   "body_within_stage1_limits": true,
+   "arm_channel_limit_violations": [],
+   "arm_caution_band": [],
+   "max_ang_vel": 94.2,
+   "max_speed_jump": 38.9,
+   "worst_bone": "Neck",
+   "end_dev_deg": 0.04,
+   "start_dev_deg": 0.04
+  },
+  "COMEDY_DOUBLE_TAKE": {
+   "family": "F_TIMING",
+   "sole_motion_mm": 0.0,
+   "pelvis_xy_range_mm": 0.0,
+   "knee_deg": [
+    166.4,
+    166.4
+   ],
+   "knee_flips": 0,
+   "deform_max": {
+    "Face": 22,
+    "TShirt": 3,
+    "Arms": 184,
+    "collar_poke": 3,
+    "hem_poke": 0
+   },
+   "extra_max": {
+    "sleeve_poke": 0,
+    "hand_pen_new": 0,
+    "hand_pen_new_max_mm": 0.0,
+    "hand_face_min_mm": 250.0,
+    "arm_stretch40_vs_bind": 42,
+    "shoe_min_z_mm": 0.23
+   },
+   "invalid_bone_samples": 0,
+   "body_within_stage1_limits": true,
+   "arm_channel_limit_violations": [],
+   "arm_caution_band": [],
+   "max_ang_vel": 153.6,
+   "max_speed_jump": 122.0,
+   "worst_bone": "Neck",
+   "end_dev_deg": 0.07,
+   "start_dev_deg": 0.04
+  },
+  "COMEDY_RECOVERY": {
+   "family": "F_TIMING",
+   "sole_motion_mm": 0.0,
+   "pelvis_xy_range_mm": 0.0,
+   "knee_deg": [
+    166.4,
+    166.4
+   ],
+   "knee_flips": 0,
+   "deform_max": {
+    "Face": 0,
+    "TShirt": 0,
+    "Arms": 178,
+    "collar_poke": 0,
+    "hem_poke": 0
+   },
+   "extra_max": {
+    "sleeve_poke": 14,
+    "hand_pen_new": 0,
+    "hand_pen_new_max_mm": 0.0,
+    "hand_face_min_mm": 231.2,
+    "arm_stretch40_vs_bind": 68,
+    "shoe_min_z_mm": 0.23
+   },
+   "invalid_bone_samples": 0,
+   "body_within_stage1_limits": true,
+   "arm_channel_limit_violations": [],
+   "arm_caution_band": [],
+   "max_ang_vel": 193.9,
+   "max_speed_jump": 48.7,
+   "worst_bone": "RightForeArm",
+   "end_dev_deg": 0.04,
+   "start_dev_deg": 0.04
+  },
+  "COMBO2_IDLE_SHRUG": {
+   "family": "COMBO",
+   "sole_motion_mm": 0.0,
+   "pelvis_xy_range_mm": 0.0,
+   "knee_deg": [
+    166.4,
+    166.4
+   ],
+   "knee_flips": 0,
+   "deform_max": {
+    "Face": 17,
+    "TShirt": 30,
+    "Arms": 332,
+    "collar_poke": 3,
+    "hem_poke": 0
+   },
+   "extra_max": {
+    "sleeve_poke": 0,
+    "hand_pen_new": 3,
+    "hand_pen_new_max_mm": 4.8,
+    "hand_face_min_mm": 239.3,
+    "arm_stretch40_vs_bind": 62,
+    "shoe_min_z_mm": 0.23
+   },
+   "invalid_bone_samples": 0,
+   "body_within_stage1_limits": true,
+   "arm_channel_limit_violations": [],
+   "arm_caution_band": [],
+   "max_ang_vel": 329.9,
+   "max_speed_jump": 67.1,
+   "worst_bone": "LeftForeArm",
+   "end_dev_deg": 1.12,
+   "start_dev_deg": 0.3,
+   "delta_vs_approved_base": {
+    "sleeve_poke": 0,
+    "hand_pen_new": 0,
+    "hand_pen_new_max_mm": 0.0
+   }
+  },
+  "COMBO2_SHIFT_CONFUSED": {
+   "family": "COMBO",
+   "sole_motion_mm": 3.81,
+   "pelvis_xy_range_mm": 36.0,
+   "knee_deg": [
+    153.4,
+    166.4
+   ],
+   "knee_flips": 0,
+   "deform_max": {
+    "Face": 13,
+    "TShirt": 4,
+    "Arms": 124,
+    "collar_poke": 2,
+    "hem_poke": 0
+   },
+   "extra_max": {
+    "sleeve_poke": 1,
+    "hand_pen_new": 17,
+    "hand_pen_new_max_mm": 6.6,
+    "hand_face_min_mm": 246.9,
+    "arm_stretch40_vs_bind": 42,
+    "shoe_min_z_mm": 0.23
+   },
+   "invalid_bone_samples": 0,
+   "body_within_stage1_limits": true,
+   "arm_channel_limit_violations": [],
+   "arm_caution_band": [],
+   "max_ang_vel": 331.2,
+   "max_speed_jump": 61.4,
+   "worst_bone": "RightForeArm",
+   "end_dev_deg": 0.36,
+   "start_dev_deg": 0.3,
+   "delta_vs_approved_base": {
+    "sleeve_poke": 1,
+    "hand_pen_new": 0,
+    "hand_pen_new_max_mm": 0.0
+   }
+  },
+  "COMBO2_TALK_LOOK": {
+   "family": "COMBO",
+   "sole_motion_mm": 0.0,
+   "pelvis_xy_range_mm": 0.0,
+   "knee_deg": [
+    166.4,
+    166.4
+   ],
+   "knee_flips": 0,
+   "deform_max": {
+    "Face": 17,
+    "TShirt": 24,
+    "Arms": 279,
+    "collar_poke": 3,
+    "hem_poke": 0
+   },
+   "extra_max": {
+    "sleeve_poke": 2,
+    "hand_pen_new": 3,
+    "hand_pen_new_max_mm": 4.7,
+    "hand_face_min_mm": 203.1,
+    "arm_stretch40_vs_bind": 58,
+    "shoe_min_z_mm": 0.23
+   },
+   "invalid_bone_samples": 0,
+   "body_within_stage1_limits": true,
+   "arm_channel_limit_violations": [],
+   "arm_caution_band": [],
+   "max_ang_vel": 429.3,
+   "max_speed_jump": 107.3,
+   "worst_bone": "RightForeArm",
+   "end_dev_deg": 82.45,
+   "start_dev_deg": 0.43,
+   "delta_vs_approved_base": {
+    "sleeve_poke": 2,
+    "hand_pen_new": 0,
+    "hand_pen_new_max_mm": 0.0
+   }
+  },
+  "COMBO2_FRUSTRATED_IDLE": {
+   "family": "COMBO",
+   "sole_motion_mm": 0.0,
+   "pelvis_xy_range_mm": 0.0,
+   "knee_deg": [
+    159.7,
+    163.9
+   ],
+   "knee_flips": 0,
+   "deform_max": {
+    "Face": 1,
+    "TShirt": 6,
+    "Arms": 0,
+    "collar_poke": 1,
+    "hem_poke": 0
+   },
+   "extra_max": {
+    "sleeve_poke": 23,
+    "hand_pen_new": 1407,
+    "hand_pen_new_max_mm": 29.7,
+    "hand_face_min_mm": 250.0,
+    "arm_stretch40_vs_bind": 62,
+    "shoe_min_z_mm": 0.5
+   },
+   "invalid_bone_samples": 0,
+   "body_within_stage1_limits": true,
+   "arm_channel_limit_violations": [],
+   "arm_caution_band": [],
+   "max_ang_vel": 34.8,
+   "max_speed_jump": 8.1,
+   "worst_bone": "RightArm",
+   "end_dev_deg": 4.84,
+   "start_dev_deg": 4.04,
+   "delta_vs_approved_base": {
+    "sleeve_poke": 2,
+    "hand_pen_new": 102,
+    "hand_pen_new_max_mm": 0.9
+   }
+  },
+  "PERF2_CONTINUOUS": {
+   "family": "COMBO",
+   "sole_motion_mm": 0.0,
+   "pelvis_xy_range_mm": 0.0,
+   "knee_deg": [
+    166.4,
+    166.4
+   ],
+   "knee_flips": 0,
+   "deform_max": {
+    "Face": 22,
+    "TShirt": 38,
+    "Arms": 332,
+    "collar_poke": 3,
+    "hem_poke": 0
+   },
+   "extra_max": {
+    "sleeve_poke": 1,
+    "hand_pen_new": 10,
+    "hand_pen_new_max_mm": 6.1,
+    "hand_face_min_mm": 208.7,
+    "arm_stretch40_vs_bind": 64,
+    "shoe_min_z_mm": 0.23
+   },
+   "invalid_bone_samples": 0,
+   "body_within_stage1_limits": true,
+   "arm_channel_limit_violations": [],
+   "arm_caution_band": [],
+   "max_ang_vel": 429.3,
+   "max_speed_jump": 121.9,
+   "worst_bone": "Neck",
+   "end_dev_deg": 0.6,
+   "start_dev_deg": 0.35,
+   "delta_vs_approved_base": {
+    "sleeve_poke": 1,
+    "hand_pen_new": 0,
+    "hand_pen_new_max_mm": 0.0
+   }
+  },
+  "WALK2_TALK_CRUISE": {
+   "family": "WALK",
+   "legs_pelvis_max_diff_vs_loco_mm": 0.0,
+   "shoe_mesh_max_diff_vs_loco_mm": 0.0,
+   "knee_flips": 0,
+   "extra_max": {
+    "sleeve_poke": 32,
+    "hand_pen_new": 1649,
+    "hand_pen_new_max_mm": 29.8,
+    "hand_face_min_mm": 208.8,
+    "arm_stretch40_vs_bind": 46,
+    "shoe_min_z_mm": -3.12
+   },
+   "invalid_bone_samples": 0,
+   "max_ang_vel": 429.3,
+   "max_speed_jump": 107.3,
+   "worst_bone": "RightForeArm",
+   "delta_vs_approved_base": {
+    "sleeve_poke": 9,
+    "hand_pen_new": 1016,
+    "hand_pen_new_max_mm": 13.7
+   }
+  },
+  "WALK2_SURPRISE_DECEL": {
+   "family": "WALK",
+   "legs_pelvis_max_diff_vs_loco_mm": 0.0,
+   "shoe_mesh_max_diff_vs_loco_mm": 0.0,
+   "knee_flips": 23,
+   "extra_max": {
+    "sleeve_poke": 63,
+    "hand_pen_new": 1846,
+    "hand_pen_new_max_mm": 29.9,
+    "hand_face_min_mm": 250.0,
+    "arm_stretch40_vs_bind": 42,
+    "shoe_min_z_mm": -2.84
+   },
+   "invalid_bone_samples": 0,
+   "max_ang_vel": 379.2,
+   "max_speed_jump": 97.8,
+   "worst_bone": "RightArm",
+   "delta_vs_approved_base": {
+    "sleeve_poke": 20,
+    "hand_pen_new": 996,
+    "hand_pen_new_max_mm": 2.1
+   }
+  },
+  "WALK2_STOP_SHRUG": {
+   "family": "WALK",
+   "legs_pelvis_max_diff_vs_loco_mm": 0.0,
+   "shoe_mesh_max_diff_vs_loco_mm": 0.0,
+   "knee_flips": 0,
+   "extra_max": {
+    "sleeve_poke": 13,
+    "hand_pen_new": 1480,
+    "hand_pen_new_max_mm": 29.6,
+    "hand_face_min_mm": 250.0,
+    "arm_stretch40_vs_bind": 42,
+    "shoe_min_z_mm": -1.21
+   },
+   "invalid_bone_samples": 0,
+   "max_ang_vel": 310.7,
+   "max_speed_jump": 77.9,
+   "worst_bone": "RightForeArm",
+   "delta_vs_approved_base": {
+    "sleeve_poke": 1,
+    "hand_pen_new": 347,
+    "hand_pen_new_max_mm": 5.6
+   }
+  },
+  "WALK2_TURN_EXPLAIN": {
+   "family": "WALK",
+   "legs_pelvis_max_diff_vs_loco_mm": 0.0,
+   "shoe_mesh_max_diff_vs_loco_mm": 0.0,
+   "knee_flips": 0,
+   "extra_max": {
+    "sleeve_poke": 1,
+    "hand_pen_new": 25,
+    "hand_pen_new_max_mm": 7.5,
+    "hand_face_min_mm": 208.2,
+    "arm_stretch40_vs_bind": 46,
+    "shoe_min_z_mm": 0.44
+   },
+   "invalid_bone_samples": 0,
+   "max_ang_vel": 429.3,
+   "max_speed_jump": 107.3,
+   "worst_bone": "RightForeArm",
+   "delta_vs_approved_base": {
+    "sleeve_poke": 1,
+    "hand_pen_new": 20,
+    "hand_pen_new_max_mm": 5.9
+   }
+  }
+ },
+ "neutral": {
+  "frame": 83,
+  "deform": {
+   "Face": 0,
+   "TShirt": 0,
+   "Arms": 0,
+   "collar_poke": 0,
+   "hem_poke": 0
+  },
+  "extra": {
+   "sleeve_poke": 0,
+   "hand_pen_new": 0,
+   "hand_pen_new_max_mm": 0.0,
+   "hand_face_min_mm": 250.0,
+   "arm_stretch40_vs_bind": 42,
+   "shoe_min_z_mm": 0.23,
+   "baseline_hand_contact_verts": 75
+  }
+ }
+}

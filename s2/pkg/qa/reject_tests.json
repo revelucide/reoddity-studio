@@ -1,0 +1,17 @@
+{
+ "OVERLAP_SAME_ARMS": {
+  "expected": "reject: two gestures own the same arm channels at once",
+  "reason": "TALK_INDICATE_RIGHT overlaps TALK_EXPLAIN_SMALL on channels ['R.Arm.fwd', 'R.Arm.side', 'R.ForeArm.bend']...",
+  "result": "rejected"
+ },
+ "WALK_WITH_RECOIL": {
+  "expected": "reject: weight shift on a walking base",
+  "reason": "SURPRISE_RECOIL: weight shift (SHIFT_BACK) is owned by locomotion on a walking base",
+  "result": "rejected"
+ },
+ "WALK_WITH_SHIFT_EVENT": {
+  "expected": "reject: Stage 1 refuses SHIFT on WALK",
+  "reason": "SHIFT_LEFT owns the pelvis: not allowed on a walking base",
+  "result": "rejected"
+ }
+}

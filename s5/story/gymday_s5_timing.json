@@ -1,0 +1,446 @@
+{
+ "source": "gymday_s5_narration_TEST.wav",
+ "method": "SYNTHETIC TEST NARRATION (espeak-ng, local, free) - timing measured from the synthesis",
+ "is_real_narration": false,
+ "duration": 21.173,
+ "sample_rate": 22050,
+ "phrases": [
+  {
+   "id": 0,
+   "text": "Monday morning. The gym.",
+   "start": 0.25,
+   "end": 2.153,
+   "words": [
+    {
+     "word": "Monday",
+     "start": 0.25,
+     "emphasis": false,
+     "confidence": "exact-synthetic",
+     "end": 0.752
+    },
+    {
+     "word": "morning.",
+     "start": 0.772,
+     "emphasis": false,
+     "confidence": "exact-synthetic",
+     "end": 1.208
+    },
+    {
+     "word": "The",
+     "start": 1.228,
+     "emphasis": false,
+     "confidence": "exact-synthetic",
+     "end": 1.909
+    },
+    {
+     "word": "gym.",
+     "start": 1.929,
+     "emphasis": false,
+     "confidence": "exact-synthetic",
+     "end": 2.153
+    }
+   ],
+   "pause_after": 0.3
+  },
+  {
+   "id": 1,
+   "text": "Joe walked in like he owned the place.",
+   "start": 2.453,
+   "end": 4.979,
+   "words": [
+    {
+     "word": "Joe",
+     "start": 2.453,
+     "emphasis": false,
+     "confidence": "exact-synthetic",
+     "end": 2.804
+    },
+    {
+     "word": "walked",
+     "start": 2.824,
+     "emphasis": false,
+     "confidence": "exact-synthetic",
+     "end": 3.211
+    },
+    {
+     "word": "in",
+     "start": 3.231,
+     "emphasis": false,
+     "confidence": "exact-synthetic",
+     "end": 3.519
+    },
+    {
+     "word": "like",
+     "start": 3.539,
+     "emphasis": false,
+     "confidence": "exact-synthetic",
+     "end": 3.707
+    },
+    {
+     "word": "he",
+     "start": 3.727,
+     "emphasis": false,
+     "confidence": "exact-synthetic",
+     "end": 4.017
+    },
+    {
+     "word": "owned",
+     "start": 4.037,
+     "emphasis": false,
+     "confidence": "exact-synthetic",
+     "end": 4.333
+    },
+    {
+     "word": "the",
+     "start": 4.353,
+     "emphasis": false,
+     "confidence": "exact-synthetic",
+     "end": 4.583
+    },
+    {
+     "word": "place.",
+     "start": 4.603,
+     "emphasis": false,
+     "confidence": "exact-synthetic",
+     "end": 4.979
+    }
+   ],
+   "pause_after": 0.3
+  },
+  {
+   "id": 2,
+   "text": "Past the treadmills. Past the weights.",
+   "start": 5.279,
+   "end": 7.972,
+   "words": [
+    {
+     "word": "Past",
+     "start": 5.279,
+     "emphasis": false,
+     "confidence": "exact-synthetic",
+     "end": 5.632
+    },
+    {
+     "word": "the",
+     "start": 5.652,
+     "emphasis": false,
+     "confidence": "exact-synthetic",
+     "end": 5.86
+    },
+    {
+     "word": "treadmills.",
+     "start": 5.88,
+     "emphasis": false,
+     "confidence": "exact-synthetic",
+     "end": 6.418
+    },
+    {
+     "word": "Past",
+     "start": 6.438,
+     "emphasis": false,
+     "confidence": "exact-synthetic",
+     "end": 7.326
+    },
+    {
+     "word": "the",
+     "start": 7.346,
+     "emphasis": false,
+     "confidence": "exact-synthetic",
+     "end": 7.554
+    },
+    {
+     "word": "weights.",
+     "start": 7.574,
+     "emphasis": false,
+     "confidence": "exact-synthetic",
+     "end": 7.972
+    }
+   ],
+   "pause_after": 0.4
+  },
+  {
+   "id": 3,
+   "text": "Then he saw the sign.",
+   "start": 8.372,
+   "end": 9.968,
+   "words": [
+    {
+     "word": "Then",
+     "start": 8.372,
+     "emphasis": false,
+     "confidence": "exact-synthetic",
+     "end": 8.731
+    },
+    {
+     "word": "he",
+     "start": 8.751,
+     "emphasis": false,
+     "confidence": "exact-synthetic",
+     "end": 8.968
+    },
+    {
+     "word": "saw",
+     "start": 8.988,
+     "emphasis": false,
+     "confidence": "exact-synthetic",
+     "end": 9.362
+    },
+    {
+     "word": "the",
+     "start": 9.382,
+     "emphasis": false,
+     "confidence": "exact-synthetic",
+     "end": 9.549
+    },
+    {
+     "word": "sign.",
+     "start": 9.569,
+     "emphasis": false,
+     "confidence": "exact-synthetic",
+     "end": 9.968
+    }
+   ],
+   "pause_after": 0.6
+  },
+  {
+   "id": 4,
+   "text": "Leg day. Every day.",
+   "start": 10.568,
+   "end": 12.381,
+   "words": [
+    {
+     "word": "Leg",
+     "start": 10.568,
+     "emphasis": true,
+     "confidence": "exact-synthetic",
+     "end": 10.891
+    },
+    {
+     "word": "day.",
+     "start": 10.911,
+     "emphasis": false,
+     "confidence": "exact-synthetic",
+     "end": 11.254
+    },
+    {
+     "word": "Every",
+     "start": 11.274,
+     "emphasis": true,
+     "confidence": "exact-synthetic",
+     "end": 12.091
+    },
+    {
+     "word": "day.",
+     "start": 12.111,
+     "emphasis": false,
+     "confidence": "exact-synthetic",
+     "end": 12.381
+    }
+   ],
+   "pause_after": 0.7
+  },
+  {
+   "id": 5,
+   "text": "Joe stared at it.",
+   "start": 13.081,
+   "end": 14.244,
+   "words": [
+    {
+     "word": "Joe",
+     "start": 13.081,
+     "emphasis": false,
+     "confidence": "exact-synthetic",
+     "end": 13.432
+    },
+    {
+     "word": "stared",
+     "start": 13.452,
+     "emphasis": true,
+     "confidence": "exact-synthetic",
+     "end": 13.813
+    },
+    {
+     "word": "at",
+     "start": 13.833,
+     "emphasis": false,
+     "confidence": "exact-synthetic",
+     "end": 14.103
+    },
+    {
+     "word": "it.",
+     "start": 14.123,
+     "emphasis": false,
+     "confidence": "exact-synthetic",
+     "end": 14.244
+    }
+   ],
+   "pause_after": 0.9
+  },
+  {
+   "id": 6,
+   "text": "He thought about it.",
+   "start": 15.144,
+   "end": 16.384,
+   "words": [
+    {
+     "word": "He",
+     "start": 15.144,
+     "emphasis": false,
+     "confidence": "exact-synthetic",
+     "end": 15.421
+    },
+    {
+     "word": "thought",
+     "start": 15.441,
+     "emphasis": false,
+     "confidence": "exact-synthetic",
+     "end": 15.709
+    },
+    {
+     "word": "about",
+     "start": 15.729,
+     "emphasis": false,
+     "confidence": "exact-synthetic",
+     "end": 16.177
+    },
+    {
+     "word": "it.",
+     "start": 16.197,
+     "emphasis": false,
+     "confidence": "exact-synthetic",
+     "end": 16.384
+    }
+   ],
+   "pause_after": 0.4
+  },
+  {
+   "id": 7,
+   "text": "Then he turned around and walked right back out the door.",
+   "start": 16.784,
+   "end": 20.573,
+   "words": [
+    {
+     "word": "Then",
+     "start": 16.784,
+     "emphasis": false,
+     "confidence": "exact-synthetic",
+     "end": 17.143
+    },
+    {
+     "word": "he",
+     "start": 17.163,
+     "emphasis": false,
+     "confidence": "exact-synthetic",
+     "end": 17.38
+    },
+    {
+     "word": "turned",
+     "start": 17.4,
+     "emphasis": true,
+     "confidence": "exact-synthetic",
+     "end": 17.802
+    },
+    {
+     "word": "around",
+     "start": 17.822,
+     "emphasis": false,
+     "confidence": "exact-synthetic",
+     "end": 18.254
+    },
+    {
+     "word": "and",
+     "start": 18.274,
+     "emphasis": false,
+     "confidence": "exact-synthetic",
+     "end": 18.499
+    },
+    {
+     "word": "walked",
+     "start": 18.519,
+     "emphasis": false,
+     "confidence": "exact-synthetic",
+     "end": 19.076
+    },
+    {
+     "word": "right",
+     "start": 19.096,
+     "emphasis": false,
+     "confidence": "exact-synthetic",
+     "end": 19.438
+    },
+    {
+     "word": "back",
+     "start": 19.458,
+     "emphasis": false,
+     "confidence": "exact-synthetic",
+     "end": 19.684
+    },
+    {
+     "word": "out",
+     "start": 19.704,
+     "emphasis": false,
+     "confidence": "exact-synthetic",
+     "end": 20.046
+    },
+    {
+     "word": "the",
+     "start": 20.066,
+     "emphasis": false,
+     "confidence": "exact-synthetic",
+     "end": 20.272
+    },
+    {
+     "word": "door.",
+     "start": 20.292,
+     "emphasis": false,
+     "confidence": "exact-synthetic",
+     "end": 20.573
+    }
+   ],
+   "pause_after": 0.5
+  }
+ ],
+ "pauses": [
+  {
+   "after_phrase": 0,
+   "start": 2.153,
+   "end": 2.453
+  },
+  {
+   "after_phrase": 1,
+   "start": 4.979,
+   "end": 5.279
+  },
+  {
+   "after_phrase": 2,
+   "start": 7.972,
+   "end": 8.372
+  },
+  {
+   "after_phrase": 3,
+   "start": 9.968,
+   "end": 10.568
+  },
+  {
+   "after_phrase": 4,
+   "start": 12.381,
+   "end": 13.081
+  },
+  {
+   "after_phrase": 5,
+   "start": 14.244,
+   "end": 15.144
+  },
+  {
+   "after_phrase": 6,
+   "start": 16.384,
+   "end": 16.784
+  },
+  {
+   "after_phrase": 7,
+   "start": 20.573,
+   "end": 21.173
+  }
+ ],
+ "audio_sha256": "0f071bcf34f7cddf8c1d782da4c15f75cbb6e9878bf7c8ad8b458767c2d94016"
+}

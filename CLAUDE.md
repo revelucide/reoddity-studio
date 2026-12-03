@@ -1,0 +1,29 @@
+# Reoddity Studio — Claude operating rules
+
+Automated Blender/Python/FFmpeg studio that makes 9:16 reels starring **Joe (MC_01 v3)**.
+Full context: `STUDIO/MASTER_CONTEXT.md`. Read only the docs a task needs (`STUDIO/DOCUMENTATION/TOKEN_EFFICIENCY_POLICY.md`).
+
+## First thing in a fresh session
+The repo must be at `/home/claude/work` (the approved engines use that root). If assets are missing, run `bash tools/restore.sh`
+(or `--from-dir DIR` with the bundle files). Then `python3 tools/verify.py` must print `VERIFY PASS` before any production work.
+
+## Hard rules (owner's standing instructions)
+- Approved assets are immutable: never overwrite, edit, move, rename, delete or regenerate anything under `frozen/`, `MC01_v3/`,
+  `stage1_approved/`, `ub/pkg/`, `s2/`, `s3b/`, `s4/`, `s41/`, `s5/`, `v3/`, `pkg_v3/`, `releases/`, the root locomotion scripts,
+  or `assets.lock.json`. A hook blocks these. A change means a new version + the owner's explicit approval.
+- Never change Joe's geometry, skeleton, skin weights, materials or textures. No MC_01 v4 / v4-Face without approval.
+- Facial limits: sustained jaw ≤ 0.4, accents ≤ 0.5, quick blinks, gaze in range, **no lip-sync**.
+- Framing: medium/waist-up fine; no visible limb cut at a joint.
+- Never auto-approve, auto-promote or auto-publish (YouTube, TikTok, Facebook). Don't use Higgsfield.
+- Verify hashes from the real manifests; never invent hashes, paths, versions, dates or decisions. Record uncertainty in
+  `STUDIO/DOCUMENTATION/WORKFLOW_DISCOVERY.md` instead of resolving it with unapproved changes.
+- Priorities: visible animation defects, character consistency, storytelling, production reliability, then colour thresholds.
+- Finished MP4s are also saved to the owner's PC: `C:\Users\kingb\Videos\RENDERS`.
+
+## Making an episode
+`/new-episode`, `/episode-status`, `/verify-assets`. Engine: `cd s6 && python3 -I engine/stage6_episode_runner.py run episodes/<EPID>`
+(restartable; stops at PREVIEW_REVIEW for the owner). Episode work stays in `s6/episodes/` (not committed).
+Open questions blocking EP001 (Q1 duration gate 35–65 s vs 87.43 s, Q3 SFX over BGM, Q7 render cost): see WORKFLOW_DISCOVERY.
+
+## Git
+Branch per change, PR to `main`; the owner reviews (CODEOWNERS). CI verifies protected hashes. No force-push, no release deletion.

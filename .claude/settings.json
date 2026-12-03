@@ -1,0 +1,17 @@
+{
+  "env": { "PYTHONDONTWRITEBYTECODE": "1" },
+  "permissions": {
+    "deny": [
+      "Edit(/frozen/**)", "Write(/frozen/**)", "Edit(/assets.lock.json)", "Write(/assets.lock.json)",
+      "Edit(/MC01_v3/**)", "Write(/MC01_v3/**)", "Edit(/stage1_approved/**)", "Write(/stage1_approved/**)",
+      "Edit(/ub/pkg/**)", "Write(/ub/pkg/**)", "Edit(/s2/**)", "Write(/s2/**)", "Edit(/s3b/**)", "Write(/s3b/**)",
+      "Edit(/s4/**)", "Write(/s4/**)", "Edit(/s41/**)", "Write(/s41/**)", "Edit(/s5/**)", "Write(/s5/**)",
+      "Edit(/v3/**)", "Write(/v3/**)", "Edit(/pkg_v3/**)", "Write(/pkg_v3/**)", "Edit(/releases/**)", "Write(/releases/**)",
+      "Bash(git push --force*)", "Bash(git push -f*)", "Bash(gh release delete*)", "Bash(gh release upload* --clobber*)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [ { "matcher": "Write|Edit|MultiEdit|NotebookEdit|Bash",
+      "hooks": [ { "type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/protect.py\"" } ] } ]
+  }
+}

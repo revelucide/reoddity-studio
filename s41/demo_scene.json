@@ -1,0 +1,21 @@
+{
+ "_note": "v4.1 scene context only (props). No per-beat performance direction: the planner selects everything from rules.",
+ "story": "Gym Day (original test story)",
+ "props": [
+  {
+   "id": "SIGN",
+   "type": "sign",
+   "text": [
+    "LEG DAY",
+    "EVERY DAY"
+   ],
+   "anchor": "standing_hold",
+   "side": "left",
+   "azimuth_deg": 42,
+   "distance": 2.3,
+   "height": 1.75,
+   "width": 1.25
+  }
+ ],
+ "stimulus_side": "left"
+}

@@ -1,0 +1,7 @@
+frame rest: shirt vertex shift v3 vs v2  max   0.0 mm  p99   0.0 mm  verts >3mm: 0
+frame 15: shirt vertex shift v3 vs v2  max  14.1 mm  p99  13.3 mm  verts >3mm: 136
+frame 430: shirt vertex shift v3 vs v2  max  16.9 mm  p99  14.7 mm  verts >3mm: 137
+frame 520: shirt vertex shift v3 vs v2  max  13.9 mm  p99  13.2 mm  verts >3mm: 136
+frame 104: shirt vertex shift v3 vs v2  max  40.9 mm  p99  31.9 mm  verts >3mm: 139
+frame 162: shirt vertex shift v3 vs v2  max  40.0 mm  p99  33.0 mm  verts >3mm: 137
+frame 298: shirt vertex shift v3 vs v2  max  49.6 mm  p99  45.0 mm  verts >3mm: 140

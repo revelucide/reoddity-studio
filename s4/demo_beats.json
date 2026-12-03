@@ -1,0 +1,206 @@
+{
+ "source": "demo_narration_TEST.wav",
+ "narration_is_real": false,
+ "duration": 18.668,
+ "beats": [
+  {
+   "beat_id": "B00",
+   "start": 0.25,
+   "end": 3.521,
+   "narration": "This is Joe. Joe finally made it to the gym.",
+   "story_action": "walk",
+   "story_role": "setup",
+   "transition_word": null,
+   "emotional_state": "confident",
+   "character_intention": "move",
+   "emphasis_words": [],
+   "pause_before": 0.0,
+   "pause_after": 0.3,
+   "camera_intent": "wide_tracking",
+   "suggested_assets": {
+    "face": [
+     "EXP_01_NEUTRAL"
+    ],
+    "body": [
+     "locomotion"
+    ]
+   },
+   "timing_confidence": "exact"
+  },
+  {
+   "beat_id": "B01",
+   "start": 3.821,
+   "end": 6.194,
+   "narration": "He walked in like he owned the place.",
+   "story_action": "walk",
+   "story_role": "development",
+   "transition_word": null,
+   "emotional_state": "confident",
+   "character_intention": "move",
+   "emphasis_words": [],
+   "pause_before": 0.3,
+   "pause_after": 0.45,
+   "camera_intent": "wide_tracking",
+   "suggested_assets": {
+    "face": [
+     "EXP_01_NEUTRAL"
+    ],
+    "body": [
+     "locomotion"
+    ]
+   },
+   "timing_confidence": "exact"
+  },
+  {
+   "beat_id": "B02",
+   "start": 6.644,
+   "end": 8.24,
+   "narration": "Then he saw the sign.",
+   "story_action": "look",
+   "story_role": "development",
+   "transition_word": "then",
+   "emotional_state": "surprised",
+   "character_intention": "observe",
+   "emphasis_words": [],
+   "pause_before": 0.45,
+   "pause_after": 0.7,
+   "camera_intent": "reveal",
+   "suggested_assets": {
+    "face": [
+     "EXP_01_NEUTRAL"
+    ],
+    "body": [
+     "LOOK"
+    ]
+   },
+   "timing_confidence": "exact"
+  },
+  {
+   "beat_id": "B03",
+   "start": 8.94,
+   "end": 10.753,
+   "narration": "Leg day. Every day.",
+   "story_action": "none",
+   "story_role": "reveal/punchline",
+   "transition_word": null,
+   "emotional_state": "surprised",
+   "character_intention": "react",
+   "emphasis_words": [
+    {
+     "word": "Leg",
+     "start": 8.94,
+     "confidence": "exact-synthetic"
+    },
+    {
+     "word": "Every",
+     "start": 9.646,
+     "confidence": "exact-synthetic"
+    }
+   ],
+   "pause_before": 0.7,
+   "pause_after": 0.8,
+   "camera_intent": "reaction_zoom_cu",
+   "suggested_assets": {
+    "face": [
+     "EXP_05_DISBELIEF",
+     "EXP_08_SHOCKED"
+    ],
+    "body": [
+     "SURPRISE_SMALL",
+     "COMEDY_DOUBLE_TAKE"
+    ]
+   },
+   "timing_confidence": "exact"
+  },
+  {
+   "beat_id": "B04",
+   "start": 11.553,
+   "end": 12.716,
+   "narration": "Joe stared at it.",
+   "story_action": "stare",
+   "story_role": "development",
+   "transition_word": null,
+   "emotional_state": "deadpan",
+   "character_intention": "hold",
+   "emphasis_words": [
+    {
+     "word": "stared",
+     "start": 11.924,
+     "confidence": "exact-synthetic"
+    }
+   ],
+   "pause_before": 0.8,
+   "pause_after": 1.0,
+   "camera_intent": "static_deadpan_cu",
+   "suggested_assets": {
+    "face": [
+     "EXP_02_DEADPAN"
+    ],
+    "body": [
+     "stillness"
+    ]
+   },
+   "timing_confidence": "exact"
+  },
+  {
+   "beat_id": "B05",
+   "start": 13.716,
+   "end": 14.956,
+   "narration": "He thought about it.",
+   "story_action": "think",
+   "story_role": "development",
+   "transition_word": null,
+   "emotional_state": "confused",
+   "character_intention": "think",
+   "emphasis_words": [],
+   "pause_before": 1.0,
+   "pause_after": 0.5,
+   "camera_intent": "waist_up",
+   "suggested_assets": {
+    "face": [
+     "EXP_04_CONFUSED"
+    ],
+    "body": [
+     "LOOK",
+     "CONFUSED_SMALL"
+    ]
+   },
+   "timing_confidence": "exact"
+  },
+  {
+   "beat_id": "B06",
+   "start": 15.456,
+   "end": 18.068,
+   "narration": "Then he turned around and went home.",
+   "story_action": "turn_leave",
+   "story_role": "payoff",
+   "transition_word": "then",
+   "emotional_state": "sarcastic",
+   "character_intention": "leave",
+   "emphasis_words": [
+    {
+     "word": "turned",
+     "start": 16.072,
+     "confidence": "exact-synthetic"
+    }
+   ],
+   "pause_before": 0.5,
+   "pause_after": 0.6,
+   "camera_intent": "wide",
+   "suggested_assets": {
+    "face": [
+     "EXP_10_AWKWARD",
+     "EXP_03_SARCASTIC_SMIRK"
+    ],
+    "body": [
+     "locomotion turn"
+    ]
+   },
+   "timing_confidence": "exact"
+  }
+ ],
+ "twists": [
+  "B03"
+ ],
+ "payoff": "B06"
+}

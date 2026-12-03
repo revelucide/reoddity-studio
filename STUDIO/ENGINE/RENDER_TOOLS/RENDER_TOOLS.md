@@ -1,0 +1,22 @@
+# Render Tools
+
+| Tool | Location | Use |
+|---|---|---|
+| Stage 6 render manager | `s6/engine/stage6_render_manager.py` | episode renders: tiers A/B, content-keyed per-frame cache, 100-frame chunks (bounds memory growth), single-process lock, ffmpeg assembly with burned captions |
+| Stage 5.1 renderer | `releases/ENV_WARM_STUDIO_v1.0/code/stage5_1_render.py` (locked copy) | resumable per-frame EEVEE render of one scene (approved GymDay workflow) |
+| Stage 5 Workbench renderer | `s5/stage5_render.py` (frozen) | fast technical previews (non-final look) |
+| ffmpeg / ffprobe | system | encoding (H.264 yuv420p, AAC), probing, loudness (`loudnorm`, `ebur128`), media QC |
+
+## Measured costs (cloud CPU, 2 cores, Mesa llvmpipe)
+| Configuration | Seconds per frame | 45 s episode | 87.43 s (EP001) |
+|---|---|---|---|
+| Tier A: EEVEE 540×960, 1 sample | 5.3–8 | ≈ 2.3 h | ≈ 4–5 h |
+| Approved Stage 5.1 look: 540×960, 6 samples | 17–21 | ≈ 7 h | ≈ 14 h |
+| Tier B: native 1080×1920, 6 samples | ≈ 42 | ≈ 16 h | ≈ 30 h |
+
+## Operating rules
+- **Memory:** Blender memory grows about 30 MB per frame; one long process was OOM-killed at 6.1 GB. Keep the chunked mode.
+- **Never upscale a preview and call it final.**
+- **Tier B scales the painterly radius with resolution** (`painterly_scale_with_resolution`). This was flagged for your confirmation at the first native final.
+- **Where renders run:** in the cloud for now (your PC shell has no GPU access). Save every finished MP4 to `C:\Users\kingb\Videos\RENDERS` when your PC is connected.
+- **Backlog:** local PC/GPU (RTX 3050) render optimisation, not started by instruction.

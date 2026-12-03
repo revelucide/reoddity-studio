@@ -1,0 +1,1527 @@
+{
+ "clips": {
+  "IDLE_NEUTRAL": {
+   "sole_motion_mm": 0.0,
+   "pelvis_xy_range_mm": 0.0,
+   "pelvis_z_range_mm": 0.0,
+   "knee_deg": [
+    166.4,
+    166.4
+   ],
+   "knee_flips": 0,
+   "deform_max": {
+    "Face": 0,
+    "TShirt": 0,
+    "Arms": 0,
+    "collar_poke": 0,
+    "hem_poke": 0
+   },
+   "joint_within_limits": true,
+   "max_ang_vel": 2.9,
+   "max_ang_acc": 87.0,
+   "bones": {
+    "Spine": {
+     "max_dev": 0.04,
+     "allow": 23.2,
+     "vmax": 1.2,
+     "amax": 0.0,
+     "final": 0.04,
+     "peak": 0.04
+    },
+    "Spine1": {
+     "max_dev": 0.59,
+     "allow": 26.2,
+     "vmax": 1.7,
+     "amax": 50.0,
+     "final": 0.04,
+     "peak": 0.59
+    },
+    "Spine2": {
+     "max_dev": 1.27,
+     "allow": 20.1,
+     "vmax": 2.4,
+     "amax": 71.0,
+     "final": 0.0,
+     "peak": 1.27
+    },
+    "Neck": {
+     "max_dev": 1.37,
+     "allow": 26.2,
+     "vmax": 2.9,
+     "amax": 87.0,
+     "final": 0.08,
+     "peak": 1.37
+    },
+    "Head": {
+     "max_dev": 0.49,
+     "allow": 7.5,
+     "vmax": 2.9,
+     "amax": 87.0,
+     "final": 0.04,
+     "peak": 0.49
+    },
+    "LeftShoulder": {
+     "max_dev": 1.06,
+     "allow": 10.0,
+     "vmax": 2.4,
+     "amax": 71.0,
+     "final": 0.08,
+     "peak": 1.06
+    },
+    "RightShoulder": {
+     "max_dev": 1.49,
+     "allow": 10.0,
+     "vmax": 2.4,
+     "amax": 71.0,
+     "final": 0.19,
+     "peak": 1.49
+    }
+   },
+   "breath_hf_energy_pct": 0.044,
+   "breath_cycles": 2,
+   "breath_period_s": 0.0,
+   "breath_period_cv_pct": 0.0,
+   "breath_amp_cv_pct": 3.5
+  },
+  "IDLE_RELAXED": {
+   "sole_motion_mm": 0.0,
+   "pelvis_xy_range_mm": 0.0,
+   "pelvis_z_range_mm": 0.0,
+   "knee_deg": [
+    159.7,
+    163.9
+   ],
+   "knee_flips": 0,
+   "deform_max": {
+    "Face": 0,
+    "TShirt": 0,
+    "Arms": 0,
+    "collar_poke": 0,
+    "hem_poke": 0
+   },
+   "joint_within_limits": true,
+   "max_ang_vel": 3.1,
+   "max_ang_acc": 94.0,
+   "bones": {
+    "Spine": {
+     "max_dev": 0.56,
+     "allow": 23.2,
+     "vmax": 0.0,
+     "amax": 0.0,
+     "final": 0.56,
+     "peak": 0.56
+    },
+    "Spine1": {
+     "max_dev": 4.04,
+     "allow": 26.2,
+     "vmax": 2.1,
+     "amax": 62.0,
+     "final": 3.72,
+     "peak": 4.04
+    },
+    "Spine2": {
+     "max_dev": 3.0,
+     "allow": 20.1,
+     "vmax": 2.7,
+     "amax": 71.0,
+     "final": 2.29,
+     "peak": 3.0
+    },
+    "Neck": {
+     "max_dev": 4.77,
+     "allow": 26.2,
+     "vmax": 3.1,
+     "amax": 94.0,
+     "final": 3.64,
+     "peak": 4.77
+    },
+    "Head": {
+     "max_dev": 0.72,
+     "allow": 7.5,
+     "vmax": 2.4,
+     "amax": 71.0,
+     "final": 0.29,
+     "peak": 0.72
+    },
+    "LeftShoulder": {
+     "max_dev": 3.71,
+     "allow": 10.0,
+     "vmax": 2.7,
+     "amax": 80.0,
+     "final": 3.18,
+     "peak": 3.71
+    },
+    "RightShoulder": {
+     "max_dev": 3.63,
+     "allow": 10.0,
+     "vmax": 2.7,
+     "amax": 71.0,
+     "final": 3.34,
+     "peak": 3.63
+    }
+   },
+   "breath_hf_energy_pct": 0.423,
+   "breath_cycles": 1,
+   "breath_period_s": 0.0,
+   "breath_period_cv_pct": 0.0,
+   "breath_amp_cv_pct": 0.0
+  },
+  "IDLE_ATTENTIVE": {
+   "sole_motion_mm": 0.0,
+   "pelvis_xy_range_mm": 0.0,
+   "pelvis_z_range_mm": 0.0,
+   "knee_deg": [
+    166.4,
+    166.4
+   ],
+   "knee_flips": 0,
+   "deform_max": {
+    "Face": 0,
+    "TShirt": 0,
+    "Arms": 0,
+    "collar_poke": 0,
+    "hem_poke": 0
+   },
+   "joint_within_limits": true,
+   "max_ang_vel": 2.7,
+   "max_ang_acc": 80.0,
+   "bones": {
+    "Spine": {
+     "max_dev": 0.04,
+     "allow": 23.2,
+     "vmax": 1.2,
+     "amax": 0.0,
+     "final": 0.04,
+     "peak": 0.04
+    },
+    "Spine1": {
+     "max_dev": 2.39,
+     "allow": 26.2,
+     "vmax": 2.4,
+     "amax": 71.0,
+     "final": 2.28,
+     "peak": 2.39
+    },
+    "Spine2": {
+     "max_dev": 3.85,
+     "allow": 20.1,
+     "vmax": 2.4,
+     "amax": 71.0,
+     "final": 3.62,
+     "peak": 3.85
+    },
+    "Neck": {
+     "max_dev": 1.07,
+     "allow": 26.2,
+     "vmax": 2.7,
+     "amax": 80.0,
+     "final": 0.29,
+     "peak": 1.07
+    },
+    "Head": {
+     "max_dev": 0.36,
+     "allow": 7.5,
+     "vmax": 2.4,
+     "amax": 71.0,
+     "final": 0.25,
+     "peak": 0.36
+    },
+    "LeftShoulder": {
+     "max_dev": 3.11,
+     "allow": 10.0,
+     "vmax": 2.4,
+     "amax": 71.0,
+     "final": 3.06,
+     "peak": 3.11
+    },
+    "RightShoulder": {
+     "max_dev": 3.08,
+     "allow": 10.0,
+     "vmax": 2.4,
+     "amax": 71.0,
+     "final": 3.03,
+     "peak": 3.08
+    }
+   },
+   "breath_hf_energy_pct": 1.383,
+   "breath_cycles": 3,
+   "breath_period_s": 3.22,
+   "breath_period_cv_pct": 4.7,
+   "breath_amp_cv_pct": 1.0
+  },
+  "SHIFT_LEFT": {
+   "sole_motion_mm": 4.54,
+   "pelvis_xy_range_mm": 45.0,
+   "pelvis_z_range_mm": 14.6,
+   "knee_deg": [
+    151.0,
+    166.4
+   ],
+   "knee_flips": 0,
+   "deform_max": {
+    "Face": 0,
+    "TShirt": 0,
+    "Arms": 0,
+    "collar_poke": 1,
+    "hem_poke": 0
+   },
+   "joint_within_limits": true,
+   "max_ang_vel": 3.4,
+   "max_ang_acc": 80.0,
+   "bones": {
+    "Spine": {
+     "max_dev": 1.6,
+     "allow": 23.2,
+     "vmax": 3.1,
+     "amax": 80.0,
+     "final": 1.6,
+     "peak": 1.6
+    },
+    "Spine1": {
+     "max_dev": 1.72,
+     "allow": 26.2,
+     "vmax": 3.4,
+     "amax": 80.0,
+     "final": 1.72,
+     "peak": 1.72
+    },
+    "Spine2": {
+     "max_dev": 0.0,
+     "allow": 20.1,
+     "vmax": 1.2,
+     "amax": 36.0,
+     "final": 0.0,
+     "peak": 0.0
+    },
+    "Neck": {
+     "max_dev": 1.9,
+     "allow": 26.2,
+     "vmax": 3.4,
+     "amax": 71.0,
+     "final": 1.9,
+     "peak": 1.9
+    },
+    "Head": {
+     "max_dev": 0.08,
+     "allow": 7.5,
+     "vmax": 2.1,
+     "amax": 62.0,
+     "final": 0.04,
+     "peak": 0.08
+    },
+    "LeftShoulder": {
+     "max_dev": 0.06,
+     "allow": 10.0,
+     "vmax": 1.7,
+     "amax": 50.0,
+     "final": 0.04,
+     "peak": 0.06
+    },
+    "RightShoulder": {
+     "max_dev": 0.04,
+     "allow": 10.0,
+     "vmax": 2.4,
+     "amax": 71.0,
+     "final": 0.0,
+     "peak": 0.04
+    }
+   }
+  },
+  "SHIFT_RIGHT": {
+   "sole_motion_mm": 4.57,
+   "pelvis_xy_range_mm": 45.0,
+   "pelvis_z_range_mm": 14.6,
+   "knee_deg": [
+    151.0,
+    166.4
+   ],
+   "knee_flips": 0,
+   "deform_max": {
+    "Face": 0,
+    "TShirt": 0,
+    "Arms": 0,
+    "collar_poke": 1,
+    "hem_poke": 0
+   },
+   "joint_within_limits": true,
+   "max_ang_vel": 3.8,
+   "max_ang_acc": 80.0,
+   "bones": {
+    "Spine": {
+     "max_dev": 1.6,
+     "allow": 23.2,
+     "vmax": 3.1,
+     "amax": 80.0,
+     "final": 1.6,
+     "peak": 1.6
+    },
+    "Spine1": {
+     "max_dev": 1.72,
+     "allow": 26.2,
+     "vmax": 3.6,
+     "amax": 80.0,
+     "final": 1.72,
+     "peak": 1.72
+    },
+    "Spine2": {
+     "max_dev": 0.0,
+     "allow": 20.1,
+     "vmax": 1.2,
+     "amax": 36.0,
+     "final": 0.0,
+     "peak": 0.0
+    },
+    "Neck": {
+     "max_dev": 1.9,
+     "allow": 26.2,
+     "vmax": 3.8,
+     "amax": 71.0,
+     "final": 1.9,
+     "peak": 1.9
+    },
+    "Head": {
+     "max_dev": 0.07,
+     "allow": 7.5,
+     "vmax": 2.1,
+     "amax": 62.0,
+     "final": 0.04,
+     "peak": 0.07
+    },
+    "LeftShoulder": {
+     "max_dev": 0.06,
+     "allow": 10.0,
+     "vmax": 1.7,
+     "amax": 50.0,
+     "final": 0.0,
+     "peak": 0.06
+    },
+    "RightShoulder": {
+     "max_dev": 0.04,
+     "allow": 10.0,
+     "vmax": 2.1,
+     "amax": 62.0,
+     "final": 0.0,
+     "peak": 0.04
+    }
+   }
+  },
+  "SHIFT_FORWARD": {
+   "sole_motion_mm": 0.81,
+   "pelvis_xy_range_mm": 22.0,
+   "pelvis_z_range_mm": 0.3,
+   "knee_deg": [
+    166.4,
+    166.4
+   ],
+   "knee_flips": 0,
+   "deform_max": {
+    "Face": 0,
+    "TShirt": 0,
+    "Arms": 0,
+    "collar_poke": 0,
+    "hem_poke": 0
+   },
+   "joint_within_limits": true,
+   "max_ang_vel": 2.9,
+   "max_ang_acc": 71.0,
+   "bones": {
+    "Spine": {
+     "max_dev": 1.5,
+     "allow": 23.2,
+     "vmax": 2.9,
+     "amax": 71.0,
+     "final": 1.5,
+     "peak": 1.5
+    },
+    "Spine1": {
+     "max_dev": 0.8,
+     "allow": 26.2,
+     "vmax": 2.4,
+     "amax": 71.0,
+     "final": 0.8,
+     "peak": 0.8
+    },
+    "Spine2": {
+     "max_dev": 0.0,
+     "allow": 20.1,
+     "vmax": 1.2,
+     "amax": 36.0,
+     "final": 0.0,
+     "peak": 0.0
+    },
+    "Neck": {
+     "max_dev": 0.07,
+     "allow": 26.2,
+     "vmax": 1.7,
+     "amax": 50.0,
+     "final": 0.04,
+     "peak": 0.07
+    },
+    "Head": {
+     "max_dev": 0.07,
+     "allow": 7.5,
+     "vmax": 2.1,
+     "amax": 62.0,
+     "final": 0.04,
+     "peak": 0.07
+    },
+    "LeftShoulder": {
+     "max_dev": 0.06,
+     "allow": 10.0,
+     "vmax": 1.7,
+     "amax": 50.0,
+     "final": 0.0,
+     "peak": 0.06
+    },
+    "RightShoulder": {
+     "max_dev": 0.06,
+     "allow": 10.0,
+     "vmax": 1.7,
+     "amax": 50.0,
+     "final": 0.0,
+     "peak": 0.06
+    }
+   }
+  },
+  "SHIFT_BACK": {
+   "sole_motion_mm": 0.79,
+   "pelvis_xy_range_mm": 22.0,
+   "pelvis_z_range_mm": 0.3,
+   "knee_deg": [
+    166.4,
+    166.4
+   ],
+   "knee_flips": 0,
+   "deform_max": {
+    "Face": 0,
+    "TShirt": 0,
+    "Arms": 0,
+    "collar_poke": 0,
+    "hem_poke": 0
+   },
+   "joint_within_limits": true,
+   "max_ang_vel": 3.1,
+   "max_ang_acc": 71.0,
+   "bones": {
+    "Spine": {
+     "max_dev": 1.5,
+     "allow": 23.2,
+     "vmax": 3.1,
+     "amax": 71.0,
+     "final": 1.5,
+     "peak": 1.5
+    },
+    "Spine1": {
+     "max_dev": 0.8,
+     "allow": 26.2,
+     "vmax": 2.4,
+     "amax": 62.0,
+     "final": 0.8,
+     "peak": 0.8
+    },
+    "Spine2": {
+     "max_dev": 0.0,
+     "allow": 20.1,
+     "vmax": 1.2,
+     "amax": 36.0,
+     "final": 0.0,
+     "peak": 0.0
+    },
+    "Neck": {
+     "max_dev": 0.07,
+     "allow": 26.2,
+     "vmax": 1.7,
+     "amax": 50.0,
+     "final": 0.04,
+     "peak": 0.07
+    },
+    "Head": {
+     "max_dev": 0.07,
+     "allow": 7.5,
+     "vmax": 1.7,
+     "amax": 50.0,
+     "final": 0.04,
+     "peak": 0.07
+    },
+    "LeftShoulder": {
+     "max_dev": 0.09,
+     "allow": 10.0,
+     "vmax": 2.4,
+     "amax": 71.0,
+     "final": 0.04,
+     "peak": 0.09
+    },
+    "RightShoulder": {
+     "max_dev": 0.07,
+     "allow": 10.0,
+     "vmax": 2.4,
+     "amax": 71.0,
+     "final": 0.0,
+     "peak": 0.07
+    }
+   }
+  },
+  "RETURN_NEUTRAL": {
+   "sole_motion_mm": 4.51,
+   "pelvis_xy_range_mm": 45.0,
+   "pelvis_z_range_mm": 14.6,
+   "knee_deg": [
+    151.0,
+    166.4
+   ],
+   "knee_flips": 0,
+   "deform_max": {
+    "Face": 0,
+    "TShirt": 0,
+    "Arms": 0,
+    "collar_poke": 1,
+    "hem_poke": 0
+   },
+   "joint_within_limits": true,
+   "max_ang_vel": 3.6,
+   "max_ang_acc": 80.0,
+   "bones": {
+    "Spine": {
+     "max_dev": 1.6,
+     "allow": 23.2,
+     "vmax": 2.9,
+     "amax": 80.0,
+     "final": 0.04,
+     "peak": 1.6
+    },
+    "Spine1": {
+     "max_dev": 1.72,
+     "allow": 26.2,
+     "vmax": 3.1,
+     "amax": 71.0,
+     "final": 0.0,
+     "peak": 1.72
+    },
+    "Spine2": {
+     "max_dev": 0.0,
+     "allow": 20.1,
+     "vmax": 1.7,
+     "amax": 50.0,
+     "final": 0.0,
+     "peak": 0.0
+    },
+    "Neck": {
+     "max_dev": 1.9,
+     "allow": 26.2,
+     "vmax": 3.6,
+     "amax": 71.0,
+     "final": 0.0,
+     "peak": 1.9
+    },
+    "Head": {
+     "max_dev": 0.08,
+     "allow": 7.5,
+     "vmax": 2.1,
+     "amax": 62.0,
+     "final": 0.04,
+     "peak": 0.08
+    },
+    "LeftShoulder": {
+     "max_dev": 0.06,
+     "allow": 10.0,
+     "vmax": 1.7,
+     "amax": 50.0,
+     "final": 0.0,
+     "peak": 0.06
+    },
+    "RightShoulder": {
+     "max_dev": 0.04,
+     "allow": 10.0,
+     "vmax": 2.1,
+     "amax": 62.0,
+     "final": 0.0,
+     "peak": 0.04
+    }
+   }
+  },
+  "LOOK_LEFT": {
+   "sole_motion_mm": 0.0,
+   "pelvis_xy_range_mm": 0.0,
+   "pelvis_z_range_mm": 0.0,
+   "knee_deg": [
+    166.4,
+    166.4
+   ],
+   "knee_flips": 0,
+   "deform_max": {
+    "Face": 21,
+    "TShirt": 0,
+    "Arms": 0,
+    "collar_poke": 2,
+    "hem_poke": 0
+   },
+   "joint_within_limits": true,
+   "max_ang_vel": 85.5,
+   "max_ang_acc": 1388.0,
+   "bones": {
+    "Spine": {
+     "max_dev": 3.25,
+     "allow": 23.2,
+     "vmax": 15.9,
+     "amax": 427.0,
+     "final": 3.25,
+     "peak": 3.25
+    },
+    "Spine1": {
+     "max_dev": 5.85,
+     "allow": 26.2,
+     "vmax": 28.7,
+     "amax": 749.0,
+     "final": 5.85,
+     "peak": 5.85
+    },
+    "Spine2": {
+     "max_dev": 3.9,
+     "allow": 20.1,
+     "vmax": 19.2,
+     "amax": 514.0,
+     "final": 3.9,
+     "peak": 3.9
+    },
+    "Neck": {
+     "max_dev": 18.0,
+     "allow": 26.2,
+     "vmax": 85.5,
+     "amax": 1388.0,
+     "final": 18.0,
+     "peak": 18.0
+    },
+    "Head": {
+     "max_dev": 4.0,
+     "allow": 7.5,
+     "vmax": 13.2,
+     "amax": 138.0,
+     "final": 4.0,
+     "peak": 4.0
+    },
+    "LeftShoulder": {
+     "max_dev": 2.45,
+     "allow": 10.0,
+     "vmax": 30.4,
+     "amax": 911.0,
+     "final": 2.45,
+     "peak": 2.45
+    },
+    "RightShoulder": {
+     "max_dev": 2.45,
+     "allow": 10.0,
+     "vmax": 30.4,
+     "amax": 875.0,
+     "final": 2.45,
+     "peak": 2.45
+    }
+   },
+   "overshoot_pct": 0.0
+  },
+  "LOOK_RIGHT": {
+   "sole_motion_mm": 0.0,
+   "pelvis_xy_range_mm": 0.0,
+   "pelvis_z_range_mm": 0.0,
+   "knee_deg": [
+    166.4,
+    166.4
+   ],
+   "knee_flips": 0,
+   "deform_max": {
+    "Face": 22,
+    "TShirt": 0,
+    "Arms": 0,
+    "collar_poke": 1,
+    "hem_poke": 0
+   },
+   "joint_within_limits": true,
+   "max_ang_vel": 85.5,
+   "max_ang_acc": 1389.0,
+   "bones": {
+    "Spine": {
+     "max_dev": 3.25,
+     "allow": 23.2,
+     "vmax": 15.9,
+     "amax": 427.0,
+     "final": 3.25,
+     "peak": 3.25
+    },
+    "Spine1": {
+     "max_dev": 5.85,
+     "allow": 26.2,
+     "vmax": 28.7,
+     "amax": 748.0,
+     "final": 5.85,
+     "peak": 5.85
+    },
+    "Spine2": {
+     "max_dev": 3.9,
+     "allow": 20.1,
+     "vmax": 19.2,
+     "amax": 514.0,
+     "final": 3.9,
+     "peak": 3.9
+    },
+    "Neck": {
+     "max_dev": 18.0,
+     "allow": 26.2,
+     "vmax": 85.5,
+     "amax": 1389.0,
+     "final": 18.0,
+     "peak": 18.0
+    },
+    "Head": {
+     "max_dev": 4.0,
+     "allow": 7.5,
+     "vmax": 13.1,
+     "amax": 138.0,
+     "final": 4.0,
+     "peak": 4.0
+    },
+    "LeftShoulder": {
+     "max_dev": 2.45,
+     "allow": 10.0,
+     "vmax": 30.4,
+     "amax": 912.0,
+     "final": 2.45,
+     "peak": 2.45
+    },
+    "RightShoulder": {
+     "max_dev": 2.45,
+     "allow": 10.0,
+     "vmax": 30.3,
+     "amax": 910.0,
+     "final": 2.45,
+     "peak": 2.45
+    }
+   },
+   "overshoot_pct": 0.0
+  },
+  "LOOK_UP": {
+   "sole_motion_mm": 0.0,
+   "pelvis_xy_range_mm": 0.0,
+   "pelvis_z_range_mm": 0.0,
+   "knee_deg": [
+    166.4,
+    166.4
+   ],
+   "knee_flips": 0,
+   "deform_max": {
+    "Face": 6,
+    "TShirt": 0,
+    "Arms": 0,
+    "collar_poke": 1,
+    "hem_poke": 0
+   },
+   "joint_within_limits": true,
+   "max_ang_vel": 22.6,
+   "max_ang_acc": 300.0,
+   "bones": {
+    "Spine": {
+     "max_dev": 0.04,
+     "allow": 23.2,
+     "vmax": 1.2,
+     "amax": 0.0,
+     "final": 0.04,
+     "peak": 0.04
+    },
+    "Spine1": {
+     "max_dev": 0.0,
+     "allow": 26.2,
+     "vmax": 0.0,
+     "amax": 0.0,
+     "final": 0.0,
+     "peak": 0.0
+    },
+    "Spine2": {
+     "max_dev": 6.3,
+     "allow": 20.1,
+     "vmax": 15.3,
+     "amax": 125.0,
+     "final": 6.3,
+     "peak": 6.3
+    },
+    "Neck": {
+     "max_dev": 7.2,
+     "allow": 26.2,
+     "vmax": 22.6,
+     "amax": 300.0,
+     "final": 7.2,
+     "peak": 7.2
+    },
+    "Head": {
+     "max_dev": 4.5,
+     "allow": 7.5,
+     "vmax": 14.0,
+     "amax": 189.0,
+     "final": 4.5,
+     "peak": 4.5
+    },
+    "LeftShoulder": {
+     "max_dev": 0.07,
+     "allow": 10.0,
+     "vmax": 1.7,
+     "amax": 50.0,
+     "final": 0.04,
+     "peak": 0.07
+    },
+    "RightShoulder": {
+     "max_dev": 0.04,
+     "allow": 10.0,
+     "vmax": 2.1,
+     "amax": 62.0,
+     "final": 0.0,
+     "peak": 0.04
+    }
+   },
+   "overshoot_pct": 0.0
+  },
+  "LOOK_DOWN": {
+   "sole_motion_mm": 0.0,
+   "pelvis_xy_range_mm": 0.0,
+   "pelvis_z_range_mm": 0.0,
+   "knee_deg": [
+    166.4,
+    166.4
+   ],
+   "knee_flips": 0,
+   "deform_max": {
+    "Face": 11,
+    "TShirt": 0,
+    "Arms": 0,
+    "collar_poke": 1,
+    "hem_poke": 0
+   },
+   "joint_within_limits": true,
+   "max_ang_vel": 45.1,
+   "max_ang_acc": 526.0,
+   "bones": {
+    "Spine": {
+     "max_dev": 0.04,
+     "allow": 23.2,
+     "vmax": 1.2,
+     "amax": 0.0,
+     "final": 0.04,
+     "peak": 0.04
+    },
+    "Spine1": {
+     "max_dev": 0.0,
+     "allow": 26.2,
+     "vmax": 0.0,
+     "amax": 0.0,
+     "final": 0.0,
+     "peak": 0.0
+    },
+    "Spine2": {
+     "max_dev": 7.2,
+     "allow": 20.1,
+     "vmax": 17.4,
+     "amax": 110.0,
+     "final": 7.2,
+     "peak": 7.2
+    },
+    "Neck": {
+     "max_dev": 14.4,
+     "allow": 26.2,
+     "vmax": 45.1,
+     "amax": 526.0,
+     "final": 14.4,
+     "peak": 14.4
+    },
+    "Head": {
+     "max_dev": 2.4,
+     "allow": 7.5,
+     "vmax": 7.6,
+     "amax": 171.0,
+     "final": 2.4,
+     "peak": 2.4
+    },
+    "LeftShoulder": {
+     "max_dev": 0.06,
+     "allow": 10.0,
+     "vmax": 2.1,
+     "amax": 62.0,
+     "final": 0.0,
+     "peak": 0.06
+    },
+    "RightShoulder": {
+     "max_dev": 0.06,
+     "allow": 10.0,
+     "vmax": 1.7,
+     "amax": 50.0,
+     "final": 0.0,
+     "peak": 0.06
+    }
+   },
+   "overshoot_pct": 0.0
+  },
+  "HEAD_TILT": {
+   "sole_motion_mm": 0.0,
+   "pelvis_xy_range_mm": 0.0,
+   "pelvis_z_range_mm": 0.0,
+   "knee_deg": [
+    166.4,
+    166.4
+   ],
+   "knee_flips": 0,
+   "deform_max": {
+    "Face": 11,
+    "TShirt": 0,
+    "Arms": 0,
+    "collar_poke": 2,
+    "hem_poke": 0
+   },
+   "joint_within_limits": true,
+   "max_ang_vel": 21.0,
+   "max_ang_acc": 228.0,
+   "bones": {
+    "Spine": {
+     "max_dev": 0.04,
+     "allow": 23.2,
+     "vmax": 1.2,
+     "amax": 0.0,
+     "final": 0.04,
+     "peak": 0.04
+    },
+    "Spine1": {
+     "max_dev": 0.0,
+     "allow": 26.2,
+     "vmax": 0.0,
+     "amax": 0.0,
+     "final": 0.0,
+     "peak": 0.0
+    },
+    "Spine2": {
+     "max_dev": 0.0,
+     "allow": 20.1,
+     "vmax": 0.0,
+     "amax": 0.0,
+     "final": 0.0,
+     "peak": 0.0
+    },
+    "Neck": {
+     "max_dev": 6.7,
+     "allow": 26.2,
+     "vmax": 21.0,
+     "amax": 228.0,
+     "final": 6.7,
+     "peak": 6.7
+    },
+    "Head": {
+     "max_dev": 3.3,
+     "allow": 7.5,
+     "vmax": 10.3,
+     "amax": 116.0,
+     "final": 3.3,
+     "peak": 3.3
+    },
+    "LeftShoulder": {
+     "max_dev": 0.0,
+     "allow": 10.0,
+     "vmax": 0.0,
+     "amax": 0.0,
+     "final": 0.0,
+     "peak": 0.0
+    },
+    "RightShoulder": {
+     "max_dev": 0.0,
+     "allow": 10.0,
+     "vmax": 0.0,
+     "amax": 0.0,
+     "final": 0.0,
+     "peak": 0.0
+    }
+   },
+   "overshoot_pct": 0.0
+  },
+  "TORSO_TURN_LEFT": {
+   "sole_motion_mm": 0.0,
+   "pelvis_xy_range_mm": 0.0,
+   "pelvis_z_range_mm": 0.0,
+   "knee_deg": [
+    166.4,
+    166.4
+   ],
+   "knee_flips": 0,
+   "deform_max": {
+    "Face": 0,
+    "TShirt": 4,
+    "Arms": 0,
+    "collar_poke": 0,
+    "hem_poke": 0
+   },
+   "joint_within_limits": true,
+   "max_ang_vel": 25.7,
+   "max_ang_acc": 721.0,
+   "bones": {
+    "Spine": {
+     "max_dev": 7.1,
+     "allow": 23.2,
+     "vmax": 12.1,
+     "amax": 80.0,
+     "final": 7.1,
+     "peak": 7.1
+    },
+    "Spine1": {
+     "max_dev": 12.79,
+     "allow": 26.2,
+     "vmax": 21.8,
+     "amax": 128.0,
+     "final": 12.79,
+     "peak": 12.79
+    },
+    "Spine2": {
+     "max_dev": 8.53,
+     "allow": 20.1,
+     "vmax": 14.6,
+     "amax": 87.0,
+     "final": 8.53,
+     "peak": 8.53
+    },
+    "Neck": {
+     "max_dev": 3.28,
+     "allow": 26.2,
+     "vmax": 7.3,
+     "amax": 80.0,
+     "final": 3.28,
+     "peak": 3.28
+    },
+    "Head": {
+     "max_dev": 0.51,
+     "allow": 7.5,
+     "vmax": 1.7,
+     "amax": 50.0,
+     "final": 0.51,
+     "peak": 0.51
+    },
+    "LeftShoulder": {
+     "max_dev": 1.96,
+     "allow": 10.0,
+     "vmax": 25.7,
+     "amax": 721.0,
+     "final": 1.96,
+     "peak": 1.96
+    },
+    "RightShoulder": {
+     "max_dev": 1.96,
+     "allow": 10.0,
+     "vmax": 25.7,
+     "amax": 721.0,
+     "final": 1.96,
+     "peak": 1.96
+    }
+   },
+   "overshoot_pct": 0.0
+  },
+  "TORSO_TURN_RIGHT": {
+   "sole_motion_mm": 0.0,
+   "pelvis_xy_range_mm": 0.0,
+   "pelvis_z_range_mm": 0.0,
+   "knee_deg": [
+    166.4,
+    166.4
+   ],
+   "knee_flips": 0,
+   "deform_max": {
+    "Face": 0,
+    "TShirt": 4,
+    "Arms": 0,
+    "collar_poke": 1,
+    "hem_poke": 0
+   },
+   "joint_within_limits": true,
+   "max_ang_vel": 25.7,
+   "max_ang_acc": 771.0,
+   "bones": {
+    "Spine": {
+     "max_dev": 7.1,
+     "allow": 23.2,
+     "vmax": 12.1,
+     "amax": 80.0,
+     "final": 7.1,
+     "peak": 7.1
+    },
+    "Spine1": {
+     "max_dev": 12.79,
+     "allow": 26.2,
+     "vmax": 21.8,
+     "amax": 128.0,
+     "final": 12.79,
+     "peak": 12.79
+    },
+    "Spine2": {
+     "max_dev": 8.53,
+     "allow": 20.1,
+     "vmax": 14.6,
+     "amax": 87.0,
+     "final": 8.53,
+     "peak": 8.53
+    },
+    "Neck": {
+     "max_dev": 3.28,
+     "allow": 26.2,
+     "vmax": 7.2,
+     "amax": 62.0,
+     "final": 3.28,
+     "peak": 3.28
+    },
+    "Head": {
+     "max_dev": 0.51,
+     "allow": 7.5,
+     "vmax": 2.1,
+     "amax": 50.0,
+     "final": 0.51,
+     "peak": 0.51
+    },
+    "LeftShoulder": {
+     "max_dev": 1.96,
+     "allow": 10.0,
+     "vmax": 25.6,
+     "amax": 769.0,
+     "final": 1.96,
+     "peak": 1.96
+    },
+    "RightShoulder": {
+     "max_dev": 1.96,
+     "allow": 10.0,
+     "vmax": 25.7,
+     "amax": 771.0,
+     "final": 1.96,
+     "peak": 1.96
+    }
+   },
+   "overshoot_pct": 0.0
+  },
+  "LOOK_RETURN_NEUTRAL": {
+   "sole_motion_mm": 0.0,
+   "pelvis_xy_range_mm": 0.0,
+   "pelvis_z_range_mm": 0.0,
+   "knee_deg": [
+    166.4,
+    166.4
+   ],
+   "knee_flips": 0,
+   "deform_max": {
+    "Face": 20,
+    "TShirt": 0,
+    "Arms": 0,
+    "collar_poke": 1,
+    "hem_poke": 0
+   },
+   "joint_within_limits": true,
+   "max_ang_vel": 75.0,
+   "max_ang_acc": 1195.0,
+   "bones": {
+    "Spine": {
+     "max_dev": 3.41,
+     "allow": 23.2,
+     "vmax": 14.1,
+     "amax": 305.0,
+     "final": 0.04,
+     "peak": 3.41
+    },
+    "Spine1": {
+     "max_dev": 6.14,
+     "allow": 26.2,
+     "vmax": 25.3,
+     "amax": 567.0,
+     "final": 0.0,
+     "peak": 6.14
+    },
+    "Spine2": {
+     "max_dev": 4.09,
+     "allow": 20.1,
+     "vmax": 16.9,
+     "amax": 379.0,
+     "final": 0.0,
+     "peak": 4.09
+    },
+    "Neck": {
+     "max_dev": 18.0,
+     "allow": 26.2,
+     "vmax": 75.0,
+     "amax": 1195.0,
+     "final": 0.0,
+     "peak": 18.0
+    },
+    "Head": {
+     "max_dev": 4.0,
+     "allow": 7.5,
+     "vmax": 11.4,
+     "amax": 135.0,
+     "final": 0.04,
+     "peak": 4.0
+    },
+    "LeftShoulder": {
+     "max_dev": 2.49,
+     "allow": 10.0,
+     "vmax": 26.9,
+     "amax": 807.0,
+     "final": 0.0,
+     "peak": 2.49
+    },
+    "RightShoulder": {
+     "max_dev": 2.49,
+     "allow": 10.0,
+     "vmax": 26.9,
+     "amax": 807.0,
+     "final": 0.0,
+     "peak": 2.49
+    }
+   }
+  },
+  "COMBO_IDLE_LOOK": {
+   "sole_motion_mm": 0.0,
+   "pelvis_xy_range_mm": 0.0,
+   "pelvis_z_range_mm": 0.0,
+   "knee_deg": [
+    166.4,
+    166.4
+   ],
+   "knee_flips": 0,
+   "deform_max": {
+    "Face": 21,
+    "TShirt": 0,
+    "Arms": 0,
+    "collar_poke": 2,
+    "hem_poke": 0
+   },
+   "joint_within_limits": true,
+   "max_ang_vel": 77.1,
+   "max_ang_acc": 1676.0,
+   "bones": {
+    "Spine": {
+     "max_dev": 2.44,
+     "allow": 23.2,
+     "vmax": 13.1,
+     "amax": 332.0,
+     "final": 0.04,
+     "peak": 2.44
+    },
+    "Spine1": {
+     "max_dev": 4.41,
+     "allow": 26.2,
+     "vmax": 23.6,
+     "amax": 613.0,
+     "final": 0.39,
+     "peak": 4.41
+    },
+    "Spine2": {
+     "max_dev": 4.51,
+     "allow": 20.1,
+     "vmax": 15.7,
+     "amax": 393.0,
+     "final": 0.84,
+     "peak": 4.51
+    },
+    "Neck": {
+     "max_dev": 19.99,
+     "allow": 26.2,
+     "vmax": 77.1,
+     "amax": 1676.0,
+     "final": 0.65,
+     "peak": 19.99
+    },
+    "Head": {
+     "max_dev": 3.92,
+     "allow": 7.5,
+     "vmax": 11.9,
+     "amax": 128.0,
+     "final": 0.39,
+     "peak": 3.92
+    },
+    "LeftShoulder": {
+     "max_dev": 2.37,
+     "allow": 10.0,
+     "vmax": 29.1,
+     "amax": 874.0,
+     "final": 0.95,
+     "peak": 2.37
+    },
+    "RightShoulder": {
+     "max_dev": 2.51,
+     "allow": 10.0,
+     "vmax": 29.1,
+     "amax": 874.0,
+     "final": 1.06,
+     "peak": 2.51
+    }
+   }
+  },
+  "COMBO_IDLE_SHIFT": {
+   "sole_motion_mm": 3.8,
+   "pelvis_xy_range_mm": 72.0,
+   "pelvis_z_range_mm": 11.5,
+   "knee_deg": [
+    153.4,
+    166.4
+   ],
+   "knee_flips": 0,
+   "deform_max": {
+    "Face": 0,
+    "TShirt": 0,
+    "Arms": 0,
+    "collar_poke": 1,
+    "hem_poke": 0
+   },
+   "joint_within_limits": true,
+   "max_ang_vel": 4.1,
+   "max_ang_acc": 94.0,
+   "bones": {
+    "Spine": {
+     "max_dev": 1.28,
+     "allow": 23.2,
+     "vmax": 3.4,
+     "amax": 71.0,
+     "final": 0.04,
+     "peak": 1.28
+    },
+    "Spine1": {
+     "max_dev": 1.53,
+     "allow": 26.2,
+     "vmax": 3.8,
+     "amax": 87.0,
+     "final": 0.48,
+     "peak": 1.53
+    },
+    "Spine2": {
+     "max_dev": 1.51,
+     "allow": 20.1,
+     "vmax": 2.9,
+     "amax": 80.0,
+     "final": 1.03,
+     "peak": 1.51
+    },
+    "Neck": {
+     "max_dev": 2.13,
+     "allow": 26.2,
+     "vmax": 4.1,
+     "amax": 94.0,
+     "final": 1.01,
+     "peak": 2.13
+    },
+    "Head": {
+     "max_dev": 0.59,
+     "allow": 7.5,
+     "vmax": 2.7,
+     "amax": 80.0,
+     "final": 0.44,
+     "peak": 0.59
+    },
+    "LeftShoulder": {
+     "max_dev": 1.48,
+     "allow": 10.0,
+     "vmax": 3.1,
+     "amax": 94.0,
+     "final": 0.59,
+     "peak": 1.48
+    },
+    "RightShoulder": {
+     "max_dev": 1.26,
+     "allow": 10.0,
+     "vmax": 2.9,
+     "amax": 87.0,
+     "final": 0.61,
+     "peak": 1.26
+    }
+   }
+  },
+  "COMBO_RELAXED_LOOKAROUND": {
+   "sole_motion_mm": 0.0,
+   "pelvis_xy_range_mm": 0.0,
+   "pelvis_z_range_mm": 0.0,
+   "knee_deg": [
+    159.7,
+    163.9
+   ],
+   "knee_flips": 0,
+   "deform_max": {
+    "Face": 22,
+    "TShirt": 0,
+    "Arms": 0,
+    "collar_poke": 2,
+    "hem_poke": 0
+   },
+   "joint_within_limits": true,
+   "max_ang_vel": 59.7,
+   "max_ang_acc": 1323.0,
+   "bones": {
+    "Spine": {
+     "max_dev": 4.38,
+     "allow": 23.2,
+     "vmax": 8.2,
+     "amax": 196.0,
+     "final": 0.56,
+     "peak": 4.38
+    },
+    "Spine1": {
+     "max_dev": 8.49,
+     "allow": 26.2,
+     "vmax": 14.6,
+     "amax": 368.0,
+     "final": 4.04,
+     "peak": 8.49
+    },
+    "Spine2": {
+     "max_dev": 6.01,
+     "allow": 20.1,
+     "vmax": 9.9,
+     "amax": 296.0,
+     "final": 3.0,
+     "peak": 6.01
+    },
+    "Neck": {
+     "max_dev": 19.15,
+     "allow": 26.2,
+     "vmax": 59.7,
+     "amax": 1323.0,
+     "final": 2.92,
+     "peak": 19.15
+    },
+    "Head": {
+     "max_dev": 3.85,
+     "allow": 7.5,
+     "vmax": 9.3,
+     "amax": 124.0,
+     "final": 0.04,
+     "peak": 3.85
+    },
+    "LeftShoulder": {
+     "max_dev": 5.14,
+     "allow": 10.0,
+     "vmax": 29.1,
+     "amax": 872.0,
+     "final": 3.69,
+     "peak": 5.14
+    },
+    "RightShoulder": {
+     "max_dev": 4.96,
+     "allow": 10.0,
+     "vmax": 29.1,
+     "amax": 873.0,
+     "final": 3.63,
+     "peak": 4.96
+    }
+   }
+  },
+  "COMBO_WALK_HEAD": {
+   "legs_pelvis_max_diff_vs_loco_mm": 0,
+   "shoe_mesh_max_diff_vs_loco_mm": 0,
+   "knee_flips": 0,
+   "max_ang_vel": 126.8
+  },
+  "COMBO_WALK_TORSO": {
+   "legs_pelvis_max_diff_vs_loco_mm": 0,
+   "shoe_mesh_max_diff_vs_loco_mm": 0,
+   "knee_flips": 0,
+   "max_ang_vel": 122.6
+  }
+ },
+ "neutral_deform": {
+  "Face": 0,
+  "TShirt": 0,
+  "Arms": 0,
+  "collar_poke": 0,
+  "hem_poke": 0
+ }
+}

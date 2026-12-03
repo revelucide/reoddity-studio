@@ -1,0 +1,37 @@
+{
+ "_note": "Reusable performance rules (engine data, not story data). Times in seconds.",
+ "fps": 30,
+ "tail_s": 0.35,
+ "loco_clips": {
+  "INTRO_START":   {"frames": [0, 111],   "desc": "idle -> start -> cruise (approved Loco_IK)", "ends_standing": false},
+  "APPROACH_STOP": {"frames": [342, 438], "desc": "cruise -> stop -> settle (approved Loco_IK)", "ends_standing": true},
+  "TURN_LEAVE":    {"frames": [438, 522], "desc": "turn in place 90 L -> settle (approved Loco_IK)", "ends_standing": true, "starts_standing": true}
+ },
+ "standing_hold_frame": 438,
+ "body_base": "WALK",
+ "s1_base": [["IDLE_NEUTRAL", 0, 0.01, 0.6]],
+ "face_default": "EXP_01_NEUTRAL",
+ "emotion_face": {
+  "neutral": "EXP_01_NEUTRAL", "confident": "EXP_03_SARCASTIC_SMIRK", "surprised": "EXP_05_DISBELIEF", "shocked": "EXP_08_SHOCKED",
+  "deadpan": "EXP_02_DEADPAN", "confused": "EXP_04_CONFUSED", "annoyed": "EXP_06_ANNOYED", "panic": "EXP_09_PANIC",
+  "awkward": "EXP_10_AWKWARD", "sarcastic": "EXP_03_SARCASTIC_SMIRK", "observant": "EXP_01_NEUTRAL"
+ },
+ "intention_body": {
+  "introduce": null, "move": null, "observe": null, "react": "SURPRISE_SMALL", "hold": null,
+  "think": "CONFUSED_SMALL", "gesture": "SARC_SHRUG_SMALL", "leave": "SARC_SHRUG_SMALL"
+ },
+ "fallback_body": {"SURPRISE_RECOIL": "SURPRISE_SMALL", "SHOCK_BACKOFF": "SURPRISE_SMALL", "DISBELIEF_BACKOFF": "DISBELIEF_HANDS_OUT",
+                   "ANGRY_BODY_LEAN": "ANGRY_DISMISSIVE", "SARC_SHRUG_FULL": "SARC_SHRUG_SMALL", "COMEDY_DOUBLE_TAKE": "SURPRISE_SMALL"},
+ "patterns": {
+  "A_DEADPAN": {"desc": "flat face, no gesture, static hold camera, let silence play", "face": "EXP_02_DEADPAN", "body": null, "camera": "static_deadpan_cu", "min_hold": 1.5},
+  "B_DOUBLE_TAKE": {"desc": "glance at stimulus, look back, snap back on the punch word", "body": "COMEDY_DOUBLE_TAKE", "snap_offset": 1.35, "face_on_snap": "EXP_05_DISBELIEF", "camera": "waist_up"},
+  "C_SUDDEN_REALIZATION": {"desc": "freeze, then wide eyes on the word", "face": "EXP_05_DISBELIEF", "body": "SURPRISE_SMALL", "camera": "quick_reaction_zoom"},
+  "D_ESCALATING_FRUSTRATION": {"desc": "annoyed -> sigh -> hand drop, each step on a beat", "face": "EXP_06_ANNOYED", "body": ["FRUSTRATED_SIGH", "FRUSTRATED_HAND_DROP"], "camera": "slow_push_in"},
+  "E_AWKWARD_PAUSE": {"desc": "awkward face held through a silence; no gesture", "face": "EXP_10_AWKWARD", "body": null, "camera": "medium_full", "min_hold": 1.0},
+  "F_EXAGGERATED_SURPRISE": {"desc": "shock face with emphatic jaw accent (capped 0.5), small surprise gesture, reaction zoom", "face": "EXP_08_SHOCKED", "body": "SURPRISE_SMALL", "camera": "quick_reaction_zoom"}
+ },
+ "camera_defaults": {"wide_tracking": "full_body_wide", "reveal": "reveal", "reaction_zoom_cu": "quick_reaction_zoom", "static_deadpan_cu": "static_deadpan_hold",
+                     "waist_up": "waist_up", "wide": "full_body_wide"},
+ "min_shot_s": 0.6,
+ "face_min_gap_s": 0.15
+}

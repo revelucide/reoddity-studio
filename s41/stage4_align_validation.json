@@ -1,0 +1,2331 @@
+{
+ "real_voice": {
+  "dataset": "Free Spoken Digit Dataset (6 speakers, real recordings), spliced; truth = source-clip voiced onsets",
+  "all_words_hmm": {
+   "n": 138,
+   "median": 0.0495,
+   "p90": 0.1457,
+   "p95": 0.1902,
+   "max": 0.3302,
+   "within_67ms": 0.623,
+   "within_100ms": 0.819
+  },
+  "all_words_dtw": {
+   "n": 138,
+   "median": 0.0564,
+   "p90": 0.1636,
+   "p95": 0.19,
+   "max": 0.2102,
+   "within_67ms": 0.572,
+   "within_100ms": 0.652
+  },
+  "validated_anchors": {
+   "n": 26,
+   "median": 0.0121,
+   "p90": 0.0519,
+   "p95": 0.0522,
+   "max": 0.0532,
+   "within_67ms": 1.0,
+   "within_100ms": 1.0
+  },
+  "uncertain_anchors": {
+   "n": 112,
+   "median": 0.0294,
+   "p90": 0.2516,
+   "p95": 0.2892,
+   "max": 0.3352,
+   "within_67ms": 0.768,
+   "within_100ms": 0.777
+  },
+  "validated_share": 0.188,
+  "bad_anchors_passed_as_validated": 0,
+  "emphasis_validated": "0/36",
+  "runs": {
+   "jackson_1": {
+    "scope": "utterance",
+    "words": 10,
+    "flags": 3
+   },
+   "jackson_2": {
+    "scope": "utterance",
+    "words": 13,
+    "flags": 3
+   },
+   "nicolas_1": {
+    "scope": "utterance",
+    "words": 10,
+    "flags": 3
+   },
+   "nicolas_2": {
+    "scope": "utterance",
+    "words": 13,
+    "flags": 3
+   },
+   "theo_1": {
+    "scope": "per-phrase",
+    "words": 10,
+    "flags": 5
+   },
+   "theo_2": {
+    "scope": "utterance",
+    "words": 13,
+    "flags": 3
+   },
+   "yweweler_1": {
+    "scope": "utterance",
+    "words": 10,
+    "flags": 3
+   },
+   "yweweler_2": {
+    "scope": "utterance",
+    "words": 13,
+    "flags": 3
+   },
+   "george_1": {
+    "scope": "utterance",
+    "words": 10,
+    "flags": 3
+   },
+   "george_2": {
+    "scope": "utterance",
+    "words": 13,
+    "flags": 3
+   },
+   "lucas_1": {
+    "scope": "utterance",
+    "words": 10,
+    "flags": 3
+   },
+   "lucas_2": {
+    "scope": "utterance",
+    "words": 13,
+    "flags": 3
+   }
+  }
+ },
+ "synthetic_fixture": {
+  "note": "espeak voice; its exact synthetic timing remains the authority for the test fixture",
+  "scope": "per-phrase",
+  "validated": {
+   "n": 0,
+   "median": 0.0,
+   "p90": 0.0,
+   "p95": 0.0,
+   "max": 0.0,
+   "within_67ms": 1.0,
+   "within_100ms": 1.0
+  },
+  "validated_share": 0.0,
+  "bad_anchors_passed_as_validated": 0
+ },
+ "rows": [
+  {
+   "word": "nine",
+   "err": -0.052,
+   "hmm_err": -0.07,
+   "dtw_err": -0.19,
+   "confidence": "aligned-uncertain",
+   "emphasis": true,
+   "feat": {
+    "hmm": 0.38,
+    "dtw": 0.26,
+    "on": 0.398,
+    "db": 19.2,
+    "truth": 0.45
+   },
+   "speaker": "jackson"
+  },
+  {
+   "word": "one",
+   "err": -0.0302,
+   "hmm_err": -0.0452,
+   "dtw_err": 0.1948,
+   "confidence": "aligned-uncertain",
+   "emphasis": false,
+   "feat": {
+    "hmm": 0.96,
+    "dtw": 1.2,
+    "on": 0.975,
+    "db": 16.8,
+    "truth": 1.0052
+   },
+   "speaker": "jackson"
+  },
+  {
+   "word": "four",
+   "err": -0.0432,
+   "hmm_err": -0.1282,
+   "dtw_err": -0.0882,
+   "confidence": "aligned-uncertain",
+   "emphasis": false,
+   "feat": {
+    "hmm": 1.46,
+    "dtw": 1.5,
+    "on": 1.545,
+    "db": 14.4,
+    "truth": 1.5882
+   },
+   "speaker": "jackson"
+  },
+  {
+   "word": "six",
+   "err": 0.0044,
+   "hmm_err": -0.0426,
+   "dtw_err": -0.1626,
+   "confidence": "aligned-uncertain",
+   "emphasis": true,
+   "feat": {
+    "hmm": 2.5,
+    "dtw": 2.38,
+    "on": 2.547,
+    "db": 12.2,
+    "truth": 2.5426
+   },
+   "speaker": "jackson"
+  },
+  {
+   "word": "six",
+   "err": 0.0047,
+   "hmm_err": -0.0453,
+   "dtw_err": -0.0453,
+   "confidence": "aligned-uncertain",
+   "emphasis": false,
+   "feat": {
+    "hmm": 2.92,
+    "dtw": 2.92,
+    "on": 2.97,
+    "db": 12.7,
+    "truth": 2.9653
+   },
+   "speaker": "jackson"
+  },
+  {
+   "word": "nine",
+   "err": -0.0341,
+   "hmm_err": -0.0441,
+   "dtw_err": 0.0559,
+   "confidence": "aligned-uncertain",
+   "emphasis": false,
+   "feat": {
+    "hmm": 3.36,
+    "dtw": 3.46,
+    "on": 3.37,
+    "db": 13.3,
+    "truth": 3.4041
+   },
+   "speaker": "jackson"
+  },
+  {
+   "word": "zero",
+   "err": -0.0133,
+   "hmm_err": -0.0383,
+   "dtw_err": -0.1583,
+   "confidence": "aligned-uncertain",
+   "emphasis": true,
+   "feat": {
+    "hmm": 4.7,
+    "dtw": 4.58,
+    "on": 4.725,
+    "db": 12.6,
+    "truth": 4.7383
+   },
+   "speaker": "jackson"
+  },
+  {
+   "word": "zero",
+   "err": -0.0119,
+   "hmm_err": -0.0389,
+   "dtw_err": 0.0111,
+   "confidence": "aligned-validated",
+   "emphasis": false,
+   "feat": {
+    "hmm": 5.27,
+    "dtw": 5.32,
+    "on": 5.297,
+    "db": 17.4,
+    "truth": 5.3089
+   },
+   "speaker": "jackson"
+  },
+  {
+   "word": "zero",
+   "err": -0.0088,
+   "hmm_err": -0.0988,
+   "dtw_err": 0.0312,
+   "confidence": "aligned-validated",
+   "emphasis": false,
+   "feat": {
+    "hmm": 5.78,
+    "dtw": 5.91,
+    "on": 5.87,
+    "db": 21.2,
+    "truth": 5.8788
+   },
+   "speaker": "jackson"
+  },
+  {
+   "word": "eight",
+   "err": 0.0001,
+   "hmm_err": -0.0019,
+   "dtw_err": 0.0481,
+   "confidence": "aligned-uncertain",
+   "emphasis": false,
+   "feat": {
+    "hmm": 6.37,
+    "dtw": 6.42,
+    "on": 6.372,
+    "db": 13.3,
+    "truth": 6.3719
+   },
+   "speaker": "jackson"
+  },
+  {
+   "word": "one",
+   "err": -0.052,
+   "hmm_err": -0.08,
+   "dtw_err": -0.2,
+   "confidence": "aligned-uncertain",
+   "emphasis": true,
+   "feat": {
+    "hmm": 0.37,
+    "dtw": 0.25,
+    "on": 0.398,
+    "db": 20.4,
+    "truth": 0.45
+   },
+   "speaker": "jackson"
+  },
+  {
+   "word": "one",
+   "err": -0.0312,
+   "hmm_err": -0.0342,
+   "dtw_err": 0.1758,
+   "confidence": "aligned-uncertain",
+   "emphasis": false,
+   "feat": {
+    "hmm": 0.83,
+    "dtw": 1.04,
+    "on": 0.833,
+    "db": 15.7,
+    "truth": 0.8642
+   },
+   "speaker": "jackson"
+  },
+  {
+   "word": "five",
+   "err": -0.0028,
+   "hmm_err": -0.0798,
+   "dtw_err": -0.0698,
+   "confidence": "aligned-validated",
+   "emphasis": false,
+   "feat": {
+    "hmm": 1.32,
+    "dtw": 1.33,
+    "on": 1.397,
+    "db": 22.9,
+    "truth": 1.3998
+   },
+   "speaker": "jackson"
+  },
+  {
+   "word": "two",
+   "err": -0.0492,
+   "hmm_err": -0.0842,
+   "dtw_err": -0.2042,
+   "confidence": "aligned-uncertain",
+   "emphasis": false,
+   "feat": {
+    "hmm": 2.48,
+    "dtw": 2.36,
+    "on": 2.515,
+    "db": 15.5,
+    "truth": 2.5642
+   },
+   "speaker": "jackson"
+  },
+  {
+   "word": "six",
+   "err": 0.0752,
+   "hmm_err": 0.0202,
+   "dtw_err": 0.0502,
+   "confidence": "aligned-uncertain",
+   "emphasis": false,
+   "feat": {
+    "hmm": 3.09,
+    "dtw": 3.12,
+    "on": 3.145,
+    "db": 15.5,
+    "truth": 3.0698
+   },
+   "speaker": "jackson"
+  },
+  {
+   "word": "six",
+   "err": -0.2392,
+   "hmm_err": -0.2392,
+   "dtw_err": 0.0808,
+   "confidence": "aligned-uncertain",
+   "emphasis": false,
+   "feat": {
+    "hmm": 3.33,
+    "dtw": 3.65,
+    "on": null,
+    "db": 0.0,
+    "truth": 3.5692
+   },
+   "speaker": "jackson"
+  },
+  {
+   "word": "eight",
+   "err": -0.0026,
+   "hmm_err": -0.0156,
+   "dtw_err": 0.0144,
+   "confidence": "aligned-validated",
+   "emphasis": false,
+   "feat": {
+    "hmm": 4.09,
+    "dtw": 4.12,
+    "on": 4.103,
+    "db": 20.7,
+    "truth": 4.1056
+   },
+   "speaker": "jackson"
+  },
+  {
+   "word": "five",
+   "err": -0.0058,
+   "hmm_err": -0.1078,
+   "dtw_err": -0.1178,
+   "confidence": "aligned-uncertain",
+   "emphasis": true,
+   "feat": {
+    "hmm": 4.39,
+    "dtw": 4.38,
+    "on": 4.492,
+    "db": 12.2,
+    "truth": 4.4978
+   },
+   "speaker": "jackson"
+  },
+  {
+   "word": "two",
+   "err": -0.0434,
+   "hmm_err": -0.0784,
+   "dtw_err": -0.1984,
+   "confidence": "aligned-uncertain",
+   "emphasis": true,
+   "feat": {
+    "hmm": 5.71,
+    "dtw": 5.59,
+    "on": 5.745,
+    "db": 12.5,
+    "truth": 5.7884
+   },
+   "speaker": "jackson"
+  },
+  {
+   "word": "eight",
+   "err": -0.0231,
+   "hmm_err": -0.0481,
+   "dtw_err": 0.0219,
+   "confidence": "aligned-validated",
+   "emphasis": false,
+   "feat": {
+    "hmm": 6.17,
+    "dtw": 6.24,
+    "on": 6.195,
+    "db": 26.0,
+    "truth": 6.2181
+   },
+   "speaker": "jackson"
+  },
+  {
+   "word": "two",
+   "err": -0.0514,
+   "hmm_err": -0.0734,
+   "dtw_err": -0.1034,
+   "confidence": "aligned-uncertain",
+   "emphasis": false,
+   "feat": {
+    "hmm": 6.46,
+    "dtw": 6.43,
+    "on": 6.482,
+    "db": 12.6,
+    "truth": 6.5334
+   },
+   "speaker": "jackson"
+  },
+  {
+   "word": "three",
+   "err": -0.0331,
+   "hmm_err": -0.0701,
+   "dtw_err": -0.0501,
+   "confidence": "aligned-validated",
+   "emphasis": false,
+   "feat": {
+    "hmm": 7.0,
+    "dtw": 7.02,
+    "on": 7.037,
+    "db": 16.9,
+    "truth": 7.0701
+   },
+   "speaker": "jackson"
+  },
+  {
+   "word": "three",
+   "err": -0.0231,
+   "hmm_err": -0.0931,
+   "dtw_err": -0.0331,
+   "confidence": "aligned-validated",
+   "emphasis": false,
+   "feat": {
+    "hmm": 7.5,
+    "dtw": 7.56,
+    "on": 7.57,
+    "db": 16.7,
+    "truth": 7.5931
+   },
+   "speaker": "jackson"
+  },
+  {
+   "word": "nine",
+   "err": -0.052,
+   "hmm_err": -0.06,
+   "dtw_err": -0.18,
+   "confidence": "aligned-uncertain",
+   "emphasis": true,
+   "feat": {
+    "hmm": 0.39,
+    "dtw": 0.27,
+    "on": 0.398,
+    "db": 13.9,
+    "truth": 0.45
+   },
+   "speaker": "nicolas"
+  },
+  {
+   "word": "one",
+   "err": -0.0518,
+   "hmm_err": -0.0418,
+   "dtw_err": 0.0582,
+   "confidence": "aligned-validated",
+   "emphasis": false,
+   "feat": {
+    "hmm": 0.84,
+    "dtw": 0.94,
+    "on": 0.83,
+    "db": 20.0,
+    "truth": 0.8818
+   },
+   "speaker": "nicolas"
+  },
+  {
+   "word": "four",
+   "err": -0.0111,
+   "hmm_err": -0.0781,
+   "dtw_err": -0.0481,
+   "confidence": "aligned-uncertain",
+   "emphasis": false,
+   "feat": {
+    "hmm": 1.06,
+    "dtw": 1.09,
+    "on": 1.127,
+    "db": 12.6,
+    "truth": 1.1381
+   },
+   "speaker": "nicolas"
+  },
+  {
+   "word": "six",
+   "err": -0.0506,
+   "hmm_err": -0.0436,
+   "dtw_err": -0.1636,
+   "confidence": "aligned-uncertain",
+   "emphasis": true,
+   "feat": {
+    "hmm": 1.86,
+    "dtw": 1.74,
+    "on": 1.853,
+    "db": 13.1,
+    "truth": 1.9036
+   },
+   "speaker": "nicolas"
+  },
+  {
+   "word": "six",
+   "err": -0.0519,
+   "hmm_err": -0.0639,
+   "dtw_err": -0.0839,
+   "confidence": "aligned-uncertain",
+   "emphasis": false,
+   "feat": {
+    "hmm": 2.06,
+    "dtw": 2.04,
+    "on": 2.072,
+    "db": 12.9,
+    "truth": 2.1239
+   },
+   "speaker": "nicolas"
+  },
+  {
+   "word": "nine",
+   "err": -0.0549,
+   "hmm_err": -0.0699,
+   "dtw_err": -0.0299,
+   "confidence": "aligned-uncertain",
+   "emphasis": false,
+   "feat": {
+    "hmm": 2.31,
+    "dtw": 2.35,
+    "on": 2.325,
+    "db": 13.1,
+    "truth": 2.3799
+   },
+   "speaker": "nicolas"
+  },
+  {
+   "word": "zero",
+   "err": 0.3352,
+   "hmm_err": 0.3302,
+   "dtw_err": 0.2102,
+   "confidence": "aligned-uncertain",
+   "emphasis": true,
+   "feat": {
+    "hmm": 3.86,
+    "dtw": 3.74,
+    "on": 3.865,
+    "db": 19.6,
+    "truth": 3.5298
+   },
+   "speaker": "nicolas"
+  },
+  {
+   "word": "zero",
+   "err": 0.3265,
+   "hmm_err": 0.3285,
+   "dtw_err": -0.0215,
+   "confidence": "aligned-uncertain",
+   "emphasis": false,
+   "feat": {
+    "hmm": 4.23,
+    "dtw": 3.88,
+    "on": 4.228,
+    "db": 13.5,
+    "truth": 3.9015
+   },
+   "speaker": "nicolas"
+  },
+  {
+   "word": "zero",
+   "err": 0.253,
+   "hmm_err": 0.198,
+   "dtw_err": -0.002,
+   "confidence": "aligned-uncertain",
+   "emphasis": false,
+   "feat": {
+    "hmm": 4.47,
+    "dtw": 4.27,
+    "on": 4.525,
+    "db": 14.6,
+    "truth": 4.272
+   },
+   "speaker": "nicolas"
+  },
+  {
+   "word": "eight",
+   "err": -0.0024,
+   "hmm_err": 0.0406,
+   "dtw_err": 0.0206,
+   "confidence": "aligned-uncertain",
+   "emphasis": false,
+   "feat": {
+    "hmm": 4.61,
+    "dtw": 4.59,
+    "on": 4.567,
+    "db": 13.1,
+    "truth": 4.5694
+   },
+   "speaker": "nicolas"
+  },
+  {
+   "word": "one",
+   "err": -0.05,
+   "hmm_err": -0.07,
+   "dtw_err": -0.19,
+   "confidence": "aligned-uncertain",
+   "emphasis": true,
+   "feat": {
+    "hmm": 0.38,
+    "dtw": 0.26,
+    "on": 0.4,
+    "db": 19.4,
+    "truth": 0.45
+   },
+   "speaker": "nicolas"
+  },
+  {
+   "word": "one",
+   "err": -0.0532,
+   "hmm_err": -0.0852,
+   "dtw_err": 0.0548,
+   "confidence": "aligned-validated",
+   "emphasis": false,
+   "feat": {
+    "hmm": 0.65,
+    "dtw": 0.79,
+    "on": 0.682,
+    "db": 20.1,
+    "truth": 0.7352
+   },
+   "speaker": "nicolas"
+  },
+  {
+   "word": "five",
+   "err": -0.0123,
+   "hmm_err": -0.0553,
+   "dtw_err": -0.0253,
+   "confidence": "aligned-validated",
+   "emphasis": false,
+   "feat": {
+    "hmm": 0.9,
+    "dtw": 0.93,
+    "on": 0.943,
+    "db": 17.0,
+    "truth": 0.9553
+   },
+   "speaker": "nicolas"
+  },
+  {
+   "word": "two",
+   "err": -0.0511,
+   "hmm_err": -0.0641,
+   "dtw_err": -0.1841,
+   "confidence": "aligned-uncertain",
+   "emphasis": false,
+   "feat": {
+    "hmm": 1.85,
+    "dtw": 1.73,
+    "on": 1.863,
+    "db": 13.5,
+    "truth": 1.9141
+   },
+   "speaker": "nicolas"
+  },
+  {
+   "word": "six",
+   "err": -0.0521,
+   "hmm_err": -0.0991,
+   "dtw_err": -0.0591,
+   "confidence": "aligned-validated",
+   "emphasis": false,
+   "feat": {
+    "hmm": 2.1,
+    "dtw": 2.14,
+    "on": 2.147,
+    "db": 17.7,
+    "truth": 2.1991
+   },
+   "speaker": "nicolas"
+  },
+  {
+   "word": "six",
+   "err": -0.0306,
+   "hmm_err": -0.0576,
+   "dtw_err": -0.0476,
+   "confidence": "aligned-uncertain",
+   "emphasis": false,
+   "feat": {
+    "hmm": 2.39,
+    "dtw": 2.4,
+    "on": 2.417,
+    "db": 12.4,
+    "truth": 2.4476
+   },
+   "speaker": "nicolas"
+  },
+  {
+   "word": "eight",
+   "err": -0.0439,
+   "hmm_err": -0.0519,
+   "dtw_err": -0.0319,
+   "confidence": "aligned-uncertain",
+   "emphasis": false,
+   "feat": {
+    "hmm": 2.63,
+    "dtw": 2.65,
+    "on": 2.638,
+    "db": 15.5,
+    "truth": 2.6819
+   },
+   "speaker": "nicolas"
+  },
+  {
+   "word": "five",
+   "err": -0.0129,
+   "hmm_err": -0.0829,
+   "dtw_err": -0.0429,
+   "confidence": "aligned-uncertain",
+   "emphasis": true,
+   "feat": {
+    "hmm": 2.86,
+    "dtw": 2.9,
+    "on": 2.93,
+    "db": 12.4,
+    "truth": 2.9429
+   },
+   "speaker": "nicolas"
+  },
+  {
+   "word": "two",
+   "err": -0.0532,
+   "hmm_err": -0.0782,
+   "dtw_err": -0.1982,
+   "confidence": "aligned-uncertain",
+   "emphasis": true,
+   "feat": {
+    "hmm": 4.0,
+    "dtw": 3.88,
+    "on": 4.025,
+    "db": 13.0,
+    "truth": 4.0782
+   },
+   "speaker": "nicolas"
+  },
+  {
+   "word": "eight",
+   "err": -0.0353,
+   "hmm_err": -0.0423,
+   "dtw_err": 0.0277,
+   "confidence": "aligned-uncertain",
+   "emphasis": false,
+   "feat": {
+    "hmm": 4.28,
+    "dtw": 4.35,
+    "on": 4.287,
+    "db": 12.6,
+    "truth": 4.3223
+   },
+   "speaker": "nicolas"
+  },
+  {
+   "word": "two",
+   "err": -0.0523,
+   "hmm_err": -0.0793,
+   "dtw_err": -0.0993,
+   "confidence": "aligned-uncertain",
+   "emphasis": false,
+   "feat": {
+    "hmm": 4.54,
+    "dtw": 4.52,
+    "on": 4.567,
+    "db": 13.4,
+    "truth": 4.6193
+   },
+   "speaker": "nicolas"
+  },
+  {
+   "word": "three",
+   "err": -0.0123,
+   "hmm_err": -0.1143,
+   "dtw_err": -0.0543,
+   "confidence": "aligned-validated",
+   "emphasis": false,
+   "feat": {
+    "hmm": 4.8,
+    "dtw": 4.86,
+    "on": 4.902,
+    "db": 17.4,
+    "truth": 4.9143
+   },
+   "speaker": "nicolas"
+  },
+  {
+   "word": "three",
+   "err": -0.0496,
+   "hmm_err": -0.1146,
+   "dtw_err": -0.0646,
+   "confidence": "aligned-uncertain",
+   "emphasis": false,
+   "feat": {
+    "hmm": 5.07,
+    "dtw": 5.12,
+    "on": 5.135,
+    "db": 13.8,
+    "truth": 5.1846
+   },
+   "speaker": "nicolas"
+  },
+  {
+   "word": "nine",
+   "err": 0.0101,
+   "hmm_err": 0.0881,
+   "dtw_err": -0.0319,
+   "confidence": "aligned-uncertain",
+   "emphasis": true,
+   "feat": {
+    "hmm": 0.5,
+    "dtw": 0.38,
+    "on": 0.422,
+    "db": 12.6,
+    "truth": 0.4119
+   },
+   "speaker": "theo"
+  },
+  {
+   "word": "one",
+   "err": 0.0012,
+   "hmm_err": -0.0158,
+   "dtw_err": 0.0842,
+   "confidence": "aligned-uncertain",
+   "emphasis": false,
+   "feat": {
+    "hmm": 0.72,
+    "dtw": 0.82,
+    "on": 0.737,
+    "db": 14.4,
+    "truth": 0.7358
+   },
+   "speaker": "theo"
+  },
+  {
+   "word": "four",
+   "err": -0.2348,
+   "hmm_err": -0.1198,
+   "dtw_err": -0.0398,
+   "confidence": "aligned-uncertain",
+   "emphasis": false,
+   "feat": {
+    "hmm": 0.87,
+    "dtw": 0.95,
+    "on": 0.755,
+    "db": 12.4,
+    "truth": 0.9898
+   },
+   "speaker": "theo"
+  },
+  {
+   "word": "six",
+   "err": 0.0026,
+   "hmm_err": -0.0924,
+   "dtw_err": -0.0924,
+   "confidence": "aligned-uncertain",
+   "emphasis": true,
+   "feat": {
+    "hmm": 1.65,
+    "dtw": 1.65,
+    "on": 1.745,
+    "db": 13.0,
+    "truth": 1.7424
+   },
+   "speaker": "theo"
+  },
+  {
+   "word": "six",
+   "err": 0.0025,
+   "hmm_err": -0.0425,
+   "dtw_err": -0.0425,
+   "confidence": "aligned-uncertain",
+   "emphasis": false,
+   "feat": {
+    "hmm": 1.93,
+    "dtw": 1.93,
+    "on": 1.975,
+    "db": 13.2,
+    "truth": 1.9725
+   },
+   "speaker": "theo"
+  },
+  {
+   "word": "nine",
+   "err": 0.0056,
+   "hmm_err": 0.0456,
+   "dtw_err": 0.0456,
+   "confidence": "aligned-uncertain",
+   "emphasis": false,
+   "feat": {
+    "hmm": 2.25,
+    "dtw": 2.25,
+    "on": 2.21,
+    "db": 13.0,
+    "truth": 2.2044
+   },
+   "speaker": "theo"
+  },
+  {
+   "word": "zero",
+   "err": -0.038,
+   "hmm_err": -0.038,
+   "dtw_err": -0.038,
+   "confidence": "aligned-uncertain",
+   "emphasis": true,
+   "feat": {
+    "hmm": 3.26,
+    "dtw": 3.26,
+    "on": null,
+    "db": 0.0,
+    "truth": 3.298
+   },
+   "speaker": "theo"
+  },
+  {
+   "word": "zero",
+   "err": 0.0216,
+   "hmm_err": 0.0216,
+   "dtw_err": 0.0216,
+   "confidence": "aligned-uncertain",
+   "emphasis": false,
+   "feat": {
+    "hmm": 3.66,
+    "dtw": 3.66,
+    "on": null,
+    "db": 0.0,
+    "truth": 3.6384
+   },
+   "speaker": "theo"
+  },
+  {
+   "word": "zero",
+   "err": 0.0059,
+   "hmm_err": 0.0059,
+   "dtw_err": 0.0059,
+   "confidence": "aligned-uncertain",
+   "emphasis": false,
+   "feat": {
+    "hmm": 4.01,
+    "dtw": 4.01,
+    "on": null,
+    "db": 0.0,
+    "truth": 4.0041
+   },
+   "speaker": "theo"
+  },
+  {
+   "word": "eight",
+   "err": -0.1435,
+   "hmm_err": -0.1435,
+   "dtw_err": -0.1435,
+   "confidence": "aligned-uncertain",
+   "emphasis": false,
+   "feat": {
+    "hmm": 4.15,
+    "dtw": 4.15,
+    "on": null,
+    "db": 0.0,
+    "truth": 4.2935
+   },
+   "speaker": "theo"
+  },
+  {
+   "word": "one",
+   "err": -0.0044,
+   "hmm_err": -0.0344,
+   "dtw_err": -0.1544,
+   "confidence": "aligned-uncertain",
+   "emphasis": true,
+   "feat": {
+    "hmm": 0.38,
+    "dtw": 0.26,
+    "on": 0.41,
+    "db": 12.0,
+    "truth": 0.4144
+   },
+   "speaker": "theo"
+  },
+  {
+   "word": "one",
+   "err": -0.0033,
+   "hmm_err": -0.0253,
+   "dtw_err": 0.0847,
+   "confidence": "aligned-uncertain",
+   "emphasis": false,
+   "feat": {
+    "hmm": 0.63,
+    "dtw": 0.74,
+    "on": 0.652,
+    "db": 12.1,
+    "truth": 0.6553
+   },
+   "speaker": "theo"
+  },
+  {
+   "word": "five",
+   "err": 0.0284,
+   "hmm_err": -0.0666,
+   "dtw_err": -0.0266,
+   "confidence": "aligned-uncertain",
+   "emphasis": false,
+   "feat": {
+    "hmm": 0.8,
+    "dtw": 0.84,
+    "on": 0.895,
+    "db": 15.6,
+    "truth": 0.8666
+   },
+   "speaker": "theo"
+  },
+  {
+   "word": "two",
+   "err": -0.0017,
+   "hmm_err": -0.0347,
+   "dtw_err": -0.1547,
+   "confidence": "aligned-uncertain",
+   "emphasis": false,
+   "feat": {
+    "hmm": 1.82,
+    "dtw": 1.7,
+    "on": 1.853,
+    "db": 15.0,
+    "truth": 1.8547
+   },
+   "speaker": "theo"
+  },
+  {
+   "word": "six",
+   "err": 0.0041,
+   "hmm_err": -0.0479,
+   "dtw_err": -0.0379,
+   "confidence": "aligned-uncertain",
+   "emphasis": false,
+   "feat": {
+    "hmm": 2.12,
+    "dtw": 2.13,
+    "on": 2.172,
+    "db": 15.2,
+    "truth": 2.1679
+   },
+   "speaker": "theo"
+  },
+  {
+   "word": "six",
+   "err": 0.0078,
+   "hmm_err": -0.0602,
+   "dtw_err": -0.0202,
+   "confidence": "aligned-uncertain",
+   "emphasis": false,
+   "feat": {
+    "hmm": 2.36,
+    "dtw": 2.4,
+    "on": 2.428,
+    "db": 15.4,
+    "truth": 2.4202
+   },
+   "speaker": "theo"
+  },
+  {
+   "word": "eight",
+   "err": -0.0286,
+   "hmm_err": -0.0286,
+   "dtw_err": -0.0586,
+   "confidence": "aligned-uncertain",
+   "emphasis": false,
+   "feat": {
+    "hmm": 2.61,
+    "dtw": 2.58,
+    "on": null,
+    "db": 0.0,
+    "truth": 2.6386
+   },
+   "speaker": "theo"
+  },
+  {
+   "word": "five",
+   "err": -0.0014,
+   "hmm_err": -0.1164,
+   "dtw_err": -0.1164,
+   "confidence": "aligned-uncertain",
+   "emphasis": true,
+   "feat": {
+    "hmm": 2.76,
+    "dtw": 2.76,
+    "on": 2.875,
+    "db": 15.5,
+    "truth": 2.8764
+   },
+   "speaker": "theo"
+  },
+  {
+   "word": "two",
+   "err": -0.002,
+   "hmm_err": -0.034,
+   "dtw_err": -0.154,
+   "confidence": "aligned-uncertain",
+   "emphasis": true,
+   "feat": {
+    "hmm": 3.83,
+    "dtw": 3.71,
+    "on": 3.862,
+    "db": 17.1,
+    "truth": 3.864
+   },
+   "speaker": "theo"
+  },
+  {
+   "word": "eight",
+   "err": -0.0022,
+   "hmm_err": -0.0202,
+   "dtw_err": -0.0002,
+   "confidence": "aligned-uncertain",
+   "emphasis": false,
+   "feat": {
+    "hmm": 4.11,
+    "dtw": 4.13,
+    "on": 4.128,
+    "db": 13.2,
+    "truth": 4.1302
+   },
+   "speaker": "theo"
+  },
+  {
+   "word": "two",
+   "err": -0.0044,
+   "hmm_err": -0.0414,
+   "dtw_err": -0.0414,
+   "confidence": "aligned-uncertain",
+   "emphasis": false,
+   "feat": {
+    "hmm": 4.32,
+    "dtw": 4.32,
+    "on": 4.357,
+    "db": 12.9,
+    "truth": 4.3614
+   },
+   "speaker": "theo"
+  },
+  {
+   "word": "three",
+   "err": -0.2736,
+   "hmm_err": -0.1506,
+   "dtw_err": -0.0306,
+   "confidence": "aligned-uncertain",
+   "emphasis": false,
+   "feat": {
+    "hmm": 4.56,
+    "dtw": 4.68,
+    "on": 4.437,
+    "db": 12.3,
+    "truth": 4.7106
+   },
+   "speaker": "theo"
+  },
+  {
+   "word": "three",
+   "err": -0.186,
+   "hmm_err": -0.186,
+   "dtw_err": -0.026,
+   "confidence": "aligned-uncertain",
+   "emphasis": false,
+   "feat": {
+    "hmm": 4.84,
+    "dtw": 5.0,
+    "on": null,
+    "db": 0.0,
+    "truth": 5.026
+   },
+   "speaker": "theo"
+  },
+  {
+   "word": "nine",
+   "err": 0.0022,
+   "hmm_err": -0.0228,
+   "dtw_err": -0.1428,
+   "confidence": "aligned-uncertain",
+   "emphasis": true,
+   "feat": {
+    "hmm": 0.4,
+    "dtw": 0.28,
+    "on": 0.425,
+    "db": 17.8,
+    "truth": 0.4228
+   },
+   "speaker": "yweweler"
+  },
+  {
+   "word": "one",
+   "err": 0.0002,
+   "hmm_err": -0.0328,
+   "dtw_err": 0.0672,
+   "confidence": "aligned-validated",
+   "emphasis": false,
+   "feat": {
+    "hmm": 0.81,
+    "dtw": 0.91,
+    "on": 0.843,
+    "db": 16.7,
+    "truth": 0.8428
+   },
+   "speaker": "yweweler"
+  },
+  {
+   "word": "four",
+   "err": 0.0507,
+   "hmm_err": -0.0113,
+   "dtw_err": -0.0213,
+   "confidence": "aligned-validated",
+   "emphasis": false,
+   "feat": {
+    "hmm": 1.16,
+    "dtw": 1.15,
+    "on": 1.222,
+    "db": 17.1,
+    "truth": 1.1713
+   },
+   "speaker": "yweweler"
+  },
+  {
+   "word": "six",
+   "err": 0.0059,
+   "hmm_err": -0.0261,
+   "dtw_err": -0.1461,
+   "confidence": "aligned-uncertain",
+   "emphasis": true,
+   "feat": {
+    "hmm": 2.04,
+    "dtw": 1.92,
+    "on": 2.072,
+    "db": 15.8,
+    "truth": 2.0661
+   },
+   "speaker": "yweweler"
+  },
+  {
+   "word": "six",
+   "err": 0.0067,
+   "hmm_err": -0.0553,
+   "dtw_err": -0.0153,
+   "confidence": "aligned-validated",
+   "emphasis": false,
+   "feat": {
+    "hmm": 2.28,
+    "dtw": 2.32,
+    "on": 2.342,
+    "db": 17.6,
+    "truth": 2.3353
+   },
+   "speaker": "yweweler"
+  },
+  {
+   "word": "nine",
+   "err": 0.0125,
+   "hmm_err": -0.0245,
+   "dtw_err": -0.0245,
+   "confidence": "aligned-validated",
+   "emphasis": false,
+   "feat": {
+    "hmm": 2.59,
+    "dtw": 2.59,
+    "on": 2.627,
+    "db": 19.4,
+    "truth": 2.6145
+   },
+   "speaker": "yweweler"
+  },
+  {
+   "word": "zero",
+   "err": 0.0014,
+   "hmm_err": -0.0336,
+   "dtw_err": -0.1536,
+   "confidence": "aligned-uncertain",
+   "emphasis": true,
+   "feat": {
+    "hmm": 3.84,
+    "dtw": 3.72,
+    "on": 3.875,
+    "db": 13.4,
+    "truth": 3.8736
+   },
+   "speaker": "yweweler"
+  },
+  {
+   "word": "zero",
+   "err": -0.0001,
+   "hmm_err": -0.0301,
+   "dtw_err": -0.0301,
+   "confidence": "aligned-uncertain",
+   "emphasis": false,
+   "feat": {
+    "hmm": 4.23,
+    "dtw": 4.23,
+    "on": 4.26,
+    "db": 12.1,
+    "truth": 4.2601
+   },
+   "speaker": "yweweler"
+  },
+  {
+   "word": "zero",
+   "err": 0.016,
+   "hmm_err": -0.026,
+   "dtw_err": -0.016,
+   "confidence": "aligned-validated",
+   "emphasis": false,
+   "feat": {
+    "hmm": 4.62,
+    "dtw": 4.63,
+    "on": 4.662,
+    "db": 17.6,
+    "truth": 4.646
+   },
+   "speaker": "yweweler"
+  },
+  {
+   "word": "eight",
+   "err": 0.0031,
+   "hmm_err": -0.0069,
+   "dtw_err": 0.0231,
+   "confidence": "aligned-uncertain",
+   "emphasis": false,
+   "feat": {
+    "hmm": 5.02,
+    "dtw": 5.05,
+    "on": 5.03,
+    "db": 13.9,
+    "truth": 5.0269
+   },
+   "speaker": "yweweler"
+  },
+  {
+   "word": "one",
+   "err": 0.0009,
+   "hmm_err": -0.0341,
+   "dtw_err": -0.1541,
+   "confidence": "aligned-uncertain",
+   "emphasis": true,
+   "feat": {
+    "hmm": 0.4,
+    "dtw": 0.28,
+    "on": 0.435,
+    "db": 15.3,
+    "truth": 0.4341
+   },
+   "speaker": "yweweler"
+  },
+  {
+   "word": "one",
+   "err": -0.0008,
+   "hmm_err": -0.0258,
+   "dtw_err": 0.0542,
+   "confidence": "aligned-uncertain",
+   "emphasis": false,
+   "feat": {
+    "hmm": 0.8,
+    "dtw": 0.88,
+    "on": 0.825,
+    "db": 14.1,
+    "truth": 0.8258
+   },
+   "speaker": "yweweler"
+  },
+  {
+   "word": "five",
+   "err": -0.2893,
+   "hmm_err": -0.1643,
+   "dtw_err": -0.0443,
+   "confidence": "aligned-uncertain",
+   "emphasis": false,
+   "feat": {
+    "hmm": 0.95,
+    "dtw": 1.07,
+    "on": 0.825,
+    "db": 14.1,
+    "truth": 1.1143
+   },
+   "speaker": "yweweler"
+  },
+  {
+   "word": "two",
+   "err": 0.0499,
+   "hmm_err": -0.0371,
+   "dtw_err": -0.1571,
+   "confidence": "aligned-uncertain",
+   "emphasis": false,
+   "feat": {
+    "hmm": 2.09,
+    "dtw": 1.97,
+    "on": 2.177,
+    "db": 14.8,
+    "truth": 2.1271
+   },
+   "speaker": "yweweler"
+  },
+  {
+   "word": "six",
+   "err": 0.003,
+   "hmm_err": -0.05,
+   "dtw_err": -0.04,
+   "confidence": "aligned-validated",
+   "emphasis": false,
+   "feat": {
+    "hmm": 2.44,
+    "dtw": 2.45,
+    "on": 2.493,
+    "db": 22.7,
+    "truth": 2.49
+   },
+   "speaker": "yweweler"
+  },
+  {
+   "word": "six",
+   "err": -0.0011,
+   "hmm_err": -0.0511,
+   "dtw_err": -0.0411,
+   "confidence": "aligned-validated",
+   "emphasis": false,
+   "feat": {
+    "hmm": 2.76,
+    "dtw": 2.77,
+    "on": 2.81,
+    "db": 16.4,
+    "truth": 2.8111
+   },
+   "speaker": "yweweler"
+  },
+  {
+   "word": "eight",
+   "err": 0.0024,
+   "hmm_err": -0.0156,
+   "dtw_err": 0.0144,
+   "confidence": "aligned-uncertain",
+   "emphasis": false,
+   "feat": {
+    "hmm": 3.0,
+    "dtw": 3.03,
+    "on": 3.018,
+    "db": 13.9,
+    "truth": 3.0156
+   },
+   "speaker": "yweweler"
+  },
+  {
+   "word": "five",
+   "err": 0.0059,
+   "hmm_err": -0.0471,
+   "dtw_err": -0.1471,
+   "confidence": "aligned-uncertain",
+   "emphasis": true,
+   "feat": {
+    "hmm": 3.44,
+    "dtw": 3.34,
+    "on": 3.493,
+    "db": 12.6,
+    "truth": 3.4871
+   },
+   "speaker": "yweweler"
+  },
+  {
+   "word": "two",
+   "err": 0.0036,
+   "hmm_err": -0.0434,
+   "dtw_err": -0.1634,
+   "confidence": "aligned-uncertain",
+   "emphasis": true,
+   "feat": {
+    "hmm": 4.64,
+    "dtw": 4.52,
+    "on": 4.687,
+    "db": 21.6,
+    "truth": 4.6834
+   },
+   "speaker": "yweweler"
+  },
+  {
+   "word": "eight",
+   "err": 0.0012,
+   "hmm_err": -0.0188,
+   "dtw_err": -0.0388,
+   "confidence": "aligned-uncertain",
+   "emphasis": false,
+   "feat": {
+    "hmm": 4.97,
+    "dtw": 4.95,
+    "on": 4.99,
+    "db": 14.7,
+    "truth": 4.9888
+   },
+   "speaker": "yweweler"
+  },
+  {
+   "word": "two",
+   "err": 0.0491,
+   "hmm_err": -0.0359,
+   "dtw_err": -0.1259,
+   "confidence": "aligned-uncertain",
+   "emphasis": false,
+   "feat": {
+    "hmm": 5.3,
+    "dtw": 5.21,
+    "on": 5.385,
+    "db": 12.6,
+    "truth": 5.3359
+   },
+   "speaker": "yweweler"
+  },
+  {
+   "word": "three",
+   "err": 0.0074,
+   "hmm_err": -0.0376,
+   "dtw_err": -0.0576,
+   "confidence": "aligned-uncertain",
+   "emphasis": false,
+   "feat": {
+    "hmm": 5.67,
+    "dtw": 5.65,
+    "on": 5.715,
+    "db": 14.0,
+    "truth": 5.7076
+   },
+   "speaker": "yweweler"
+  },
+  {
+   "word": "three",
+   "err": -0.2888,
+   "hmm_err": -0.1738,
+   "dtw_err": -0.0238,
+   "confidence": "aligned-uncertain",
+   "emphasis": false,
+   "feat": {
+    "hmm": 5.83,
+    "dtw": 5.98,
+    "on": 5.715,
+    "db": 14.5,
+    "truth": 6.0038
+   },
+   "speaker": "yweweler"
+  },
+  {
+   "word": "nine",
+   "err": -0.0095,
+   "hmm_err": -0.0345,
+   "dtw_err": -0.1545,
+   "confidence": "aligned-uncertain",
+   "emphasis": true,
+   "feat": {
+    "hmm": 0.38,
+    "dtw": 0.26,
+    "on": 0.405,
+    "db": 12.7,
+    "truth": 0.4145
+   },
+   "speaker": "george"
+  },
+  {
+   "word": "one",
+   "err": -0.0148,
+   "hmm_err": 0.0482,
+   "dtw_err": 0.1682,
+   "confidence": "aligned-uncertain",
+   "emphasis": false,
+   "feat": {
+    "hmm": 0.94,
+    "dtw": 1.06,
+    "on": 0.877,
+    "db": 14.9,
+    "truth": 0.8918
+   },
+   "speaker": "george"
+  },
+  {
+   "word": "four",
+   "err": -0.0475,
+   "hmm_err": -0.1225,
+   "dtw_err": -0.0325,
+   "confidence": "aligned-uncertain",
+   "emphasis": false,
+   "feat": {
+    "hmm": 1.27,
+    "dtw": 1.36,
+    "on": 1.345,
+    "db": 14.1,
+    "truth": 1.3925
+   },
+   "speaker": "george"
+  },
+  {
+   "word": "six",
+   "err": -0.0501,
+   "hmm_err": -0.0451,
+   "dtw_err": -0.1651,
+   "confidence": "aligned-uncertain",
+   "emphasis": true,
+   "feat": {
+    "hmm": 2.24,
+    "dtw": 2.12,
+    "on": 2.235,
+    "db": 14.9,
+    "truth": 2.2851
+   },
+   "speaker": "george"
+  },
+  {
+   "word": "six",
+   "err": -0.0509,
+   "hmm_err": -0.0559,
+   "dtw_err": -0.0759,
+   "confidence": "aligned-uncertain",
+   "emphasis": false,
+   "feat": {
+    "hmm": 2.66,
+    "dtw": 2.64,
+    "on": 2.665,
+    "db": 13.3,
+    "truth": 2.7159
+   },
+   "speaker": "george"
+  },
+  {
+   "word": "nine",
+   "err": -0.0522,
+   "hmm_err": -0.0722,
+   "dtw_err": -0.0322,
+   "confidence": "aligned-validated",
+   "emphasis": false,
+   "feat": {
+    "hmm": 3.11,
+    "dtw": 3.15,
+    "on": 3.13,
+    "db": 16.6,
+    "truth": 3.1822
+   },
+   "speaker": "george"
+  },
+  {
+   "word": "zero",
+   "err": 0.0201,
+   "hmm_err": 0.0631,
+   "dtw_err": -0.0569,
+   "confidence": "aligned-uncertain",
+   "emphasis": true,
+   "feat": {
+    "hmm": 4.41,
+    "dtw": 4.29,
+    "on": 4.367,
+    "db": 13.0,
+    "truth": 4.3469
+   },
+   "speaker": "george"
+  },
+  {
+   "word": "zero",
+   "err": -0.0074,
+   "hmm_err": 0.0526,
+   "dtw_err": 0.0326,
+   "confidence": "aligned-uncertain",
+   "emphasis": false,
+   "feat": {
+    "hmm": 5.01,
+    "dtw": 4.99,
+    "on": 4.95,
+    "db": 14.7,
+    "truth": 4.9574
+   },
+   "speaker": "george"
+  },
+  {
+   "word": "zero",
+   "err": 0.1271,
+   "hmm_err": 0.0721,
+   "dtw_err": 0.0421,
+   "confidence": "aligned-uncertain",
+   "emphasis": false,
+   "feat": {
+    "hmm": 5.64,
+    "dtw": 5.61,
+    "on": 5.695,
+    "db": 12.1,
+    "truth": 5.5679
+   },
+   "speaker": "george"
+  },
+  {
+   "word": "eight",
+   "err": -0.0024,
+   "hmm_err": -0.0044,
+   "dtw_err": 0.0256,
+   "confidence": "aligned-validated",
+   "emphasis": false,
+   "feat": {
+    "hmm": 6.23,
+    "dtw": 6.26,
+    "on": 6.232,
+    "db": 18.1,
+    "truth": 6.2344
+   },
+   "speaker": "george"
+  },
+  {
+   "word": "one",
+   "err": -0.0073,
+   "hmm_err": -0.0323,
+   "dtw_err": -0.1523,
+   "confidence": "aligned-uncertain",
+   "emphasis": true,
+   "feat": {
+    "hmm": 0.38,
+    "dtw": 0.26,
+    "on": 0.405,
+    "db": 12.6,
+    "truth": 0.4123
+   },
+   "speaker": "george"
+  },
+  {
+   "word": "one",
+   "err": -0.0164,
+   "hmm_err": -0.0264,
+   "dtw_err": 0.1636,
+   "confidence": "aligned-uncertain",
+   "emphasis": false,
+   "feat": {
+    "hmm": 0.98,
+    "dtw": 1.17,
+    "on": 0.99,
+    "db": 12.1,
+    "truth": 1.0064
+   },
+   "speaker": "george"
+  },
+  {
+   "word": "five",
+   "err": -0.0021,
+   "hmm_err": -0.0771,
+   "dtw_err": -0.0571,
+   "confidence": "aligned-uncertain",
+   "emphasis": false,
+   "feat": {
+    "hmm": 1.39,
+    "dtw": 1.41,
+    "on": 1.465,
+    "db": 13.8,
+    "truth": 1.4671
+   },
+   "speaker": "george"
+  },
+  {
+   "word": "two",
+   "err": -0.0006,
+   "hmm_err": -0.0336,
+   "dtw_err": -0.1536,
+   "confidence": "aligned-uncertain",
+   "emphasis": false,
+   "feat": {
+    "hmm": 2.63,
+    "dtw": 2.51,
+    "on": 2.663,
+    "db": 25.5,
+    "truth": 2.6636
+   },
+   "speaker": "george"
+  },
+  {
+   "word": "six",
+   "err": -0.0519,
+   "hmm_err": -0.0489,
+   "dtw_err": -0.0289,
+   "confidence": "aligned-uncertain",
+   "emphasis": false,
+   "feat": {
+    "hmm": 3.03,
+    "dtw": 3.05,
+    "on": 3.027,
+    "db": 12.4,
+    "truth": 3.0789
+   },
+   "speaker": "george"
+  },
+  {
+   "word": "six",
+   "err": -0.0513,
+   "hmm_err": -0.0543,
+   "dtw_err": -0.0643,
+   "confidence": "aligned-uncertain",
+   "emphasis": false,
+   "feat": {
+    "hmm": 3.47,
+    "dtw": 3.46,
+    "on": 3.473,
+    "db": 12.5,
+    "truth": 3.5243
+   },
+   "speaker": "george"
+  },
+  {
+   "word": "eight",
+   "err": -0.0218,
+   "hmm_err": -0.0248,
+   "dtw_err": 0.0052,
+   "confidence": "aligned-validated",
+   "emphasis": false,
+   "feat": {
+    "hmm": 3.85,
+    "dtw": 3.88,
+    "on": 3.853,
+    "db": 16.4,
+    "truth": 3.8748
+   },
+   "speaker": "george"
+  },
+  {
+   "word": "five",
+   "err": -0.0008,
+   "hmm_err": -0.1278,
+   "dtw_err": -0.1378,
+   "confidence": "aligned-uncertain",
+   "emphasis": true,
+   "feat": {
+    "hmm": 4.26,
+    "dtw": 4.25,
+    "on": 4.387,
+    "db": 17.9,
+    "truth": 4.3878
+   },
+   "speaker": "george"
+  },
+  {
+   "word": "two",
+   "err": -0.0011,
+   "hmm_err": -0.0411,
+   "dtw_err": -0.1611,
+   "confidence": "aligned-uncertain",
+   "emphasis": true,
+   "feat": {
+    "hmm": 5.62,
+    "dtw": 5.5,
+    "on": 5.66,
+    "db": 29.5,
+    "truth": 5.6611
+   },
+   "speaker": "george"
+  },
+  {
+   "word": "eight",
+   "err": -0.0451,
+   "hmm_err": -0.0731,
+   "dtw_err": 0.0269,
+   "confidence": "aligned-uncertain",
+   "emphasis": false,
+   "feat": {
+    "hmm": 5.98,
+    "dtw": 6.08,
+    "on": 6.008,
+    "db": 12.9,
+    "truth": 6.0531
+   },
+   "speaker": "george"
+  },
+  {
+   "word": "two",
+   "err": -0.0012,
+   "hmm_err": -0.0462,
+   "dtw_err": -0.1562,
+   "confidence": "aligned-uncertain",
+   "emphasis": false,
+   "feat": {
+    "hmm": 6.59,
+    "dtw": 6.48,
+    "on": 6.635,
+    "db": 24.1,
+    "truth": 6.6362
+   },
+   "speaker": "george"
+  },
+  {
+   "word": "three",
+   "err": -0.0042,
+   "hmm_err": -0.0042,
+   "dtw_err": -0.0042,
+   "confidence": "aligned-validated",
+   "emphasis": false,
+   "feat": {
+    "hmm": 7.06,
+    "dtw": 7.06,
+    "on": 7.06,
+    "db": 16.2,
+    "truth": 7.0642
+   },
+   "speaker": "george"
+  },
+  {
+   "word": "three",
+   "err": -0.1917,
+   "hmm_err": -0.1917,
+   "dtw_err": -0.0517,
+   "confidence": "aligned-uncertain",
+   "emphasis": false,
+   "feat": {
+    "hmm": 7.39,
+    "dtw": 7.53,
+    "on": null,
+    "db": 0.0,
+    "truth": 7.5817
+   },
+   "speaker": "george"
+  },
+  {
+   "word": "nine",
+   "err": 0.0,
+   "hmm_err": -0.02,
+   "dtw_err": -0.14,
+   "confidence": "aligned-uncertain",
+   "emphasis": true,
+   "feat": {
+    "hmm": 0.43,
+    "dtw": 0.31,
+    "on": 0.45,
+    "db": 13.9,
+    "truth": 0.45
+   },
+   "speaker": "lucas"
+  },
+  {
+   "word": "one",
+   "err": 0.0031,
+   "hmm_err": -0.0149,
+   "dtw_err": 0.1051,
+   "confidence": "aligned-uncertain",
+   "emphasis": false,
+   "feat": {
+    "hmm": 1.02,
+    "dtw": 1.14,
+    "on": 1.038,
+    "db": 15.7,
+    "truth": 1.0349
+   },
+   "speaker": "lucas"
+  },
+  {
+   "word": "four",
+   "err": -0.3141,
+   "hmm_err": -0.1811,
+   "dtw_err": -0.0211,
+   "confidence": "aligned-uncertain",
+   "emphasis": false,
+   "feat": {
+    "hmm": 1.26,
+    "dtw": 1.42,
+    "on": 1.127,
+    "db": 12.5,
+    "truth": 1.4411
+   },
+   "speaker": "lucas"
+  },
+  {
+   "word": "six",
+   "err": 0.1251,
+   "hmm_err": 0.0831,
+   "dtw_err": -0.0369,
+   "confidence": "aligned-uncertain",
+   "emphasis": true,
+   "feat": {
+    "hmm": 2.3,
+    "dtw": 2.18,
+    "on": 2.342,
+    "db": 15.5,
+    "truth": 2.2169
+   },
+   "speaker": "lucas"
+  },
+  {
+   "word": "six",
+   "err": 0.1256,
+   "hmm_err": 0.0776,
+   "dtw_err": -0.0124,
+   "confidence": "aligned-uncertain",
+   "emphasis": false,
+   "feat": {
+    "hmm": 2.82,
+    "dtw": 2.73,
+    "on": 2.868,
+    "db": 13.7,
+    "truth": 2.7424
+   },
+   "speaker": "lucas"
+  },
+  {
+   "word": "nine",
+   "err": 0.1254,
+   "hmm_err": 0.1084,
+   "dtw_err": 0.0384,
+   "confidence": "aligned-uncertain",
+   "emphasis": false,
+   "feat": {
+    "hmm": 3.4,
+    "dtw": 3.33,
+    "on": 3.417,
+    "db": 12.9,
+    "truth": 3.2916
+   },
+   "speaker": "lucas"
+  },
+  {
+   "word": "zero",
+   "err": 0.2893,
+   "hmm_err": 0.2443,
+   "dtw_err": 0.1243,
+   "confidence": "aligned-uncertain",
+   "emphasis": true,
+   "feat": {
+    "hmm": 4.89,
+    "dtw": 4.77,
+    "on": 4.935,
+    "db": 12.8,
+    "truth": 4.6457
+   },
+   "speaker": "lucas"
+  },
+  {
+   "word": "zero",
+   "err": 0.2892,
+   "hmm_err": 0.2512,
+   "dtw_err": 0.1412,
+   "confidence": "aligned-uncertain",
+   "emphasis": false,
+   "feat": {
+    "hmm": 5.65,
+    "dtw": 5.54,
+    "on": 5.688,
+    "db": 12.4,
+    "truth": 5.3988
+   },
+   "speaker": "lucas"
+  },
+  {
+   "word": "zero",
+   "err": 0.1184,
+   "hmm_err": 0.0654,
+   "dtw_err": -0.0046,
+   "confidence": "aligned-uncertain",
+   "emphasis": false,
+   "feat": {
+    "hmm": 6.24,
+    "dtw": 6.17,
+    "on": 6.293,
+    "db": 14.1,
+    "truth": 6.1746
+   },
+   "speaker": "lucas"
+  },
+  {
+   "word": "eight",
+   "err": -0.0064,
+   "hmm_err": -0.0184,
+   "dtw_err": 0.0416,
+   "confidence": "aligned-validated",
+   "emphasis": false,
+   "feat": {
+    "hmm": 6.69,
+    "dtw": 6.75,
+    "on": 6.702,
+    "db": 19.7,
+    "truth": 6.7084
+   },
+   "speaker": "lucas"
+  },
+  {
+   "word": "one",
+   "err": 0.003,
+   "hmm_err": -0.03,
+   "dtw_err": -0.15,
+   "confidence": "aligned-uncertain",
+   "emphasis": true,
+   "feat": {
+    "hmm": 0.42,
+    "dtw": 0.3,
+    "on": 0.453,
+    "db": 17.1,
+    "truth": 0.45
+   },
+   "speaker": "lucas"
+  },
+  {
+   "word": "one",
+   "err": 0.0026,
+   "hmm_err": -0.0174,
+   "dtw_err": 0.0926,
+   "confidence": "aligned-validated",
+   "emphasis": false,
+   "feat": {
+    "hmm": 0.85,
+    "dtw": 0.96,
+    "on": 0.87,
+    "db": 16.1,
+    "truth": 0.8674
+   },
+   "speaker": "lucas"
+  },
+  {
+   "word": "five",
+   "err": -0.2736,
+   "hmm_err": -0.1436,
+   "dtw_err": -0.0336,
+   "confidence": "aligned-uncertain",
+   "emphasis": false,
+   "feat": {
+    "hmm": 1.09,
+    "dtw": 1.2,
+    "on": 0.96,
+    "db": 12.5,
+    "truth": 1.2336
+   },
+   "speaker": "lucas"
+  },
+  {
+   "word": "two",
+   "err": -0.0008,
+   "hmm_err": -0.0308,
+   "dtw_err": -0.1508,
+   "confidence": "aligned-uncertain",
+   "emphasis": false,
+   "feat": {
+    "hmm": 2.42,
+    "dtw": 2.3,
+    "on": 2.45,
+    "db": 24.7,
+    "truth": 2.4508
+   },
+   "speaker": "lucas"
+  },
+  {
+   "word": "six",
+   "err": 0.1007,
+   "hmm_err": 0.0687,
+   "dtw_err": 0.0187,
+   "confidence": "aligned-uncertain",
+   "emphasis": false,
+   "feat": {
+    "hmm": 2.93,
+    "dtw": 2.88,
+    "on": 2.962,
+    "db": 13.1,
+    "truth": 2.8613
+   },
+   "speaker": "lucas"
+  },
+  {
+   "word": "six",
+   "err": 0.1006,
+   "hmm_err": 0.0606,
+   "dtw_err": -0.0394,
+   "confidence": "aligned-uncertain",
+   "emphasis": false,
+   "feat": {
+    "hmm": 3.48,
+    "dtw": 3.38,
+    "on": 3.52,
+    "db": 13.4,
+    "truth": 3.4194
+   },
+   "speaker": "lucas"
+  },
+  {
+   "word": "eight",
+   "err": -0.0058,
+   "hmm_err": -0.0258,
+   "dtw_err": 0.0042,
+   "confidence": "aligned-validated",
+   "emphasis": false,
+   "feat": {
+    "hmm": 3.89,
+    "dtw": 3.92,
+    "on": 3.91,
+    "db": 18.8,
+    "truth": 3.9158
+   },
+   "speaker": "lucas"
+  },
+  {
+   "word": "five",
+   "err": -0.2787,
+   "hmm_err": -0.1737,
+   "dtw_err": -0.1437,
+   "confidence": "aligned-uncertain",
+   "emphasis": true,
+   "feat": {
+    "hmm": 4.12,
+    "dtw": 4.15,
+    "on": 4.015,
+    "db": 13.3,
+    "truth": 4.2937
+   },
+   "speaker": "lucas"
+  },
+  {
+   "word": "two",
+   "err": -0.0013,
+   "hmm_err": -0.0233,
+   "dtw_err": -0.1433,
+   "confidence": "aligned-uncertain",
+   "emphasis": true,
+   "feat": {
+    "hmm": 5.51,
+    "dtw": 5.39,
+    "on": 5.532,
+    "db": 18.5,
+    "truth": 5.5333
+   },
+   "speaker": "lucas"
+  },
+  {
+   "word": "eight",
+   "err": -0.0012,
+   "hmm_err": -0.0182,
+   "dtw_err": 0.0618,
+   "confidence": "aligned-uncertain",
+   "emphasis": false,
+   "feat": {
+    "hmm": 5.89,
+    "dtw": 5.97,
+    "on": 5.907,
+    "db": 13.3,
+    "truth": 5.9082
+   },
+   "speaker": "lucas"
+  },
+  {
+   "word": "two",
+   "err": -0.0003,
+   "hmm_err": -0.0353,
+   "dtw_err": -0.1453,
+   "confidence": "aligned-uncertain",
+   "emphasis": false,
+   "feat": {
+    "hmm": 6.37,
+    "dtw": 6.26,
+    "on": 6.405,
+    "db": 24.7,
+    "truth": 6.4053
+   },
+   "speaker": "lucas"
+  },
+  {
+   "word": "three",
+   "err": 0.1376,
+   "hmm_err": 0.0746,
+   "dtw_err": 0.1446,
+   "confidence": "aligned-uncertain",
+   "emphasis": false,
+   "feat": {
+    "hmm": 6.94,
+    "dtw": 7.01,
+    "on": 7.003,
+    "db": 13.4,
+    "truth": 6.8654
+   },
+   "speaker": "lucas"
+  },
+  {
+   "word": "three",
+   "err": -0.3099,
+   "hmm_err": -0.1899,
+   "dtw_err": 0.0601,
+   "confidence": "aligned-uncertain",
+   "emphasis": false,
+   "feat": {
+    "hmm": 7.23,
+    "dtw": 7.48,
+    "on": 7.11,
+    "db": 12.1,
+    "truth": 7.4199
+   },
+   "speaker": "lucas"
+  }
+ ]
+}

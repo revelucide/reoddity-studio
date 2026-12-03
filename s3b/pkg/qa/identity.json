@@ -1,0 +1,88 @@
+{
+ "same_objects": true,
+ "skeleton_identical": true,
+ "per_mesh": {
+  "Arms": {
+   "identical": true,
+   "differing": [],
+   "shape_keys_added": []
+  },
+  "Eyes": {
+   "identical": true,
+   "differing": [],
+   "shape_keys_added": [
+    "EYES_LOOK_LEFT",
+    "EYES_LOOK_RIGHT",
+    "EYES_LOOK_UP",
+    "EYES_LOOK_DOWN"
+   ]
+  },
+  "Face": {
+   "identical": true,
+   "differing": [],
+   "shape_keys_added": [
+    "BLINK_L",
+    "BROW_UP_L",
+    "BROW_DOWN_L",
+    "SMILE_L",
+    "BLINK_R",
+    "BROW_UP_R",
+    "BROW_DOWN_R",
+    "SMILE_R",
+    "JAW_OPEN",
+    "LIPS_PART",
+    "BLINK_HALF_L",
+    "SQUINT_L",
+    "WIDE_L",
+    "LID_DROOP_L",
+    "BROW_INNER_UP_L",
+    "MOUTH_FROWN_L",
+    "MOUTH_STRETCH_L",
+    "SNEER_L",
+    "BLINK_HALF_R",
+    "SQUINT_R",
+    "WIDE_R",
+    "LID_DROOP_R",
+    "BROW_INNER_UP_R",
+    "MOUTH_FROWN_R",
+    "MOUTH_STRETCH_R",
+    "SNEER_R",
+    "MOUTH_SHIFT_L",
+    "MOUTH_SHIFT_R",
+    "LIP_PRESS"
+   ]
+  },
+  "Hair": {
+   "identical": true,
+   "differing": [],
+   "shape_keys_added": []
+  },
+  "Legs": {
+   "identical": true,
+   "differing": [],
+   "shape_keys_added": []
+  },
+  "Mouth": {
+   "identical": true,
+   "differing": [],
+   "shape_keys_added": [
+    "JAW_OPEN_TEETH"
+   ]
+  },
+  "Shoes": {
+   "identical": true,
+   "differing": [],
+   "shape_keys_added": []
+  },
+  "Shorts": {
+   "identical": true,
+   "differing": [],
+   "shape_keys_added": []
+  },
+  "TShirt": {
+   "identical": true,
+   "differing": [],
+   "shape_keys_added": []
+  }
+ }
+}

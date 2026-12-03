@@ -1,0 +1,57 @@
+{
+ "asset_unchanged": true,
+ "asset_diff": {},
+ "FK": {
+  "planted_slip_mm_per_frame": {
+   "mean": 1.31,
+   "p95": 1.65,
+   "max": 63.32,
+   "samples": 115
+  },
+  "total_stance_drift_mm": {
+   "L": 31.0,
+   "R": 119.8
+  },
+  "ground_min_z_mm": -0.0,
+  "knee_angle_deg": {
+   "L": [
+    115.9,
+    170.7
+   ],
+   "R": [
+    115.9,
+    170.7
+   ]
+  },
+  "max_knee_change_per_frame_deg": 9.85,
+  "knee_flip_frames": 0
+ },
+ "IK": {
+  "planted_slip_mm_per_frame": {
+   "mean": 0.26,
+   "p95": 0.6,
+   "max": 1.09,
+   "samples": 115
+  },
+  "total_stance_drift_mm": {
+   "L": 14.1,
+   "R": 15.3
+  },
+  "ground_min_z_mm": -0.06,
+  "knee_angle_deg": {
+   "L": [
+    115.9,
+    170.7
+   ],
+   "R": [
+    115.9,
+    170.7
+   ]
+  },
+  "max_knee_change_per_frame_deg": 13.48,
+  "knee_flip_frames": 0
+ },
+ "roundtrip_max_joint_error_mm": 0.001,
+ "roundtrip_asset_unchanged": false,
+ "glb_mb": 4.71
+}

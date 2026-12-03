@@ -1,0 +1,146 @@
+{
+ "SQUINT": {
+  "strain_max_pct": 78.0,
+  "edges_over_30pct": 17,
+  "neck_edges_over_15pct": 0,
+  "tri_flips": 0,
+  "lid_in_eye_verts": {
+   "L": 1,
+   "R": 0
+  },
+  "eye_visible_fraction": {
+   "L": 0.263,
+   "R": 0.281
+  },
+  "mouth_parts_poking": 0,
+  "max_disp_mm": 2.84
+ },
+ "WIDE": {
+  "strain_max_pct": 61.3,
+  "edges_over_30pct": 15,
+  "neck_edges_over_15pct": 0,
+  "tri_flips": 0,
+  "lid_in_eye_verts": {
+   "L": 0,
+   "R": 0
+  },
+  "eye_visible_fraction": {
+   "L": 0.408,
+   "R": 0.435
+  },
+  "mouth_parts_poking": 0,
+  "max_disp_mm": 1.97
+ },
+ "BROW_INNER_UP": {
+  "strain_max_pct": 31.1,
+  "edges_over_30pct": 1,
+  "neck_edges_over_15pct": 0,
+  "tri_flips": 0,
+  "lid_in_eye_verts": {
+   "L": 0,
+   "R": 0
+  },
+  "eye_visible_fraction": {
+   "L": 0.342,
+   "R": 0.377
+  },
+  "mouth_parts_poking": 0,
+  "max_disp_mm": 5.06
+ },
+ "MOUTH_FROWN": {
+  "strain_max_pct": 16.3,
+  "edges_over_30pct": 0,
+  "neck_edges_over_15pct": 0,
+  "tri_flips": 0,
+  "lid_in_eye_verts": {
+   "L": 0,
+   "R": 0
+  },
+  "eye_visible_fraction": {
+   "L": 0.342,
+   "R": 0.377
+  },
+  "mouth_parts_poking": 0,
+  "max_disp_mm": 3.29
+ },
+ "MOUTH_STRETCH": {
+  "strain_max_pct": 30.7,
+  "edges_over_30pct": 3,
+  "neck_edges_over_15pct": 0,
+  "tri_flips": 0,
+  "lid_in_eye_verts": {
+   "L": 0,
+   "R": 0
+  },
+  "eye_visible_fraction": {
+   "L": 0.342,
+   "R": 0.377
+  },
+  "mouth_parts_poking": 0,
+  "max_disp_mm": 5.27
+ },
+ "SNEER_L": {
+  "strain_max_pct": 35.3,
+  "edges_over_30pct": 8,
+  "neck_edges_over_15pct": 0,
+  "tri_flips": 0,
+  "lid_in_eye_verts": {
+   "L": 0,
+   "R": 0
+  },
+  "eye_visible_fraction": {
+   "L": 0.342,
+   "R": 0.377
+  },
+  "mouth_parts_poking": 0,
+  "max_disp_mm": 3.69
+ },
+ "MOUTH_SHIFT_L": {
+  "strain_max_pct": 12.9,
+  "edges_over_30pct": 0,
+  "neck_edges_over_15pct": 0,
+  "tri_flips": 0,
+  "lid_in_eye_verts": {
+   "L": 0,
+   "R": 0
+  },
+  "eye_visible_fraction": {
+   "L": 0.342,
+   "R": 0.377
+  },
+  "mouth_parts_poking": 0,
+  "max_disp_mm": 3.72
+ },
+ "LIP_PRESS": {
+  "strain_max_pct": 9.9,
+  "edges_over_30pct": 0,
+  "neck_edges_over_15pct": 0,
+  "tri_flips": 0,
+  "lid_in_eye_verts": {
+   "L": 0,
+   "R": 0
+  },
+  "eye_visible_fraction": {
+   "L": 0.342,
+   "R": 0.377
+  },
+  "mouth_parts_poking": 0,
+  "max_disp_mm": 1.51
+ },
+ "LID_DROOP": {
+  "strain_max_pct": 67.9,
+  "edges_over_30pct": 17,
+  "neck_edges_over_15pct": 0,
+  "tri_flips": 0,
+  "lid_in_eye_verts": {
+   "L": 0,
+   "R": 0
+  },
+  "eye_visible_fraction": {
+   "L": 0.268,
+   "R": 0.3
+  },
+  "mouth_parts_poking": 0,
+  "max_disp_mm": 2.73
+ }
+}
