@@ -22,3 +22,4 @@ s6/episodes/
 renders/
 __pycache__/
 *.pyc
+bench_out/
