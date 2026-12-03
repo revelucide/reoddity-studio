@@ -1,0 +1,605 @@
+{
+ "_format": "keys = peak morph weights (expression layer only). onset/hold/release in s. lead = per-group delay in s (brow / lid / mouth / eyes; negative = earlier). gaze = [[t_from_start, yaw_deg(+ his left), pitch_deg(+ up)], ...]. pulse = rhythmic add-on. emphatic = short validated peak above the sustained jaw cap. no_blink_hold suppresses spontaneous blinks during the hold; blinks_at forces blinks (s after onset).",
+ "expressions": {
+  "EXP_01_NEUTRAL": {
+   "intent": "relaxed default",
+   "keys": {},
+   "onset": 0.4,
+   "hold": 1.8,
+   "release": 0.4
+  },
+  "EXP_02_DEADPAN": {
+   "intent": "flat, heavy-lidded stare straight at camera; one slow deliberate blink",
+   "keys": {
+    "LID_DROOP_L": 0.8,
+    "LID_DROOP_R": 0.8,
+    "LIP_PRESS": 0.7143,
+    "MOUTH_FROWN_L": 0.25,
+    "MOUTH_FROWN_R": 0.25,
+    "BROW_DOWN_L": 0.1429,
+    "BROW_DOWN_R": 0.1429
+   },
+   "onset": 0.7,
+   "hold": 1.8,
+   "release": 0.5,
+   "living": 0.0,
+   "slow_blink": true,
+   "blinks_at": [
+    0.9
+   ],
+   "no_blink_hold": true,
+   "lead": {
+    "mouth": 0.2
+   },
+   "note_droop": "capped at 0.8: fold-free (0 folds) measured; 0.92 folded 3-5 lid triangles"
+  },
+  "EXP_03_SARCASTIC_SMIRK": {
+   "intent": "one-sided smirk, opposite brow up, eyes glance away then back",
+   "keys": {
+    "SMILE_L": 0.9583,
+    "MOUTH_SHIFT_L": 0.7143,
+    "BROW_UP_R": 0.9643,
+    "BROW_DOWN_L": 0.3214,
+    "LID_DROOP_L": 0.55,
+    "LID_DROOP_R": 0.45,
+    "SQUINT_L": 0.45
+   },
+   "onset": 0.4,
+   "hold": 1.6,
+   "release": 0.45,
+   "lead": {
+    "eyes": -0.1,
+    "brow": 0.08,
+    "mouth": 0.18
+   },
+   "gaze": [
+    [
+     0.25,
+     -10,
+     2
+    ],
+    [
+     1.1,
+     -10,
+     2
+    ],
+    [
+     1.4,
+     0,
+     0
+    ]
+   ]
+  },
+  "EXP_04_CONFUSED": {
+   "intent": "uneven brows (one up, one knitted), mouth pulled aside, eyes up-left",
+   "keys": {
+    "BROW_INNER_UP_L": 0.9286,
+    "BROW_UP_L": 0.5714,
+    "BROW_DOWN_R": 0.9286,
+    "SQUINT_R": 0.6,
+    "MOUTH_SHIFT_R": 0.9286,
+    "MOUTH_FROWN_R": 0.4286,
+    "LIP_PRESS": 0.5
+   },
+   "onset": 0.5,
+   "hold": 1.6,
+   "release": 0.5,
+   "lead": {
+    "eyes": -0.15,
+    "mouth": 0.12
+   },
+   "gaze": [
+    [
+     0.4,
+     9,
+     7
+    ],
+    [
+     1.5,
+     9,
+     7
+    ],
+    [
+     1.9,
+     0,
+     0
+    ]
+   ]
+  },
+  "EXP_05_DISBELIEF": {
+   "intent": "both brows high, eyes widened, small open mouth, mouth corners down",
+   "keys": {
+    "BROW_UP_L": 1.0,
+    "BROW_UP_R": 1.0,
+    "WIDE_L": 0.6,
+    "WIDE_R": 0.6,
+    "JAW_OPEN": 0.3,
+    "LIPS_PART": 0.6,
+    "MOUTH_FROWN_L": 0.4286,
+    "MOUTH_FROWN_R": 0.4286
+   },
+   "onset": 0.35,
+   "hold": 1.6,
+   "release": 0.5,
+   "lead": {
+    "brow": -0.05,
+    "mouth": 0.1
+   },
+   "blinks_at": [
+    0.5
+   ]
+  },
+  "EXP_06_ANNOYED": {
+   "intent": "eye-roll, lowered brows, heavy lids, pressed flat mouth",
+   "keys": {
+    "BROW_DOWN_L": 0.6429,
+    "BROW_DOWN_R": 0.6429,
+    "LID_DROOP_L": 0.75,
+    "LID_DROOP_R": 0.75,
+    "LIP_PRESS": 0.9286,
+    "MOUTH_FROWN_L": 0.7143,
+    "MOUTH_FROWN_R": 0.7143,
+    "MOUTH_SHIFT_L": 0.5
+   },
+   "onset": 0.45,
+   "hold": 1.7,
+   "release": 0.5,
+   "lead": {
+    "eyes": -0.05
+   },
+   "gaze": [
+    [
+     0.2,
+     8,
+     9
+    ],
+    [
+     0.65,
+     -8,
+     9
+    ],
+    [
+     1.0,
+     0,
+     0
+    ]
+   ],
+   "no_blink_hold": true
+  },
+  "EXP_07_ANGRY": {
+   "intent": "hard brow-down, narrowed eyes, bared upper teeth, fixed stare (no blink)",
+   "keys": {
+    "BROW_DOWN_L": 1.0,
+    "BROW_DOWN_R": 1.0,
+    "SQUINT_L": 0.6,
+    "SQUINT_R": 0.6,
+    "SNEER_L": 0.5714,
+    "SNEER_R": 0.5714,
+    "MOUTH_FROWN_L": 0.2857,
+    "MOUTH_FROWN_R": 0.2857,
+    "MOUTH_STRETCH_L": 0.2143,
+    "MOUTH_STRETCH_R": 0.2143,
+    "LIPS_PART": 0.55,
+    "JAW_OPEN": 0.12
+   },
+   "onset": 0.3,
+   "hold": 1.7,
+   "release": 0.55,
+   "lead": {
+    "brow": -0.06
+   },
+   "no_blink_hold": true
+  },
+  "EXP_08_SHOCKED": {
+   "intent": "wide eyes, brows high, jaw drops (short full-open accent), recovery blink",
+   "keys": {
+    "BROW_UP_L": 1.0,
+    "BROW_UP_R": 1.0,
+    "BROW_INNER_UP_L": 0.2143,
+    "BROW_INNER_UP_R": 0.2143,
+    "WIDE_L": 1.0,
+    "WIDE_R": 1.0,
+    "JAW_OPEN": 0.4,
+    "LIPS_PART": 1.0
+   },
+   "onset": 0.16,
+   "hold": 1.5,
+   "release": 0.6,
+   "lead": {
+    "brow": -0.03,
+    "mouth": 0.03
+   },
+   "emphatic": {
+    "at": 0.12,
+    "dur": 0.45,
+    "keys": {
+     "JAW_OPEN": 0.5
+    }
+   },
+   "no_blink_hold": true,
+   "blinks_at": [
+    1.55
+   ]
+  },
+  "EXP_09_PANIC": {
+   "intent": "worried inner brows, wide eyes darting left/right, stretched grimace, quick double blink",
+   "keys": {
+    "BROW_INNER_UP_L": 1.0,
+    "BROW_INNER_UP_R": 1.0,
+    "BROW_UP_L": 0.3214,
+    "BROW_UP_R": 0.3214,
+    "WIDE_L": 0.85,
+    "WIDE_R": 0.85,
+    "MOUTH_STRETCH_L": 0.9286,
+    "MOUTH_STRETCH_R": 0.9286,
+    "JAW_OPEN": 0.35,
+    "LIPS_PART": 0.7
+   },
+   "onset": 0.2,
+   "hold": 1.9,
+   "release": 0.55,
+   "lead": {
+    "eyes": -0.05
+   },
+   "gaze": [
+    [
+     0.15,
+     13,
+     0
+    ],
+    [
+     0.45,
+     13,
+     0
+    ],
+    [
+     0.6,
+     -13,
+     1
+    ],
+    [
+     0.95,
+     -13,
+     1
+    ],
+    [
+     1.1,
+     11,
+     -3
+    ],
+    [
+     1.45,
+     11,
+     -3
+    ],
+    [
+     1.6,
+     -6,
+     0
+    ],
+    [
+     2.2,
+     -6,
+     0
+    ],
+    [
+     2.4,
+     0,
+     0
+    ]
+   ],
+   "no_blink_hold": true,
+   "blinks_at": [
+    0.05,
+    0.35
+   ],
+   "living": 0.08
+  },
+  "EXP_10_AWKWARD": {
+   "intent": "uneven tight half-smile, worried brows, side glance down and away",
+   "keys": {
+    "SMILE_L": 0.7917,
+    "MOUTH_STRETCH_L": 0.5714,
+    "MOUTH_STRETCH_R": 0.3214,
+    "LIP_PRESS": 0.6429,
+    "BROW_INNER_UP_L": 0.9643,
+    "BROW_INNER_UP_R": 0.9643,
+    "LID_DROOP_L": 0.25,
+    "LID_DROOP_R": 0.25,
+    "MOUTH_FROWN_R": 0.2857
+   },
+   "onset": 0.5,
+   "hold": 1.8,
+   "release": 0.5,
+   "lead": {
+    "eyes": -0.15,
+    "mouth": 0.15
+   },
+   "gaze": [
+    [
+     0.4,
+     -12,
+     -8
+    ],
+    [
+     0.9,
+     -12,
+     -8
+    ],
+    [
+     1.15,
+     -2,
+     -2
+    ],
+    [
+     1.4,
+     -2,
+     -2
+    ],
+    [
+     1.65,
+     -12,
+     -8
+    ],
+    [
+     2.2,
+     -12,
+     -8
+    ],
+    [
+     2.6,
+     0,
+     0
+    ]
+   ]
+  },
+  "EXP_11_LAUGHING": {
+   "intent": "full smile, cheeks squeeze the eyes, rhythmic open-mouth laugh pulses",
+   "keys": {
+    "SMILE_L": 1.0,
+    "SMILE_R": 1.0,
+    "SQUINT_L": 1.0,
+    "SQUINT_R": 1.0,
+    "BROW_UP_L": 0.3929,
+    "BROW_UP_R": 0.3929,
+    "BROW_INNER_UP_L": 0.4286,
+    "BROW_INNER_UP_R": 0.4286,
+    "LIPS_PART": 0.75,
+    "JAW_OPEN": 0.18
+   },
+   "onset": 0.3,
+   "hold": 1.9,
+   "release": 0.6,
+   "pulse": {
+    "hz": 3.3,
+    "keys": {
+     "JAW_OPEN": 0.2,
+     "LIPS_PART": 0.15
+    }
+   },
+   "gaze": [
+    [
+     0.3,
+     0,
+     -4
+    ],
+    [
+     2.0,
+     0,
+     -4
+    ]
+   ],
+   "no_blink_hold": true
+  },
+  "EXP_12_DISGUSTED": {
+   "intent": "one-sided sneer (nose and upper lip), knitted brows, squint, look down and away",
+   "keys": {
+    "SNEER_L": 1.0,
+    "SNEER_R": 0.25,
+    "BROW_DOWN_L": 0.6429,
+    "BROW_DOWN_R": 0.9286,
+    "SQUINT_L": 0.9,
+    "SQUINT_R": 0.35,
+    "MOUTH_FROWN_L": 0.6429,
+    "MOUTH_FROWN_R": 0.6429,
+    "MOUTH_SHIFT_L": 0.5
+   },
+   "onset": 0.35,
+   "hold": 1.7,
+   "release": 0.5,
+   "lead": {
+    "mouth": -0.06,
+    "eyes": 0.05
+   },
+   "gaze": [
+    [
+     0.35,
+     10,
+     -7
+    ],
+    [
+     1.6,
+     10,
+     -7
+    ],
+    [
+     1.9,
+     3,
+     -2
+    ]
+   ]
+  },
+  "RELIEF": {
+   "intent": "exhale after panic: brows relax, lids lower briefly",
+   "keys": {
+    "LID_DROOP_L": 0.45,
+    "LID_DROOP_R": 0.45,
+    "BROW_INNER_UP_L": 0.1786,
+    "BROW_INNER_UP_R": 0.1786,
+    "LIP_PRESS": 0.1429
+   },
+   "onset": 0.5,
+   "hold": 0.6,
+   "release": 0.7,
+   "blinks_at": [
+    0.2
+   ],
+   "slow_blink": true
+  }
+ },
+ "clips": {
+  "_note": "expression clips: 0.3 s neutral, expression, 0.3 s neutral tail",
+  "transitions": {
+   "TR_NEUTRAL_TO_DISBELIEF": [
+    [
+     "EXP_01_NEUTRAL",
+     0.0,
+     1.0
+    ],
+    [
+     "EXP_05_DISBELIEF",
+     1.0,
+     1.5
+    ]
+   ],
+   "TR_DEADPAN_TO_SMIRK": [
+    [
+     "EXP_02_DEADPAN",
+     0.2,
+     1.4
+    ],
+    [
+     "EXP_03_SARCASTIC_SMIRK",
+     2.3,
+     1.4
+    ]
+   ],
+   "TR_CONFUSED_TO_SHOCKED": [
+    [
+     "EXP_04_CONFUSED",
+     0.2,
+     1.2
+    ],
+    [
+     "EXP_08_SHOCKED",
+     1.9,
+     1.3
+    ]
+   ],
+   "TR_ANNOYED_TO_ANGRY": [
+    [
+     "EXP_06_ANNOYED",
+     0.2,
+     1.4
+    ],
+    [
+     "EXP_07_ANGRY",
+     2.05,
+     1.4
+    ]
+   ],
+   "TR_PANIC_TO_RECOVERY": [
+    [
+     "EXP_09_PANIC",
+     0.2,
+     1.9
+    ],
+    [
+     "RELIEF",
+     2.6,
+     0.6
+    ]
+   ],
+   "TR_SMIRK_TO_NEUTRAL": [
+    [
+     "EXP_03_SARCASTIC_SMIRK",
+     0.2,
+     1.6
+    ],
+    [
+     "EXP_01_NEUTRAL",
+     2.25,
+     0.8
+    ]
+   ]
+  },
+  "body_combos": {
+   "COMBO3_SARCASTIC_SHRUG": {
+    "body": [
+     "stage2",
+     "SARC_SHRUG_FULL"
+    ],
+    "segments": [
+     [
+      "EXP_02_DEADPAN",
+      0.0,
+      0.6
+     ],
+     [
+      "EXP_03_SARCASTIC_SMIRK",
+      1.0,
+      1.2
+     ]
+    ],
+    "length": 3.9
+   },
+   "COMBO3_DISBELIEF": {
+    "body": [
+     "stage2",
+     "DISBELIEF_HANDS_OUT"
+    ],
+    "segments": [
+     [
+      "EXP_05_DISBELIEF",
+      0.25,
+      1.7
+     ]
+    ],
+    "length": 3.2
+   },
+   "COMBO3_FRUSTRATION": {
+    "body": [
+     "stage2",
+     "ANGRY_BODY_LEAN"
+    ],
+    "segments": [
+     [
+      "EXP_07_ANGRY",
+      0.35,
+      1.5
+     ]
+    ],
+    "length": 3.0
+   },
+   "COMBO3_SURPRISE": {
+    "body": [
+     "stage2",
+     "SURPRISE_RECOIL"
+    ],
+    "segments": [
+     [
+      "EXP_08_SHOCKED",
+      0.05,
+      1.3
+     ]
+    ],
+    "length": 3.0
+   },
+   "COMBO3_AWKWARD": {
+    "body": [
+     "stage1",
+     "SHIFT_LEFT"
+    ],
+    "segments": [
+     [
+      "EXP_10_AWKWARD",
+      0.2,
+      1.8
+     ]
+    ],
+    "length": 3.5
+   }
+  }
+ },
+ "_scale_note": "weights refer to the 3B candidate morphs; brow/mouth translation morphs carry 1.4x (smile 1.2x) range so every weight stays within 0..1"
+}

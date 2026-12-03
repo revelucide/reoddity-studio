@@ -1,0 +1,30 @@
+{
+ "actions_in_scene": 23,
+ "clips": {
+  "EXP_08_SHOCKED": {
+   "Eyes": 0.0001,
+   "Face": 0.0005,
+   "Mouth": 0.0002
+  },
+  "EXP_11_LAUGHING": {
+   "Eyes": 0.0001,
+   "Face": 0.0005,
+   "Mouth": 0.0002
+  },
+  "EXP_09_PANIC": {
+   "Eyes": 0.0001,
+   "Face": 0.0005,
+   "Mouth": 0.0002
+  },
+  "TR_DEADPAN_TO_SMIRK": {
+   "Eyes": 0.0001,
+   "Face": 0.0005,
+   "Mouth": 0.0001
+  },
+  "COMBO3_SURPRISE": {
+   "Eyes": 0.0,
+   "Face": 0.0,
+   "Mouth": 0.0
+  }
+ }
+}

@@ -1,0 +1,82 @@
+{
+ "checked": "2026-11-30",
+ "frozen": {
+  "mc01_v3_master": "OK",
+  "stage1_approved": "OK",
+  "accepted_loco": "OK",
+  "stage3b_candidate": "OK",
+  "stage4_approved": "OK",
+  "stage4_1_approved": "OK",
+  "stage5_approved": "OK"
+ },
+ "env_release": {
+  "release": "ENV_WARM_STUDIO_v1.0",
+  "files": 983,
+  "mismatched": [],
+  "PASS": true
+ },
+ "approved_code": {
+  "narration": {
+   "path": "/home/claude/work/s41/stage4_narration_timing.py",
+   "sha256": "fe94a420d90bb19b0f3d94ea2afbdbf1c12905246b383ea039d46e6e658a4677"
+  },
+  "analyzer": {
+   "path": "/home/claude/work/s41/stage4_story_analyzer.py",
+   "sha256": "0cf5bbfd81bda31fe5ef5bc22ed0eb0619a09fc1630f32c5b6bf8512be729f50"
+  },
+  "planner": {
+   "path": "/home/claude/work/s41/stage4_performance_planner.py",
+   "sha256": "6113c3e8ac21820c1af1c8c6d5f4a61f69d0ec9eab69537ae4afeaa5c19efa49"
+  },
+  "compiler41": {
+   "path": "/home/claude/work/s41/stage4_animation_compiler.py",
+   "sha256": "f14337148bc3394ef7b14f6c3c30aad2da2adaf05846bd698dfed6281b4f062f"
+  },
+  "camera41": {
+   "path": "/home/claude/work/s41/stage4_camera_system.py",
+   "sha256": "9a364b706bf37e04372ad3ce3132e4d772f68fdfaa6f601533467a4b56361c92"
+  },
+  "rules41": {
+   "path": "/home/claude/work/s41/stage4_planner_rules.json",
+   "sha256": "7d62dc8d456e9298856b4c9789c0e812be7495416cf2d12f575f2cc409f52d61"
+  },
+  "registry41": {
+   "path": "/home/claude/work/s41/stage4_asset_registry.json",
+   "sha256": "421f00546f363904fe2cc487619a4e96d413bd214499215584bc3ae0bcb8180e"
+  },
+  "lexicon5": {
+   "path": "/home/claude/work/s5/stage5_lexicon.json",
+   "sha256": "63115452f4d8d97e65d6797c407b1eb66b2027659bf3c5d9ed0ffbeb17e2a190"
+  },
+  "blocking5": {
+   "path": "/home/claude/work/s5/stage5_spatial_blocking.py",
+   "sha256": "d653310dca31657e6ae01ad99532fd5937e915d3a2649210dfc00d8fe74913ba"
+  },
+  "path5": {
+   "path": "/home/claude/work/s5/stage5_path_generator.py",
+   "sha256": "bcd5bc0c5808524e7974112d3db139cea43fd7b7937e8d1200be8bb14a473788"
+  },
+  "compiler5": {
+   "path": "/home/claude/work/s5/stage5_scene_compiler.py",
+   "sha256": "e5f12fc35cfd48557cbe0958e8ff0eec4cf907abed937152de45cccfff98a56f"
+  },
+  "camera5": {
+   "path": "/home/claude/work/s5/stage5_camera_integration.py",
+   "sha256": "ca3da986d427991ae9a6ab1982d47244a2c05863e4d8e270843c213717601eb5"
+  },
+  "style": {
+   "path": "/home/claude/work/releases/ENV_WARM_STUDIO_v1.0/style/environment_style_profile.json",
+   "sha256": "c9293f609565c0dc3024234d33737374920bce621f4561b46fafc52774b6b35c"
+  },
+  "lighting51": {
+   "path": "/home/claude/work/releases/ENV_WARM_STUDIO_v1.0/code/stage5_1_lighting_profiles.py",
+   "sha256": "2691c3d28fdd257ec94199a6083e539b4c005f8d2af4f337930e74325328ceab"
+  },
+  "materials51": {
+   "path": "/home/claude/work/releases/ENV_WARM_STUDIO_v1.0/code/stage5_1_material_library.py",
+   "sha256": "ccecf8bb343beb6a9e186a925cf172214c7d058c24d02b9977b8f7be50a3a4cf"
+  }
+ },
+ "PASS": true,
+ "note": "Stage 6 read approved files only. Episode work lives under s6/episodes/<EPID>/."
+}

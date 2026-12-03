@@ -1,0 +1,16 @@
+{
+ "validator": "MC01_STAGE4_1_Performance.glb | errors 0 warnings 28 | animations 5 skins true maxInfluences 4",
+ "animations": 5,
+ "duration_s": 19.767,
+ "morph_samples_checked": 18,
+ "morph_max_abs_error": 1e-05,
+ "head_rotation_max_abs_error": 0.0,
+ "head_samples_checked": 6,
+ "cameras": 1,
+ "morph_targets": {
+  "Eyes": 4,
+  "Face": 29,
+  "Mouth": 1
+ },
+ "ok": true
+}

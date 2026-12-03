@@ -1,0 +1,353 @@
+{
+ "fps": 30,
+ "skeleton": "MC_01 v3 (mixamorig: names)",
+ "clips": [
+  {
+   "name": "IDLE_NEUTRAL",
+   "frames": 241,
+   "seconds": 8.03,
+   "layer": "IDLE",
+   "mask_bones": [
+    "mixamorig:Head",
+    "mixamorig:LeftShoulder",
+    "mixamorig:Neck",
+    "mixamorig:RightShoulder",
+    "mixamorig:Spine",
+    "mixamorig:Spine1",
+    "mixamorig:Spine2"
+   ],
+   "blend": "base pose clip (play as the base layer)",
+   "base": "STANCE"
+  },
+  {
+   "name": "IDLE_RELAXED",
+   "frames": 241,
+   "seconds": 8.03,
+   "layer": "IDLE",
+   "mask_bones": [
+    "mixamorig:Head",
+    "mixamorig:LeftShoulder",
+    "mixamorig:Neck",
+    "mixamorig:RightShoulder",
+    "mixamorig:Spine",
+    "mixamorig:Spine1",
+    "mixamorig:Spine2"
+   ],
+   "blend": "base pose clip (play as the base layer)",
+   "base": "STANCE"
+  },
+  {
+   "name": "IDLE_ATTENTIVE",
+   "frames": 241,
+   "seconds": 8.03,
+   "layer": "IDLE",
+   "mask_bones": [
+    "mixamorig:Head",
+    "mixamorig:LeftShoulder",
+    "mixamorig:Neck",
+    "mixamorig:RightShoulder",
+    "mixamorig:Spine",
+    "mixamorig:Spine1",
+    "mixamorig:Spine2"
+   ],
+   "blend": "base pose clip (play as the base layer)",
+   "base": "STANCE"
+  },
+  {
+   "name": "SHIFT_LEFT",
+   "frames": 91,
+   "seconds": 3.03,
+   "layer": "SHIFT",
+   "mask_bones": [
+    "mixamorig:Head",
+    "mixamorig:Hips",
+    "mixamorig:LeftFoot",
+    "mixamorig:LeftLeg",
+    "mixamorig:LeftToeBase",
+    "mixamorig:LeftUpLeg",
+    "mixamorig:Neck",
+    "mixamorig:RightFoot",
+    "mixamorig:RightLeg",
+    "mixamorig:RightToeBase",
+    "mixamorig:RightUpLeg",
+    "mixamorig:Spine",
+    "mixamorig:Spine1"
+   ],
+   "blend": "isolated layer on a static neutral stance: play masked to mask_bones, or additive with frame 0 as reference",
+   "base": "STANCE"
+  },
+  {
+   "name": "SHIFT_RIGHT",
+   "frames": 91,
+   "seconds": 3.03,
+   "layer": "SHIFT",
+   "mask_bones": [
+    "mixamorig:Head",
+    "mixamorig:Hips",
+    "mixamorig:LeftFoot",
+    "mixamorig:LeftLeg",
+    "mixamorig:LeftToeBase",
+    "mixamorig:LeftUpLeg",
+    "mixamorig:Neck",
+    "mixamorig:RightFoot",
+    "mixamorig:RightLeg",
+    "mixamorig:RightToeBase",
+    "mixamorig:RightUpLeg",
+    "mixamorig:Spine",
+    "mixamorig:Spine1"
+   ],
+   "blend": "isolated layer on a static neutral stance: play masked to mask_bones, or additive with frame 0 as reference",
+   "base": "STANCE"
+  },
+  {
+   "name": "SHIFT_FORWARD",
+   "frames": 91,
+   "seconds": 3.03,
+   "layer": "SHIFT",
+   "mask_bones": [
+    "mixamorig:Head",
+    "mixamorig:Hips",
+    "mixamorig:LeftFoot",
+    "mixamorig:LeftLeg",
+    "mixamorig:LeftToeBase",
+    "mixamorig:LeftUpLeg",
+    "mixamorig:Neck",
+    "mixamorig:RightFoot",
+    "mixamorig:RightLeg",
+    "mixamorig:RightToeBase",
+    "mixamorig:RightUpLeg",
+    "mixamorig:Spine",
+    "mixamorig:Spine1"
+   ],
+   "blend": "isolated layer on a static neutral stance: play masked to mask_bones, or additive with frame 0 as reference",
+   "base": "STANCE"
+  },
+  {
+   "name": "SHIFT_BACK",
+   "frames": 91,
+   "seconds": 3.03,
+   "layer": "SHIFT",
+   "mask_bones": [
+    "mixamorig:Head",
+    "mixamorig:Hips",
+    "mixamorig:LeftFoot",
+    "mixamorig:LeftLeg",
+    "mixamorig:LeftToeBase",
+    "mixamorig:LeftUpLeg",
+    "mixamorig:Neck",
+    "mixamorig:RightFoot",
+    "mixamorig:RightLeg",
+    "mixamorig:RightToeBase",
+    "mixamorig:RightUpLeg",
+    "mixamorig:Spine",
+    "mixamorig:Spine1"
+   ],
+   "blend": "isolated layer on a static neutral stance: play masked to mask_bones, or additive with frame 0 as reference",
+   "base": "STANCE"
+  },
+  {
+   "name": "RETURN_NEUTRAL",
+   "frames": 76,
+   "seconds": 2.53,
+   "layer": "SHIFT",
+   "mask_bones": [
+    "mixamorig:Head",
+    "mixamorig:Hips",
+    "mixamorig:LeftFoot",
+    "mixamorig:LeftLeg",
+    "mixamorig:LeftToeBase",
+    "mixamorig:LeftUpLeg",
+    "mixamorig:Neck",
+    "mixamorig:RightFoot",
+    "mixamorig:RightLeg",
+    "mixamorig:RightToeBase",
+    "mixamorig:RightUpLeg",
+    "mixamorig:Spine",
+    "mixamorig:Spine1"
+   ],
+   "blend": "isolated layer on a static neutral stance: play masked to mask_bones, or additive with frame 0 as reference",
+   "base": "STANCE"
+  },
+  {
+   "name": "LOOK_LEFT",
+   "frames": 76,
+   "seconds": 2.53,
+   "layer": "LOOK",
+   "mask_bones": [
+    "mixamorig:Head",
+    "mixamorig:LeftShoulder",
+    "mixamorig:Neck",
+    "mixamorig:RightShoulder",
+    "mixamorig:Spine",
+    "mixamorig:Spine1",
+    "mixamorig:Spine2"
+   ],
+   "blend": "isolated layer on a static neutral stance: play masked to mask_bones, or additive with frame 0 as reference",
+   "base": "STANCE"
+  },
+  {
+   "name": "LOOK_RIGHT",
+   "frames": 76,
+   "seconds": 2.53,
+   "layer": "LOOK",
+   "mask_bones": [
+    "mixamorig:Head",
+    "mixamorig:LeftShoulder",
+    "mixamorig:Neck",
+    "mixamorig:RightShoulder",
+    "mixamorig:Spine",
+    "mixamorig:Spine1",
+    "mixamorig:Spine2"
+   ],
+   "blend": "isolated layer on a static neutral stance: play masked to mask_bones, or additive with frame 0 as reference",
+   "base": "STANCE"
+  },
+  {
+   "name": "LOOK_UP",
+   "frames": 76,
+   "seconds": 2.53,
+   "layer": "LOOK",
+   "mask_bones": [
+    "mixamorig:Head",
+    "mixamorig:LeftShoulder",
+    "mixamorig:Neck",
+    "mixamorig:RightShoulder",
+    "mixamorig:Spine",
+    "mixamorig:Spine1",
+    "mixamorig:Spine2"
+   ],
+   "blend": "isolated layer on a static neutral stance: play masked to mask_bones, or additive with frame 0 as reference",
+   "base": "STANCE"
+  },
+  {
+   "name": "LOOK_DOWN",
+   "frames": 76,
+   "seconds": 2.53,
+   "layer": "LOOK",
+   "mask_bones": [
+    "mixamorig:Head",
+    "mixamorig:LeftShoulder",
+    "mixamorig:Neck",
+    "mixamorig:RightShoulder",
+    "mixamorig:Spine",
+    "mixamorig:Spine1",
+    "mixamorig:Spine2"
+   ],
+   "blend": "isolated layer on a static neutral stance: play masked to mask_bones, or additive with frame 0 as reference",
+   "base": "STANCE"
+  },
+  {
+   "name": "HEAD_TILT",
+   "frames": 76,
+   "seconds": 2.53,
+   "layer": "LOOK",
+   "mask_bones": [
+    "mixamorig:Head",
+    "mixamorig:LeftShoulder",
+    "mixamorig:Neck",
+    "mixamorig:RightShoulder",
+    "mixamorig:Spine",
+    "mixamorig:Spine1",
+    "mixamorig:Spine2"
+   ],
+   "blend": "isolated layer on a static neutral stance: play masked to mask_bones, or additive with frame 0 as reference",
+   "base": "STANCE"
+  },
+  {
+   "name": "TORSO_TURN_LEFT",
+   "frames": 91,
+   "seconds": 3.03,
+   "layer": "LOOK",
+   "mask_bones": [
+    "mixamorig:Head",
+    "mixamorig:LeftShoulder",
+    "mixamorig:Neck",
+    "mixamorig:RightShoulder",
+    "mixamorig:Spine",
+    "mixamorig:Spine1",
+    "mixamorig:Spine2"
+   ],
+   "blend": "isolated layer on a static neutral stance: play masked to mask_bones, or additive with frame 0 as reference",
+   "base": "STANCE"
+  },
+  {
+   "name": "TORSO_TURN_RIGHT",
+   "frames": 91,
+   "seconds": 3.03,
+   "layer": "LOOK",
+   "mask_bones": [
+    "mixamorig:Head",
+    "mixamorig:LeftShoulder",
+    "mixamorig:Neck",
+    "mixamorig:RightShoulder",
+    "mixamorig:Spine",
+    "mixamorig:Spine1",
+    "mixamorig:Spine2"
+   ],
+   "blend": "isolated layer on a static neutral stance: play masked to mask_bones, or additive with frame 0 as reference",
+   "base": "STANCE"
+  },
+  {
+   "name": "LOOK_RETURN_NEUTRAL",
+   "frames": 76,
+   "seconds": 2.53,
+   "layer": "LOOK",
+   "mask_bones": [
+    "mixamorig:Head",
+    "mixamorig:LeftShoulder",
+    "mixamorig:Neck",
+    "mixamorig:RightShoulder",
+    "mixamorig:Spine",
+    "mixamorig:Spine1",
+    "mixamorig:Spine2"
+   ],
+   "blend": "isolated layer on a static neutral stance: play masked to mask_bones, or additive with frame 0 as reference",
+   "base": "STANCE"
+  },
+  {
+   "name": "COMBO_IDLE_LOOK",
+   "frames": 301,
+   "seconds": 10.03,
+   "layer": "COMBO",
+   "mask_bones": "ALL",
+   "blend": "base pose clip (play as the base layer)",
+   "base": "STANCE"
+  },
+  {
+   "name": "COMBO_IDLE_SHIFT",
+   "frames": 301,
+   "seconds": 10.03,
+   "layer": "COMBO",
+   "mask_bones": "ALL",
+   "blend": "base pose clip (play as the base layer)",
+   "base": "STANCE"
+  },
+  {
+   "name": "COMBO_RELAXED_LOOKAROUND",
+   "frames": 301,
+   "seconds": 10.03,
+   "layer": "COMBO",
+   "mask_bones": "ALL",
+   "blend": "base pose clip (play as the base layer)",
+   "base": "STANCE"
+  },
+  {
+   "name": "COMBO_WALK_HEAD",
+   "frames": 151,
+   "seconds": 5.03,
+   "layer": "COMBO",
+   "mask_bones": "ALL",
+   "blend": "base pose clip (play as the base layer)",
+   "base": "WALK"
+  },
+  {
+   "name": "COMBO_WALK_TORSO",
+   "frames": 151,
+   "seconds": 5.03,
+   "layer": "COMBO",
+   "mask_bones": "ALL",
+   "blend": "base pose clip (play as the base layer)",
+   "base": "WALK"
+  }
+ ]
+}

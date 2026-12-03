@@ -1,0 +1,7 @@
+MC01_v3_FACE_s3b_clips.glb | errors 0 warnings 28 | animations 23 skins true maxInfluences 4
+    WARN MESH_PRIMITIVE_GENERATED_TANGENT_SPACE Material requires a tangent space but the mesh primitive does not provide it. Runtime-gene
+    WARN MESH_PRIMITIVE_GENERATED_TANGENT_SPACE Material requires a tangent space but the mesh primitive does not provide it. Runtime-gene
+    WARN MESH_PRIMITIVE_GENERATED_TANGENT_SPACE Material requires a tangent space but the mesh primitive does not provide it. Runtime-gene
+    WARN MESH_PRIMITIVE_GENERATED_TANGENT_SPACE Material requires a tangent space but the mesh primitive does not provide it. Runtime-gene
+    WARN MESH_PRIMITIVE_GENERATED_TANGENT_SPACE Material requires a tangent space but the mesh primitive does not provide it. Runtime-gene
+    WARN MESH_PRIMITIVE_GENERATED_TANGENT_SPACE Material requires a tangent space but the mesh primitive does not provide it. Runtime-gene

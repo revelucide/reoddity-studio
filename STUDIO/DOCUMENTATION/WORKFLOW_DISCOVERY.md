@@ -1,0 +1,62 @@
+# Workflow Discovery — established decisions and open questions
+
+Sources:
+- your briefs for Stages 1–6, 5.1 QC/release and this documentation task
+- project memory notes
+- the files inspected on 2026-12-02
+
+Every item gives its source. Nothing here is inferred without saying so.
+
+## 1. Project goals
+| Decision | Source |
+|---|---|
+| Original animated short-form reels | Stage 6 brief; this brief |
+| Target: **one reel per day** (long-term; Stage 6 is development and testing only, not unrestricted daily production) | Stage 6 brief |
+| Typical length **40–60 s**; exceptions need deliberate approval | Stage 6 brief; this brief |
+| You approve the script and supply the narration; production is then automated as far as quality allows | Stage 6 brief; this brief |
+| Vertical **9:16**, 30 fps; final 1080×1920 H.264 + stereo AAC | Stage 6 brief |
+| First full episode stops at preview for your review before expensive final rendering | Stage 6 brief |
+| Never auto-publish to YouTube, TikTok or Facebook | Stage 6 brief |
+
+## 2. Content direction
+- Relatable comedy, absurd real-life situations, interesting facts, occasional horror.
+- Dark humour, sarcasm, unexpected twists, profanity when appropriate to the approved script.
+- Don't copy other creators' scripts or recognisable visual assets.
+
+Sources: Stage 6 brief; this brief.
+
+## 3. Narration and performance
+- External off-screen narration. The real narration is the timing authority (Stage 4.1, Stage 6).
+- **No lip-sync** and no phoneme/viseme animation. Joe reacts through facial expressions and body acting. Keep the deliberately goofy mouth poses (Stage 4 approval).
+- **Stage 3C realistic lip-sync is skipped/deferred.** The LIPSYNC channel layer stays reserved in the Stage 3B library (Stage 3B spec; this brief).
+- Facial limits (Stage 3A approval, 22 Nov 2026): morph targets only, quick blinks only, sustained jaw ≤ 0.4, brief accents ≤ 0.5, gaze within the tested range.
+
+## 4. Technical direction
+- Blender (5.3 as a Python module in the cloud workspace), Python, FFmpeg, Claude Code/Desktop.
+- Reusable rigs, animation libraries, environments, props and graphics.
+- Modular scene/shot rendering, deterministic operations, caching, checkpoints, resumable jobs.
+- **No paid APIs** for facial/narration work (Stage 3 brief).
+- **Rendering location (your stated preference, Dec 2026):** your PC shell turned out to be a GPU-less VM, so renders run in the cloud and every finished MP4 is saved to `C:\Users\kingb\Videos\RENDERS`. Local PC/GPU render optimisation stays in the backlog (Stage 4–6 briefs). *Not verified now: your PC was not connected during this inspection.*
+- Priority order (24 Nov 2026): visible animation defects, character consistency, storytelling quality and production reliability **before** arbitrary colour thresholds.
+
+## 5. Character and environment history (verified against files)
+- `Joe_rigged_optimized.zip`: first optimised rig baseline (contents = `out/`).
+- `Joe_rigged_v2.zip`: corrected rig + accepted IK foot-lock (contents = `out3/`, frozen in `frozen/approved.sha256`). The IK test report calls this "approved Joe_rigged.glb (v2)".
+- **MC_01 v3 (T2):** shirt-hem correction on lower T-shirt weights only, **144 of 1,085 shirt vertices, 0–8.94 cm above the hem**. "Only the T2 settings are shipped" (`pkg_v3/MC01_v3_validation_report.md`). It supersedes all earlier candidates and is the immutable master.
+- ENV_WARM_STUDIO_v1.0: released and locked 2026-11-24.
+
+## 6. Unresolved questions (not answered here; need your decision)
+| # | Question | Why it matters |
+|---|---|---|
+| Q1 | **EP001 length vs the engine:** the Stage 6 engine rejects narration outside 35–65 s. EP001 is 87.43 s. Approve a per-episode duration exception in the engine config? | Without it EP001 fails at INPUT_VALIDATION. Any engine change needs your authorisation |
+| Q2 | Where are the EP001 narration file, script and earlier storyboard? | Not found in the cloud workspace. Your PC was not connected (2026-12-02) |
+| Q3 | EP001 narration already contains BGM: are sound effects allowed on top? What loudness target applies to a mix that already contains music? | The engine mixes SFX and normalises to −14 LUFS |
+| Q4 | Real-voice alignment with music under the voice may validate fewer words than the 19% benchmark. Accept phrase-level timing for non-punchline moments, plus manual corrections for anchors? | Word captions and punchlines need validated anchors |
+| Q5 | Captions for EP001: word-by-word captions as in Stage 6, or none? | Was not specified for EP001 |
+| Q6 | "Interesting facts" segments (e.g. the planet explanation): what is the approved graphic or explainer-card style? | No approved graphics package exists. `EPISODES/EP001/GRAPHICS/` is empty |
+| Q7 | Native 1080×1920 final costs about 16 h per 45 s on the cloud CPU (about 31 h for 87 s). Accept that, render at a lower tier, or prioritise the GPU path? | Conflicts with the one-reel-per-day target |
+| Q8 | Stage 2 and Stage 3B packages are labelled "candidate" in their own READMEs and frozen-manifest names. Your later briefs list them as approved and protected. Confirm, so the registry can say "approved" without a caveat | Approval evidence is a brief statement, not a record file |
+| Q9 | Which file is the "Joe_rigged.glb" earlier baseline in the history: `out/`, `out2/` or `out3/`? | Three different files share that name |
+| Q10 | Should a copy of `STUDIO/` documentation also live on your PC? | Not verifiable while it is disconnected |
+| Q11 | Stage 3A face candidate (`s3/pkg/candidate/MC01_v3_FACE_CANDIDATE_s3a.blend`): keep as historical or retire? | Stage 3B was built from it |
+| Q12 | Remove the stray `__pycache__/` that Stage 6 created inside the locked release's `code/` folder, and stop the engine writing bytecode there? | The locked folder contains 2 unlisted files (the manifest files are intact) |

@@ -1,0 +1,144 @@
+{
+ "fps": 30,
+ "stance_frames": 3766,
+ "pole_angle": {
+  "L": -93.5,
+  "R": -86.5
+ },
+ "clips": [
+  {
+   "name": "IDLE_NEUTRAL",
+   "start": 0,
+   "frames": 241,
+   "base": "STANCE"
+  },
+  {
+   "name": "IDLE_RELAXED",
+   "start": 300,
+   "frames": 241,
+   "base": "STANCE"
+  },
+  {
+   "name": "IDLE_ATTENTIVE",
+   "start": 600,
+   "frames": 241,
+   "base": "STANCE"
+  },
+  {
+   "name": "SHIFT_LEFT",
+   "start": 900,
+   "frames": 91,
+   "base": "STANCE"
+  },
+  {
+   "name": "SHIFT_RIGHT",
+   "start": 1050,
+   "frames": 91,
+   "base": "STANCE"
+  },
+  {
+   "name": "SHIFT_FORWARD",
+   "start": 1200,
+   "frames": 91,
+   "base": "STANCE"
+  },
+  {
+   "name": "SHIFT_BACK",
+   "start": 1350,
+   "frames": 91,
+   "base": "STANCE"
+  },
+  {
+   "name": "RETURN_NEUTRAL",
+   "start": 1500,
+   "frames": 76,
+   "base": "STANCE"
+  },
+  {
+   "name": "LOOK_LEFT",
+   "start": 1635,
+   "frames": 76,
+   "base": "STANCE"
+  },
+  {
+   "name": "LOOK_RIGHT",
+   "start": 1770,
+   "frames": 76,
+   "base": "STANCE"
+  },
+  {
+   "name": "LOOK_UP",
+   "start": 1905,
+   "frames": 76,
+   "base": "STANCE"
+  },
+  {
+   "name": "LOOK_DOWN",
+   "start": 2040,
+   "frames": 76,
+   "base": "STANCE"
+  },
+  {
+   "name": "HEAD_TILT",
+   "start": 2175,
+   "frames": 76,
+   "base": "STANCE"
+  },
+  {
+   "name": "TORSO_TURN_LEFT",
+   "start": 2310,
+   "frames": 91,
+   "base": "STANCE"
+  },
+  {
+   "name": "TORSO_TURN_RIGHT",
+   "start": 2460,
+   "frames": 91,
+   "base": "STANCE"
+  },
+  {
+   "name": "LOOK_RETURN_NEUTRAL",
+   "start": 2610,
+   "frames": 76,
+   "base": "STANCE"
+  },
+  {
+   "name": "COMBO_IDLE_LOOK",
+   "start": 2745,
+   "frames": 301,
+   "base": "STANCE"
+  },
+  {
+   "name": "COMBO_IDLE_SHIFT",
+   "start": 3105,
+   "frames": 301,
+   "base": "STANCE"
+  },
+  {
+   "name": "COMBO_RELAXED_LOOKAROUND",
+   "start": 3465,
+   "frames": 301,
+   "base": "STANCE"
+  },
+  {
+   "name": "COMBO_WALK_HEAD",
+   "start": 0,
+   "frames": 151,
+   "base": "WALK",
+   "loco_frames": [
+    66,
+    216
+   ]
+  },
+  {
+   "name": "COMBO_WALK_TORSO",
+   "start": 0,
+   "frames": 151,
+   "base": "WALK",
+   "loco_frames": [
+    66,
+    216
+   ]
+  }
+ ]
+}

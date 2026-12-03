@@ -1,0 +1,9 @@
+{
+ "MC_01 v3 master GLB/BLEND/FBX SHA-256 vs brief": "3/3 match (files read-only)",
+ "Stage 1 package manifest (CHECKSUMS.sha256 in the approved package)": "4/4 OK",
+ "Stage 1 frozen set incl. 21-clip GLB, scripts, rig limits, seeds (frozen/stage1_approved.sha256)": "15/15 OK",
+ "Accepted locomotion + IK scripts (frozen/accepted_loco.sha256)": "9/9 OK",
+ "Exported Stage 2 GLB vs master: vertex positions, skin weights, materials, material indices (fp_lib fingerprint)": "identical, all 9 meshes",
+ "Exported Stage 2 GLB vs master: skeleton hierarchy and rest transforms": "identical (22 bones)",
+ "Bone scale / NaN / non-unit rotation (every bone, every 3rd frame, all clips)": "0 invalid samples"
+}

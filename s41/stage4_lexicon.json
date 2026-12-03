@@ -1,0 +1,30 @@
+{
+ "_note": "Reusable story-analysis lexicon (not story-specific). Word stems -> tags. Edit/extend for new scripts.",
+ "actions": {
+  "walk": ["walk", "walked", "walks", "entered", "enter", "came in", "strolled", "arrive", "arrived", "made it"],
+  "stop": ["stop", "stopped", "froze", "freeze", "halted"],
+  "turn_leave": ["turned around", "turn around", "left", "leave", "went home", "walked out", "walk away"],
+  "look": ["saw", "see", "sees", "looked", "notice", "noticed", "spotted", "read"],
+  "stare": ["stared", "stare", "staring", "glared"],
+  "think": ["thought", "think", "considered", "wondered", "realized", "realised"],
+  "shrug": ["shrug", "whatever", "fine"],
+  "laugh": ["laughed", "laugh", "laughing"]
+ },
+ "emotions": {
+  "confident": ["owned the place", "unstoppable", "confident", "finally", "promised"],
+  "surprised": ["suddenly", "then he saw", "sign", "every day", "mandatory", "fired", "accidentally"],
+  "shocked": ["every day", "mandatory", "fired", "accidentally"],
+  "deadpan": ["stared", "blank", "silence"],
+  "confused": ["thought about", "wondered", "considered", "confused"],
+  "annoyed": ["again", "seriously", "of course"],
+  "panic": ["panic", "late", "deadline", "oh no"],
+  "awkward": ["awkward", "quietly", "pretended"],
+  "sarcastic": ["sure", "great", "perfect", "obviously", "went home"]
+ },
+ "transitions": ["then", "suddenly", "but", "until", "and then"],
+ "reveal_max_words": 5,
+ "camera_by_intention": {
+  "introduce": "wide_tracking", "move": "wide_tracking", "observe": "reveal", "react": "reaction_zoom_cu",
+  "hold": "static_deadpan_cu", "think": "waist_up", "gesture": "waist_up", "leave": "wide"
+ }
+}

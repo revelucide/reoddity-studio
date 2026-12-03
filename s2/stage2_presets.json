@@ -1,0 +1,1937 @@
+{
+ "_format": {
+  "keys": "[t_seconds, ease, {channel: value}] ; ease = mj | out | in | lin. ['hold', t] repeats every active channel's current value at t. {'@neutral': 1} returns every channel to 0.",
+  "channels": "arms 'L|R|B.Arm.fwd/side/across', 'L|R|B.ForeArm.bend/sup', 'L|R|B.Hand.ext/dev' (degrees from the approved carry pose; B = both sides). Body acting (additive on Stage 1, clamped by Stage 1 limits): 'Spine|pitch', 'Spine1|pitch/roll/yaw', 'Spine2|pitch/roll/yaw', 'L|R|B.Shoulder|elevate/retract/protract'.",
+  "s1": "Stage 1 events: ['LOOK', t, transition, {yaw, pitch, roll, torso}] (head-led neck/chest look via the approved look_distribution) ; ['SHIFT_BACK'|'SHIFT_FORWARD'|'SHIFT_LEFT'|'SHIFT_RIGHT'|'RETURN_NEUTRAL', t, transition, intensity].",
+  "delay": "seconds of lag: 'L'/'R' = whole side (asymmetry), 'Hand'/'ForeArm'/'Shoulder' = drag/follow-through, 'body' = spine acting.",
+  "start": "optional start pose (clip begins already in this pose)."
+ },
+ "presets": {
+  "SARC_SHRUG_SMALL": {
+   "family": "A_SARCASTIC",
+   "length": 2.4,
+   "intent": "quick 'whatever' shrug",
+   "s1": [
+    [
+     "LOOK",
+     0.2,
+     0.6,
+     {
+      "roll": 6,
+      "yaw": 4
+     }
+    ],
+    [
+     "LOOK",
+     1.45,
+     0.8,
+     {}
+    ]
+   ],
+   "keys": [
+    [
+     0.18,
+     "mj",
+     {
+      "B.Shoulder|elevate": -1,
+      "Spine1|pitch": 0.8
+     }
+    ],
+    [
+     0.5,
+     "out",
+     {
+      "B.Shoulder|elevate": 4.5,
+      "Spine1|pitch": 0,
+      "Spine2|pitch": -1.5,
+      "B.ForeArm.bend": 40,
+      "B.ForeArm.sup": 60,
+      "B.Arm.side": 5,
+      "B.Arm.across": -8
+     }
+    ],
+    [
+     1.35,
+     "mj",
+     {
+      "B.Shoulder|elevate": 4.0
+     }
+    ],
+    [
+     "hold",
+     1.35
+    ],
+    [
+     2.2,
+     "in",
+     {
+      "@neutral": 1
+     }
+    ]
+   ],
+   "delay": {
+    "R": 0.07,
+    "Hand": 0.05
+   }
+  },
+  "SARC_SHRUG_FULL": {
+   "family": "A_SARCASTIC",
+   "length": 3.0,
+   "intent": "big sarcastic shrug, palms turned up, head tilt",
+   "s1": [
+    [
+     "LOOK",
+     0.25,
+     0.6,
+     {
+      "roll": 9,
+      "yaw": 6,
+      "pitch": -3
+     }
+    ],
+    [
+     "LOOK",
+     1.75,
+     0.9,
+     {}
+    ]
+   ],
+   "keys": [
+    [
+     0.25,
+     "mj",
+     {
+      "B.Shoulder|elevate": -1.5,
+      "Spine1|pitch": 1.2,
+      "B.ForeArm.bend": 8
+     }
+    ],
+    [
+     0.7,
+     "out",
+     {
+      "B.Shoulder|elevate": 6,
+      "Spine1|pitch": -2.5,
+      "Spine2|pitch": -2.5,
+      "B.Arm.fwd": 6,
+      "B.Arm.side": 12,
+      "B.Arm.across": -16,
+      "B.ForeArm.bend": 62,
+      "B.ForeArm.sup": 100,
+      "B.Hand.ext": -8
+     }
+    ],
+    [
+     1.7,
+     "mj",
+     {
+      "B.Shoulder|elevate": 5
+     }
+    ],
+    [
+     "hold",
+     1.7
+    ],
+    [
+     2.75,
+     "in",
+     {
+      "@neutral": 1
+     }
+    ]
+   ],
+   "delay": {
+    "R": 0.06,
+    "Hand": 0.05
+   }
+  },
+  "SARC_PALMS_UP": {
+   "family": "A_SARCASTIC",
+   "length": 2.8,
+   "intent": "one-hand-led 'oh, obviously' presentation",
+   "s1": [
+    [
+     "LOOK",
+     0.2,
+     0.7,
+     {
+      "roll": -7,
+      "yaw": -6
+     }
+    ],
+    [
+     "LOOK",
+     1.9,
+     0.8,
+     {}
+    ]
+   ],
+   "keys": [
+    [
+     0.15,
+     "mj",
+     {
+      "R.ForeArm.bend": 10
+     }
+    ],
+    [
+     0.6,
+     "out",
+     {
+      "R.Arm.fwd": 22,
+      "R.Arm.side": 10,
+      "R.Arm.across": -10,
+      "R.ForeArm.bend": 62,
+      "R.ForeArm.sup": 100,
+      "R.Hand.ext": -6,
+      "L.Arm.fwd": 8,
+      "L.Arm.side": 5,
+      "L.ForeArm.bend": 45,
+      "L.ForeArm.sup": 75,
+      "Spine1|roll": -3,
+      "Spine2|pitch": -1.5,
+      "R.Shoulder|elevate": 2.5,
+      "L.Shoulder|elevate": 1
+     }
+    ],
+    [
+     "hold",
+     1.65
+    ],
+    [
+     2.6,
+     "in",
+     {
+      "@neutral": 1
+     }
+    ]
+   ],
+   "delay": {
+    "L": 0.15,
+    "Hand": 0.05
+   }
+  },
+  "SARC_DISMISSIVE": {
+   "family": "A_SARCASTIC",
+   "length": 2.8,
+   "intent": "look away + backhand flick 'sure, whatever'",
+   "s1": [
+    [
+     "LOOK",
+     0.15,
+     0.55,
+     {
+      "yaw": 18,
+      "torso": 6,
+      "pitch": -3
+     }
+    ],
+    [
+     "LOOK",
+     1.6,
+     0.9,
+     {}
+    ]
+   ],
+   "keys": [
+    [
+     0.3,
+     "mj",
+     {
+      "R.Arm.fwd": 12,
+      "R.Arm.across": 10,
+      "R.ForeArm.bend": 60,
+      "R.ForeArm.sup": 60,
+      "R.Shoulder|elevate": 1.5
+     }
+    ],
+    [
+     0.62,
+     "out",
+     {
+      "R.Arm.fwd": 14,
+      "R.Arm.side": 22,
+      "R.Arm.across": -14,
+      "R.ForeArm.bend": 38,
+      "R.ForeArm.sup": 95,
+      "R.Hand.ext": -12,
+      "R.Shoulder|elevate": 3,
+      "Spine1|roll": -2
+     }
+    ],
+    [
+     "hold",
+     1.2
+    ],
+    [
+     2.3,
+     "in",
+     {
+      "@neutral": 1
+     }
+    ]
+   ],
+   "delay": {
+    "Hand": 0.06
+   }
+  },
+  "CONFUSED_SMALL": {
+   "family": "B_CONFUSION",
+   "length": 3.0,
+   "intent": "head tilt + small open hand 'huh?'",
+   "s1": [
+    [
+     "LOOK",
+     0.2,
+     0.8,
+     {
+      "roll": 9,
+      "pitch": -2,
+      "yaw": 5
+     }
+    ],
+    [
+     "LOOK",
+     2.0,
+     0.8,
+     {}
+    ]
+   ],
+   "keys": [
+    [
+     0.55,
+     "mj",
+     {
+      "R.Arm.fwd": 8,
+      "R.Arm.side": 4,
+      "R.ForeArm.bend": 50,
+      "R.ForeArm.sup": 85,
+      "R.Hand.ext": -5,
+      "R.Shoulder|elevate": 1.5
+     }
+    ],
+    [
+     0.85,
+     "mj",
+     {
+      "L.Shoulder|elevate": 2.5,
+      "Spine1|roll": 2
+     }
+    ],
+    [
+     "hold",
+     1.8
+    ],
+    [
+     2.7,
+     "mj",
+     {
+      "@neutral": 1
+     }
+    ]
+   ],
+   "delay": {
+    "Hand": 0.06
+   }
+  },
+  "CONFUSED_LOOKAROUND": {
+   "family": "B_CONFUSION",
+   "length": 4.4,
+   "intent": "looks left, right, then tilts 'what is going on?'",
+   "s1": [
+    [
+     "LOOK",
+     0.2,
+     0.7,
+     {
+      "yaw": 22,
+      "roll": 4
+     }
+    ],
+    [
+     "LOOK",
+     1.3,
+     0.8,
+     {
+      "yaw": -22,
+      "roll": -3
+     }
+    ],
+    [
+     "LOOK",
+     2.4,
+     0.7,
+     {
+      "yaw": 5,
+      "roll": 8,
+      "pitch": -2
+     }
+    ],
+    [
+     "LOOK",
+     3.4,
+     0.8,
+     {}
+    ]
+   ],
+   "keys": [
+    [
+     0.6,
+     "mj",
+     {
+      "B.Arm.fwd": 6,
+      "B.Arm.side": 7,
+      "B.ForeArm.bend": 42,
+      "B.ForeArm.sup": 80,
+      "B.Shoulder|elevate": 2
+     }
+    ],
+    [
+     "hold",
+     2.5
+    ],
+    [
+     2.9,
+     "mj",
+     {
+      "B.ForeArm.bend": 50,
+      "B.Arm.side": 10,
+      "B.Shoulder|elevate": 3
+     }
+    ],
+    [
+     4.0,
+     "mj",
+     {
+      "@neutral": 1
+     }
+    ]
+   ],
+   "delay": {
+    "L": 0.1,
+    "Hand": 0.05
+   }
+  },
+  "DISBELIEF_BACKOFF": {
+   "family": "B_CONFUSION",
+   "length": 3.4,
+   "intent": "weight goes back, chest pulls away, hands up 'no way'",
+   "s1": [
+    [
+     "SHIFT_BACK",
+     0.15,
+     0.8,
+     0.9
+    ],
+    [
+     "LOOK",
+     0.1,
+     0.5,
+     {
+      "pitch": -6,
+      "yaw": -5
+     }
+    ],
+    [
+     "RETURN_NEUTRAL",
+     2.1,
+     1.1,
+     1.0
+    ],
+    [
+     "LOOK",
+     2.2,
+     0.9,
+     {}
+    ]
+   ],
+   "keys": [
+    [
+     0.12,
+     "mj",
+     {
+      "Spine1|pitch": 0.8
+     }
+    ],
+    [
+     0.6,
+     "out",
+     {
+      "Spine1|pitch": -4,
+      "Spine2|pitch": -4,
+      "B.Arm.fwd": 16,
+      "B.Arm.side": 9,
+      "B.ForeArm.bend": 62,
+      "B.ForeArm.sup": 70,
+      "B.Hand.ext": -10,
+      "B.Shoulder|elevate": 3
+     }
+    ],
+    [
+     "hold",
+     1.9
+    ],
+    [
+     3.2,
+     "in",
+     {
+      "@neutral": 1
+     }
+    ]
+   ],
+   "delay": {
+    "R": 0.05,
+    "Hand": 0.05
+   }
+  },
+  "DISBELIEF_HANDS_OUT": {
+   "family": "B_CONFUSION",
+   "length": 3.2,
+   "intent": "hands open to the sides + slow head shake",
+   "s1": [
+    [
+     "LOOK",
+     0.3,
+     0.5,
+     {
+      "yaw": 7
+     }
+    ],
+    [
+     "LOOK",
+     0.8,
+     0.5,
+     {
+      "yaw": -7
+     }
+    ],
+    [
+     "LOOK",
+     1.3,
+     0.5,
+     {
+      "yaw": 5
+     }
+    ],
+    [
+     "LOOK",
+     1.8,
+     0.7,
+     {}
+    ]
+   ],
+   "keys": [
+    [
+     0.5,
+     "mj",
+     {
+      "B.Arm.side": 26,
+      "B.Arm.fwd": 12,
+      "B.Arm.across": -10,
+      "B.ForeArm.bend": 40,
+      "B.ForeArm.sup": 95,
+      "B.Hand.ext": -8,
+      "B.Shoulder|elevate": 3,
+      "Spine2|pitch": -2
+     }
+    ],
+    [
+     "hold",
+     1.9
+    ],
+    [
+     3.0,
+     "in",
+     {
+      "@neutral": 1
+     }
+    ]
+   ],
+   "delay": {
+    "L": 0.08,
+    "Hand": 0.06
+   }
+  },
+  "TALK_EXPLAIN_SMALL": {
+   "family": "C_CONVERSATION",
+   "length": 3.4,
+   "intent": "one-hand narration beats",
+   "walk_ok": true,
+   "s1": [
+    [
+     "LOOK",
+     0.3,
+     1.0,
+     {
+      "torso": 4,
+      "yaw": 3
+     }
+    ],
+    [
+     "LOOK",
+     2.4,
+     0.8,
+     {}
+    ]
+   ],
+   "keys": [
+    [
+     0.4,
+     "mj",
+     {
+      "R.Arm.fwd": 12,
+      "R.Arm.side": 4,
+      "R.ForeArm.bend": 50,
+      "R.ForeArm.sup": 80,
+      "R.Hand.ext": -4
+     }
+    ],
+    [
+     0.75,
+     "mj",
+     {
+      "R.ForeArm.bend": 60,
+      "R.Hand.ext": -9,
+      "R.Shoulder|elevate": 1.5
+     }
+    ],
+    [
+     1.05,
+     "mj",
+     {
+      "R.ForeArm.bend": 50,
+      "R.Hand.ext": -3,
+      "R.Shoulder|elevate": 0.3
+     }
+    ],
+    [
+     1.45,
+     "mj",
+     {
+      "R.ForeArm.bend": 62,
+      "R.Arm.side": 8,
+      "R.Hand.ext": -10,
+      "R.Shoulder|elevate": 1.8
+     }
+    ],
+    [
+     1.8,
+     "mj",
+     {
+      "R.ForeArm.bend": 51,
+      "R.Arm.side": 5,
+      "R.Hand.ext": -4,
+      "R.Shoulder|elevate": 0.5
+     }
+    ],
+    [
+     "hold",
+     2.2
+    ],
+    [
+     3.0,
+     "mj",
+     {
+      "@neutral": 1
+     }
+    ]
+   ],
+   "delay": {
+    "Hand": 0.05
+   }
+  },
+  "TALK_EXPLAIN_TWO_HAND": {
+   "family": "C_CONVERSATION",
+   "length": 3.6,
+   "intent": "two-hand explaining, alternating emphasis",
+   "walk_ok": true,
+   "s1": [
+    [
+     "LOOK",
+     0.3,
+     0.8,
+     {
+      "torso": 3
+     }
+    ],
+    [
+     "LOOK",
+     1.4,
+     0.8,
+     {
+      "torso": -3
+     }
+    ],
+    [
+     "LOOK",
+     2.6,
+     0.8,
+     {}
+    ]
+   ],
+   "keys": [
+    [
+     0.45,
+     "mj",
+     {
+      "B.Arm.fwd": 14,
+      "B.Arm.side": 6,
+      "B.ForeArm.bend": 56,
+      "B.ForeArm.sup": 72,
+      "B.Hand.ext": -4
+     }
+    ],
+    [
+     0.85,
+     "mj",
+     {
+      "L.ForeArm.bend": 63,
+      "L.Arm.side": 9,
+      "L.Shoulder|elevate": 1.5
+     }
+    ],
+    [
+     1.15,
+     "mj",
+     {
+      "L.ForeArm.bend": 56,
+      "L.Arm.side": 6,
+      "L.Shoulder|elevate": 0.3
+     }
+    ],
+    [
+     1.5,
+     "mj",
+     {
+      "R.ForeArm.bend": 63,
+      "R.Arm.side": 9,
+      "R.Shoulder|elevate": 1.5
+     }
+    ],
+    [
+     1.8,
+     "mj",
+     {
+      "R.ForeArm.bend": 56,
+      "R.Arm.side": 6,
+      "R.Shoulder|elevate": 0.3
+     }
+    ],
+    [
+     2.2,
+     "mj",
+     {
+      "B.Arm.side": 13,
+      "B.ForeArm.sup": 90,
+      "B.ForeArm.bend": 50,
+      "B.Hand.ext": -8,
+      "B.Shoulder|elevate": 1.5
+     }
+    ],
+    [
+     "hold",
+     2.6
+    ],
+    [
+     3.4,
+     "mj",
+     {
+      "@neutral": 1
+     }
+    ]
+   ],
+   "delay": {
+    "Hand": 0.05
+   }
+  },
+  "TALK_INDICATE_LEFT": {
+   "family": "C_CONVERSATION",
+   "length": 3.0,
+   "intent": "whole-arm open-palm indicate to his left",
+   "walk_ok": true,
+   "s1": [
+    [
+     "LOOK",
+     0.15,
+     0.7,
+     {
+      "yaw": 22,
+      "torso": 10
+     }
+    ],
+    [
+     "LOOK",
+     1.9,
+     0.9,
+     {}
+    ]
+   ],
+   "keys": [
+    [
+     0.25,
+     "mj",
+     {
+      "L.ForeArm.bend": 20,
+      "L.Arm.fwd": 4
+     }
+    ],
+    [
+     0.75,
+     "out",
+     {
+      "L.Arm.side": 28,
+      "L.Arm.fwd": 22,
+      "L.Arm.across": -6,
+      "L.ForeArm.bend": 22,
+      "L.ForeArm.sup": 95,
+      "L.Hand.ext": -8,
+      "L.Shoulder|elevate": 1.5,
+      "Spine1|roll": 1.5
+     }
+    ],
+    [
+     "hold",
+     1.75
+    ],
+    [
+     2.8,
+     "mj",
+     {
+      "@neutral": 1
+     }
+    ]
+   ],
+   "delay": {
+    "Hand": 0.06
+   }
+  },
+  "TALK_INDICATE_RIGHT": {
+   "family": "C_CONVERSATION",
+   "mirror_of": "TALK_INDICATE_LEFT",
+   "intent": "whole-arm open-palm indicate to his right",
+   "walk_ok": true
+  },
+  "FRUSTRATED_SIGH": {
+   "family": "D_FRUSTRATION",
+   "length": 3.4,
+   "intent": "big inhale, then deflate and slump",
+   "s1": [
+    [
+     "LOOK",
+     1.2,
+     0.9,
+     {
+      "pitch": 10
+     }
+    ],
+    [
+     "LOOK",
+     2.6,
+     0.7,
+     {}
+    ]
+   ],
+   "keys": [
+    [
+     0.9,
+     "mj",
+     {
+      "B.Shoulder|elevate": 4.5,
+      "Spine2|pitch": -3,
+      "Spine1|pitch": -1,
+      "B.Arm.fwd": 3,
+      "B.ForeArm.bend": 6
+     }
+    ],
+    [
+     1.6,
+     "in",
+     {
+      "B.Shoulder|elevate": -1.5,
+      "Spine2|pitch": 4,
+      "Spine1|pitch": 5,
+      "Spine|pitch": 2,
+      "B.Arm.fwd": 2,
+      "B.ForeArm.bend": 14
+     }
+    ],
+    [
+     "hold",
+     2.5
+    ],
+    [
+     3.3,
+     "mj",
+     {
+      "@neutral": 1
+     }
+    ]
+   ],
+   "delay": {
+    "L": 0.04
+   }
+  },
+  "FRUSTRATED_HAND_DROP": {
+   "family": "D_FRUSTRATION",
+   "length": 3.0,
+   "intent": "hands up in exasperation, then let them fall",
+   "s1": [
+    [
+     "LOOK",
+     0.2,
+     0.6,
+     {
+      "pitch": -5,
+      "roll": -4
+     }
+    ],
+    [
+     "LOOK",
+     1.3,
+     0.6,
+     {
+      "pitch": 6
+     }
+    ],
+    [
+     "LOOK",
+     2.3,
+     0.6,
+     {}
+    ]
+   ],
+   "keys": [
+    [
+     0.55,
+     "out",
+     {
+      "B.Arm.fwd": 20,
+      "B.Arm.side": 14,
+      "B.Arm.across": -8,
+      "B.ForeArm.bend": 70,
+      "B.ForeArm.sup": 88,
+      "B.Hand.ext": -10,
+      "B.Shoulder|elevate": 4,
+      "Spine2|pitch": -2
+     }
+    ],
+    [
+     "hold",
+     0.95
+    ],
+    [
+     1.42,
+     "in",
+     {
+      "B.Arm.fwd": 3,
+      "B.Arm.side": 0,
+      "B.Arm.across": 0,
+      "B.ForeArm.bend": 10,
+      "B.ForeArm.sup": 0,
+      "B.Hand.ext": 3,
+      "B.Shoulder|elevate": -1.2,
+      "Spine2|pitch": 2,
+      "Spine1|pitch": 2.5
+     }
+    ],
+    [
+     1.7,
+     "mj",
+     {
+      "B.Hand.ext": 0
+     }
+    ],
+    [
+     "hold",
+     2.1
+    ],
+    [
+     2.9,
+     "mj",
+     {
+      "@neutral": 1
+     }
+    ]
+   ],
+   "delay": {
+    "R": 0.04,
+    "Hand": 0.06,
+    "Shoulder": 0.08
+   }
+  },
+  "ANGRY_BODY_LEAN": {
+   "family": "D_FRUSTRATION",
+   "length": 3.0,
+   "intent": "tense forward lean, shoulders up, elbows out",
+   "s1": [
+    [
+     "SHIFT_FORWARD",
+     0.3,
+     0.6,
+     0.5
+    ],
+    [
+     "LOOK",
+     0.3,
+     0.6,
+     {
+      "pitch": -4
+     }
+    ],
+    [
+     "RETURN_NEUTRAL",
+     2.0,
+     0.9,
+     1.0
+    ],
+    [
+     "LOOK",
+     2.2,
+     0.7,
+     {}
+    ]
+   ],
+   "keys": [
+    [
+     0.25,
+     "mj",
+     {
+      "Spine1|pitch": -1.2
+     }
+    ],
+    [
+     0.7,
+     "out",
+     {
+      "Spine1|pitch": 7,
+      "Spine|pitch": 4,
+      "Spine2|pitch": 3,
+      "B.Shoulder|elevate": 3,
+      "B.Shoulder|protract": 4,
+      "B.Arm.side": 7,
+      "B.Arm.fwd": 5,
+      "B.ForeArm.bend": 28,
+      "B.Hand.ext": -6
+     }
+    ],
+    [
+     1.9,
+     "mj",
+     {
+      "Spine1|pitch": 7.5,
+      "B.Shoulder|elevate": 3.5
+     }
+    ],
+    [
+     "hold",
+     1.9
+    ],
+    [
+     2.9,
+     "mj",
+     {
+      "@neutral": 1
+     }
+    ]
+   ],
+   "delay": {
+    "Shoulder": 0.06,
+    "Hand": 0.05
+   }
+  },
+  "ANGRY_DISMISSIVE": {
+   "family": "D_FRUSTRATION",
+   "length": 3.0,
+   "intent": "sharp turn away + wave-off",
+   "s1": [
+    [
+     "LOOK",
+     0.35,
+     0.45,
+     {
+      "yaw": -24,
+      "torso": -8
+     }
+    ],
+    [
+     "LOOK",
+     1.9,
+     0.8,
+     {}
+    ]
+   ],
+   "keys": [
+    [
+     0.3,
+     "mj",
+     {
+      "R.Arm.fwd": 16,
+      "R.Arm.across": 14,
+      "R.ForeArm.bend": 62,
+      "R.ForeArm.sup": 45,
+      "R.Shoulder|elevate": 2,
+      "R.Shoulder|protract": 2
+     }
+    ],
+    [
+     0.6,
+     "out",
+     {
+      "R.Arm.fwd": 10,
+      "R.Arm.across": -12,
+      "R.Arm.side": 24,
+      "R.ForeArm.bend": 25,
+      "R.ForeArm.sup": 90,
+      "R.Hand.ext": -12,
+      "R.Shoulder|elevate": 0,
+      "R.Shoulder|protract": 0,
+      "Spine1|roll": -2.5
+     }
+    ],
+    [
+     "hold",
+     1.3
+    ],
+    [
+     2.6,
+     "in",
+     {
+      "@neutral": 1
+     }
+    ]
+   ],
+   "delay": {
+    "Hand": 0.05
+   }
+  },
+  "SURPRISE_SMALL": {
+   "family": "E_SURPRISE",
+   "length": 2.6,
+   "intent": "small startle, chest up, hands lift",
+   "walk_ok": true,
+   "s1": [
+    [
+     "LOOK",
+     0.12,
+     0.35,
+     {
+      "pitch": -6,
+      "yaw": 3
+     }
+    ],
+    [
+     "LOOK",
+     1.5,
+     0.8,
+     {}
+    ]
+   ],
+   "keys": [
+    [
+     0.1,
+     "mj",
+     {
+      "B.Shoulder|elevate": -1,
+      "Spine1|pitch": 1
+     }
+    ],
+    [
+     0.4,
+     "mj",
+     {
+      "B.Shoulder|elevate": 5,
+      "Spine2|pitch": -4,
+      "Spine1|pitch": -2,
+      "B.Arm.fwd": 6,
+      "B.Arm.side": 7,
+      "B.ForeArm.bend": 35,
+      "B.ForeArm.sup": 75,
+      "B.Hand.ext": -8
+     }
+    ],
+    [
+     "hold",
+     1.25
+    ],
+    [
+     2.4,
+     "mj",
+     {
+      "@neutral": 1
+     }
+    ]
+   ],
+   "delay": {
+    "R": 0.03,
+    "Hand": 0.05
+   }
+  },
+  "SURPRISE_RECOIL": {
+   "family": "E_SURPRISE",
+   "length": 3.0,
+   "intent": "startle with weight back and defensive hands",
+   "s1": [
+    [
+     "SHIFT_BACK",
+     0.08,
+     0.45,
+     0.6
+    ],
+    [
+     "LOOK",
+     0.08,
+     0.35,
+     {
+      "pitch": -8,
+      "yaw": -6
+     }
+    ],
+    [
+     "RETURN_NEUTRAL",
+     1.7,
+     1.1,
+     1.0
+    ],
+    [
+     "LOOK",
+     1.8,
+     0.9,
+     {}
+    ]
+   ],
+   "keys": [
+    [
+     0.08,
+     "mj",
+     {
+      "B.Shoulder|elevate": -1,
+      "Spine1|pitch": 1.2
+     }
+    ],
+    [
+     0.44,
+     "mj",
+     {
+      "B.Shoulder|elevate": 5.5,
+      "Spine1|pitch": -6,
+      "Spine2|pitch": -6,
+      "B.Arm.fwd": 20,
+      "B.Arm.side": 10,
+      "B.ForeArm.bend": 66,
+      "B.ForeArm.sup": 95,
+      "B.Hand.ext": -10
+     }
+    ],
+    [
+     "hold",
+     1.5
+    ],
+    [
+     2.8,
+     "mj",
+     {
+      "@neutral": 1
+     }
+    ]
+   ],
+   "delay": {
+    "R": 0.04,
+    "Hand": 0.05
+   }
+  },
+  "SHOCK_BACKOFF": {
+   "family": "E_SURPRISE",
+   "length": 3.6,
+   "intent": "strong shock, full weight back, hands up, held",
+   "s1": [
+    [
+     "SHIFT_BACK",
+     0.1,
+     0.5,
+     1.0
+    ],
+    [
+     "LOOK",
+     0.1,
+     0.35,
+     {
+      "pitch": -9,
+      "yaw": 10,
+      "torso": -6
+     }
+    ],
+    [
+     "RETURN_NEUTRAL",
+     2.2,
+     1.2,
+     1.0
+    ],
+    [
+     "LOOK",
+     2.3,
+     1.0,
+     {}
+    ]
+   ],
+   "keys": [
+    [
+     0.1,
+     "mj",
+     {
+      "B.Shoulder|elevate": -1.5,
+      "Spine1|pitch": 1.5
+     }
+    ],
+    [
+     0.5,
+     "mj",
+     {
+      "B.Shoulder|elevate": 5,
+      "Spine1|pitch": -7,
+      "Spine2|pitch": -7,
+      "Spine|pitch": -3,
+      "B.Arm.fwd": 22,
+      "B.Arm.side": 12,
+      "B.ForeArm.bend": 72,
+      "B.ForeArm.sup": 100,
+      "B.Hand.ext": -12
+     }
+    ],
+    [
+     2.0,
+     "mj",
+     {
+      "B.Shoulder|elevate": 4.4,
+      "Spine1|pitch": -6.5
+     }
+    ],
+    [
+     "hold",
+     2.0
+    ],
+    [
+     3.4,
+     "mj",
+     {
+      "@neutral": 1
+     }
+    ]
+   ],
+   "delay": {
+    "L": 0.05,
+    "Hand": 0.05
+   }
+  },
+  "REACTION_RECOVER": {
+   "family": "E_SURPRISE",
+   "length": 2.6,
+   "intent": "from a startled pose: exhale and settle back",
+   "start": {
+    "B.Shoulder|elevate": 5,
+    "Spine2|pitch": -4,
+    "Spine1|pitch": -2,
+    "B.Arm.fwd": 6,
+    "B.Arm.side": 7,
+    "B.ForeArm.bend": 35,
+    "B.ForeArm.sup": 75,
+    "B.Hand.ext": -8
+   },
+   "s1": [
+    [
+     "LOOK",
+     0.0,
+     0.01,
+     {
+      "pitch": -6,
+      "yaw": 3
+     }
+    ],
+    [
+     "LOOK",
+     0.4,
+     1.0,
+     {}
+    ]
+   ],
+   "keys": [
+    [
+     0.35,
+     "mj",
+     {
+      "B.Shoulder|elevate": 5.5,
+      "Spine2|pitch": -4.5
+     }
+    ],
+    [
+     1.3,
+     "in",
+     {
+      "B.Shoulder|elevate": -0.6,
+      "Spine2|pitch": 1.5,
+      "Spine1|pitch": 1.5,
+      "B.Arm.fwd": 0,
+      "B.Arm.side": 0,
+      "B.ForeArm.bend": 0,
+      "B.ForeArm.sup": 0,
+      "B.Hand.ext": 0
+     }
+    ],
+    [
+     2.4,
+     "mj",
+     {
+      "@neutral": 1
+     }
+    ]
+   ],
+   "delay": {
+    "L": 0.06,
+    "Hand": 0.06
+   }
+  },
+  "COMEDY_ANTICIPATION": {
+   "family": "F_TIMING",
+   "length": 2.6,
+   "intent": "slow wind-up, held tension, release",
+   "s1": [
+    [
+     "LOOK",
+     0.1,
+     0.8,
+     {
+      "pitch": -3
+     }
+    ],
+    [
+     "LOOK",
+     1.35,
+     0.6,
+     {
+      "pitch": 3
+     }
+    ],
+    [
+     "LOOK",
+     1.9,
+     0.5,
+     {}
+    ]
+   ],
+   "keys": [
+    [
+     0.8,
+     "in",
+     {
+      "Spine1|pitch": -3.5,
+      "Spine2|pitch": -2.5,
+      "B.Shoulder|elevate": 3,
+      "B.Shoulder|retract": 2,
+      "B.Arm.fwd": -2,
+      "B.Arm.side": 4,
+      "B.ForeArm.bend": 22
+     }
+    ],
+    [
+     1.25,
+     "mj",
+     {
+      "Spine1|pitch": -4,
+      "B.Shoulder|elevate": 3.5
+     }
+    ],
+    [
+     "hold",
+     1.25
+    ],
+    [
+     1.5,
+     "out",
+     {
+      "Spine1|pitch": 3,
+      "Spine2|pitch": 1.5,
+      "B.Shoulder|elevate": 0,
+      "B.Shoulder|retract": 0,
+      "B.Arm.fwd": 6,
+      "B.Arm.side": 0,
+      "B.ForeArm.bend": 15
+     }
+    ],
+    [
+     2.3,
+     "mj",
+     {
+      "@neutral": 1
+     }
+    ]
+   ],
+   "delay": {
+    "Hand": 0.05,
+    "Shoulder": 0.04
+   }
+  },
+  "COMEDY_HOLD": {
+   "family": "F_TIMING",
+   "length": 3.4,
+   "intent": "deadpan freeze toward camera, long still beat",
+   "s1": [
+    [
+     "LOOK",
+     0.05,
+     0.25,
+     {
+      "yaw": 14,
+      "pitch": -1
+     }
+    ],
+    [
+     "LOOK",
+     2.6,
+     0.6,
+     {}
+    ]
+   ],
+   "keys": [
+    [
+     0.22,
+     "out",
+     {
+      "B.Shoulder|elevate": 2,
+      "Spine2|pitch": -1
+     }
+    ],
+    [
+     2.5,
+     "lin",
+     {
+      "B.Shoulder|elevate": 1.6,
+      "Spine2|pitch": -0.9
+     }
+    ],
+    [
+     3.1,
+     "mj",
+     {
+      "@neutral": 1
+     }
+    ]
+   ]
+  },
+  "COMEDY_DOUBLE_TAKE": {
+   "family": "F_TIMING",
+   "length": 3.4,
+   "intent": "glance, look back, beat, snap back + startle",
+   "s1": [
+    [
+     "LOOK",
+     0.1,
+     0.6,
+     {
+      "yaw": 22
+     }
+    ],
+    [
+     "LOOK",
+     0.8,
+     0.5,
+     {}
+    ],
+    [
+     "LOOK",
+     1.35,
+     0.34,
+     {
+      "yaw": 30,
+      "pitch": -4
+     }
+    ],
+    [
+     "LOOK",
+     2.5,
+     0.8,
+     {}
+    ]
+   ],
+   "keys": [
+    [
+     1.3,
+     "mj",
+     {
+      "B.Shoulder|elevate": -0.8
+     }
+    ],
+    [
+     1.6,
+     "out",
+     {
+      "B.Shoulder|elevate": 4,
+      "Spine2|pitch": -3,
+      "B.Arm.side": 5,
+      "B.ForeArm.bend": 25,
+      "B.ForeArm.sup": 70
+     }
+    ],
+    [
+     "hold",
+     2.4
+    ],
+    [
+     3.3,
+     "mj",
+     {
+      "@neutral": 1
+     }
+    ]
+   ],
+   "delay": {
+    "L": 0.04,
+    "Hand": 0.05
+   }
+  },
+  "COMEDY_RECOVERY": {
+   "family": "F_TIMING",
+   "length": 3.0,
+   "intent": "compose yourself: straighten up, shoulders back, tidy hands",
+   "s1": [
+    [
+     "LOOK",
+     0.2,
+     0.8,
+     {
+      "pitch": 4,
+      "yaw": -6
+     }
+    ],
+    [
+     "LOOK",
+     1.3,
+     0.8,
+     {
+      "pitch": -2
+     }
+    ],
+    [
+     "LOOK",
+     2.2,
+     0.6,
+     {}
+    ]
+   ],
+   "keys": [
+    [
+     0.6,
+     "mj",
+     {
+      "B.Shoulder|retract": 3,
+      "B.Shoulder|elevate": 2,
+      "Spine2|pitch": -3,
+      "B.Arm.fwd": 0,
+      "B.ForeArm.bend": 15
+     }
+    ],
+    [
+     1.0,
+     "mj",
+     {
+      "B.Shoulder|retract": 2,
+      "B.Shoulder|elevate": -0.5
+     }
+    ],
+    [
+     1.4,
+     "mj",
+     {
+      "B.Arm.fwd": 8,
+      "B.Arm.across": 8,
+      "B.ForeArm.bend": 50,
+      "B.ForeArm.sup": 40,
+      "Spine2|pitch": -1.5
+     }
+    ],
+    [
+     1.8,
+     "mj",
+     {
+      "B.Arm.fwd": 2,
+      "B.Arm.across": 0,
+      "B.ForeArm.bend": 20,
+      "B.ForeArm.sup": 10
+     }
+    ],
+    [
+     2.6,
+     "mj",
+     {
+      "@neutral": 1
+     }
+    ]
+   ],
+   "delay": {
+    "R": 0.07,
+    "Hand": 0.05
+   }
+  }
+ },
+ "combos": {
+  "COMBO2_IDLE_SHRUG": {
+   "length": 6.0,
+   "s1": [
+    [
+     "IDLE_NEUTRAL",
+     0,
+     0.01,
+     1.0
+    ]
+   ],
+   "place": [
+    [
+     "SARC_SHRUG_FULL",
+     1.5
+    ]
+   ]
+  },
+  "COMBO2_SHIFT_CONFUSED": {
+   "length": 7.0,
+   "s1": [
+    [
+     "IDLE_NEUTRAL",
+     0,
+     0.01,
+     1.0
+    ],
+    [
+     "SHIFT_LEFT",
+     0.8,
+     1.2,
+     0.8
+    ],
+    [
+     "RETURN_NEUTRAL",
+     5.4,
+     1.2,
+     1.0
+    ]
+   ],
+   "place": [
+    [
+     "CONFUSED_SMALL",
+     2.2
+    ]
+   ]
+  },
+  "COMBO2_TALK_LOOK": {
+   "length": 7.0,
+   "s1": [
+    [
+     "IDLE_NEUTRAL",
+     0,
+     0.01,
+     1.0
+    ],
+    [
+     "LOOK",
+     1.2,
+     0.8,
+     {
+      "yaw": -22
+     }
+    ],
+    [
+     "LOOK",
+     3.2,
+     0.8,
+     {
+      "yaw": 8
+     }
+    ],
+    [
+     "LOOK",
+     5.2,
+     0.9,
+     {}
+    ]
+   ],
+   "place": [
+    [
+     "TALK_EXPLAIN_TWO_HAND",
+     1.0
+    ],
+    [
+     "TALK_EXPLAIN_SMALL",
+     4.6
+    ]
+   ],
+   "look_override": true
+  },
+  "COMBO2_FRUSTRATED_IDLE": {
+   "length": 7.0,
+   "s1": [
+    [
+     "IDLE_RELAXED",
+     0,
+     0.01,
+     1.0
+    ]
+   ],
+   "place": [
+    [
+     "FRUSTRATED_SIGH",
+     1.5
+    ]
+   ]
+  },
+  "PERF2_CONTINUOUS": {
+   "length": 13.6,
+   "s1": [
+    [
+     "IDLE_NEUTRAL",
+     0,
+     0.01,
+     1.0
+    ]
+   ],
+   "place": [
+    [
+     "TALK_EXPLAIN_SMALL",
+     0.6
+    ],
+    [
+     "TALK_INDICATE_LEFT",
+     3.8
+    ],
+    [
+     "COMEDY_DOUBLE_TAKE",
+     6.8
+    ],
+    [
+     "SARC_SHRUG_FULL",
+     10.4
+    ]
+   ]
+  }
+ },
+ "walk": {
+  "WALK2_TALK_CRUISE": {
+   "loco_frames": [
+    66,
+    216
+   ],
+   "s1": [
+    [
+     "IDLE_NEUTRAL",
+     0,
+     0.01,
+     0.6
+    ]
+   ],
+   "place": [
+    [
+     "TALK_EXPLAIN_SMALL",
+     0.9
+    ]
+   ],
+   "segment": "cruise + accelerate"
+  },
+  "WALK2_SURPRISE_DECEL": {
+   "loco_frames": [
+    150,
+    300
+   ],
+   "s1": [
+    [
+     "IDLE_NEUTRAL",
+     0,
+     0.01,
+     0.6
+    ]
+   ],
+   "place": [
+    [
+     "SURPRISE_SMALL",
+     1.3
+    ]
+   ],
+   "segment": "fast -> decelerate -> curve"
+  },
+  "WALK2_STOP_SHRUG": {
+   "loco_frames": [
+    360,
+    500
+   ],
+   "s1": [
+    [
+     "IDLE_NEUTRAL",
+     0,
+     0.01,
+     0.6
+    ]
+   ],
+   "place": [
+    [
+     "SARC_SHRUG_SMALL",
+     1.6
+    ]
+   ],
+   "segment": "cruise -> stop -> settle"
+  },
+  "WALK2_TURN_EXPLAIN": {
+   "loco_frames": [
+    420,
+    531
+   ],
+   "s1": [
+    [
+     "IDLE_NEUTRAL",
+     0,
+     0.01,
+     0.6
+    ]
+   ],
+   "place": [
+    [
+     "TALK_EXPLAIN_SMALL",
+     0.4
+    ]
+   ],
+   "segment": "settle -> turn in place 90 L"
+  }
+ },
+ "reject_tests": {
+  "WALK_WITH_RECOIL": {
+   "base": "WALK",
+   "place": [
+    [
+     "SURPRISE_RECOIL",
+     0.5
+    ]
+   ],
+   "expect": "reject: weight shift on a walking base"
+  },
+  "OVERLAP_SAME_ARMS": {
+   "base": "STANCE",
+   "place": [
+    [
+     "TALK_EXPLAIN_SMALL",
+     0.5
+    ],
+    [
+     "TALK_INDICATE_RIGHT",
+     1.5
+    ]
+   ],
+   "expect": "reject: two gestures own the same arm channels at once"
+  },
+  "WALK_WITH_SHIFT_EVENT": {
+   "base": "WALK",
+   "s1": [
+    [
+     "SHIFT_LEFT",
+     0.5,
+     1.0,
+     1.0
+    ]
+   ],
+   "place": [],
+   "expect": "reject: Stage 1 refuses SHIFT on WALK"
+  }
+ }
+}

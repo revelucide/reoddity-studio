@@ -1,0 +1,39 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "stage6_episode/1",
+ "title": "MC_01 Stage 6 episode specification",
+ "type": "object",
+ "required": ["schema", "episode_id", "title", "inputs", "approvals", "scenes", "render", "captions", "audio"],
+ "properties": {
+  "schema": {"const": "stage6_episode/1"},
+  "episode_id": {"type": "string", "pattern": "^EP[0-9A-Z_]{3,40}$"},
+  "title": {"type": "string", "minLength": 1},
+  "inputs": {"type": "object", "required": ["script", "narration"], "properties": {
+    "script": {"type": "string", "description": "episode-relative path; Stage 4.1 transcript format with '## SCENE <id> <environment> <transition>' markers"},
+    "narration": {"type": ["string", "null"], "description": "episode-relative WAV/MP3 supplied by the user; null only for engineering fixtures (synthetic narration is generated and labelled)"},
+    "corrections": {"type": ["string", "null"], "description": "optional word-timing corrections (Stage 4.1 format)"}}},
+  "approvals": {"type": "object", "required": ["script_approved", "narration_real"], "properties": {
+    "script_approved": {"type": "boolean"}, "narration_real": {"type": "boolean"}, "fixture": {"type": "boolean"}}},
+  "punchlines": {"type": "array", "description": "mandatory word anchors: must be validated/manual before final release", "items": {"type": "object", "required": ["phrase", "word"],
+    "properties": {"phrase": {"type": "integer", "minimum": 0}, "word": {"type": "string"}, "role": {"type": "string"}}}},
+  "scenes": {"type": "array", "minItems": 1, "items": {"type": "object", "required": ["id", "environment", "transition_in", "start", "legs"], "properties": {
+    "id": {"type": "string", "pattern": "^SC[0-9]+$"},
+    "environment": {"enum": ["gym", "office"]},
+    "transition_in": {"enum": ["open", "same_location_cut", "location_change", "time_jump"]},
+    "start": {"type": "object", "required": ["mark", "heading"], "properties": {"mark": {"type": ["string", "array"]}, "heading": {"type": "number"}}},
+    "legs": {"type": "array", "minItems": 1, "items": {"type": "object", "required": ["name", "stop"], "properties": {
+      "name": {"type": "string"}, "via": {"type": "array"}, "stop": {"type": ["string", "array"]}, "speed": {"type": "number", "minimum": 0.6, "maximum": 1.6},
+      "mark_tolerance": {"type": "number"}, "settle_by": {"enum": ["first_still_beat"]}, "settle_margin_s": {"type": "number"}, "t_start": {"type": "number"},
+      "face_point": {"type": "array"}, "final_facing": {"type": "number"}}}},
+    "marks": {"type": "object", "description": "episode-local staging marks (validated against the environment's walkable area; the locked environment is not edited)"},
+    "stimulus": {"type": "object", "required": ["prop", "anchor"]},
+    "inserts": {"type": "array", "items": {"type": "object", "required": ["phrase", "prop", "anchor"], "properties": {
+      "phrase": {"type": "integer"}, "prop": {"type": "string"}, "anchor": {"type": "string"}, "framing_m": {"type": "number"}}}},
+    "viewpoints": {"type": "object"}, "establishing_viewpoint": {"type": "string"}, "follow_viewpoint": {"type": "string"}, "door_point": {"type": "array"}}}},
+  "render": {"type": "object", "required": ["preview", "final"], "properties": {
+    "preview": {"type": "object", "required": ["width", "height", "engine", "samples"]},
+    "final": {"type": "object", "required": ["width", "height", "engine", "samples"]}}},
+  "captions": {"type": "object", "required": ["style"], "properties": {"style": {"type": "object"}, "max_words": {"type": "integer"}, "max_chars_per_line": {"type": "integer"}}},
+  "audio": {"type": "object", "required": ["music"], "properties": {"music": {"type": "boolean"}, "sfx": {"type": "boolean"}, "target_lufs": {"type": "number"}}}
+ }
+}

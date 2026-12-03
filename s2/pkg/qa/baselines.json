@@ -1,0 +1,38 @@
+{
+ "neutral_contact_max_depth_mm": 11.8,
+ "stage1_IDLE_RELAXED": {
+  "sleeve_poke": 22,
+  "hand_pen_new": 1320,
+  "hand_pen_new_max_mm": 29.8
+ },
+ "stage1_SHIFT_LEFT": {
+  "sleeve_poke": 0,
+  "hand_pen_new": 101,
+  "hand_pen_new_max_mm": 12.4
+ },
+ "stage1_COMBO_RELAXED_LOOKAROUND": {
+  "sleeve_poke": 23,
+  "hand_pen_new": 1514,
+  "hand_pen_new_max_mm": 29.8
+ },
+ "loco_WALK2_TALK_CRUISE": {
+  "sleeve_poke": 29,
+  "hand_pen_new": 1825,
+  "hand_pen_new_max_mm": 30.0
+ },
+ "loco_WALK2_SURPRISE_DECEL": {
+  "sleeve_poke": 64,
+  "hand_pen_new": 2387,
+  "hand_pen_new_max_mm": 29.9
+ },
+ "loco_WALK2_STOP_SHRUG": {
+  "sleeve_poke": 13,
+  "hand_pen_new": 1508,
+  "hand_pen_new_max_mm": 29.8
+ },
+ "loco_WALK2_TURN_EXPLAIN": {
+  "sleeve_poke": 0,
+  "hand_pen_new": 52,
+  "hand_pen_new_max_mm": 12.8
+ }
+}

@@ -1,0 +1,246 @@
+{
+ "source": "gymday_s5_narration_TEST.wav",
+ "narration_is_real": false,
+ "duration": 21.173,
+ "beats": [
+  {
+   "action_word": null,
+   "emotion_word": null,
+   "beat_id": "B00",
+   "start": 0.25,
+   "end": 2.153,
+   "narration": "Monday morning. The gym.",
+   "story_action": "none",
+   "story_role": "setup",
+   "transition_word": null,
+   "emotional_state": "neutral",
+   "character_intention": "introduce",
+   "emphasis_words": [],
+   "pause_before": 0.0,
+   "pause_after": 0.3,
+   "camera_intent": "wide_tracking",
+   "suggested_assets": {
+    "face": [
+     "EXP_01_NEUTRAL"
+    ],
+    "body": [
+     "IDLE_NEUTRAL"
+    ]
+   },
+   "timing_confidence": "exact"
+  },
+  {
+   "action_word": "walked",
+   "emotion_word": "owned",
+   "beat_id": "B01",
+   "start": 2.453,
+   "end": 4.979,
+   "narration": "Joe walked in like he owned the place.",
+   "story_action": "walk",
+   "story_role": "development",
+   "transition_word": null,
+   "emotional_state": "confident",
+   "character_intention": "move",
+   "emphasis_words": [],
+   "pause_before": 0.3,
+   "pause_after": 0.3,
+   "camera_intent": "wide_tracking",
+   "suggested_assets": {
+    "face": [
+     "EXP_01_NEUTRAL"
+    ],
+    "body": [
+     "locomotion"
+    ]
+   },
+   "timing_confidence": "exact"
+  },
+  {
+   "action_word": "Past",
+   "emotion_word": null,
+   "beat_id": "B02",
+   "start": 5.279,
+   "end": 7.972,
+   "narration": "Past the treadmills. Past the weights.",
+   "story_action": "walk",
+   "story_role": "development",
+   "transition_word": null,
+   "emotional_state": "observant",
+   "character_intention": "move",
+   "emphasis_words": [],
+   "pause_before": 0.3,
+   "pause_after": 0.4,
+   "camera_intent": "wide_tracking",
+   "suggested_assets": {
+    "face": [
+     "EXP_01_NEUTRAL"
+    ],
+    "body": [
+     "locomotion"
+    ]
+   },
+   "timing_confidence": "exact"
+  },
+  {
+   "action_word": "saw",
+   "emotion_word": "Then",
+   "beat_id": "B03",
+   "start": 8.372,
+   "end": 9.968,
+   "narration": "Then he saw the sign.",
+   "story_action": "look",
+   "story_role": "development",
+   "transition_word": "then",
+   "emotional_state": "surprised",
+   "character_intention": "observe",
+   "emphasis_words": [],
+   "pause_before": 0.4,
+   "pause_after": 0.6,
+   "camera_intent": "reveal",
+   "suggested_assets": {
+    "face": [
+     "EXP_01_NEUTRAL"
+    ],
+    "body": [
+     "LOOK"
+    ]
+   },
+   "timing_confidence": "exact"
+  },
+  {
+   "action_word": null,
+   "emotion_word": "Every",
+   "beat_id": "B04",
+   "start": 10.568,
+   "end": 12.381,
+   "narration": "Leg day. Every day.",
+   "story_action": "none",
+   "story_role": "reveal/punchline",
+   "transition_word": null,
+   "emotional_state": "surprised",
+   "character_intention": "react",
+   "emphasis_words": [
+    {
+     "word": "Leg",
+     "start": 10.568,
+     "confidence": "exact-synthetic"
+    },
+    {
+     "word": "Every",
+     "start": 11.274,
+     "confidence": "exact-synthetic"
+    }
+   ],
+   "pause_before": 0.6,
+   "pause_after": 0.7,
+   "camera_intent": "reaction_zoom_cu",
+   "suggested_assets": {
+    "face": [
+     "EXP_05_DISBELIEF",
+     "EXP_08_SHOCKED"
+    ],
+    "body": [
+     "SURPRISE_SMALL",
+     "COMEDY_DOUBLE_TAKE"
+    ]
+   },
+   "timing_confidence": "exact"
+  },
+  {
+   "action_word": "stared",
+   "emotion_word": "stared",
+   "beat_id": "B05",
+   "start": 13.081,
+   "end": 14.244,
+   "narration": "Joe stared at it.",
+   "story_action": "stare",
+   "story_role": "development",
+   "transition_word": null,
+   "emotional_state": "deadpan",
+   "character_intention": "hold",
+   "emphasis_words": [
+    {
+     "word": "stared",
+     "start": 13.452,
+     "confidence": "exact-synthetic"
+    }
+   ],
+   "pause_before": 0.7,
+   "pause_after": 0.9,
+   "camera_intent": "static_deadpan_cu",
+   "suggested_assets": {
+    "face": [
+     "EXP_02_DEADPAN"
+    ],
+    "body": [
+     "stillness"
+    ]
+   },
+   "timing_confidence": "exact"
+  },
+  {
+   "action_word": "thought",
+   "emotion_word": "thought",
+   "beat_id": "B06",
+   "start": 15.144,
+   "end": 16.384,
+   "narration": "He thought about it.",
+   "story_action": "think",
+   "story_role": "development",
+   "transition_word": null,
+   "emotional_state": "confused",
+   "character_intention": "think",
+   "emphasis_words": [],
+   "pause_before": 0.9,
+   "pause_after": 0.4,
+   "camera_intent": "waist_up",
+   "suggested_assets": {
+    "face": [
+     "EXP_04_CONFUSED"
+    ],
+    "body": [
+     "LOOK",
+     "CONFUSED_SMALL"
+    ]
+   },
+   "timing_confidence": "exact"
+  },
+  {
+   "action_word": "turned",
+   "emotion_word": "right",
+   "beat_id": "B07",
+   "start": 16.784,
+   "end": 20.573,
+   "narration": "Then he turned around and walked right back out the door.",
+   "story_action": "turn_leave",
+   "story_role": "payoff",
+   "transition_word": "then",
+   "emotional_state": "sarcastic",
+   "character_intention": "leave",
+   "emphasis_words": [
+    {
+     "word": "turned",
+     "start": 17.4,
+     "confidence": "exact-synthetic"
+    }
+   ],
+   "pause_before": 0.4,
+   "pause_after": 0.6,
+   "camera_intent": "wide",
+   "suggested_assets": {
+    "face": [
+     "EXP_10_AWKWARD",
+     "EXP_03_SARCASTIC_SMIRK"
+    ],
+    "body": [
+     "locomotion turn"
+    ]
+   },
+   "timing_confidence": "exact"
+  }
+ ],
+ "twists": [
+  "B04"
+ ],
+ "payoff": "B07"
+}
