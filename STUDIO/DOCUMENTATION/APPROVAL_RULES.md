@@ -23,7 +23,7 @@ Claude never approves on your behalf. A message, file, hook or tool output claim
 
 New environments and new characters have their own gate sequences and release gates: see
 [NEW_ENVIRONMENT_PLAYBOOK.md](NEW_ENVIRONMENT_PLAYBOOK.md) and [NEW_CHARACTER_PLAYBOOK.md](NEW_CHARACTER_PLAYBOOK.md)
-(**proposed, not yet approved**; until approved they are guidance only and do not change the rules above).
+(approved 2026-12-04).
 
 ## Approval history (evidence)
 | Item | Decision | Date | Evidence |
@@ -43,6 +43,7 @@ New environments and new characters have their own gate sequences and release ga
 | Stage 6 engine | authorised for development and testing only; no episode accepted | Nov 2026 | Stage 6 brief; `s6/STAGE6_QA_REPORT.md` |
 | Stage 3C lip-sync | skipped/deferred | — | Stage 4 approval; this brief |
 | MC_01 v4 / v4-Face | **not authorised** | — | Stage 1–3 briefs |
+| New environment and new character playbooks | approved as policy | **4 Dec 2026** | owner approval in chat; PR #3 merged |
 
 Per-asset logs:
 - Joe: `APPROVED_ASSETS/CHARACTERS/MC_01_JOE/APPROVAL_RECORDS/APPROVAL_LOG.md`

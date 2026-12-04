@@ -41,7 +41,7 @@ Status words: **Approved / Released / Frozen / Accepted** (with evidence), **Can
 | Music/SFX libraries | None approved. Stage 6 synthesises original SFX at runtime; no music bundled |
 
 ## Adding environments or characters
-New entries come only from a released, owner-approved package. Process (proposed, pending approval):
+New entries come only from a released, owner-approved package. Process (approved 2026-12-04):
 [NEW_ENVIRONMENT_PLAYBOOK.md](../DOCUMENTATION/NEW_ENVIRONMENT_PLAYBOOK.md) · [NEW_CHARACTER_PLAYBOOK.md](../DOCUMENTATION/NEW_CHARACTER_PLAYBOOK.md).
 Candidates are never listed here as approved.
 
