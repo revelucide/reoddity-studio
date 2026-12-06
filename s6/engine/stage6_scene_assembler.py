@@ -224,13 +224,14 @@ def compile_scene(P, env, OUT, timing_path):
     sc.collection.children.link(dst.collections[0])
     arm.animation_data_create(); order = sorted(arm.pose.bones, key=lambda b: len(b.parent_recursive))
     for pb in arm.pose.bones: pb.rotation_mode = 'QUATERNION'
-    act = bpy.data.actions.new(f'S6_{sid}_BODY'); act.use_fake_user = True; arm.animation_data.action = act; J = []
+    act = bpy.data.actions.new(f'S6_{sid}_BODY'); act.use_fake_user = True; arm.animation_data.action = act; J = []; FC = []
+    FR_RIG = FRAME.face_rig(arm, bpy.data.objects['Face'], bpy.data.objects['Eyes'])   # face landmarks from the real Face mesh, at rest (read only)
     for f in range(NF):
         fr = body['mats'][f]
         for pb in order: pb.matrix = Matrix(fr[pb.name]) @ arm.data.bones[pb.name].matrix_local; pb.scale = (1, 1, 1); bpy.context.view_layer.update()
         for pb in arm.pose.bones: pb.keyframe_insert('rotation_quaternion', frame=f); pb.keyframe_insert('location', frame=f)
-        J.append(FRAME.arm_points(arm))                                  # baked arm joints (what renders) for the limb edge-framing gate
-    states6 = [dict(body['states'][f], arms=J[f]) for f in range(NF)]
+        J.append(FRAME.arm_points(arm)); FC.append(FRAME.face_points(arm, FR_RIG))   # baked arm joints + face landmarks (what renders) for the framing gates
+    states6 = [dict(body['states'][f], arms=J[f], face=FC[f]) for f in range(NF)]
     cams, P['camera']['framing_log'] = FRAME.refine(cams, states6, P['props'], RU['readability'], CAM.FACE_H)   # owner rule: no limb cut at a joint by the frame edge
     for mn in ('Face', 'Eyes', 'Mouth'):
         key = bpy.data.objects[mn].data.shape_keys; key.animation_data_create(); fa = bpy.data.actions.new(f'S6_{sid}_FACE_' + mn); fa.use_fake_user = True
