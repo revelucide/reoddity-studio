@@ -22,7 +22,7 @@
    "material_prefix": "S51_",
    "approval": {
     "status": "approved-locked",
-    "approved_by": "owner",
+    "approved_by": "user",
     "date": "2026-11-24",
     "evidence": "releases/ENV_WARM_STUDIO_v1.0_manifest.json (status: released, locked, immutable); STUDIO/APPROVED_ASSETS/ENVIRONMENTS/ENV_WARM_STUDIO_v1.0/APPROVAL_RECORDS/APPROVAL_LOG.md"
    },
@@ -51,7 +51,7 @@
    "material_prefix": "S51_",
    "approval": {
     "status": "approved-locked",
-    "approved_by": "owner",
+    "approved_by": "user",
     "date": "2026-11-24",
     "evidence": "releases/ENV_WARM_STUDIO_v1.0_manifest.json (status: released, locked, immutable); STUDIO/APPROVED_ASSETS/ENVIRONMENTS/ENV_WARM_STUDIO_v1.0/APPROVAL_RECORDS/APPROVAL_LOG.md"
    },
