@@ -1,0 +1,64 @@
+{
+ "schema": "stage6_environment_registry/1",
+ "_note": "Environments Stage 6 may load. Add an entry only for a released, owner-approved, hash-locked package, through a reviewed PR labelled approved-change. Paths are relative to the studio root.",
+ "environments": {
+  "gym": {
+   "package": "ENV_WARM_STUDIO_v1.0",
+   "release_dir": "releases/ENV_WARM_STUDIO_v1.0",
+   "manifest": "releases/ENV_WARM_STUDIO_v1.0_manifest.json",
+   "manifest_sha256": "14b26531612b6209b3d70ef7988dd2dc6744b3ef706daaa023a7e5096ae765d2",
+   "style": "style/environment_style_profile.json",
+   "asset_registry": "dependencies/stage5/stage5_asset_registry.json",
+   "texture_dirs": [
+    "textures/stage5",
+    "textures/stage5_1"
+   ],
+   "look_code": {
+    "release_dir": "releases/ENV_WARM_STUDIO_v1.0",
+    "manifest": "releases/ENV_WARM_STUDIO_v1.0_manifest.json",
+    "dir": "code"
+   },
+   "light_prefix": "S51_",
+   "material_prefix": "S51_",
+   "approval": {
+    "status": "approved-locked",
+    "approved_by": "owner",
+    "date": "2026-11-24",
+    "evidence": "releases/ENV_WARM_STUDIO_v1.0_manifest.json (status: released, locked, immutable); STUDIO/APPROVED_ASSETS/ENVIRONMENTS/ENV_WARM_STUDIO_v1.0/APPROVAL_RECORDS/APPROVAL_LOG.md"
+   },
+   "scene": "scenes/MC01_STAGE5_1_GymDay.blend",
+   "collection": "ENV_gym",
+   "env_json": "dependencies/stage5/env/ENV_gym.json",
+   "style_key": "gym"
+  },
+  "office": {
+   "package": "ENV_WARM_STUDIO_v1.0",
+   "release_dir": "releases/ENV_WARM_STUDIO_v1.0",
+   "manifest": "releases/ENV_WARM_STUDIO_v1.0_manifest.json",
+   "manifest_sha256": "14b26531612b6209b3d70ef7988dd2dc6744b3ef706daaa023a7e5096ae765d2",
+   "style": "style/environment_style_profile.json",
+   "asset_registry": "dependencies/stage5/stage5_asset_registry.json",
+   "texture_dirs": [
+    "textures/stage5",
+    "textures/stage5_1"
+   ],
+   "look_code": {
+    "release_dir": "releases/ENV_WARM_STUDIO_v1.0",
+    "manifest": "releases/ENV_WARM_STUDIO_v1.0_manifest.json",
+    "dir": "code"
+   },
+   "light_prefix": "S51_",
+   "material_prefix": "S51_",
+   "approval": {
+    "status": "approved-locked",
+    "approved_by": "owner",
+    "date": "2026-11-24",
+    "evidence": "releases/ENV_WARM_STUDIO_v1.0_manifest.json (status: released, locked, immutable); STUDIO/APPROVED_ASSETS/ENVIRONMENTS/ENV_WARM_STUDIO_v1.0/APPROVAL_RECORDS/APPROVAL_LOG.md"
+   },
+   "scene": "scenes/MC01_STAGE5_1_Office.blend",
+   "collection": "ENV_office",
+   "env_json": "dependencies/stage5/env/ENV_office.json",
+   "style_key": "office"
+  }
+ }
+}
