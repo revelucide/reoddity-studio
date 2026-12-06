@@ -1,0 +1,748 @@
+{
+ "branch": "feature/stage6-hand-edge-framing",
+ "baseline": "main 9819fbb",
+ "sandbox_only": true,
+ "rule": "gated: hand or wrist cut by the frame edge; a run of >= 8 frames (0.27 s) fails CAMERA_VALIDATION; shorter runs reported as transits; elbow/shoulder cuts reported only",
+ "note": "\"before\" = main cameras evaluated with the same baked arm joints (animation identical); EP_HOMEFIX uses the sandbox-only fixture package",
+ "scenes": {
+  "EP_BENCH/SC1": {
+   "before": {
+    "PASS": false,
+    "gated_cut_frames": 89,
+    "held_runs": [
+     [
+      "S01",
+      [
+       179,
+       197
+      ],
+      19,
+      [
+       "L:hand@bottom",
+       "L:hand@right",
+       "L:wrist@bottom"
+      ]
+     ],
+     [
+      "S02",
+      [
+       198,
+       260
+      ],
+      63,
+      [
+       "L:hand@left",
+       "L:wrist@left"
+      ]
+     ]
+    ],
+    "transit_runs": [
+     [
+      "S00",
+      [
+       90,
+       90
+      ],
+      1
+     ],
+     [
+      "S01",
+      [
+       94,
+       98
+      ],
+      5
+     ],
+     [
+      "S04",
+      [
+       328,
+       328
+      ],
+      1
+     ]
+    ],
+    "elbow_shoulder_frames": 221
+   },
+   "after": {
+    "PASS": true,
+    "gated_cut_frames": 0,
+    "held_runs": [],
+    "transit_runs": [],
+    "elbow_shoulder_frames": 191
+   },
+   "fixes": [
+    {
+     "shot": "S00",
+     "preset": "env_establishing",
+     "frames": [
+      0,
+      93
+     ],
+     "lens_scale": 1.0,
+     "pan": 0.08,
+     "tilt": 0.0,
+     "cut_frames_before": 1,
+     "cut_frames_after": 0,
+     "elbow_shoulder_frames_before": 2,
+     "elbow_shoulder_frames_after": 0,
+     "note": "hand/wrist cut at frame edge in 1 frames -> whole-shot reframe: focal length x1.000, pan +0.08, tilt +0.00 (camera position unchanged)"
+    },
+    {
+     "shot": "S01",
+     "preset": "waist_up",
+     "frames": [
+      94,
+      197
+     ],
+     "lens_scale": 1.2,
+     "pan": -0.08,
+     "tilt": 0.0,
+     "cut_frames_before": 24,
+     "cut_frames_after": 0,
+     "elbow_shoulder_frames_before": 73,
+     "elbow_shoulder_frames_after": 57,
+     "note": "hand/wrist cut at frame edge in 24 frames -> whole-shot reframe: focal length x1.200, pan -0.08, tilt +0.00 (camera position unchanged)"
+    },
+    {
+     "shot": "S02",
+     "preset": "reveal",
+     "frames": [
+      198,
+      260
+     ],
+     "lens_scale": 1.0,
+     "pan": 0.08,
+     "tilt": 0.0,
+     "cut_frames_before": 63,
+     "cut_frames_after": 0,
+     "elbow_shoulder_frames_before": 63,
+     "elbow_shoulder_frames_after": 51,
+     "note": "hand/wrist cut at frame edge in 63 frames -> whole-shot reframe: focal length x1.000, pan +0.08, tilt +0.00 (camera position unchanged)"
+    },
+    {
+     "shot": "S04",
+     "preset": "waist_up",
+     "frames": [
+      318,
+      407
+     ],
+     "lens_scale": 1.0,
+     "pan": 0.0,
+     "tilt": 0.04,
+     "cut_frames_before": 1,
+     "cut_frames_after": 0,
+     "elbow_shoulder_frames_before": 83,
+     "elbow_shoulder_frames_after": 83,
+     "note": "hand/wrist cut at frame edge in 1 frames -> whole-shot reframe: focal length x1.000, pan +0.00, tilt +0.04 (camera position unchanged)"
+    }
+   ]
+  },
+  "EP_BENCH/SC2": {
+   "before": {
+    "PASS": false,
+    "gated_cut_frames": 110,
+    "held_runs": [
+     [
+      "S02",
+      [
+       205,
+       242
+      ],
+      38,
+      [
+       "L:wrist@bottom",
+       "R:hand@left",
+       "R:wrist@bottom",
+       "R:wrist@left"
+      ]
+     ],
+     [
+      "S03",
+      [
+       270,
+       307
+      ],
+      38,
+      [
+       "L:hand@bottom",
+       "L:wrist@left",
+       "R:hand@bottom",
+       "R:wrist@bottom"
+      ]
+     ],
+     [
+      "S05",
+      [
+       382,
+       415
+      ],
+      34,
+      [
+       "R:wrist@bottom"
+      ]
+     ]
+    ],
+    "transit_runs": [],
+    "elbow_shoulder_frames": 147
+   },
+   "after": {
+    "PASS": true,
+    "gated_cut_frames": 7,
+    "held_runs": [],
+    "transit_runs": [
+     [
+      "S03",
+      [
+       243,
+       249
+      ],
+      7
+     ]
+    ],
+    "elbow_shoulder_frames": 135
+   },
+   "fixes": [
+    {
+     "shot": "S02",
+     "preset": "waist_up",
+     "frames": [
+      205,
+      242
+     ],
+     "lens_scale": 1.275,
+     "pan": -0.08,
+     "tilt": 0.0,
+     "cut_frames_before": 38,
+     "cut_frames_after": 0,
+     "elbow_shoulder_frames_before": 28,
+     "elbow_shoulder_frames_after": 28,
+     "note": "hand/wrist cut at frame edge in 38 frames -> whole-shot reframe: focal length x1.275, pan -0.08, tilt +0.00 (camera position unchanged)"
+    },
+    {
+     "shot": "S03",
+     "preset": "env_reveal",
+     "frames": [
+      243,
+      307
+     ],
+     "lens_scale": 0.85,
+     "pan": -0.04,
+     "tilt": -0.12,
+     "cut_frames_before": 38,
+     "cut_frames_after": 7,
+     "elbow_shoulder_frames_before": 13,
+     "elbow_shoulder_frames_after": 2,
+     "note": "hand/wrist cut at frame edge in 38 frames -> whole-shot reframe: focal length x0.850, pan -0.04, tilt -0.12 (camera position unchanged); 7 frames remain"
+    },
+    {
+     "shot": "S05",
+     "preset": "waist_up",
+     "frames": [
+      382,
+      528
+     ],
+     "lens_scale": 1.125,
+     "pan": -0.12,
+     "tilt": -0.04,
+     "cut_frames_before": 34,
+     "cut_frames_after": 0,
+     "elbow_shoulder_frames_before": 106,
+     "elbow_shoulder_frames_after": 105,
+     "note": "hand/wrist cut at frame edge in 34 frames -> whole-shot reframe: focal length x1.125, pan -0.12, tilt -0.04 (camera position unchanged)"
+    }
+   ]
+  },
+  "EP_BENCH/SC3": {
+   "before": {
+    "PASS": false,
+    "gated_cut_frames": 72,
+    "held_runs": [
+     [
+      "S01",
+      [
+       280,
+       333
+      ],
+      54,
+      [
+       "L:hand@bottom",
+       "L:wrist@right"
+      ]
+     ]
+    ],
+    "transit_runs": [
+     [
+      "S01",
+      [
+       119,
+       125
+      ],
+      7
+     ],
+     [
+      "S01",
+      [
+       150,
+       155
+      ],
+      6
+     ],
+     [
+      "S01",
+      [
+       180,
+       184
+      ],
+      5
+     ]
+    ],
+    "elbow_shoulder_frames": 224
+   },
+   "after": {
+    "PASS": true,
+    "gated_cut_frames": 0,
+    "held_runs": [],
+    "transit_runs": [],
+    "elbow_shoulder_frames": 208
+   },
+   "fixes": [
+    {
+     "shot": "S01",
+     "preset": "waist_up",
+     "frames": [
+      119,
+      415
+     ],
+     "lens_scale": 1.0,
+     "pan": -0.04,
+     "tilt": 0.08,
+     "cut_frames_before": 72,
+     "cut_frames_after": 0,
+     "elbow_shoulder_frames_before": 224,
+     "elbow_shoulder_frames_after": 208,
+     "note": "hand/wrist cut at frame edge in 72 frames -> whole-shot reframe: focal length x1.000, pan -0.04, tilt +0.08 (camera position unchanged)"
+    }
+   ]
+  },
+  "EP_HOMEFIX/SC1": {
+   "before": {
+    "PASS": false,
+    "gated_cut_frames": 105,
+    "held_runs": [
+     [
+      "S01",
+      [
+       179,
+       235
+      ],
+      57,
+      [
+       "R:hand@bottom",
+       "R:hand@left",
+       "R:wrist@bottom",
+       "R:wrist@left"
+      ]
+     ],
+     [
+      "S01",
+      [
+       294,
+       336
+      ],
+      43,
+      [
+       "R:hand@bottom",
+       "R:hand@left",
+       "R:wrist@bottom"
+      ]
+     ]
+    ],
+    "transit_runs": [
+     [
+      "S01",
+      [
+       243,
+       247
+      ],
+      5
+     ]
+    ],
+    "elbow_shoulder_frames": 242
+   },
+   "after": {
+    "PASS": true,
+    "gated_cut_frames": 11,
+    "held_runs": [],
+    "transit_runs": [
+     [
+      "S01",
+      [
+       177,
+       180
+      ],
+      4
+     ],
+     [
+      "S01",
+      [
+       222,
+       224
+      ],
+      3
+     ],
+     [
+      "S01",
+      [
+       310,
+       313
+      ],
+      4
+     ]
+    ],
+    "elbow_shoulder_frames": 253
+   },
+   "fixes": [
+    {
+     "shot": "S01",
+     "preset": "waist_up",
+     "frames": [
+      84,
+      336
+     ],
+     "lens_scale": 1.05,
+     "pan": -0.12,
+     "tilt": 0.12,
+     "cut_frames_before": 105,
+     "cut_frames_after": 11,
+     "elbow_shoulder_frames_before": 242,
+     "elbow_shoulder_frames_after": 253,
+     "note": "hand/wrist cut at frame edge in 105 frames -> whole-shot reframe: focal length x1.050, pan -0.12, tilt +0.12 (camera position unchanged); 11 frames remain"
+    }
+   ]
+  },
+  "EP_HOMEFIX/SC2": {
+   "before": {
+    "PASS": false,
+    "gated_cut_frames": 34,
+    "held_runs": [
+     [
+      "S01",
+      [
+       184,
+       195
+      ],
+      12,
+      [
+       "R:hand@bottom",
+       "R:hand@left",
+       "R:wrist@left"
+      ]
+     ],
+     [
+      "S02",
+      [
+       267,
+       281
+      ],
+      15,
+      [
+       "R:hand@right",
+       "R:wrist@right"
+      ]
+     ]
+    ],
+    "transit_runs": [
+     [
+      "S01",
+      [
+       93,
+       98
+      ],
+      6
+     ],
+     [
+      "S01",
+      [
+       197,
+       197
+      ],
+      1
+     ]
+    ],
+    "elbow_shoulder_frames": 165
+   },
+   "after": {
+    "PASS": true,
+    "gated_cut_frames": 7,
+    "held_runs": [],
+    "transit_runs": [
+     [
+      "S01",
+      [
+       186,
+       186
+      ],
+      1
+     ],
+     [
+      "S01",
+      [
+       198,
+       203
+      ],
+      6
+     ]
+    ],
+    "elbow_shoulder_frames": 22
+   },
+   "fixes": [
+    {
+     "shot": "S01",
+     "preset": "waist_up",
+     "frames": [
+      93,
+      259
+     ],
+     "lens_scale": 1.3,
+     "pan": -0.08,
+     "tilt": 0.12,
+     "cut_frames_before": 19,
+     "cut_frames_after": 7,
+     "elbow_shoulder_frames_before": 165,
+     "elbow_shoulder_frames_after": 22,
+     "note": "hand/wrist cut at frame edge in 19 frames -> whole-shot reframe: focal length x1.300, pan -0.08, tilt +0.12 (camera position unchanged); 7 frames remain"
+    },
+    {
+     "shot": "S02",
+     "preset": "reveal",
+     "frames": [
+      260,
+      345
+     ],
+     "lens_scale": 0.975,
+     "pan": 0.08,
+     "tilt": -0.12,
+     "cut_frames_before": 15,
+     "cut_frames_after": 0,
+     "elbow_shoulder_frames_before": 0,
+     "elbow_shoulder_frames_after": 0,
+     "note": "hand/wrist cut at frame edge in 15 frames -> whole-shot reframe: focal length x0.975, pan +0.08, tilt -0.12 (camera position unchanged)"
+    }
+   ]
+  },
+  "EP_HOMEFIX/SC3": {
+   "before": {
+    "PASS": false,
+    "gated_cut_frames": 116,
+    "held_runs": [
+     [
+      "S02",
+      [
+       185,
+       272
+      ],
+      88,
+      [
+       "R:hand@bottom",
+       "R:hand@left",
+       "R:wrist@bottom",
+       "R:wrist@left"
+      ]
+     ],
+     [
+      "S02",
+      [
+       332,
+       357
+      ],
+      26,
+      [
+       "R:hand@bottom",
+       "R:hand@left",
+       "R:wrist@bottom"
+      ]
+     ]
+    ],
+    "transit_runs": [
+     [
+      "S02",
+      [
+       281,
+       282
+      ],
+      2
+     ]
+    ],
+    "elbow_shoulder_frames": 218
+   },
+   "after": {
+    "PASS": false,
+    "gated_cut_frames": 48,
+    "held_runs": [
+     [
+      "S02",
+      [
+       177,
+       194
+      ],
+      18,
+      [
+       "R:hand@left",
+       "R:wrist@left"
+      ]
+     ],
+     [
+      "S02",
+      [
+       238,
+       259
+      ],
+      22,
+      [
+       "R:hand@bottom"
+      ]
+     ],
+     [
+      "S02",
+      [
+       350,
+       357
+      ],
+      8,
+      [
+       "R:hand@bottom"
+      ]
+     ]
+    ],
+    "transit_runs": [],
+    "elbow_shoulder_frames": 151
+   },
+   "fixes": [
+    {
+     "shot": "S02",
+     "preset": "waist_up",
+     "frames": [
+      140,
+      357
+     ],
+     "lens_scale": 0.875,
+     "pan": -0.12,
+     "tilt": 0.04,
+     "cut_frames_before": 116,
+     "cut_frames_after": 48,
+     "elbow_shoulder_frames_before": 218,
+     "elbow_shoulder_frames_after": 151,
+     "note": "hand/wrist cut at frame edge in 116 frames -> whole-shot reframe: focal length x0.875, pan -0.12, tilt +0.04 (camera position unchanged); 48 frames remain"
+    }
+   ]
+  },
+  "EP_HOMEFIX/SC4": {
+   "before": {
+    "PASS": false,
+    "gated_cut_frames": 92,
+    "held_runs": [
+     [
+      "S01",
+      [
+       179,
+       263
+      ],
+      85,
+      [
+       "R:hand@bottom",
+       "R:hand@left",
+       "R:wrist@left"
+      ]
+     ]
+    ],
+    "transit_runs": [
+     [
+      "S00",
+      [
+       82,
+       85
+      ],
+      4
+     ],
+     [
+      "S01",
+      [
+       90,
+       92
+      ],
+      3
+     ]
+    ],
+    "elbow_shoulder_frames": 253
+   },
+   "after": {
+    "PASS": true,
+    "gated_cut_frames": 2,
+    "held_runs": [],
+    "transit_runs": [
+     [
+      "S01",
+      [
+       265,
+       266
+      ],
+      2
+     ]
+    ],
+    "elbow_shoulder_frames": 102
+   },
+   "fixes": [
+    {
+     "shot": "S00",
+     "preset": "env_establishing",
+     "frames": [
+      0,
+      85
+     ],
+     "lens_scale": 1.0,
+     "pan": 0.12,
+     "tilt": 0.0,
+     "cut_frames_before": 4,
+     "cut_frames_after": 0,
+     "elbow_shoulder_frames_before": 0,
+     "elbow_shoulder_frames_after": 0,
+     "note": "hand/wrist cut at frame edge in 4 frames -> whole-shot reframe: focal length x1.000, pan +0.12, tilt +0.00 (camera position unchanged)"
+    },
+    {
+     "shot": "S01",
+     "preset": "waist_up",
+     "frames": [
+      86,
+      345
+     ],
+     "lens_scale": 1.25,
+     "pan": -0.04,
+     "tilt": 0.12,
+     "cut_frames_before": 88,
+     "cut_frames_after": 2,
+     "elbow_shoulder_frames_before": 253,
+     "elbow_shoulder_frames_after": 102,
+     "note": "hand/wrist cut at frame edge in 88 frames -> whole-shot reframe: focal length x1.250, pan -0.04, tilt +0.12 (camera position unchanged); 2 frames remain"
+    }
+   ]
+  }
+ },
+ "EP_MIX_technical_qc": true,
+ "regression": {
+  "animation_max_abs_diff": 0.0,
+  "look_signature_equal": true,
+  "character_fingerprint_equal": true,
+  "verify": "VERIFY PASS (branch sandbox and production studio)"
+ },
+ "performance_s": {
+  "EP_BENCH_animation_compilation": {
+   "main": 76.0,
+   "branch": 93.3
+  },
+  "EP_HOMEFIX_animation_compilation": {
+   "before": 83.5,
+   "branch": 126.8
+  }
+ }
+}
