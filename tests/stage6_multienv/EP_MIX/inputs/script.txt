@@ -1,0 +1,17 @@
+# TEST FIXTURE SCRIPT — engineering only. Environment switching across packages: Warm Studio office -> sandbox fixture home living -> Warm Studio gym.
+## SCENE SC1 office open
+Monday. HR announced Wellness Week. || pause=0.4
+Every employee had to visit the company gym. || pause=0.5
+Joe looked at his chair. || pause=0.4
+His chair looked back. || pause=0.8
+## SCENE SC2 home_living location_change
+That night, Joe trained at home. || pause=0.4
+He crossed the living room with purpose. || pause=0.4
+The couch was ready. Joe was *more* ready. || pause=0.8
+## SCENE SC3 gym location_change
+The company gym smelled like ambition and regret. || pause=0.4
+Joe walked in like he'd done this before. || pause=0.3
+He had not. || pause=0.6
+Then he saw the sign. || pause=0.5
+*Leg* day. *Every* day. || pause=0.8
+Joe did the math. Two legs. Seven days a week. || pause=0.9

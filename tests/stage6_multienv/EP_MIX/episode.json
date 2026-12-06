@@ -1,0 +1,205 @@
+{
+ "schema": "stage6_episode/1",
+ "episode_id": "EP_MIX",
+ "title": "Multi-environment switching fixture: Warm Studio office -> sandbox home living -> Warm Studio gym (engineering only)",
+ "inputs": {
+  "script": "inputs/script.txt",
+  "narration": null,
+  "corrections": null
+ },
+ "approvals": {
+  "script_approved": false,
+  "narration_real": false,
+  "fixture": true
+ },
+ "punchlines": [
+  {
+   "phrase": 6,
+   "word": "more",
+   "role": "beat"
+  },
+  {
+   "phrase": 11,
+   "word": "Leg",
+   "role": "reveal punchline"
+  }
+ ],
+ "scenes": [
+  {
+   "id": "SC1",
+   "environment": "office",
+   "transition_in": "open",
+   "marks": {
+    "sc1_start": [
+     1.6,
+     -2.1
+    ],
+    "sc1_stop": [
+     1.9,
+     0.05
+    ]
+   },
+   "start": {
+    "mark": "sc1_start",
+    "heading": 172
+   },
+   "legs": [
+    {
+     "name": "to_desk_side",
+     "via": [],
+     "stop": "sc1_stop",
+     "speed": 1.0,
+     "mark_tolerance": 0.3,
+     "final_facing": 250,
+     "t_start": 1.0
+    }
+   ],
+   "inserts": [],
+   "viewpoints": {
+    "office_SE_high": [
+     2.6,
+     -2.2,
+     2.2
+    ],
+    "office_S_mid": [
+     0.4,
+     -2.25,
+     1.6
+    ]
+   },
+   "establishing_viewpoint": "office_SE_high",
+   "follow_viewpoint": "office_S_mid"
+  },
+  {
+   "id": "SC2",
+   "environment": "home_living",
+   "transition_in": "location_change",
+   "marks": {
+    "hl_start": [
+     -1.27,
+     -0.6
+    ],
+    "hl_stop": [
+     0.9,
+     -0.6
+    ]
+   },
+   "start": {
+    "mark": "hl_start",
+    "heading": 90
+   },
+   "legs": [
+    {
+     "name": "cross",
+     "via": [],
+     "stop": "hl_stop",
+     "speed": 1.0,
+     "mark_tolerance": 0.3,
+     "final_facing": 20,
+     "t_start": 1.0
+    }
+   ],
+   "inserts": [],
+   "viewpoints": {
+    "hl_est": [
+     1.6,
+     -4.2,
+     2.0
+    ],
+    "hl_follow": [
+     0.0,
+     -3.4,
+     1.5
+    ]
+   },
+   "establishing_viewpoint": "hl_est",
+   "follow_viewpoint": "hl_follow"
+  },
+  {
+   "id": "SC3",
+   "environment": "gym",
+   "transition_in": "location_change",
+   "start": {
+    "mark": "outside_start",
+    "heading": 0
+   },
+   "legs": [
+    {
+     "name": "entry",
+     "via": [
+      "inside_door"
+     ],
+     "stop": "sign_mark",
+     "speed": 1.1,
+     "mark_tolerance": 0.3,
+     "settle_by": "first_still_beat",
+     "settle_margin_s": 0.3
+    }
+   ],
+   "stimulus": {
+    "prop": "sign_legday",
+    "anchor": "read_center"
+   },
+   "viewpoints": {
+    "gym_corner_SE": [
+     3.5,
+     -4.6,
+     2.5
+    ],
+    "gym_mid_E": [
+     3.4,
+     0.8,
+     1.9
+    ],
+    "gym_near_sign": [
+     2.8,
+     -3.6,
+     1.7
+    ]
+   },
+   "establishing_viewpoint": "gym_corner_SE",
+   "follow_viewpoint": "gym_mid_E",
+   "door_point": [
+    -1.5,
+    4.0,
+    1.0
+   ]
+  }
+ ],
+ "render": {
+  "preview": {
+   "width": 540,
+   "height": 960,
+   "engine": "BLENDER_EEVEE",
+   "samples": 1,
+   "compositor": true
+  },
+  "final": {
+   "width": 1080,
+   "height": 1920,
+   "engine": "BLENDER_EEVEE",
+   "samples": 6,
+   "compositor": true,
+   "painterly_scale_with_resolution": true
+  }
+ },
+ "captions": {
+  "style": {
+   "font": "Inter",
+   "weight": "ExtraBold",
+   "size_px_at_1920": 92,
+   "primary": "#FFFFFF",
+   "highlight": "#FFD84D",
+   "outline": "#000000",
+   "outline_px_at_1920": 8,
+   "margin_bottom_frac": 0.2
+  },
+  "max_words": 4,
+  "max_chars_per_line": 18
+ },
+ "audio": {
+  "music": false,
+  "sfx": true,
+  "target_lufs": -14.0
+ }
+}

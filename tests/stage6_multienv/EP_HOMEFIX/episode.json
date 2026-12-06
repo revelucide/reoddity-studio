@@ -1,0 +1,245 @@
+{
+ "schema": "stage6_episode/1",
+ "episode_id": "EP_HOMEFIX",
+ "title": "Multi-environment test fixture: four home rooms (SANDBOX FIXTURE PACKAGE, synthetic narration, engineering only)",
+ "inputs": {
+  "script": "inputs/script.txt",
+  "narration": null,
+  "corrections": null
+ },
+ "approvals": {
+  "script_approved": false,
+  "narration_real": false,
+  "fixture": true
+ },
+ "punchlines": [
+  {
+   "phrase": 3,
+   "word": "more",
+   "role": "beat"
+  },
+  {
+   "phrase": 15,
+   "word": "failed",
+   "role": "final punchline"
+  }
+ ],
+ "scenes": [
+  {
+   "id": "SC1",
+   "environment": "home_living",
+   "transition_in": "open",
+   "marks": {
+    "hl_start": [
+     -1.27,
+     -0.6
+    ],
+    "hl_stop": [
+     0.9,
+     -0.6
+    ]
+   },
+   "start": {
+    "mark": "hl_start",
+    "heading": 90
+   },
+   "legs": [
+    {
+     "name": "cross",
+     "via": [],
+     "stop": "hl_stop",
+     "speed": 1.0,
+     "mark_tolerance": 0.3,
+     "final_facing": 20,
+     "t_start": 1.0
+    }
+   ],
+   "inserts": [],
+   "viewpoints": {
+    "hl_est": [
+     1.6,
+     -4.2,
+     2.0
+    ],
+    "hl_follow": [
+     0.0,
+     -3.4,
+     1.5
+    ]
+   },
+   "establishing_viewpoint": "hl_est",
+   "follow_viewpoint": "hl_follow"
+  },
+  {
+   "id": "SC2",
+   "environment": "home_kitchen",
+   "transition_in": "location_change",
+   "marks": {
+    "hk_start": [
+     -2.17,
+     1.0
+    ],
+    "hk_stop": [
+     0.0,
+     1.0
+    ]
+   },
+   "start": {
+    "mark": "hk_start",
+    "heading": 90
+   },
+   "legs": [
+    {
+     "name": "cross",
+     "via": [],
+     "stop": "hk_stop",
+     "speed": 1.0,
+     "mark_tolerance": 0.3,
+     "final_facing": 10,
+     "t_start": 1.0
+    }
+   ],
+   "inserts": [],
+   "viewpoints": {
+    "hk_est": [
+     1.5,
+     -4.2,
+     2.0
+    ],
+    "hk_follow": [
+     -0.8,
+     -3.2,
+     1.5
+    ]
+   },
+   "establishing_viewpoint": "hk_est",
+   "follow_viewpoint": "hk_follow"
+  },
+  {
+   "id": "SC3",
+   "environment": "home_bedroom",
+   "transition_in": "location_change",
+   "marks": {
+    "hb_start": [
+     -1.27,
+     -1.5
+    ],
+    "hb_stop": [
+     0.9,
+     -1.5
+    ]
+   },
+   "start": {
+    "mark": "hb_start",
+    "heading": 90
+   },
+   "legs": [
+    {
+     "name": "cross",
+     "via": [],
+     "stop": "hb_stop",
+     "speed": 1.0,
+     "mark_tolerance": 0.3,
+     "final_facing": 15,
+     "t_start": 1.0
+    }
+   ],
+   "inserts": [],
+   "viewpoints": {
+    "hb_est": [
+     1.6,
+     -4.2,
+     2.0
+    ],
+    "hb_follow": [
+     -0.2,
+     -3.4,
+     1.5
+    ]
+   },
+   "establishing_viewpoint": "hb_est",
+   "follow_viewpoint": "hb_follow"
+  },
+  {
+   "id": "SC4",
+   "environment": "home_office",
+   "transition_in": "location_change",
+   "marks": {
+    "ho_start": [
+     -1.6,
+     -1.0
+    ],
+    "ho_stop": [
+     0.57,
+     -1.0
+    ]
+   },
+   "start": {
+    "mark": "ho_start",
+    "heading": 90
+   },
+   "legs": [
+    {
+     "name": "cross",
+     "via": [],
+     "stop": "ho_stop",
+     "speed": 1.0,
+     "mark_tolerance": 0.3,
+     "final_facing": 15,
+     "t_start": 1.0
+    }
+   ],
+   "inserts": [],
+   "viewpoints": {
+    "ho_est": [
+     -0.4,
+     -3.9,
+     1.9
+    ],
+    "ho_follow": [
+     -0.5,
+     -3.0,
+     1.5
+    ]
+   },
+   "establishing_viewpoint": "ho_est",
+   "follow_viewpoint": "ho_follow"
+  }
+ ],
+ "render": {
+  "preview": {
+   "width": 540,
+   "height": 960,
+   "engine": "BLENDER_EEVEE",
+   "samples": 1,
+   "compositor": true
+  },
+  "final": {
+   "width": 1080,
+   "height": 1920,
+   "engine": "BLENDER_EEVEE",
+   "samples": 6,
+   "compositor": true,
+   "painterly_scale_with_resolution": true
+  }
+ },
+ "captions": {
+  "style": {
+   "font": "Inter",
+   "weight": "ExtraBold",
+   "size_px_at_1920": 92,
+   "primary": "#FFFFFF",
+   "highlight": "#FFD84D",
+   "outline": "#000000",
+   "outline_px_at_1920": 8,
+   "margin_bottom_frac": 0.2
+  },
+  "max_words": 4,
+  "max_chars_per_line": 18
+ },
+ "audio": {
+  "music": false,
+  "sfx": true,
+  "target_lufs": -14.0
+ }
+}
