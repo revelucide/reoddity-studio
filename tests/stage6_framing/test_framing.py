@@ -76,4 +76,15 @@ try:
 finally:
     FR.CANDIDATES = saved
 fails += not ok; print(('PASS' if ok else 'FAIL'), 'a reframe that fixes the hand but clips the face is refused; shot left as is and reported', log[0]['note'] if log else log)
+
+# entrance/exit vs held face cut
+out_f, clip_f, in_f = stf(face(XE + 0.30)), stf(face(XE)), stf(face(0.0))
+seq = lambda *parts: [x for n, st_ in parts for x in [st_] * n]
+ent = FR.summary([dict(CAM)] * 14, seq((4, out_f), (5, clip_f), (5, in_f)))
+mid = FR.summary([dict(CAM)] * 14, seq((4, in_f), (5, clip_f), (5, in_f)))
+long_ = FR.summary([dict(CAM)] * 24, seq((4, out_f), (FR.FACE_TRANSIT_MAX + 1, clip_f), (24 - 4 - FR.FACE_TRANSIT_MAX - 1, in_f)))
+for name, ok in [('face entering the shot (out -> clipped 5 f -> in) is an entrance, reported not failed', ent['PASS'] and len(ent['face']['entrance_exit_runs']) == 1),
+                 ('face clipped 5 f with no out-of-frame neighbour is HELD and fails', not mid['PASS'] and len(mid['face']['held_runs']) == 1),
+                 (f'face clipped longer than {FR.FACE_TRANSIT_MAX} f fails even next to an out-of-frame frame', not long_['PASS'] and len(long_['face']['held_runs']) == 1)]:
+    fails += not ok; print(('PASS' if ok else 'FAIL'), name)
 print('ALL PASS' if not fails else f'{fails} FAILED'); sys.exit(1 if fails else 0)
