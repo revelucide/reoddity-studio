@@ -9,13 +9,13 @@
 import os, sys, json, time, traceback, subprocess, shutil, copy
 ENGINE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, ENGINE)
 import stage6_dependency_manager as DM, stage6_environments as ENVS
-def env_manifests(E): return sorted({ENVS.get(e)['manifest'] for e in E.env_names()})          # Warm Studio-only episodes: [DM.ENV_MANIFEST], as before
+def env_manifests(E): return sorted({os.path.realpath(ENVS.get(e)['manifest']) for e in E.env_names()})          # Warm Studio-only episodes: [DM.ENV_MANIFEST], as before
 def verify_packages(E):
     """full hash check of every environment package the episode uses besides Warm Studio (Warm Studio is checked by DM.verify_all)."""
     out = {}
     for e in E.env_names():
         R = ENVS.get(e)
-        if R['manifest'] != DM.ENV_MANIFEST and R['package'] not in out: out[R['package']] = ENVS.verify_package(e)
+        if os.path.realpath(R['manifest']) != os.path.realpath(DM.ENV_MANIFEST) and R['package'] not in out: out[R['package']] = ENVS.verify_package(e)
     return out
 STAGES = ['INPUT_VALIDATION', 'ASSET_RESOLUTION', 'NARRATION_ALIGNMENT', 'STORY_PLANNING', 'SCENE_ASSEMBLY', 'ANIMATION_COMPILATION', 'CAMERA_VALIDATION',
           'TECHNICAL_QC', 'PREVIEW_RENDER', 'PREVIEW_REVIEW', 'FINAL_RENDER', 'AUDIO_CAPTION_ASSEMBLY', 'FINAL_QC', 'DELIVERY_READY']

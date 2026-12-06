@@ -5,7 +5,7 @@
   "gym": {
    "package": "ENV_WARM_STUDIO_v1.0",
    "release_dir": "releases/ENV_WARM_STUDIO_v1.0",
-   "manifest": "releases/ENV_WARM_STUDIO_v1.0_manifest.json",
+   "manifest": "releases/ENV_WARM_STUDIO_v1.0/ENV_WARM_STUDIO_v1.0_manifest.json",
    "manifest_sha256": "14b26531612b6209b3d70ef7988dd2dc6744b3ef706daaa023a7e5096ae765d2",
    "style": "style/environment_style_profile.json",
    "asset_registry": "dependencies/stage5/stage5_asset_registry.json",
@@ -15,7 +15,7 @@
    ],
    "look_code": {
     "release_dir": "releases/ENV_WARM_STUDIO_v1.0",
-    "manifest": "releases/ENV_WARM_STUDIO_v1.0_manifest.json",
+    "manifest": "releases/ENV_WARM_STUDIO_v1.0/ENV_WARM_STUDIO_v1.0_manifest.json",
     "dir": "code"
    },
    "light_prefix": "S51_",
@@ -34,7 +34,7 @@
   "office": {
    "package": "ENV_WARM_STUDIO_v1.0",
    "release_dir": "releases/ENV_WARM_STUDIO_v1.0",
-   "manifest": "releases/ENV_WARM_STUDIO_v1.0_manifest.json",
+   "manifest": "releases/ENV_WARM_STUDIO_v1.0/ENV_WARM_STUDIO_v1.0_manifest.json",
    "manifest_sha256": "14b26531612b6209b3d70ef7988dd2dc6744b3ef706daaa023a7e5096ae765d2",
    "style": "style/environment_style_profile.json",
    "asset_registry": "dependencies/stage5/stage5_asset_registry.json",
@@ -44,7 +44,7 @@
    ],
    "look_code": {
     "release_dir": "releases/ENV_WARM_STUDIO_v1.0",
-    "manifest": "releases/ENV_WARM_STUDIO_v1.0_manifest.json",
+    "manifest": "releases/ENV_WARM_STUDIO_v1.0/ENV_WARM_STUDIO_v1.0_manifest.json",
     "dir": "code"
    },
    "light_prefix": "S51_",
