@@ -39,9 +39,12 @@ FACE_FRONT = 0.02              # m in front of the head-bone axis: excludes ears
 FACE_CHIN = 0.13               # m below eye level: chin included, neck excluded (the Face mesh continues down the neck)
 FACE_POINTS = 40
 FACE_AWAY = 0.0                # face counts only when its forward vector points toward the camera (cos > FACE_AWAY)
+FACE_ATTACH_MAX = 0.30         # m: face landmark centre must be this close to the head bone, else the compile fails
 FACE_TRANSIT_MAX = 12          # 0.4 s: longest face-edge crossing that still counts as entering/leaving the shot
 def face_rig(arm, face_obj, eyes_obj, prefix='mixamorig:'):
     """once per scene, at rest: face landmark points and forward vector in head-bone space (from the real Face/Eyes mesh vertices)."""
+    import bpy
+    bpy.context.view_layer.update()                                  # world matrices must be current (the rig may just have been moved)
     hb = arm.data.bones[f'{prefix}Head']; inv = (arm.matrix_world @ hb.matrix_local).inverted()
     loc = lambda o: [inv @ (o.matrix_world @ v.co) for v in o.data.vertices]
     E = loc(eyes_obj); e = sum(E, E[0] * 0) / len(E)
@@ -58,7 +61,10 @@ def face_points(arm, rig):
     """per frame: world face landmarks and forward vector for the evaluated pose."""
     from mathutils import Vector
     M = arm.matrix_world @ arm.pose.bones[rig['bone']].matrix
-    return dict(pts=[tuple(M @ Vector(p)) for p in rig['pts']], fwd=tuple((M.to_3x3() @ Vector(rig['fwd'])).normalized()))
+    pts = [M @ Vector(p) for p in rig['pts']]; ctr = sum(pts, Vector()) / len(pts)
+    if (ctr - M.translation).length > FACE_ATTACH_MAX:              # fail loudly: landmarks must sit on Joe's head
+        raise RuntimeError(f'face landmarks are {(ctr - M.translation).length:.2f} m from the head bone (max {FACE_ATTACH_MAX})')
+    return dict(pts=[tuple(p) for p in pts], fwd=tuple((M.to_3x3() @ Vector(rig['fwd'])).normalized()))
 SCALES = [round(1 + k * 0.025, 3) for k in range(-6, 13)]            # focal-length factor 0.85 .. 1.30
 SHIFTS = [round(k * 0.04, 2) for k in range(-3, 4)]                  # pan/tilt of the aim, normalised frame units
 def _cost(s, dx, dy): return abs(math.log(s)) + 0.6 * (abs(dx) + abs(dy))
