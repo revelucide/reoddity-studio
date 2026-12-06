@@ -8,8 +8,11 @@
 # zoom or pan; camera POSITION unchanged, so the Stage 5 set-validity test is unaffected). A candidate is accepted only if it keeps the
 # head in frame (and within HEAD_SHIFT of where it was), keeps every frame that met the face-readability rule meeting it, and keeps a
 # reveal's sign in frame. Smallest change wins; if none removes every cut, the one with fewest cut frames is used and the rest logged.
-# Gate: a cut lasting HOLD_FRAMES or more consecutive frames is HELD and fails camera QC; shorter runs are a limb passing across the
-# edge mid-gesture and are reported for owner review. Frozen Stage 4.1/5 camera code is only called, never edited.
+# Gate: only HAND and WRIST cuts are gated. A gated cut lasting HOLD_FRAMES or more consecutive frames is HELD and fails camera QC;
+# shorter runs are a hand passing across the edge mid-gesture and are reported for owner review. Elbow/shoulder cuts are measured and
+# reported but not gated: the approved Stage 4 waist_up preset puts the bottom edge near elbow height by design, so gating elbows is
+# an owner decision about that preset. The reframe prefers framings that do not add elbow/shoulder cuts.
+# Frozen Stage 4.1/5 camera code is only called, never edited.
 import math
 X_EDGE, Y_EDGE = 9 / 16, 1.0   # normalised 9:16 frame (stage4_camera_system.project convention)
 SENSOR_H = 36.0
@@ -19,6 +22,8 @@ HAND_R = 0.10                  # m, fallback hand disc around the Stage 4 hand p
 HEAD_MARGIN = 0.04
 HEAD_SHIFT = 0.18              # the head may move at most this far in the frame
 HOLD_FRAMES = 8                # 0.27 s at 30 fps
+GATED = ('hand', 'wrist')      # cuts that fail camera QC when held; elbow/shoulder are reported only
+def gated(cuts): return [x for x in cuts if x[1] in GATED]
 ARM_BONES = ('Arm', 'ForeArm', 'Hand')
 SCALES = [round(1 + k * 0.025, 3) for k in range(-6, 13)]            # focal-length factor 0.85 .. 1.30
 SHIFTS = [round(k * 0.04, 2) for k in range(-3, 4)]                  # pan/tilt of the aim, normalised frame units
@@ -97,8 +102,10 @@ def refine(cams, states, props, readability, face_h):
     for f, c in enumerate(cams[:len(states)]):
         if c.get('preset') != 'prop_insert': shots.setdefault(c.get('shot'), []).append(f)
     for sid, frs in shots.items():
-        bad0 = [f for f in frs if limb_cuts(cams[f], states[f])]
+        cut0 = {f: limb_cuts(cams[f], states[f]) for f in frs}
+        bad0 = [f for f in frs if gated(cut0[f])]
         if not bad0: continue
+        info0 = sum(1 for f in frs if len(cut0[f]) > len(gated(cut0[f])))
         best = None
         for s, dx, dy in CANDIDATES:
             new = {f: _reframe(cams[f], s, dx, dy, face_h) for f in frs}
@@ -106,19 +113,22 @@ def refine(cams, states, props, readability, face_h):
             if any(readable(cams[f]) and not readable(new[f]) for f in frs): continue
             if sign and cams[frs[0]].get('preset') in ('reveal', 'env_reveal'):
                 if any((lambda q: not q or not _inside(q))(_proj(new[f], sign['_world'])) for f in frs): continue
-            bad = [f for f in frs if limb_cuts(new[f], states[f])]
-            if best is None or len(bad) < len(best[1]): best = ((s, dx, dy), bad, new)
-            if not bad: break
+            cuts = {f: limb_cuts(new[f], states[f]) for f in frs}
+            bad = [f for f in frs if gated(cuts[f])]; info = sum(1 for f in frs if len(cuts[f]) > len(gated(cuts[f])))
+            if best is None or (len(bad), info) < (len(best[1]), best[3]): best = ((s, dx, dy), bad, new, info)
+            if not bad and info <= info0: break
         pre = cams[frs[0]].get('preset')
         if best and len(best[1]) < len(bad0):
-            (s, dx, dy), bad, new = best
+            (s, dx, dy), bad, new, info = best
             for f in frs: cams[f] = new[f]
             log.append(dict(shot=sid, preset=pre, frames=[frs[0], frs[-1]], lens_scale=s, pan=dx, tilt=dy, cut_frames_before=len(bad0), cut_frames_after=len(bad),
-                            note=f'limb cut at frame edge in {len(bad0)} frames -> whole-shot reframe: focal length x{s:.3f}, pan {dx:+.2f}, tilt {dy:+.2f} (camera position unchanged)'
+                            elbow_shoulder_frames_before=info0, elbow_shoulder_frames_after=info,
+                            note=f'hand/wrist cut at frame edge in {len(bad0)} frames -> whole-shot reframe: focal length x{s:.3f}, pan {dx:+.2f}, tilt {dy:+.2f} (camera position unchanged)'
                                  + (f'; {len(bad)} frames remain' if bad else '')))
         else:
             log.append(dict(shot=sid, preset=pre, frames=[frs[0], frs[-1]], lens_scale=1.0, pan=0.0, tilt=0.0, cut_frames_before=len(bad0), cut_frames_after=len(bad0),
-                            note=f'limb cut at frame edge in {len(bad0)} frames; no whole-shot reframe within limits keeps head/readability/sign'))
+                            elbow_shoulder_frames_before=info0, elbow_shoulder_frames_after=info0,
+                            note=f'hand/wrist cut at frame edge in {len(bad0)} frames; no whole-shot reframe within limits keeps head/readability/sign'))
     return cams, log
 def runs(aud):
     """contiguous runs of cut frames per shot: [dict(shot, preset, frames=[f0, f1], n, cuts)]."""
@@ -130,6 +140,10 @@ def runs(aud):
     for r in out: r['cuts'] = sorted(r['cuts'])
     return out
 def summary(cams, states):
-    rs = runs(audit(cams, states)); held = [r for r in rs if r['n'] >= HOLD_FRAMES]
-    return dict(method='arm joints' if states and states[0].get('arms') else 'hand point (fallback)', cut_frames=sum(r['n'] for r in rs),
-                held_runs=held, transit_runs=[r for r in rs if r['n'] < HOLD_FRAMES], hold_frames=HOLD_FRAMES, joint_r_m=JOINT_R, PASS=not held)
+    aud = audit(cams, states)
+    g = [(f, sid, pre, gated(cut)) for f, sid, pre, cut in aud if gated(cut)]
+    o = [(f, sid, pre, [x for x in cut if x[1] not in GATED]) for f, sid, pre, cut in aud if len(cut) > len(gated(cut))]
+    rs = runs(g); held = [r for r in rs if r['n'] >= HOLD_FRAMES]
+    return dict(method='arm joints' if states and states[0].get('arms') else 'hand point (fallback)', gated=list(GATED), cut_frames=sum(r['n'] for r in rs),
+                held_runs=held, transit_runs=[r for r in rs if r['n'] < HOLD_FRAMES], hold_frames=HOLD_FRAMES, joint_r_m=JOINT_R,
+                elbow_shoulder_report=dict(frames=len(o), runs=[r for r in runs(o) if r['n'] >= HOLD_FRAMES]), PASS=not held)
