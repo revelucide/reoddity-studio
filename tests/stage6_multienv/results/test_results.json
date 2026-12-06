@@ -1,0 +1,469 @@
+{
+ "branch": "feature/stage6-multi-environment",
+ "baseline": "main 05864d0",
+ "sandbox_only": true,
+ "limitation": "ENV_HOME_KIT_v0.1 is a quarantined candidate; Stage 6 refuses it (test 8). Home rooms were tested through ENV_HOMEKIT_TESTFIXTURE, a sandbox-only package built from the kit, registered with a TEST HARNESS approval that is never committed. No release gate was passed or approved.",
+ "tests": {
+  "1_gym_load_render": {
+   "PASS": true,
+   "evidence": "EP_BENCH SC2 (gym): staged sha, baked animation (51,313 channels, max diff 0.0), look signature, fingerprint and final-tier frame identical to main"
+  },
+  "2_office_load_render": {
+   "PASS": true,
+   "evidence": "EP_BENCH SC1+SC3 (office): identical to main as above; frames pixel-identical"
+  },
+  "3_home_living": {
+   "PASS": true,
+   "evidence": "EP_HOMEFIX SC1 through TECHNICAL_QC; look == staged package; renders f60/f250"
+  },
+  "4_home_kitchen": {
+   "PASS": true,
+   "evidence": "EP_HOMEFIX SC2"
+  },
+  "5_home_bedroom": {
+   "PASS": true,
+   "evidence": "EP_HOMEFIX SC3 (evening rig kept)"
+  },
+  "6_home_office": {
+   "PASS": true,
+   "evidence": "EP_HOMEFIX SC4 (camera auto-dolly fix recorded by the existing camera stage)"
+  },
+  "7_switching": {
+   "PASS": true,
+   "evidence": "EP_MIX office->home_living->gym: each scene file holds only its own package lights/materials; signatures equal the single-environment runs"
+  },
+  "8_invalid_config": {
+   "unregistered": {
+    "env": "home_garage",
+    "rc": 1,
+    "fail": "[FAIL] INPUT_VALIDATION: environment: environment 'home_garage' is not registered (registered: gym, home_bedroom, home_incomplete, home_kitchen, home_living, home_missing_scene, home_office, home_pinned_wrong, home_quarantined, office)",
+    "PASS": true
+   },
+   "badname": {
+    "env": "Home-Living",
+    "rc": 1,
+    "fail": "[FAIL] INPUT_VALIDATION: 'Home-Living' does not match '^[a-z][a-z0-9_]{1,40}$'",
+    "PASS": true
+   },
+   "quarantined": {
+    "env": "home_quarantined",
+    "rc": 1,
+    "fail": "[FAIL] INPUT_VALIDATION: environment: home_quarantined: package ENV_HOME_KIT_v0.1 is not approved-locked (status='quarantined-candidate'); only approved, released packages can be loaded",
+    "PASS": true
+   },
+   "pinned_wrong": {
+    "env": "home_pinned_wrong",
+    "rc": 1,
+    "fail": "[FAIL] INPUT_VALIDATION: environment: home_pinned_wrong: package manifest does not match the pinned SHA-256 in the registry",
+    "PASS": true
+   },
+   "missing_scene": {
+    "env": "home_missing_scene",
+    "rc": 1,
+    "fail": "[FAIL] INPUT_VALIDATION: environment: home_missing_scene: scene 'scenes/HK_does_not_exist.blend' is not a file of package ENV_HOMEKIT_TESTFIXTURE",
+    "PASS": true
+   },
+   "incomplete": {
+    "env": "home_incomplete",
+    "rc": 1,
+    "fail": "[FAIL] INPUT_VALIDATION: environment: home_incomplete: registry record incomplete, missing ['collection']",
+    "PASS": true
+   },
+   "script_mismatch": {
+    "rc": 1,
+    "fail": "[FAIL] INPUT_VALIDATION: SC2: script marker and episode spec disagree on environment/transition",
+    "PASS": true
+   },
+   "tampered_file": {
+    "rc": 1,
+    "fail": "[FAIL] ASSET_RESOLUTION: environment package verification failed: {\"ENV_HOMEKIT_TESTFIXTURE\": [\"textures/hk_art_1.png\"]}",
+    "PASS": true
+   },
+   "env_json_missing_marks": {
+    "PASS": true
+   },
+   "all_PASS": true
+  },
+  "9_protected": {
+   "PASS": true,
+   "evidence": "tools/verify.py VERIFY PASS in sandbox and on the production studio after all runs; Joe fingerprint candidate==compiled in every scene; Home Kit candidate 98/98 files intact, still quarantined-candidate; production s6/engine unchanged"
+  },
+  "10_repeatable": {
+   "SC1": {
+    "channels": 32689,
+    "same_keys": true,
+    "max_abs_diff": 0.0,
+    "look_equal": true,
+    "fingerprint_equal": true
+   },
+   "SC2": {
+    "channels": 33562,
+    "same_keys": true,
+    "max_abs_diff": 0.0,
+    "look_equal": true,
+    "fingerprint_equal": true
+   },
+   "SC3": {
+    "channels": 34726,
+    "same_keys": true,
+    "max_abs_diff": 0.0,
+    "look_equal": true,
+    "fingerprint_equal": true
+   },
+   "SC4": {
+    "channels": 33562,
+    "same_keys": true,
+    "max_abs_diff": 0.0,
+    "look_equal": true,
+    "fingerprint_equal": true
+   },
+   "home_living_staged_equal": false,
+   "home_kitchen_staged_equal": false,
+   "home_bedroom_staged_equal": false,
+   "home_office_staged_equal": false,
+   "note": "staged home .blend bytes differ by ~400 bytes of runtime memory addresses in data blocks (fixture package property); content, animation, look, fingerprints and rendered frames are identical"
+  }
+ },
+ "prototype_comparison": {
+  "living": {
+   "lights": true,
+   "world": true,
+   "engine": true,
+   "eevee": true,
+   "view": true,
+   "compositor": true,
+   "env_materials": true
+  },
+  "kitchen": {
+   "lights": true,
+   "world": true,
+   "engine": true,
+   "eevee": true,
+   "view": true,
+   "compositor": true,
+   "env_materials": true
+  },
+  "bedroom": {
+   "lights": true,
+   "world": true,
+   "engine": true,
+   "eevee": true,
+   "view": true,
+   "compositor": true,
+   "env_materials": true
+  },
+  "office": {
+   "lights": true,
+   "world": true,
+   "engine": true,
+   "eevee": true,
+   "view": true,
+   "compositor": true,
+   "env_materials": true
+  }
+ },
+ "technical_qc": {
+  "EP_BENCH": {
+   "assets": {
+    "frozen": {
+     "mc01_v3_master": "OK",
+     "stage1_approved": "OK",
+     "accepted_loco": "OK",
+     "stage3b_candidate": "OK",
+     "stage4_approved": "OK",
+     "stage4_1_approved": "OK",
+     "stage5_approved": "OK"
+    },
+    "env_release": true
+   },
+   "look_matches_locked_release": {
+    "SC1": {
+     "lights": true,
+     "world": true,
+     "engine": true,
+     "eevee": true,
+     "view": true,
+     "compositor": true,
+     "env_materials": true
+    },
+    "SC2": {
+     "lights": true,
+     "world": true,
+     "engine": true,
+     "eevee": true,
+     "view": true,
+     "compositor": true,
+     "env_materials": true
+    },
+    "SC3": {
+     "lights": true,
+     "world": true,
+     "engine": true,
+     "eevee": true,
+     "view": true,
+     "compositor": true,
+     "env_materials": true
+    }
+   },
+   "timeline": {
+    "frames": 1353,
+    "scenes": [
+     [
+      "SC1",
+      [
+       0,
+       407
+      ]
+     ],
+     [
+      "SC2",
+      [
+       408,
+       936
+      ]
+     ],
+     [
+      "SC3",
+      [
+       937,
+       1352
+      ]
+     ]
+    ],
+    "cuts": [
+     {
+      "at": 13.6,
+      "frame": 408,
+      "frm": "SC1",
+      "to": "SC2",
+      "transition": "location_change",
+      "environment_change": true
+     },
+     {
+      "at": 31.2333,
+      "frame": 937,
+      "frm": "SC2",
+      "to": "SC3",
+      "transition": "time_jump",
+      "environment_change": true
+     }
+    ]
+   },
+   "env_changes_declared": true,
+   "PASS": true
+  },
+  "EP_HOMEFIX": {
+   "assets": {
+    "frozen": {
+     "mc01_v3_master": "OK",
+     "stage1_approved": "OK",
+     "accepted_loco": "OK",
+     "stage3b_candidate": "OK",
+     "stage4_approved": "OK",
+     "stage4_1_approved": "OK",
+     "stage5_approved": "OK"
+    },
+    "env_release": true,
+    "env_packages": {
+     "ENV_HOMEKIT_TESTFIXTURE": true
+    }
+   },
+   "look_matches_locked_release": {
+    "SC1": {
+     "lights": true,
+     "world": true,
+     "engine": true,
+     "eevee": true,
+     "view": true,
+     "compositor": true,
+     "env_materials": true
+    },
+    "SC2": {
+     "lights": true,
+     "world": true,
+     "engine": true,
+     "eevee": true,
+     "view": true,
+     "compositor": true,
+     "env_materials": true
+    },
+    "SC3": {
+     "lights": true,
+     "world": true,
+     "engine": true,
+     "eevee": true,
+     "view": true,
+     "compositor": true,
+     "env_materials": true
+    },
+    "SC4": {
+     "lights": true,
+     "world": true,
+     "engine": true,
+     "eevee": true,
+     "view": true,
+     "compositor": true,
+     "env_materials": true
+    }
+   },
+   "timeline": {
+    "frames": 1387,
+    "scenes": [
+     [
+      "SC1",
+      [
+       0,
+       336
+      ]
+     ],
+     [
+      "SC2",
+      [
+       337,
+       682
+      ]
+     ],
+     [
+      "SC3",
+      [
+       683,
+       1040
+      ]
+     ],
+     [
+      "SC4",
+      [
+       1041,
+       1386
+      ]
+     ]
+    ],
+    "cuts": [
+     {
+      "at": 11.2333,
+      "frame": 337,
+      "frm": "SC1",
+      "to": "SC2",
+      "transition": "location_change",
+      "environment_change": true
+     },
+     {
+      "at": 22.7667,
+      "frame": 683,
+      "frm": "SC2",
+      "to": "SC3",
+      "transition": "location_change",
+      "environment_change": true
+     },
+     {
+      "at": 34.7,
+      "frame": 1041,
+      "frm": "SC3",
+      "to": "SC4",
+      "transition": "location_change",
+      "environment_change": true
+     }
+    ]
+   },
+   "env_changes_declared": true,
+   "PASS": true
+  },
+  "EP_MIX": {
+   "assets": {
+    "frozen": {
+     "mc01_v3_master": "OK",
+     "stage1_approved": "OK",
+     "accepted_loco": "OK",
+     "stage3b_candidate": "OK",
+     "stage4_approved": "OK",
+     "stage4_1_approved": "OK",
+     "stage5_approved": "OK"
+    },
+    "env_release": true,
+    "env_packages": {
+     "ENV_HOMEKIT_TESTFIXTURE": true
+    }
+   },
+   "look_matches_locked_release": {
+    "SC1": {
+     "lights": true,
+     "world": true,
+     "engine": true,
+     "eevee": true,
+     "view": true,
+     "compositor": true,
+     "env_materials": true
+    },
+    "SC2": {
+     "lights": true,
+     "world": true,
+     "engine": true,
+     "eevee": true,
+     "view": true,
+     "compositor": true,
+     "env_materials": true
+    },
+    "SC3": {
+     "lights": true,
+     "world": true,
+     "engine": true,
+     "eevee": true,
+     "view": true,
+     "compositor": true,
+     "env_materials": true
+    }
+   },
+   "timeline": {
+    "frames": 1137,
+    "scenes": [
+     [
+      "SC1",
+      [
+       0,
+       317
+      ]
+     ],
+     [
+      "SC2",
+      [
+       318,
+       600
+      ]
+     ],
+     [
+      "SC3",
+      [
+       601,
+       1136
+      ]
+     ]
+    ],
+    "cuts": [
+     {
+      "at": 10.6,
+      "frame": 318,
+      "frm": "SC1",
+      "to": "SC2",
+      "transition": "location_change",
+      "environment_change": true
+     },
+     {
+      "at": 20.0333,
+      "frame": 601,
+      "frm": "SC2",
+      "to": "SC3",
+      "transition": "location_change",
+      "environment_change": true
+     }
+    ]
+   },
+   "env_changes_declared": true,
+   "PASS": true
+  }
+ },
+ "fixture_package": {
+  "manifest_sha256": "29ae7bafe78b61db39255d3930979bb5cb89164fe79efe8adc823a83da08569c",
+  "files": 22,
+  "note": "Rebuilding the fixture package gives identical JSON/textures but .blend files that differ by runtime memory addresses, so the manifest hash changes per build; overlay_registry.py takes the hash as an argument."
+ }
+}

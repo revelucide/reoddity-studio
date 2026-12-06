@@ -8,7 +8,15 @@
 #        python3 -I stage6_episode_runner.py status EPISODE_DIR
 import os, sys, json, time, traceback, subprocess, shutil, copy
 ENGINE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, ENGINE)
-import stage6_dependency_manager as DM
+import stage6_dependency_manager as DM, stage6_environments as ENVS
+def env_manifests(E): return sorted({os.path.realpath(ENVS.get(e)['manifest']) for e in E.env_names()})          # Warm Studio-only episodes: [DM.ENV_MANIFEST], as before
+def verify_packages(E):
+    """full hash check of every environment package the episode uses besides Warm Studio (Warm Studio is checked by DM.verify_all)."""
+    out = {}
+    for e in E.env_names():
+        R = ENVS.get(e)
+        if os.path.realpath(R['manifest']) != os.path.realpath(DM.ENV_MANIFEST) and R['package'] not in out: out[R['package']] = ENVS.verify_package(e)
+    return out
 STAGES = ['INPUT_VALIDATION', 'ASSET_RESOLUTION', 'NARRATION_ALIGNMENT', 'STORY_PLANNING', 'SCENE_ASSEMBLY', 'ANIMATION_COMPILATION', 'CAMERA_VALIDATION',
           'TECHNICAL_QC', 'PREVIEW_RENDER', 'PREVIEW_REVIEW', 'FINAL_RENDER', 'AUDIO_CAPTION_ASSEMBLY', 'FINAL_QC', 'DELIVERY_READY']
 class StageFail(Exception): pass
@@ -46,6 +54,9 @@ def s_input(E):
     if ids != [s['id'] for s in E.ep['scenes']]: raise StageFail(f'script scenes {ids} != episode scenes {[s["id"] for s in E.ep["scenes"]]}')
     for a, b in zip(parsed['scenes'], E.ep['scenes']):
         if a['environment'] != b['environment'] or a['transition_in'] != b['transition_in']: raise StageFail(f'{a["id"]}: script marker and episode spec disagree on environment/transition')
+    for e in E.env_names():                                          # only registered, approved-locked, manifest-pinned environments
+        try: ENVS.get(e)
+        except ENVS.EnvError as x: raise StageFail(f'environment: {x}')
     nar = E.ep['inputs']['narration']; info = None
     if nar:
         if not os.path.exists(E.p(nar)): raise StageFail(f'narration file missing: {nar}')
@@ -56,10 +67,12 @@ def s_input(E):
     elif not E.ep['approvals'].get('fixture'): raise StageFail('no narration supplied (only engineering fixtures may run without it)')
     return dict(phrases=len(parsed['phrases']), scenes=ids, narration=info, approvals=E.ep['approvals'],
                 acceptance_possible=bool(E.ep['approvals']['script_approved'] and E.ep['approvals']['narration_real'] and not E.ep['approvals'].get('fixture')))
-def k_assets(E): return DM.key('assets', E.env_names(), files=[DM.ENV_MANIFEST])
+def k_assets(E): return DM.key('assets', E.env_names(), files=env_manifests(E))
 def s_assets(E):
     v = DM.verify_all()
     if not v['PASS']: raise StageFail(f'approved release verification failed: {json.dumps({k: x for k, x in v["frozen"].items() if x != "OK"})} env={v["env_release"]["mismatched"][:5]}')
+    pk = verify_packages(E)
+    if not all(x['PASS'] for x in pk.values()): raise StageFail(f'environment package verification failed: {json.dumps({k: x["mismatched"][:5] for k, x in pk.items() if not x["PASS"]})}')
     st = {}
     for e in E.env_names():
         E.bpy('_staging', E.d, e); st[e] = jload(E.p('scenes', 'staging', f'ENV_{e}_staging.json'))
@@ -131,19 +144,19 @@ def s_camera(E):
     jdump(perf, E.p('plan', f'MC01_STAGE6_{E.ep["episode_id"]}_PerformancePlan.json'))
     return dict(scenes={k: dict(face=v['face']['PASS'], continuity=v['continuity']['max_hips_step_m'], head_in_frame=v['camera']['head_in_frame_frac']) for k, v in reps.items()},
                 frames=tl['frames'], cuts=[(c['frm'], c['to'], c['transition']) for c in tl['cuts']], sfx=len(tl['sfx']))
-def k_tqc(E): return DM.key('tqc', E.st['stages']['CAMERA_VALIDATION']['key'], files=[DM.ENV_MANIFEST])
+def k_tqc(E): return DM.key('tqc', E.st['stages']['CAMERA_VALIDATION']['key'], files=env_manifests(E))
 def s_tqc(E):
     import stage6_scene_assembler as SA
-    v = DM.verify_all(); looks = {}
+    v = DM.verify_all(); pk = verify_packages(E); looks = {}
     for e in E.env_names(): E.bpy('_looksig', E.d, e)
     for sc in E.ep['scenes']:
         ref = jload(E.p('scenes', 'staging', f'ENV_{sc["environment"]}_looksig.json')); sig = jload(E.p('scenes', sc['id'], f'{sc["id"]}_compile.json'))['look_signature']
         looks[sc['id']] = {k: sig[k] == ref[k] for k in ref}
     tl = jload(E.p('plan', f'MC01_STAGE6_{E.ep["episode_id"]}_Timeline.json'))
-    r = dict(assets=dict(frozen=v['frozen'], env_release=v['env_release']['PASS']), look_matches_locked_release=looks,
+    r = dict(assets=dict(frozen=v['frozen'], env_release=v['env_release']['PASS'], **({'env_packages': {k: x['PASS'] for k, x in pk.items()}} if pk else {})), look_matches_locked_release=looks,
              timeline=dict(frames=tl['frames'], scenes=[(s['id'], s['frames']) for s in tl['scenes']], cuts=tl['cuts']),
              env_changes_declared=all(c['transition'] in ('location_change', 'time_jump') for c in tl['cuts'] if c['environment_change']))
-    r['PASS'] = v['PASS'] and all(all(x.values()) for x in looks.values()) and r['env_changes_declared']
+    r['PASS'] = v['PASS'] and all(x['PASS'] for x in pk.values()) and all(all(x.values()) for x in looks.values()) and r['env_changes_declared']
     jdump(r, E.p('qc', 'technical_qc.json'))
     if not r['PASS']: raise StageFail(f'technical QC failed: {json.dumps({k: r[k] for k in ("look_matches_locked_release", "env_changes_declared")})}')
     return dict(PASS=True)
@@ -209,7 +222,7 @@ def s_avfinal(E):
     return dict(mp4=out, sha256=r['sha256'], captions_word_timed=r['captions']['all_word_timed'])
 def k_fqc(E): return DM.key('fqc', E.st['stages']['AUDIO_CAPTION_ASSEMBLY']['key'])
 def s_fqc(E):
-    r = jload(E.p('qc', 'final_media.json')); v = DM.verify_all(); ok = r['media']['PASS'] and r['audio']['PASS'] and r['captions']['PASS'] and r['captions']['all_word_timed'] and v['PASS']
+    r = jload(E.p('qc', 'final_media.json')); v = DM.verify_all(); pk = verify_packages(E); ok = r['media']['PASS'] and r['audio']['PASS'] and r['captions']['PASS'] and r['captions']['all_word_timed'] and v['PASS'] and all(x['PASS'] for x in pk.values())
     jdump(dict(r, assets=v['frozen'], PASS=ok), E.p('qc', 'final_qc.json'))
     if not ok: raise StageFail('final QC failed (see qc/final_qc.json)')
     return dict(PASS=True)
@@ -242,7 +255,7 @@ def _staging(d, env):
     r = SA.staging(env, f'{d}/scenes/staging'); jdump(r, f'{d}/scenes/staging/ENV_{env}_staging.json')
 def _looksig(d, env):
     import stage6_scene_assembler as SA
-    jdump(SA.staged_look_signature(f'{d}/scenes/staging/ENV_{env}_staged.blend'), f'{d}/scenes/staging/ENV_{env}_looksig.json')
+    jdump(SA.staged_look_signature(f'{d}/scenes/staging/ENV_{env}_staged.blend', env), f'{d}/scenes/staging/ENV_{env}_looksig.json')
 def _compile(d, sid):
     import stage6_scene_assembler as SA
     P = jload(f'{d}/plan/{sid}/scene_plan.json'); env = jload(f'{d}/plan/{sid}/env.json'); SA.compile_scene(P, env, f'{d}/scenes/{sid}', f'{d}/plan/{sid}/timing.json')

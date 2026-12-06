@@ -1,5 +1,7 @@
 # MC_01 Stage 6 — Module D: multi-scene environment assembly.
-#  * staging(): episode-local copies of the LOCKED ENV_WARM_STUDIO_v1.0 scenes, textures relinked to the release's packaged textures
+#  Environments are resolved by name through stage6_environments (registry of approved, hash-locked packages); the Warm Studio gym and
+#  office resolve to the same files, code and settings as before.
+#  * staging(): episode-local copies of the LOCKED environment package scenes, textures relinked to the package's packaged textures
 #    (RELINK_TEXTURES.md), every image verified to resolve. The release itself is never written.
 #  * blocking(): Stage 5 spatial blocking + path generator (accepted loco/IK underneath) per scene, episode-local marks validated.
 #  * scene_plan(): Stage 5 make_plan generalised for episode scenes (any env, optional stimulus, no door-exit rule) + prop inserts.
@@ -8,21 +10,21 @@
 # One scene = one continuous take played 1:1 (no hidden relocation). Scenes are joined only by declared hard cuts.
 import os, sys, json, math, copy, hashlib, shutil, importlib.util
 W = '/home/claude/work'; ENGINE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [ENGINE, f'{W}/s5', f'{W}/s41', f'{W}/s2', f'{W}/stage1_approved', f'{W}/s3b']
-import stage6_dependency_manager as DM
-REL = DM.ENV_RELEASE; FPS = 30
-STYLE = json.load(open(f'{REL}/style/environment_style_profile.json')); REG5 = json.load(open(f'{REL}/dependencies/stage5/stage5_asset_registry.json'))
-RELEASE_SCENES = dict(gym=f'{REL}/scenes/MC01_STAGE5_1_GymDay.blend', office=f'{REL}/scenes/MC01_STAGE5_1_Office.blend')
-TEX_DIRS = [f'{REL}/textures/stage5', f'{REL}/textures/stage5_1']
-def env_json(name): return json.load(open(f'{REL}/dependencies/stage5/env/ENV_{name}.json'))
+import stage6_dependency_manager as DM, stage6_environments as ENVS
+FPS = 30
+def env_json(name): return ENVS.env_json(name)
+def _asset_type(env_name, asset_id): return ENVS.asset(env_name, asset_id)['type']
 def _load(name, path):
     spec = importlib.util.spec_from_file_location(name, path); m = importlib.util.module_from_spec(spec); sys.modules[name] = m; spec.loader.exec_module(m); return m
 # ------------------------------------------------------------------ staging (Blender)
 def staging(env_name, out_dir):
     import bpy
-    src = RELEASE_SCENES[env_name]; os.makedirs(out_dir, exist_ok=True); dst = f'{out_dir}/ENV_{env_name}_staged.blend'
-    src_sha = DM.sha(src); bpy.ops.wm.open_mainfile(filepath=src)
+    R = ENVS.get(env_name); src = R['scene']; os.makedirs(out_dir, exist_ok=True); dst = f'{out_dir}/ENV_{env_name}_staged.blend'
+    src_sha = DM.sha(src)
+    if src_sha != R['files'][os.path.relpath(src, R['release_dir'])]['sha256']: raise ENVS.EnvError(f'{env_name}: package scene does not match its manifest')
+    bpy.ops.wm.open_mainfile(filepath=src)
     idx = {}
-    for d in TEX_DIRS:
+    for d in R['texture_dirs']:
         for f in os.listdir(d): idx[f] = f'{d}/{f}'
     rel, kept, missing = [], [], []
     for im in bpy.data.images:
@@ -36,7 +38,7 @@ def staging(env_name, out_dir):
         if im.filepath and not im.packed_file and not os.path.exists(bpy.path.abspath(im.filepath)): missing.append(im.filepath)
     bpy.ops.wm.save_as_mainfile(filepath=dst, copy=True)        # copy=True: the open file stays the release scene; nothing saved over it
     assert DM.sha(src) == src_sha, 'release scene changed during staging'
-    return dict(env=env_name, release_scene=os.path.relpath(src, REL), release_sha256=src_sha, staged=dst, staged_sha256=DM.sha(dst), relinked=len(rel),
+    return dict(env=env_name, release_scene=os.path.relpath(src, R['release_dir']), release_sha256=src_sha, staged=dst, staged_sha256=DM.sha(dst), relinked=len(rel),
                 character_textures_in_place=len(kept), missing=sorted(set(missing)), PASS=not missing)
 # ------------------------------------------------------------------ blocking (pure python; path generator runs the accepted loco tools)
 def blocking(scene, P41, L, out_dir):
@@ -82,11 +84,11 @@ def scene_plan(scene, P41, B, env, L, staged_blend):
     if scene.get('stimulus'):
         st = scene['stimulus']; pr = next(p for p in env['props'] if p['id'] == st['prop']); sx, sy, sz = st.get('point') or pr['anchors'][st['anchor']]   # episode aim point (env untouched)
         hd = B['heading_leg0_deg']; stop = B['stop_world_leg0']; az = (math.degrees(math.atan2(sx - stop[0], -(sy - stop[1]))) - hd + 180) % 360 - 180
-        prm = REG5['assets'][pr['asset']]['params']
+        prm = ENVS.asset(scene['environment'], pr['asset'])['params']
         P['props'].append(dict(id=pr['id'], type='sign', object_kind='sign' if pr.get('text') else 'object', text=(pr.get('text') or {}).get('lines', []), anchor='env', azimuth_deg=round(az, 2),
                                distance=round(math.dist(stop, (sx, sy)), 3), height=sz, cap_height_m=(pr.get('text') or {}).get('cap_height_m', 0.2), _world=[sx, sy, sz],
                                size=[prm.get('width', 1.0), prm.get('height', 1.0)]))
-    door = next((p for p in env['props'] if REG5['assets'][p['asset']]['type'] == 'door'), None)
+    door = next((p for p in env['props'] if _asset_type(scene['environment'], p['asset']) == 'door'), None)
     St2 = dict(viewpoints=scene['viewpoints'], establishing_viewpoint=scene.get('establishing_viewpoint'), follow_viewpoint=scene.get('follow_viewpoint'),
                exit_viewpoint=scene.get('follow_viewpoint'), door_point=scene.get('door_point') or ([*door['anchors']['threshold'][:2], 1.0] if door else [*B['config']['start'], 1.0]),
                stimulus_prop=(scene.get('stimulus') or {}).get('prop'))
@@ -186,20 +188,21 @@ def char_fingerprint():
                         except TypeError: h.update(repr(round(i.default_value, 5) if isinstance(i.default_value, float) else i.default_value).encode())
                 if n.bl_idname == 'ShaderNodeTexImage' and n.image: h.update((os.path.realpath(bpy.path.abspath(n.image.filepath)) if n.image.filepath else n.image.name).encode())
     return h.hexdigest()
-def look_signature(sc):
+def look_signature(sc, material_prefix='S51_'):
     """render/lighting state that must equal the locked release scene (camera/character excluded)."""
     import bpy
     L = sorted((o.name, o.data.type, round(o.data.energy, 4), [round(x, 4) for x in o.data.color], [round(x, 3) for x in o.location]) for o in bpy.data.objects if o.type == 'LIGHT')
     w = sc.world.node_tree.nodes['Background']; e = sc.eevee; v = sc.view_settings
     return dict(lights=L, world=[[round(x, 4) for x in w.inputs['Color'].default_value], round(w.inputs['Strength'].default_value, 4)], engine=sc.render.engine,
                 eevee=[e.taa_render_samples, e.use_shadows, e.shadow_ray_count, e.shadow_step_count, e.use_fast_gi], view=[v.view_transform, v.look, round(v.exposure, 3), round(v.gamma, 3)],
-                compositor=bool(sc.compositing_node_group), env_materials=sorted({m.name.split('.')[0] for o in bpy.data.objects if o.type == 'MESH' and o.parent is None for m in o.data.materials if m and m.name.startswith('S51_')}))
+                compositor=bool(sc.compositing_node_group), env_materials=sorted({m.name.split('.')[0] for o in bpy.data.objects if o.type == 'MESH' and o.parent is None for m in o.data.materials if m and m.name.startswith(material_prefix)}))
 def compile_scene(P, env, OUT, timing_path):
     import bpy
     from mathutils import Matrix, Vector
     import stage4_animation_compiler as C41, stage5_camera_integration as CI, stage4_camera_system as CAM
-    _load('stage5_1_material_library', f'{REL}/code/stage5_1_material_library.py')
-    LP = _load('stage5_1_lighting_profiles', f'{REL}/code/stage5_1_lighting_profiles.py')      # release code; its sibling material library loads from code/
+    R = ENVS.get(P['environment']['name']); STYLE = ENVS.style(P['environment']['name'])
+    _load('stage5_1_material_library', f'{R["look_code_dir"]}/stage5_1_material_library.py')
+    LP = _load('stage5_1_lighting_profiles', f'{R["look_code_dir"]}/stage5_1_lighting_profiles.py')   # release code; its sibling material library loads from code/
     os.makedirs(OUT, exist_ok=True); sid = P['stage6']['scene']; P['_timing_path'] = timing_path
     validate6(P)
     C41.LOCO_BLEND = P['locomotion']['take']['blend']; body = C41.body_frames(P, f'{OUT}/{sid}_body.pkl')
@@ -217,7 +220,7 @@ def compile_scene(P, env, OUT, timing_path):
     bpy.ops.wm.open_mainfile(filepath=blend); sc = bpy.context.scene; sc.render.fps = FPS; sc.frame_start, sc.frame_end = 0, NF - 1
     fp0 = char_fingerprint()
     arm = bpy.data.objects['Joe_Rig']; arm.matrix_world = Matrix(M_take)
-    with bpy.data.libraries.load(P['environment']['blend'], link=False) as (src, dst): dst.collections = [f'ENV_{P["environment"]["name"]}']
+    with bpy.data.libraries.load(P['environment']['blend'], link=False) as (src, dst): dst.collections = [R['collection']]
     sc.collection.children.link(dst.collections[0])
     arm.animation_data_create(); order = sorted(arm.pose.bones, key=lambda b: len(b.parent_recursive))
     for pb in arm.pose.bones: pb.rotation_mode = 'QUATERNION'
@@ -240,14 +243,18 @@ def compile_scene(P, env, OUT, timing_path):
         for kp in fc.keyframe_points: kp.interpolation = 'CONSTANT'          # hard cuts stay hard (no interpolation across a cut)
     # locked Warm Studio look: release lighting/compositor code + locked style profile (same calls as the approved look-dev)
     E = env
-    envc = next(c for c in bpy.data.collections if c.name == f'ENV_{P["environment"]["name"]}'); EV = STYLE['environments'][P['environment']['name']]
+    envc = next(c for c in bpy.data.collections if c.name == R['collection']); EV = STYLE['environments'][R['style_key']]
     x0, y0, x1, y1 = E['room']['bounds']; chars = [o.name for o in bpy.data.objects if o.parent and o.parent.name == 'Joe_Rig']
     st = copy.deepcopy(STYLE)
     LP.apply(sc, st, EV['lighting'], (x0, y0, x1, y1), list(envc.all_objects), painterly=True, char_names=chars)
     for pr in E['props']:
-        if REG5['assets'][pr['asset']]['type'] == 'door' and EV.get('exterior_light'):
+        if _asset_type(P['environment']['name'], pr['asset']) == 'door' and EV.get('exterior_light'):
             X = EV['exterior_light']; ax, ay = pr['anchors']['outside'][:2]; LP._light(sc, f'S51_exterior_{pr["id"]}', 'AREA', X['color'], X['power_w'], loc=(ax, ay, 2.9), size=X['size_m'])
-    fp1 = char_fingerprint(); sig = look_signature(sc)
+    if R['light_prefix'] != 'S51_':                                      # release look code names what it creates S51_*; other packages keep their own prefix
+        for col in (bpy.data.objects, bpy.data.lights, bpy.data.worlds, bpy.data.node_groups):
+            for idb in col:
+                if idb.name.startswith('S51_') and (col is not bpy.data.objects or idb.type == 'LIGHT'): idb.name = R['light_prefix'] + idb.name[4:]
+    fp1 = char_fingerprint(); sig = look_signature(sc, R['material_prefix'])
     missing_img = sorted({im.filepath for im in bpy.data.images if im.filepath and not im.packed_file and not os.path.exists(bpy.path.abspath(im.filepath))})
     sc['stage6_scene'] = sid; sc['stage6_plan_sha256'] = DM.sha_obj(P)
     bpy.ops.wm.save_as_mainfile(filepath=blend)
@@ -258,6 +265,6 @@ def compile_scene(P, env, OUT, timing_path):
     rep = dict(scene=sid, blend=blend, frames=NF, content_key=content_key, shots=len(P['camera']['shots']), inserts=P['camera'].get('inserts_log', []), env_camera_fixes=P['camera']['environment_log'],
                readability=P['camera']['readability'], character_fingerprint=dict(candidate=fp0, compiled=fp1, unchanged=fp0 == fp1), missing_images=missing_img, look_signature=sig)
     json.dump(rep, open(f'{OUT}/{sid}_compile.json', 'w'), indent=1, default=list); return rep
-def staged_look_signature(staged_blend):
+def staged_look_signature(staged_blend, env_name=None):
     import bpy
-    bpy.ops.wm.open_mainfile(filepath=staged_blend); return look_signature(bpy.context.scene)
+    bpy.ops.wm.open_mainfile(filepath=staged_blend); return look_signature(bpy.context.scene, ENVS.get(env_name)['material_prefix'] if env_name else 'S51_')

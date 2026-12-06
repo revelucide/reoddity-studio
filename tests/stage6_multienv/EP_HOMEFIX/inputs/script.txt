@@ -1,0 +1,22 @@
+# TEST FIXTURE SCRIPT — engineering only, not for publication. Four home rooms from the sandbox-only ENV_HOMEKIT_TESTFIXTURE package.
+# Format (Stage 4.1 transcript): one phrase per line, *emphasis*, "|| pause=SECONDS". Scene markers "## SCENE <id> <environment> <transition>".
+## SCENE SC1 home_living open
+Saturday. Joe had one goal. || pause=0.4
+Do absolutely nothing. || pause=0.5
+He crossed the living room with purpose. || pause=0.4
+The couch was ready. Joe was *more* ready. || pause=0.8
+## SCENE SC2 home_kitchen location_change
+First, a snack. A small one. || pause=0.4
+Joe opened the fridge like a museum curator. || pause=0.5
+It contained one lemon. || pause=0.4
+The lemon looked *disappointed* in him. || pause=0.8
+## SCENE SC3 home_bedroom location_change
+Plan B was a nap. || pause=0.4
+Joe walked to the bedroom with dignity. || pause=0.5
+The bed had been made. By him. Last month. || pause=0.6
+He respected it too much to *ruin* it. || pause=0.8
+## SCENE SC4 home_office location_change
+So Joe went to his home office. || pause=0.4
+He sat down to do nothing, professionally. || pause=0.5
+Three emails later, he was working. || pause=0.5
+Saturday had *failed* him. || pause=1.0
