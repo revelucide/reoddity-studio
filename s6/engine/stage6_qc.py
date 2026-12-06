@@ -4,6 +4,7 @@
 import os, sys, json, math, subprocess
 W = '/home/claude/work'; sys.path[:0] = [os.path.dirname(os.path.abspath(__file__)), f'{W}/s41', f'{W}/s5', f'{W}/s2', f'{W}/stage1_approved', f'{W}/s3b']
 import numpy as np
+import stage6_framing as FRAME
 FPS = 30
 def face_limits(P):
     import stage4_animation_compiler as C
@@ -36,6 +37,7 @@ def qc_scene(scene_dir, sid):
     vis = [in_frame(cams[f], st[f]['head']) for f in range(NF) if cams[f]['preset'] != 'prop_insert']
     shots = P['camera']['shots']; short = [s['id'] for s in shots if s['end'] - s['start'] < 0.6 - 1e-6]
     fl = face_limits(P)
+    hf = FRAME.summary(cams, st)                                                   # owner rule: no hand cut by the frame edge (held cuts fail)
     # every frame's camera must belong to the shot that owns that frame (no stray frame from a replaced/neighbouring camera)
     owner = lambda f: next((s['id'] for s in shots if int(round(s['start'] * FPS)) <= f < int(round(s['end'] * FPS))), shots[-1]['id'])
     stray = [f for f in range(NF) if cams[f]['shot'] != owner(f)]
@@ -47,7 +49,8 @@ def qc_scene(scene_dir, sid):
              character=dict(fingerprint_unchanged=C['character_fingerprint']['unchanged'], missing_images=C.get('missing_images', ['(not checked)']),
                             PASS=C['character_fingerprint']['unchanged'] and C.get('missing_images', ['x']) == []),
              face=fl, camera=dict(shots=len(shots), readability_unresolved=unres, environment_unresolved=env_unres, head_in_frame_frac=round(sum(vis) / max(1, len(vis)), 4),
-                                  inserts=C['inserts'], short_shots=short, stray_frames=stray[:20], mixed_preset_shots=mixed, PASS=not unres and not env_unres and not short and not stray and not mixed and sum(vis) / max(1, len(vis)) >= 0.97))
+                                  inserts=C['inserts'], short_shots=short, stray_frames=stray[:20], mixed_preset_shots=mixed, hand_framing=hf,
+                                  PASS=not unres and not env_unres and not short and not stray and not mixed and sum(vis) / max(1, len(vis)) >= 0.97 and hf['PASS']))
     r['PASS'] = r['take']['status'] == 'PASS' and r['continuity']['PASS'] and r['character']['PASS'] and fl['PASS'] and r['camera']['PASS']
     return r
 def probe(mp4):

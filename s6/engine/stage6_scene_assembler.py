@@ -10,7 +10,7 @@
 # One scene = one continuous take played 1:1 (no hidden relocation). Scenes are joined only by declared hard cuts.
 import os, sys, json, math, copy, hashlib, shutil, importlib.util
 W = '/home/claude/work'; ENGINE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [ENGINE, f'{W}/s5', f'{W}/s41', f'{W}/s2', f'{W}/stage1_approved', f'{W}/s3b']
-import stage6_dependency_manager as DM, stage6_environments as ENVS
+import stage6_dependency_manager as DM, stage6_environments as ENVS, stage6_framing as FRAME
 FPS = 30
 def env_json(name): return ENVS.env_json(name)
 def _asset_type(env_name, asset_id): return ENVS.asset(env_name, asset_id)['type']
@@ -213,6 +213,7 @@ def compile_scene(P, env, OUT, timing_path):
     P['camera']['shots'] = shots; P['camera']['resolved'] = True; P['camera']['readability'] = rep
     cams = CI.solve5(shots, body['states'], P['props'], FPS); P['camera']['environment_log'] = list(CI.LOG)
     cams = apply_inserts(P, cams, body['states'], env); P.pop('_timing_path'); validate6(P)   # (apply_inserts also prunes superseded env-log entries)
+    cams, P['camera']['framing_log'] = FRAME.refine(cams, body['states'], P['props'], RU['readability'], CAM.FACE_H)   # owner rule: no hand cut by the frame edge
     faces, finfo, blinks = C41.face_frames(P); NF = P['frames']
     bpy.ops.wm.open_mainfile(filepath=P['locomotion']['take']['blend']); M_take = [list(r) for r in bpy.data.objects['Joe_Rig'].matrix_world]
     blend = f'{OUT}/{sid}.blend'
@@ -262,7 +263,7 @@ def compile_scene(P, env, OUT, timing_path):
     json.dump(P, open(f'{OUT}/{sid}_plan_resolved.json', 'w'), indent=1, sort_keys=True, default=list); json.dump(tracks, open(f'{OUT}/{sid}_tracks.json', 'w'), default=list)
     vol = copy.deepcopy(P); vol['locomotion']['take'].pop('sha256', None); vol['locomotion']['take'].pop('blend', None); vol['environment'].pop('blend', None)
     content_key = DM.sha_obj(dict(plan=vol, tracks=DM.sha_obj(tracks), staged=DM.sha(P['environment']['blend']), character=fp1, look=sig))   # render cache identity
-    rep = dict(scene=sid, blend=blend, frames=NF, content_key=content_key, shots=len(P['camera']['shots']), inserts=P['camera'].get('inserts_log', []), env_camera_fixes=P['camera']['environment_log'],
+    rep = dict(scene=sid, blend=blend, frames=NF, content_key=content_key, shots=len(P['camera']['shots']), inserts=P['camera'].get('inserts_log', []), env_camera_fixes=P['camera']['environment_log'], framing_fixes=P['camera']['framing_log'], hand_framing=FRAME.summary(cams[:NF], body['states'][:NF]),
                readability=P['camera']['readability'], character_fingerprint=dict(candidate=fp0, compiled=fp1, unchanged=fp0 == fp1), missing_images=missing_img, look_signature=sig)
     json.dump(rep, open(f'{OUT}/{sid}_compile.json', 'w'), indent=1, default=list); return rep
 def staged_look_signature(staged_blend, env_name=None):
