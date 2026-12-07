@@ -87,4 +87,25 @@ for name, ok in [('face entering the shot (out -> clipped 5 f -> in) is an entra
                  ('face clipped 5 f with no out-of-frame neighbour is HELD and fails', not mid['PASS'] and len(mid['face']['held_runs']) == 1),
                  (f'face clipped longer than {FR.FACE_TRANSIT_MAX} f fails even next to an out-of-frame frame', not long_['PASS'] and len(long_['face']['held_runs']) == 1)]:
     fails += not ok; print(('PASS' if ok else 'FAIL'), name)
+
+# profile turned slightly away is still judged; a real over-the-shoulder view is not
+def turned(st_, deg):
+    """face forward rotated deg (about the vertical) away from the direction from the face to the camera"""
+    P = st_['face']['pts']; cx, cy = sum(p[0] for p in P) / len(P), sum(p[1] for p in P) / len(P); tx, ty = CAM['loc'][0] - cx, CAM['loc'][1] - cy
+    a0 = math.atan2(ty, tx) + math.radians(deg); st_ = dict(st_, face=dict(st_['face'], fwd=(math.cos(a0), math.sin(a0), 0.0))); return st_
+prof = turned(stf(face(XE)), 105)    # cos ~ -0.26: profile, nose and cheek visible
+ots = turned(stf(face(XE)), 140)     # cos ~ -0.77: over-the-shoulder
+for name, ok in [('profile turned 105 deg away, clipped by the edge: still judged (clip)', FR.face_cut(CAM, prof) == ('clip', 'right')),
+                 ('over-the-shoulder (140 deg away) clipped by the edge: not judged', FR.face_cut(CAM, ots) is None)]:
+    fails += not ok; print(('PASS' if ok else 'FAIL'), name)
+# hand and face gates together: neither masks the other
+both = stf(face(-XE), arm=CASES['hand straddles right edge'][0], head_x=0.0)
+sb = FR.summary([dict(CAM)] * 10, [both] * 10)
+ok = (not sb['PASS'] and len(sb['held_runs']) == 1 and sb['held_runs'][0]['cuts'] == ['L:hand@right'] and len(sb['face']['held_runs']) == 1
+      and sb['face']['held_runs'][0]['cuts'] == ['face:clip@left'])
+fails += not ok; print(('PASS' if ok else 'FAIL'), 'held hand cut AND held face cut on the same frames: both reported, scene fails', [r['cuts'] for r in sb['held_runs']], [r['cuts'] for r in sb['face']['held_runs']])
+hand_only = FR.summary([dict(CAM)] * 10, [stf(face(0.0), arm=CASES['hand straddles right edge'][0])] * 10)
+face_only = FR.summary([dict(CAM)] * 10, [stf(face(XE))] * 10)
+ok = (not hand_only['PASS'] and hand_only['face']['PASS'] and not face_only['PASS'] and not face_only['held_runs'])
+fails += not ok; print(('PASS' if ok else 'FAIL'), 'hand-only cut fails via the hand gate; face-only cut fails via the face gate')
 print('ALL PASS' if not fails else f'{fails} FAILED'); sys.exit(1 if fails else 0)
