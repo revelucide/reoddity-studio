@@ -13,6 +13,13 @@
 # reported but not gated: the approved Stage 4 waist_up preset puts the bottom edge near elbow height by design, so gating elbows is
 # an owner decision about that preset. The reframe prefers framings that do not add elbow/shoulder cuts.
 # Frozen Stage 4.1/5 camera code is only called, never edited.
+# FACE gate (added after PR #8): the face is real geometry. Every vertex of Joe's 'Face' mesh (skinned to the Head bone) is taken at rest in
+# head-bone space; the front of the face (cheeks, nose, mouth, chin to FACE_CHIN below the eyes, forehead up to FACE_TOP above them; not
+# neck, scalp, ears or back of head) is binned to <= FACE_POINTS landmark points that move with the baked Head bone each frame. A frame is a FACE CUT when the face is
+# turned toward the camera and its landmarks straddle a frame edge, or lie inside the frame but within FACE_MARGIN of an edge (unsafe).
+# A run of face-cut frames that starts or ends with the face wholly out of frame (Joe entering or leaving the shot) and lasts at most
+# FACE_TRANSIT_MAX frames is an ENTRANCE/EXIT: reported, not failed. Any other face-cut run of FACE_HOLD_FRAMES or more is HELD and fails
+# camera QC. The reframe targets held face cuts (and held-or-not hand cuts as before) and may never create a face cut where there was none.
 import math
 X_EDGE, Y_EDGE = 9 / 16, 1.0   # normalised 9:16 frame (stage4_camera_system.project convention)
 SENSOR_H = 36.0
@@ -25,6 +32,40 @@ HOLD_FRAMES = 8                # 0.27 s at 30 fps
 GATED = ('hand', 'wrist')      # cuts that fail camera QC when held; elbow/shoulder are reported only
 def gated(cuts): return [x for x in cuts if x[1] in GATED]
 ARM_BONES = ('Arm', 'ForeArm', 'Hand')
+FACE_MARGIN = 0.015            # normalised units (frame is |x| <= 9/16): ~1.3% of frame width, ~14 px at 1080x1920
+FACE_HOLD_FRAMES = 3           # 0.1 s at 30 fps: a face cut this long fails camera QC (stricter than hands)
+FACE_TOP = 0.06                # m above eye level: forehead included, scalp/hair excluded
+FACE_FRONT = 0.02              # m in front of the head-bone axis: excludes ears and the back of the head
+FACE_CHIN = 0.13               # m below eye level: chin included, neck excluded (the Face mesh continues down the neck)
+FACE_POINTS = 40
+FACE_AWAY = -0.4               # face is judged while cos(face forward, direction to camera) > FACE_AWAY: frontal and profile views, incl. profiles
+                               # turned up to ~113 deg away (nose/cheek still visible); over-the-shoulder views (measured cos <= -0.43) are not judged
+FACE_ATTACH_MAX = 0.30         # m: face landmark centre must be this close to the head bone, else the compile fails
+FACE_TRANSIT_MAX = 12          # 0.4 s: longest face-edge crossing that still counts as entering/leaving the shot
+def face_rig(arm, face_obj, eyes_obj, prefix='mixamorig:'):
+    """once per scene, at rest: face landmark points and forward vector in head-bone space (from the real Face/Eyes mesh vertices)."""
+    import bpy
+    bpy.context.view_layer.update()                                  # world matrices must be current (the rig may just have been moved)
+    hb = arm.data.bones[f'{prefix}Head']; inv = (arm.matrix_world @ hb.matrix_local).inverted()
+    loc = lambda o: [inv @ (o.matrix_world @ v.co) for v in o.data.vertices]
+    E = loc(eyes_obj); e = sum(E, E[0] * 0) / len(E)
+    fwd = e.copy(); fwd.y = 0.0; fwd.normalize()                     # bone axis is local +Y; forward is the eyes' direction across it
+    pts = [v for v in loc(face_obj) if v.dot(fwd) > FACE_FRONT and e.y - FACE_CHIN <= v.y <= e.y + FACE_TOP]
+    side = fwd.cross(type(fwd)((0.0, 1.0, 0.0))); bins = {}
+    for v in pts:                                                    # keep the most forward vertex per (sideways, height) cell: the face outline + nose
+        k = (round(v.dot(side) / 0.025), round(v.y / 0.03)); b = bins.get(k)
+        if b is None or v.dot(fwd) > b.dot(fwd): bins[k] = v
+    sel = sorted(bins.values(), key=lambda v: (v.y, v.dot(side)))
+    step = max(1, math.ceil(len(sel) / FACE_POINTS)); sel = sel[::step]
+    return dict(bone=f'{prefix}Head', pts=[tuple(v) for v in sel], fwd=tuple(fwd))
+def face_points(arm, rig):
+    """per frame: world face landmarks and forward vector for the evaluated pose."""
+    from mathutils import Vector
+    M = arm.matrix_world @ arm.pose.bones[rig['bone']].matrix
+    pts = [M @ Vector(p) for p in rig['pts']]; ctr = sum(pts, Vector()) / len(pts)
+    if (ctr - M.translation).length > FACE_ATTACH_MAX:              # fail loudly: landmarks must sit on Joe's head
+        raise RuntimeError(f'face landmarks are {(ctr - M.translation).length:.2f} m from the head bone (max {FACE_ATTACH_MAX})')
+    return dict(pts=[tuple(p) for p in pts], fwd=tuple((M.to_3x3() @ Vector(rig['fwd'])).normalized()))
 SCALES = [round(1 + k * 0.025, 3) for k in range(-6, 13)]            # focal-length factor 0.85 .. 1.30
 SHIFTS = [round(k * 0.04, 2) for k in range(-3, 4)]                  # pan/tilt of the aim, normalised frame units
 def _cost(s, dx, dy): return abs(math.log(s)) + 0.6 * (abs(dx) + abs(dy))
@@ -78,6 +119,47 @@ def limb_cuts(c, st):
             if t * L < JOINT_R: out.append((i, ja, edge))
             elif (1 - t) * L < JOINT_R: out.append((i, jb, edge))
     return out
+def face_state(c, st):
+    """'out' (visible face wholly outside the frame), a face_cut tuple, or None (fine or not visible)."""
+    F = st.get('face')
+    if not F: return None
+    fc = face_cut(c, st)
+    if fc: return fc
+    P = F['pts']; ctr = [sum(p[i] for p in P) / len(P) for i in range(3)]; to_cam = [c['loc'][i] - ctr[i] for i in range(3)]
+    n = math.sqrt(sum(x * x for x in to_cam)) or 1.0
+    if sum(F['fwd'][i] * to_cam[i] / n for i in range(3)) <= FACE_AWAY: return None
+    q = [_proj(c, p) for p in P]
+    return 'out' if all(x is not None and not _inside(x) for x in q) else None
+def face_runs(cams, states, frames):
+    """runs of face-cut frames inside the given frames of ONE shot: [dict(frames=[f0,f1], n, cuts, transit)]."""
+    S = {f: face_state(cams[f], states[f]) for f in frames}; out = []
+    for f in frames:
+        if isinstance(S[f], tuple):
+            if out and f == out[-1]['frames'][1] + 1: out[-1]['frames'][1] = f; out[-1]['n'] += 1; out[-1]['cuts'].add(f'face:{S[f][0]}@{S[f][1]}')
+            else: out.append(dict(frames=[f, f], n=1, cuts={f'face:{S[f][0]}@{S[f][1]}'}))
+    for r in out:
+        r['cuts'] = sorted(r['cuts']); f0, f1 = r['frames']
+        r['transit'] = r['n'] <= FACE_TRANSIT_MAX and (S.get(f0 - 1) == 'out' or S.get(f1 + 1) == 'out')
+    return out
+def face_held_frames(cams, states, frames):
+    return {f for r in face_runs(cams, states, frames) if not r['transit'] and r['n'] >= FACE_HOLD_FRAMES for f in range(r['frames'][0], r['frames'][1] + 1)}
+def face_cut(c, st):
+    """None, or (kind, edge): 'clip' when the visible face straddles a frame edge, 'margin' when it is inside but within FACE_MARGIN."""
+    F = st.get('face')
+    if not F: return None
+    P = F['pts']; ctr = [sum(p[i] for p in P) / len(P) for i in range(3)]; to_cam = [c['loc'][i] - ctr[i] for i in range(3)]
+    n = math.sqrt(sum(x * x for x in to_cam)) or 1.0
+    if sum(F['fwd'][i] * to_cam[i] / n for i in range(3)) <= FACE_AWAY: return None   # face turned away from camera: not visible
+    q = [_proj(c, p) for p in P]
+    if any(x is None for x in q): return ('clip', 'behind')
+    ins = [_inside(x) for x in q]
+    if any(ins) and not all(ins): return ('clip', _edge(next(x for x, i in zip(q, ins) if not i)))
+    if not any(ins): return None                                     # face wholly out of frame: covered by head-in-frame QC
+    m = min(min(X_EDGE - abs(x[0]), Y_EDGE - abs(x[1])) for x in q)
+    if m < FACE_MARGIN:
+        x = min(q, key=lambda x: min(X_EDGE - abs(x[0]), Y_EDGE - abs(x[1])))
+        return ('margin', ('left' if x[0] < 0 else 'right') if X_EDGE - abs(x[0]) < Y_EDGE - abs(x[1]) else ('bottom' if x[1] < 0 else 'top'))
+    return None
 def head_in(c, st, m=HEAD_MARGIN):
     q = _proj(c, st['head']); return bool(q) and abs(q[0]) <= X_EDGE - m and abs(q[1]) <= Y_EDGE - m
 def audit(cams, states):
@@ -102,8 +184,8 @@ def refine(cams, states, props, readability, face_h):
     for f, c in enumerate(cams[:len(states)]):
         if c.get('preset') != 'prop_insert': shots.setdefault(c.get('shot'), []).append(f)
     for sid, frs in shots.items():
-        cut0 = {f: limb_cuts(cams[f], states[f]) for f in frs}
-        bad0 = [f for f in frs if gated(cut0[f])]
+        cut0 = {f: limb_cuts(cams[f], states[f]) for f in frs}; fc0 = {f: face_cut(cams[f], states[f]) for f in frs}; fh0 = face_held_frames(cams, states, frs)
+        bad0 = [f for f in frs if gated(cut0[f]) or f in fh0]
         if not bad0: continue
         info0 = sum(1 for f in frs if len(cut0[f]) > len(gated(cut0[f])))
         best = None
@@ -111,10 +193,12 @@ def refine(cams, states, props, readability, face_h):
             new = {f: _reframe(cams[f], s, dx, dy, face_h) for f in frs}
             if any(head_in(cams[f], states[f]) and (not head_in(new[f], states[f]) or head_moved(cams[f], new[f], states[f])) for f in frs): continue
             if any(readable(cams[f]) and not readable(new[f]) for f in frs): continue
+            if any(not fc0[f] and face_cut(new[f], states[f]) for f in frs): continue              # never create a face cut
             if sign and cams[frs[0]].get('preset') in ('reveal', 'env_reveal'):
                 if any((lambda q: not q or not _inside(q))(_proj(new[f], sign['_world'])) for f in frs): continue
             cuts = {f: limb_cuts(new[f], states[f]) for f in frs}
-            bad = [f for f in frs if gated(cuts[f])]; info = sum(1 for f in frs if len(cuts[f]) > len(gated(cuts[f])))
+            nc = dict(enumerate(cams)); nc.update(new); fh = face_held_frames(nc, states, frs)
+            bad = [f for f in frs if gated(cuts[f]) or f in fh]; info = sum(1 for f in frs if len(cuts[f]) > len(gated(cuts[f])))
             if best is None or (len(bad), info) < (len(best[1]), best[3]): best = ((s, dx, dy), bad, new, info)
             if not bad and info <= info0: break
         pre = cams[frs[0]].get('preset')
@@ -123,18 +207,18 @@ def refine(cams, states, props, readability, face_h):
             for f in frs: cams[f] = new[f]
             log.append(dict(shot=sid, preset=pre, frames=[frs[0], frs[-1]], lens_scale=s, pan=dx, tilt=dy, cut_frames_before=len(bad0), cut_frames_after=len(bad),
                             elbow_shoulder_frames_before=info0, elbow_shoulder_frames_after=info,
-                            note=f'hand/wrist cut at frame edge in {len(bad0)} frames -> whole-shot reframe: focal length x{s:.3f}, pan {dx:+.2f}, tilt {dy:+.2f} (camera position unchanged)'
+                            note=f'hand/wrist or face cut at frame edge in {len(bad0)} frames -> whole-shot reframe: focal length x{s:.3f}, pan {dx:+.2f}, tilt {dy:+.2f} (camera position unchanged)'
                                  + (f'; {len(bad)} frames remain' if bad else '')))
         else:
             log.append(dict(shot=sid, preset=pre, frames=[frs[0], frs[-1]], lens_scale=1.0, pan=0.0, tilt=0.0, cut_frames_before=len(bad0), cut_frames_after=len(bad0),
                             elbow_shoulder_frames_before=info0, elbow_shoulder_frames_after=info0,
-                            note=f'hand/wrist cut at frame edge in {len(bad0)} frames; no whole-shot reframe within limits keeps head/readability/sign'))
+                            note=f'hand/wrist or face cut at frame edge in {len(bad0)} frames; no whole-shot reframe within limits keeps head/readability/sign'))
     return cams, log
 def runs(aud):
     """contiguous runs of cut frames per shot: [dict(shot, preset, frames=[f0, f1], n, cuts)]."""
     out = []
     for f, sid, pre, cut in aud:
-        tags = {f'{"LR"[a]}:{w}@{e}' for a, w, e in cut}
+        tags = {('face:' if a is None else f'{"LR"[a]}:') + f'{w}@{e}' for a, w, e in cut}
         if out and out[-1]['shot'] == sid and f == out[-1]['frames'][1] + 1: out[-1]['frames'][1] = f; out[-1]['n'] += 1; out[-1]['cuts'] |= tags
         else: out.append(dict(shot=sid, preset=pre, frames=[f, f], n=1, cuts=tags))
     for r in out: r['cuts'] = sorted(r['cuts'])
@@ -144,6 +228,15 @@ def summary(cams, states):
     g = [(f, sid, pre, gated(cut)) for f, sid, pre, cut in aud if gated(cut)]
     o = [(f, sid, pre, [x for x in cut if x[1] not in GATED]) for f, sid, pre, cut in aud if len(cut) > len(gated(cut))]
     rs = runs(g); held = [r for r in rs if r['n'] >= HOLD_FRAMES]
+    shots = {}
+    for f, c in enumerate(cams[:len(states)]):
+        if c.get('preset') != 'prop_insert': shots.setdefault(c.get('shot'), []).append(f)
+    frs_ = [dict(r, shot=sid, preset=cams[fr[0]].get('preset')) for sid, fr in shots.items() for r in face_runs(cams, states, fr)]
+    fheld = [r for r in frs_ if not r['transit'] and r['n'] >= FACE_HOLD_FRAMES]
     return dict(method='arm joints' if states and states[0].get('arms') else 'hand point (fallback)', gated=list(GATED), cut_frames=sum(r['n'] for r in rs),
                 held_runs=held, transit_runs=[r for r in rs if r['n'] < HOLD_FRAMES], hold_frames=HOLD_FRAMES, joint_r_m=JOINT_R,
-                elbow_shoulder_report=dict(frames=len(o), runs=[r for r in runs(o) if r['n'] >= HOLD_FRAMES]), PASS=not held)
+                elbow_shoulder_report=dict(frames=len(o), runs=[r for r in runs(o) if r['n'] >= HOLD_FRAMES]),
+                face=dict(method='Face mesh landmarks' if states and states[0].get('face') else 'not available (no face landmarks in tracks)', cut_frames=sum(r['n'] for r in frs_),
+                          held_runs=fheld, entrance_exit_runs=[r for r in frs_ if r['transit']], short_runs=[r for r in frs_ if not r['transit'] and r['n'] < FACE_HOLD_FRAMES],
+                          hold_frames=FACE_HOLD_FRAMES, transit_max_frames=FACE_TRANSIT_MAX, margin=FACE_MARGIN, PASS=not fheld),
+                PASS=not held and not fheld)
