@@ -179,6 +179,13 @@
    "bytes": 19729206,
    "extract_to": "releases",
    "verify_with": "releases/ENV_WARM_STUDIO_v1.0_manifest.json"
+  },
+  "ENV_HOME_KIT_v1.0": {
+   "file": "ENV_HOME_KIT_v1.0.zip",
+   "sha256": "69200bba2cffcc455f9ccd68677ea246005edb02f81790f3f279844f2547d067",
+   "bytes": 6549890,
+   "extract_to": "releases",
+   "verify_with": "releases/ENV_HOME_KIT_v1.0_manifest.json"
   }
  },
  "committed_files": {
@@ -481,7 +488,9 @@
   "v3/final/strain_v3.txt": "9f831793ad6a512ee051655710fec9e215a942a433d61a496861c9ae2e25ca18",
   "v3/final/v3_lock.json": "86c6c52159c2f1abeceb0330843f047787d37140be755d0b3a936661c4065fde",
   "v3/final/v3_plan.json": "68810afff85ff567979d89c0a0f00ebbd3725fe615be745190f85c268977048e",
-  "v3/final/weight_grad.txt": "a2d4dc421bcee8d669f1407b0fb695b9265f49e843d976d53fbd63ad4a66bf53"
+  "v3/final/weight_grad.txt": "a2d4dc421bcee8d669f1407b0fb695b9265f49e843d976d53fbd63ad4a66bf53",
+  "releases/ENV_HOME_KIT_v1.0_manifest.json": "70a0bf9ab895f66f97135ec2be095b4669501b017418bb9682640f566208f213",
+  "releases/ENV_HOME_KIT_v1.0_QA_REPORT.md": "56338762671571c0063799a60ab4f5aeed08a8f9c28939791f6052c56e260dd0"
  },
  "development_paths": [
   "s6/",

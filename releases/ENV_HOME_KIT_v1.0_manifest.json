@@ -1,0 +1,375 @@
+{
+ "release_id": "ENV_HOME_KIT_v1.0",
+ "kit": "ENV_HOME_KIT",
+ "version": "1.0.0-rc",
+ "status": "CANDIDATE: quarantined; not approved, not released, not registered",
+ "built_from": {
+  "package": "ENV_HOME_KIT_v0.1",
+  "manifest_sha256": "3cf6541a8ccc26c8a86bbff500f440953a0db6cd5503e4e2923f0b6d5fe9a5a2"
+ },
+ "blender": "5.3.0",
+ "build": "code/build_v1.py: one fresh Blender process per room file, ASLR off (setarch -R), one CPU (taskset -c 0); rebuilds are byte-identical",
+ "stage6": {
+  "rooms": {
+   "hk_living": {
+    "scene": "scenes/HK_living.blend",
+    "collection": "ENV_hk_living",
+    "env_json": "env/ENV_hk_living.json",
+    "style_key": "hk_living"
+   },
+   "hk_kitchen": {
+    "scene": "scenes/HK_kitchen.blend",
+    "collection": "ENV_hk_kitchen",
+    "env_json": "env/ENV_hk_kitchen.json",
+    "style_key": "hk_kitchen"
+   },
+   "hk_bedroom": {
+    "scene": "scenes/HK_bedroom.blend",
+    "collection": "ENV_hk_bedroom",
+    "env_json": "env/ENV_hk_bedroom.json",
+    "style_key": "hk_bedroom"
+   },
+   "hk_office": {
+    "scene": "scenes/HK_office.blend",
+    "collection": "ENV_hk_office",
+    "env_json": "env/ENV_hk_office.json",
+    "style_key": "hk_office"
+   }
+  },
+  "style": "style/home_kit_style_profile.json",
+  "asset_registry": "registry/assets.json",
+  "texture_dirs": [
+   "textures"
+  ],
+  "light_prefix": "HK_",
+  "material_prefix": "HK_",
+  "fps": 30
+ },
+ "file_count": 81,
+ "files": {
+  "README.md": {
+   "sha256": "be1d97b21ab1b0bd88fab3f43acf8367103bb43ede66283e92ed696a3ca9dc49",
+   "bytes": 2727
+  },
+  "code/build_v1.py": {
+   "sha256": "a1422a5c2e1216b17a7e8fde553b3f7b2ea888e3788c8649ac216f53d9a1e581",
+   "bytes": 6642
+  },
+  "code/room_v1.py": {
+   "sha256": "4c80b27fe116886feffbf616b36d09cb986d7e4f3d040ec56efc7b18551158fb",
+   "bytes": 3545
+  },
+  "code/staging_v1.json": {
+   "sha256": "17f9739728c6d6ee103e89dbed2d1155cf9497d5527a77ebb45b2a36a0e40217",
+   "bytes": 2630
+  },
+  "code/validate_v1.py": {
+   "sha256": "a00364c0ccaf7e3ee50f9dc98c8d241f4197b17a876964e38eef72c6dce53132",
+   "bytes": 11605
+  },
+  "env/ENV_hk_bedroom.json": {
+   "sha256": "3867d683dd4ba10bad42804eb138d7cf3bcb8aebc7eae4ca7898a91176fb3303",
+   "bytes": 12875
+  },
+  "env/ENV_hk_kitchen.json": {
+   "sha256": "1a7a2b10cde7c38ab59d64ea7f432bc8529e951cfbc8a63140617f7d0ed72b21",
+   "bytes": 18821
+  },
+  "env/ENV_hk_living.json": {
+   "sha256": "9209bd515936e8f7b8ee5240fd5f3bca1e9dc22b57ff4de3250bdc244f442290",
+   "bytes": 15039
+  },
+  "env/ENV_hk_office.json": {
+   "sha256": "525140187ddb97894b4bd4243c6938b88d782af8ca16f4f226b2773cacd6c22b",
+   "bytes": 13398
+  },
+  "materials/HOME_KIT_materials.blend": {
+   "sha256": "5f5cbe1a8e01af68b77f50f96f5b8fd94f91ee8da757895d6b8af5906cb30485",
+   "bytes": 2166748
+  },
+  "props/HK_armchair.blend": {
+   "sha256": "23c2dc66d21859446bc2365d945314a4438cb3323bcbbfc58df0b6a71ae5cb92",
+   "bytes": 298123
+  },
+  "props/HK_backpack.blend": {
+   "sha256": "c2943467834ac46d874cd18091c8099e51fe4967fec6c64700436456de0168bc",
+   "bytes": 290329
+  },
+  "props/HK_bed_blanket.blend": {
+   "sha256": "d43572346f8233ac1cda4ad8b8fab802437196bd31b25f9ea934ae1a0c876cdf",
+   "bytes": 213784
+  },
+  "props/HK_bed_double.blend": {
+   "sha256": "987d9219c9cde0a5e376e31f3921e5e0237ec437343d67a712a55bbe35c1f278",
+   "bytes": 394124
+  },
+  "props/HK_bed_pillow.blend": {
+   "sha256": "76493a610d6779e55d210918bf2624464e29e50d2f77c4c1ce4c94b6bb9119ae",
+   "bytes": 197558
+  },
+  "props/HK_book_row.blend": {
+   "sha256": "94e3fff3940fbb6f32b5413428914be8d44efad182618f7f40bb02fe80d3799f",
+   "bytes": 444337
+  },
+  "props/HK_books_stack.blend": {
+   "sha256": "a4f57811711862285d81b31e7eacf9312af343fa7870a1e4b465287bad9330c5",
+   "bytes": 302488
+  },
+  "props/HK_bookshelf_home.blend": {
+   "sha256": "b64ef3cf93beccd6e206651b25b5c962029995b638fa535e8f8b94eb47de5a26",
+   "bytes": 289468
+  },
+  "props/HK_bowl.blend": {
+   "sha256": "9cec0cf838d00052957bcf5c835b7f64a3acc44270f307cc5126618377da8e6b",
+   "bytes": 210860
+  },
+  "props/HK_coffee_table.blend": {
+   "sha256": "c6efd687338a81f778f777c68d0bc75168580f2e3d3efd052765d1a9d15d7458",
+   "bytes": 282592
+  },
+  "props/HK_counter_base_60.blend": {
+   "sha256": "2f3bc08e32541ec0502d35cba33eb7e1b2198bf3a0483e3e0c735fd2f923e557",
+   "bytes": 368347
+  },
+  "props/HK_counter_sink_80.blend": {
+   "sha256": "3c39d9c4f56c5e933a3435089336464994fa1b6776a0c0f0471d8ee90f444183",
+   "bytes": 405205
+  },
+  "props/HK_curtains_pair.blend": {
+   "sha256": "612b056ba85a97a5fa85616763df30740895428b5c38861b6afedda6bd551461",
+   "bytes": 391056
+  },
+  "props/HK_curtains_short.blend": {
+   "sha256": "51746996cce108e5c69d637056bc5dcc20cd6fe9a0760d00bd81c5e1cdd84011",
+   "bytes": 324496
+  },
+  "props/HK_desk.blend": {
+   "sha256": "9f9129c0b03ee0d215501faf946a53bbb9a52cc9b64ab430ade3fda54b0c61a5",
+   "bytes": 379781
+  },
+  "props/HK_dining_chair.blend": {
+   "sha256": "362df10ed9c03f7968f87c557e09b44e027f8e698bb49ce1bef3fa7e4157f270",
+   "bytes": 325073
+  },
+  "props/HK_dining_table.blend": {
+   "sha256": "49bce70e71156c309d920bfb48515dcccb75fd0629cc5316ef812a4bcc04a402",
+   "bytes": 279276
+  },
+  "props/HK_door_interior.blend": {
+   "sha256": "80218f932ab569e3376566450ebd0eafb8f67a405f93d76911f5ea301c9fdbb1",
+   "bytes": 289092
+  },
+  "props/HK_floor_lamp.blend": {
+   "sha256": "54c1be82f39979b7c9b6aa75aa3c1cf84a43a144ca2f341009fb42ea7a7d4384",
+   "bytes": 272629
+  },
+  "props/HK_houseplant.blend": {
+   "sha256": "992fad041618813c5859dfa617b258a0759fade27544a7fc23be0e67593c6c7d",
+   "bytes": 337386
+  },
+  "props/HK_laptop.blend": {
+   "sha256": "f11c5677cea5583f413ebe688f715ac71782928a5dfedf49140b2115c43b9dd3",
+   "bytes": 246545
+  },
+  "props/HK_laundry_basket.blend": {
+   "sha256": "57d36a564787c8f6a1fbd1f12d9e434670fa3d594ba8bd8782b2bdbf4d5adb14",
+   "bytes": 407791
+  },
+  "props/HK_magazines.blend": {
+   "sha256": "369acd2187fa01d602339a60443ad12f4204dd6306a29007ed43f0dbd30041ec",
+   "bytes": 207557
+  },
+  "props/HK_mug.blend": {
+   "sha256": "1aceb469a6dcd793d16d8a486aa5f39a5d88812a3b7b4329afaec40e6c80c9fa",
+   "bytes": 219245
+  },
+  "props/HK_nightstand.blend": {
+   "sha256": "f0018f809c3172d863df8786d5f58884d914d9dd032b3679a4b0befbc02970fd",
+   "bytes": 368907
+  },
+  "props/HK_office_chair.blend": {
+   "sha256": "bfbaa663d3d034efca216baedf69c1e515894599545601302f7e15ce769d971f",
+   "bytes": 382309
+  },
+  "props/HK_pendant_lamp.blend": {
+   "sha256": "3c22ae22b51f685d3c04a415439a50801d5f2f15a7ef7e6d952f5dfa93019b43",
+   "bytes": 251021
+  },
+  "props/HK_phone.blend": {
+   "sha256": "cb8510279156f468179f19219c8fb6bce64d81cf6dd0da61dd852a01663bc4ca",
+   "bytes": 206775
+  },
+  "props/HK_plant_small.blend": {
+   "sha256": "10f6c8be8198eb81f435994bca9eac54b2660381b34a19458a0f6469c6f7d8bb",
+   "bytes": 244621
+  },
+  "props/HK_plate.blend": {
+   "sha256": "d0e483407b9f2c8e0a58fe87d882f2edf139a5c48caf3c0b053e3d46e2ac1fd5",
+   "bytes": 181465
+  },
+  "props/HK_refrigerator.blend": {
+   "sha256": "27bac097fc089f55640be2af36b9c406cf7d8c23a3394805f579002b17d43720",
+   "bytes": 223690
+  },
+  "props/HK_remote.blend": {
+   "sha256": "f2c866d3f1c8ca2aab0e91c5d8e1af5f806c72a4dcd28f73c88f2836cf02662b",
+   "bytes": 172418
+  },
+  "props/HK_rug_bedroom.blend": {
+   "sha256": "a2e212a240e12cf05f1d4716034ea35f2198a28910bc3b9dec9d2380fcdd3d9d",
+   "bytes": 172495
+  },
+  "props/HK_rug_living.blend": {
+   "sha256": "9d9b1d0e3b94209cccf4c9f64a9a0c1bb6f7d31c62555d2ebaf32d8dcd9c83ea",
+   "bytes": 172495
+  },
+  "props/HK_side_table.blend": {
+   "sha256": "1dcfdd140a06dbcb825d5fb651ab249e8a80c2174ca03ffac04ece93619bbcf7",
+   "bytes": 268367
+  },
+  "props/HK_sneakers_pair.blend": {
+   "sha256": "e97f021b9ff946fca0eeac35abb8d509a008baecf3d966274ae08154a6529fff",
+   "bytes": 243376
+  },
+  "props/HK_sofa_3seat.blend": {
+   "sha256": "896ac0b50df4197b111590b252d3ba4323e84cf6cb6c8237205a021ccf40fd45",
+   "bytes": 319835
+  },
+  "props/HK_table_lamp.blend": {
+   "sha256": "dda3135c74c03cb14459b4fd49c46aab2fbf2e4c46db08f94041c83ce21cd6e2",
+   "bytes": 246484
+  },
+  "props/HK_throw_pillow.blend": {
+   "sha256": "de1af90cf7ebdb355afc927581c5ef9a4079a4a278a0c99ed82e35add4c705e9",
+   "bytes": 197564
+  },
+  "props/HK_trash_bin.blend": {
+   "sha256": "718abb09851fb3389a93faee75d7c964bca6490a73e4757f7e5538b90d5b593b",
+   "bytes": 242022
+  },
+  "props/HK_tv_55.blend": {
+   "sha256": "fffefabc97e70ea61199f97b6decef2ed7978ee3def5a281c33c1a8eb19a5658",
+   "bytes": 218296
+  },
+  "props/HK_tv_stand.blend": {
+   "sha256": "fd11b01f65beee36bb22007181c98125bb23111b3495c929350c629b91bb63d7",
+   "bytes": 382284
+  },
+  "props/HK_utensils_set.blend": {
+   "sha256": "828900a2541d90659657303cd407f471e5e624e2aa310e6e570ed6c0a63757fc",
+   "bytes": 208350
+  },
+  "props/HK_wall_art_1.blend": {
+   "sha256": "782f09d6789bc6676f1d2871df3ef131e2c5cc4be2075a9778573e055a7ab315",
+   "bytes": 207480
+  },
+  "props/HK_wall_art_2.blend": {
+   "sha256": "5105fea7db472e88e6a782fdcc6a956caef75c1e155a3c559a90011484a5ab78",
+   "bytes": 207480
+  },
+  "props/HK_wall_art_3.blend": {
+   "sha256": "ac7777dc6ebd3b899417101f041b27e97ff3d4246c8c7c6cfb9166dc20249f12",
+   "bytes": 207480
+  },
+  "props/HK_wall_cabinet_60.blend": {
+   "sha256": "f8f97aaec901a125543009a963cdb250d7d4d553c60bffd3e8e8b637e44021b5",
+   "bytes": 212813
+  },
+  "props/HK_wall_calendar.blend": {
+   "sha256": "3d6251aa10cffae5a964d35c4de675f49232e98c76179eb5c32583f3cbb68519",
+   "bytes": 242891
+  },
+  "props/HK_wall_clock.blend": {
+   "sha256": "b26b90d5979b977938109353a42c8de3530521e72f7a7f2768268f0b6b91c96e",
+   "bytes": 235553
+  },
+  "props/HK_wall_shelf.blend": {
+   "sha256": "4b9e5de1e9434585b6613ed3b82107cadb94e3662a3cc6ca8780660cdccfea4e",
+   "bytes": 237929
+  },
+  "props/HK_water_bottle.blend": {
+   "sha256": "4d78293740239cb8fbaca61318000a9ceec6f6f5a15280c6c9ed0efbe71fa4c3",
+   "bytes": 234998
+  },
+  "props/HK_window_module.blend": {
+   "sha256": "f9a00e29fd9c6142386b8ec80c86615ea0d3555e4b0fb5ffbcab368df1dcce40",
+   "bytes": 240020
+  },
+  "registry/HOME_KIT_registry.json": {
+   "sha256": "0d3810caf5834b0850dd066a920c03ff5b918085d2dc8c35ccf73bbe2855f627",
+   "bytes": 49149
+  },
+  "registry/assets.json": {
+   "sha256": "5bf50bca4662b77936f5413a2a5e99826bd234bbd0a8fffc06fbe93c17ea55ed",
+   "bytes": 20540
+  },
+  "scenes/HK_bedroom.blend": {
+   "sha256": "c900c0045d3b1166e1d2e2867f609ecf71da9b9c6e7ecaec89d61cc36e2d91da",
+   "bytes": 206727
+  },
+  "scenes/HK_kitchen.blend": {
+   "sha256": "aafcd3dafadf1c80b82eb66ef47d98db420dc3720bf313a4b1810d2319acda1c",
+   "bytes": 201198
+  },
+  "scenes/HK_living.blend": {
+   "sha256": "437a9ba6bef6fa242bebe1c18ba57c58265ff73c21a6e101e5f5351271ff389e",
+   "bytes": 219511
+  },
+  "scenes/HK_office.blend": {
+   "sha256": "8727dc7d0e0c243c94a14bd3502f02fb7eb73e35e7825481dc0b2531b27039ad",
+   "bytes": 214152
+  },
+  "style/home_kit_style_profile.json": {
+   "sha256": "5131ace425259156ceffc28d44e4ecdfacb7b703b393cc21cc9a5c3256d64ac9",
+   "bytes": 12647
+  },
+  "textures/hk_art_1.png": {
+   "sha256": "96cf6d3e819e8fd878aa3f65489fba0b1a5491f394dbb5d7cc0e6f2b2025d5de",
+   "bytes": 9464
+  },
+  "textures/hk_art_2.png": {
+   "sha256": "1b0f3852d505367e060d517afda631c2eff9cbeb11caa9b44949a6e74ddfa85a",
+   "bytes": 8197
+  },
+  "textures/hk_art_3.png": {
+   "sha256": "59998c627b3818dba81bea6e0467b115f62c39f45bb8907acf50f2fbb0083481",
+   "bytes": 8893
+  },
+  "textures/hk_calendar.png": {
+   "sha256": "5a53502f51da995842afa33d13d8d28dfe9f0278c5218d6679c02fc3c9a931cc",
+   "bytes": 36895
+  },
+  "textures/hk_clock_face.png": {
+   "sha256": "31cbf16c8021bd4091df3725724dfaada3576b49990150e943a3a51696fdefa0",
+   "bytes": 9064
+  },
+  "textures/hk_magazine_1.png": {
+   "sha256": "7aee3ba2cc1816904a26799e339dff6887b05b7b176a3e18ee7d5b6d6b1634be",
+   "bytes": 5212
+  },
+  "textures/hk_magazine_2.png": {
+   "sha256": "d2806032181b6d75d8155103dcff2c4534cb4e990aaf3795d4c79f810bacb62c",
+   "bytes": 7182
+  },
+  "textures/hk_rug_bedroom.png": {
+   "sha256": "c10ef2e866d3b016509268954a2e5a38ee2051aee175fbb99ef5aa54716cc728",
+   "bytes": 3402
+  },
+  "textures/hk_rug_living.png": {
+   "sha256": "df31f72cf2aabad58044de18af9be2203184039b4092ee246a90842875939029",
+   "bytes": 3729
+  },
+  "textures/hk_tv_off.png": {
+   "sha256": "1e96106fb2ee0c1900d65d6d5181c36e83c102dcf24eef18729117c1ca9e0d8a",
+   "bytes": 8521
+  },
+  "textures/hk_window_day.png": {
+   "sha256": "29990db6aa5bfcdf8e12fe9fbe10d944e4ad9a04faf01601a0eadf77efc2452c",
+   "bytes": 12783
+  },
+  "textures/hk_window_evening.png": {
+   "sha256": "65796ca49a3e2649adca2cdca4fd2f3b804e6e21e613ca8a2200075b75b7ae92",
+   "bytes": 12458
+  }
+ }
+}
