@@ -59,6 +59,126 @@
    "collection": "ENV_office",
    "env_json": "dependencies/stage5/env/ENV_office.json",
    "style_key": "office"
+  },
+  "home_living": {
+   "package": "ENV_HOME_KIT_v1.0",
+   "release_dir": "releases/ENV_HOME_KIT_v1.0",
+   "manifest": "releases/ENV_HOME_KIT_v1.0/ENV_HOME_KIT_v1.0_manifest.json",
+   "manifest_sha256": "70a0bf9ab895f66f97135ec2be095b4669501b017418bb9682640f566208f213",
+   "scene": "scenes/HK_living.blend",
+   "collection": "ENV_hk_living",
+   "env_json": "env/ENV_hk_living.json",
+   "style": "style/home_kit_style_profile.json",
+   "style_key": "hk_living",
+   "asset_registry": "registry/assets.json",
+   "texture_dirs": [
+    "textures"
+   ],
+   "look_code": {
+    "release_dir": "releases/ENV_WARM_STUDIO_v1.0",
+    "manifest": "releases/ENV_WARM_STUDIO_v1.0/ENV_WARM_STUDIO_v1.0_manifest.json",
+    "dir": "code"
+   },
+   "light_prefix": "HK_",
+   "material_prefix": "HK_",
+   "approval": {
+    "status": "pending-owner-approval",
+    "approved_by": "",
+    "date": "",
+    "evidence": "GitHub release ENV_HOME_KIT_v1.0 (asset ENV_HOME_KIT_v1.0.zip, SHA-256 69200bba2cffcc455f9ccd68677ea246005edb02f81790f3f279844f2547d067); releases/ENV_HOME_KIT_v1.0_QA_REPORT.md; candidates/HOME_KIT_RELEASE_AUDIT/HOME_KIT_v1_RELEASE_READINESS.md",
+    "release_publication": "authorized by owner 2026-12-08",
+    "registry_promotion": "NOT authorized: owner sets status approved-locked, approved_by, date to register"
+   }
+  },
+  "home_kitchen": {
+   "package": "ENV_HOME_KIT_v1.0",
+   "release_dir": "releases/ENV_HOME_KIT_v1.0",
+   "manifest": "releases/ENV_HOME_KIT_v1.0/ENV_HOME_KIT_v1.0_manifest.json",
+   "manifest_sha256": "70a0bf9ab895f66f97135ec2be095b4669501b017418bb9682640f566208f213",
+   "scene": "scenes/HK_kitchen.blend",
+   "collection": "ENV_hk_kitchen",
+   "env_json": "env/ENV_hk_kitchen.json",
+   "style": "style/home_kit_style_profile.json",
+   "style_key": "hk_kitchen",
+   "asset_registry": "registry/assets.json",
+   "texture_dirs": [
+    "textures"
+   ],
+   "look_code": {
+    "release_dir": "releases/ENV_WARM_STUDIO_v1.0",
+    "manifest": "releases/ENV_WARM_STUDIO_v1.0/ENV_WARM_STUDIO_v1.0_manifest.json",
+    "dir": "code"
+   },
+   "light_prefix": "HK_",
+   "material_prefix": "HK_",
+   "approval": {
+    "status": "pending-owner-approval",
+    "approved_by": "",
+    "date": "",
+    "evidence": "GitHub release ENV_HOME_KIT_v1.0 (asset ENV_HOME_KIT_v1.0.zip, SHA-256 69200bba2cffcc455f9ccd68677ea246005edb02f81790f3f279844f2547d067); releases/ENV_HOME_KIT_v1.0_QA_REPORT.md; candidates/HOME_KIT_RELEASE_AUDIT/HOME_KIT_v1_RELEASE_READINESS.md",
+    "release_publication": "authorized by owner 2026-12-08",
+    "registry_promotion": "NOT authorized: owner sets status approved-locked, approved_by, date to register"
+   }
+  },
+  "home_bedroom": {
+   "package": "ENV_HOME_KIT_v1.0",
+   "release_dir": "releases/ENV_HOME_KIT_v1.0",
+   "manifest": "releases/ENV_HOME_KIT_v1.0/ENV_HOME_KIT_v1.0_manifest.json",
+   "manifest_sha256": "70a0bf9ab895f66f97135ec2be095b4669501b017418bb9682640f566208f213",
+   "scene": "scenes/HK_bedroom.blend",
+   "collection": "ENV_hk_bedroom",
+   "env_json": "env/ENV_hk_bedroom.json",
+   "style": "style/home_kit_style_profile.json",
+   "style_key": "hk_bedroom",
+   "asset_registry": "registry/assets.json",
+   "texture_dirs": [
+    "textures"
+   ],
+   "look_code": {
+    "release_dir": "releases/ENV_WARM_STUDIO_v1.0",
+    "manifest": "releases/ENV_WARM_STUDIO_v1.0/ENV_WARM_STUDIO_v1.0_manifest.json",
+    "dir": "code"
+   },
+   "light_prefix": "HK_",
+   "material_prefix": "HK_",
+   "approval": {
+    "status": "pending-owner-approval",
+    "approved_by": "",
+    "date": "",
+    "evidence": "GitHub release ENV_HOME_KIT_v1.0 (asset ENV_HOME_KIT_v1.0.zip, SHA-256 69200bba2cffcc455f9ccd68677ea246005edb02f81790f3f279844f2547d067); releases/ENV_HOME_KIT_v1.0_QA_REPORT.md; candidates/HOME_KIT_RELEASE_AUDIT/HOME_KIT_v1_RELEASE_READINESS.md",
+    "release_publication": "authorized by owner 2026-12-08",
+    "registry_promotion": "NOT authorized: owner sets status approved-locked, approved_by, date to register"
+   }
+  },
+  "home_office": {
+   "package": "ENV_HOME_KIT_v1.0",
+   "release_dir": "releases/ENV_HOME_KIT_v1.0",
+   "manifest": "releases/ENV_HOME_KIT_v1.0/ENV_HOME_KIT_v1.0_manifest.json",
+   "manifest_sha256": "70a0bf9ab895f66f97135ec2be095b4669501b017418bb9682640f566208f213",
+   "scene": "scenes/HK_office.blend",
+   "collection": "ENV_hk_office",
+   "env_json": "env/ENV_hk_office.json",
+   "style": "style/home_kit_style_profile.json",
+   "style_key": "hk_office",
+   "asset_registry": "registry/assets.json",
+   "texture_dirs": [
+    "textures"
+   ],
+   "look_code": {
+    "release_dir": "releases/ENV_WARM_STUDIO_v1.0",
+    "manifest": "releases/ENV_WARM_STUDIO_v1.0/ENV_WARM_STUDIO_v1.0_manifest.json",
+    "dir": "code"
+   },
+   "light_prefix": "HK_",
+   "material_prefix": "HK_",
+   "approval": {
+    "status": "pending-owner-approval",
+    "approved_by": "",
+    "date": "",
+    "evidence": "GitHub release ENV_HOME_KIT_v1.0 (asset ENV_HOME_KIT_v1.0.zip, SHA-256 69200bba2cffcc455f9ccd68677ea246005edb02f81790f3f279844f2547d067); releases/ENV_HOME_KIT_v1.0_QA_REPORT.md; candidates/HOME_KIT_RELEASE_AUDIT/HOME_KIT_v1_RELEASE_READINESS.md",
+    "release_publication": "authorized by owner 2026-12-08",
+    "registry_promotion": "NOT authorized: owner sets status approved-locked, approved_by, date to register"
+   }
   }
  }
 }
