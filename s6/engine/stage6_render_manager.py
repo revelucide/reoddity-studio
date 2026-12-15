@@ -43,7 +43,7 @@ def render(scene_blend, out_dir, tier, f0=None, f1=None, lock_path=None, frames=
         print('FRAME', f, round(times[-1], 2), flush=True)
     rep = dict(blend=scene_blend, blend_sha256=bsha, tier=tier, key=k, rendered=len(times), mean_s=round(sum(times) / len(times), 2) if times else None,
                frames=[a, b]); json.dump(rep, open(f'{out_dir}/render_report.json', 'w'), indent=1); print('RENDER DONE', json.dumps(rep)); return rep
-CHUNK = 100                                                              # EEVEE (llvmpipe) memory grows per frame: one Blender process per chunk
+CHUNK = 50                                                               # EEVEE (llvmpipe) memory grows per frame: one Blender process per chunk
 def run_scene(scene_blend, out_dir, tier, nframes, log, timeout_s=None, content_key=None, chunk=CHUNK):
     """subprocess wrapper used by the runner: Blender restarted every `chunk` frames (bounded memory), resumable per frame."""
     for a in range(0, nframes, chunk):
