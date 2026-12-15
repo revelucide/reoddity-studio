@@ -6,4 +6,4 @@ argument-hint: <EPISODE_ID>
 2. Read `STUDIO/MASTER_CONTEXT.md` and `STUDIO/DOCUMENTATION/PRODUCTION_PIPELINE.md` (only those).
 3. Create `s6/episodes/$ARGUMENTS/inputs/` and ask the owner for the approved script and narration audio if not supplied. Never write narration yourself or use synthetic voice for a real episode.
 4. Draft `s6/episodes/$ARGUMENTS/episode.json` against `s6/engine/stage6_episode_schema.json`. Show the scene plan to the owner before running.
-5. Run `cd s6 && python3 -I engine/stage6_episode_runner.py run episodes/$ARGUMENTS`. It stops at PREVIEW_REVIEW: send the preview, save a copy to `C:\Users\kingb\Videos\RENDERS` when the PC is connected, and wait. Never write `approvals/` files yourself.
+5. Run `cd s6 && python3 -I engine/stage6_episode_runner.py run episodes/$ARGUMENTS`. It stops at PREVIEW_REVIEW: send the preview, save a copy to `C:\Users\Godwin\Videos\RENDERS` when the GTX 1660 Super desktop is connected (never the RTX 3050 laptop), and wait. Never write `approvals/` files yourself.
