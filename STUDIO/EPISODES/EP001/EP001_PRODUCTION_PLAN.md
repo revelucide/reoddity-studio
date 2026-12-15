@@ -85,7 +85,7 @@ approved engine version before EP001 can use it.
 | `STORYBOARD/` | storyboard derived from the real audio timings | empty |
 | `GRAPHICS/` | candidate fact cards, planet visuals, announcement graphic | empty: no approved style |
 | `SCENES/` | links to engine scene files (`s6/episodes/EP001/`) | empty |
-| `RENDERS/` | previews and finals (final MP4s are also saved to `C:\Users\kingb\Videos\RENDERS` per your preference) | empty |
+| `RENDERS/` | previews and finals (final MP4s are also saved to `C:\Users\Godwin\Videos\RENDERS` on the GTX 1660 Super desktop, per your 2026-12-15 decision) | empty |
 | `QC/` | QC reports | empty |
 
 **Note:** `s6/proposals/EP001_PROPOSAL.md` ("Wellness Week") was an engine test proposal. It is **not** this EP001 and is superseded by it.

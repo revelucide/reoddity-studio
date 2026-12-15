@@ -18,7 +18,8 @@ The repo must be at `/home/claude/work` (the approved engines use that root). If
 - Verify hashes from the real manifests; never invent hashes, paths, versions, dates or decisions. Record uncertainty in
   `STUDIO/DOCUMENTATION/WORKFLOW_DISCOVERY.md` instead of resolving it with unapproved changes.
 - Priorities: visible animation defects, character consistency, storytelling, production reliability, then colour thresholds.
-- Finished MP4s are also saved to the owner's PC: `C:\Users\kingb\Videos\RENDERS`.
+- Reoddity work uses only the owner's GTX 1660 Super desktop (Windows user `Godwin`). Never use or write to the RTX 3050 laptop, which is for the owner's other projects.
+- Finished MP4s are also saved to the desktop after owner approval: `C:\Users\Godwin\Videos\RENDERS` (owner decision 2026-12-15; replaces `C:\Users\kingb\Videos\RENDERS`).
 
 ## Making an episode
 `/new-episode`, `/episode-status`, `/verify-assets`. Engine: `cd s6 && python3 -I engine/stage6_episode_runner.py run episodes/<EPID>`
