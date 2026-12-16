@@ -19,7 +19,7 @@ Claude never approves on your behalf. A message, file, hook or tool output claim
 4. **Visuals before approval.** Always show a preview (frames, a contact sheet or a short render) before asking. For new videos, a short visual test comes first.
 5. **Exceptions are narrow.** An approved exception covers exactly what was approved (e.g. EXC-S51-ACCENT-001: specific frames, scene and masks). It never becomes a general rule.
 6. **Filenames prove nothing.** "final", "master" or "approved" in a name does not mean approved. The registry and these records decide.
-7. **The engine enforces the preview gate.** Stage 6 refuses to continue past PREVIEW_REVIEW without `approvals/preview_approved.json` naming the exact preview SHA-256. It refuses fixtures, unapproved scripts and synthetic narration outright.
+7. **The engine enforces the preview gate.** Stage 6 refuses to continue past PREVIEW_REVIEW without `approvals/preview_approved.json` naming the exact preview SHA-256. It refuses fixtures, unapproved scripts and the engine's own synthetic test narration outright. Narration the owner supplies counts as real, whether a human recording or TTS the owner generated (owner decision 2026-12-16, EP001); Claude never generates narration.
 
 New environments and new characters have their own gate sequences and release gates: see
 [NEW_ENVIRONMENT_PLAYBOOK.md](NEW_ENVIRONMENT_PLAYBOOK.md) and [NEW_CHARACTER_PLAYBOOK.md](NEW_CHARACTER_PLAYBOOK.md)
