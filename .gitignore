@@ -23,3 +23,6 @@ renders/
 __pycache__/
 *.pyc
 bench_out/
+
+# asset library props (D-056): small hash-locked library .blend files are versioned in git
+!library/props/*/*.blend

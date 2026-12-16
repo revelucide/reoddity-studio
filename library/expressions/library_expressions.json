@@ -1,0 +1,95 @@
+{
+ "_format": "same fields as s3b/stage3b_expressions.json (keys, onset, hold, release, lead, gaze, blinks_at, slow_blink, no_blink_hold); merged in memory by stage6_directed, never written into s3b/",
+ "expressions": {
+  "LIB_CONTENT_SMILE": {
+   "approved_by": "Claude, delegated under D-059 (owner reviews it in the EP001 preview v3)",
+   "blinks_at": [
+    0.6
+   ],
+   "date": "2026-12-16",
+   "evidence": "locked limits checked (stage6_directed.check_expression: jaw<=0.4, LID_DROOP<=0.8, gaze in range, no lip-sync); Face mesh at peak: 0 flipped / 0 collapsed triangles; nearest approved peak RELIEF at 0.645 mm RMS (approved set min pair 0.163 mm)",
+   "hold": 0.9,
+   "intent": "warm settled contentment; soft smile, relaxed lids, one slow blink",
+   "keys": {
+    "BROW_INNER_UP_L": 0.15,
+    "BROW_INNER_UP_R": 0.15,
+    "LID_DROOP_L": 0.3,
+    "LID_DROOP_R": 0.3,
+    "SMILE_L": 0.55,
+    "SMILE_R": 0.55
+   },
+   "onset": 0.5,
+   "release": 0.5,
+   "slow_blink": true,
+   "status": "approved-delegated",
+   "version": "1.0.0"
+  },
+  "LIB_DELIGHTED": {
+   "approved_by": "Claude, delegated under D-059 (owner reviews it in the EP001 preview v3)",
+   "date": "2026-12-16",
+   "evidence": "locked limits checked (stage6_directed.check_expression: jaw<=0.4, LID_DROOP<=0.8, gaze in range, no lip-sync); Face mesh at peak: 0 flipped / 0 collapsed triangles; nearest approved peak EXP_11_LAUGHING at 0.387 mm RMS (approved set min pair 0.163 mm)",
+   "hold": 1.2,
+   "intent": "open, happy smile at camera (Joe loving it); not laughter",
+   "keys": {
+    "BROW_UP_L": 0.45,
+    "BROW_UP_R": 0.45,
+    "JAW_OPEN": 0.2,
+    "LIPS_PART": 0.3,
+    "SMILE_L": 0.8,
+    "SMILE_R": 0.8,
+    "SQUINT_L": 0.25,
+    "SQUINT_R": 0.25
+   },
+   "lead": {
+    "brow": -0.05,
+    "mouth": 0.05
+   },
+   "onset": 0.35,
+   "release": 0.4,
+   "status": "approved-delegated",
+   "version": "1.0.0"
+  },
+  "LIB_DREAD": {
+   "approved_by": "Claude, delegated under D-059 (owner reviews it in the EP001 preview v3)",
+   "date": "2026-12-16",
+   "evidence": "locked limits checked (stage6_directed.check_expression: jaw<=0.4, LID_DROOP<=0.8, gaze in range, no lip-sync); Face mesh at peak: 0 flipped / 0 collapsed triangles; nearest approved peak RELIEF at 0.515 mm RMS (approved set min pair 0.163 mm)",
+   "gaze": [
+    [
+     0.2,
+     0,
+     -8
+    ],
+    [
+     1.1,
+     0,
+     -8
+    ],
+    [
+     1.5,
+     0,
+     0
+    ]
+   ],
+   "hold": 0.8,
+   "intent": "sinking realisation: inner brows up, heavy lids, mouth pulled down and pressed, eyes drop",
+   "keys": {
+    "BROW_INNER_UP_L": 0.85,
+    "BROW_INNER_UP_R": 0.85,
+    "LID_DROOP_L": 0.4,
+    "LID_DROOP_R": 0.4,
+    "LIP_PRESS": 0.55,
+    "MOUTH_FROWN_L": 0.65,
+    "MOUTH_FROWN_R": 0.65
+   },
+   "lead": {
+    "brow": -0.08
+   },
+   "no_blink_hold": true,
+   "onset": 0.4,
+   "release": 0.5,
+   "status": "approved-delegated",
+   "version": "1.0.0"
+  }
+ },
+ "schema": "reoddity_library_expressions/1"
+}

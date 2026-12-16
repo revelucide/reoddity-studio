@@ -1,0 +1,243 @@
+{
+ "note": "Asset library (D-056). Props built in an approved style; usable by Stage 6 placed_props when status is approved or approved-delegated and the sha256 matches.",
+ "props": {
+  "ep_calendar": {
+   "anchors": {
+    "look_at": [
+     0,
+     -0.015,
+     1.5
+    ],
+    "read_center": [
+     0,
+     -0.015,
+     1.7
+    ]
+   },
+   "approved_by": "Claude, delegated under D-059 (owner reviews it in the EP001 preview v3)",
+   "built_by": "library/props/build_props.py",
+   "collection": "ep_calendar",
+   "date": "2026-12-16",
+   "dims": [
+    0.73,
+    0.03,
+    0.9500000000000001
+   ],
+   "evidence": "build checks: LIB_ materials only, no lights, packed textures; placement + compile checks in tests/stage6_library; visual check in EP001 preview v3",
+   "file": "props/ep_calendar/ep_calendar.blend",
+   "footprint": [
+    [
+     -0.35,
+     -0.03
+    ],
+    [
+     0.35,
+     -0.03
+    ],
+    [
+     0.35,
+     0
+    ],
+    [
+     -0.35,
+     0
+    ]
+   ],
+   "intent": "wall calendar: 'MONDAY' packed with meeting blocks 8am-11pm (S26/S45/S48)",
+   "material_prefix": "LIB_",
+   "mount": "wall",
+   "mount_z": 1.5,
+   "objects": [
+    "calendar_back",
+    "calendar_page",
+    "ring-0.2",
+    "ring0.0",
+    "ring0.2"
+   ],
+   "sha256": "c92787cd80487c653005dbf55431be530e1082d74ac18964abe8b402240f4be3",
+   "status": "approved-delegated",
+   "style": "Warm Studio (Stage 5 palette, stage5_painter textures)",
+   "text": [
+    "MONDAY",
+    "MEETING"
+   ],
+   "type": "prop",
+   "version": "1.0.0"
+  },
+  "ep_globe": {
+   "anchors": {
+    "look_at": [
+     0,
+     0,
+     0.19999999999999998
+    ]
+   },
+   "approved_by": "Claude, delegated under D-059 (owner reviews it in the EP001 preview v3)",
+   "built_by": "library/props/build_props.py",
+   "collection": "ep_globe",
+   "date": "2026-12-16",
+   "dims": [
+    0.26,
+    0.26,
+    0.33
+   ],
+   "evidence": "build checks: LIB_ materials only, no lights, packed textures; placement + compile checks in tests/stage6_library; visual check in EP001 preview v3",
+   "file": "props/ep_globe/ep_globe.blend",
+   "footprint": [
+    [
+     -0.08,
+     -0.08
+    ],
+    [
+     0.08,
+     -0.08
+    ],
+    [
+     0.08,
+     0.08
+    ],
+    [
+     -0.08,
+     0.08
+    ]
+   ],
+   "intent": "desk globe for the slow-rotation science beat (S07); static (no spin channel)",
+   "material_prefix": "LIB_",
+   "mount": "surface",
+   "objects": [
+    "globe_ball",
+    "globe_base",
+    "globe_meridian",
+    "globe_stem"
+   ],
+   "sha256": "24ce6c4d45e41ee44d77f734e44232c64c81d8e03aad112861595846e1f42769",
+   "status": "approved-delegated",
+   "style": "Warm Studio (Stage 5 palette, stage5_painter textures)",
+   "type": "prop",
+   "version": "1.0.0"
+  },
+  "ep_poster_wlb": {
+   "anchors": {
+    "look_at": [
+     0,
+     -0.015,
+     1.62
+    ],
+    "read_center": [
+     0,
+     -0.015,
+     1.62
+    ]
+   },
+   "approved_by": "Claude, delegated under D-059 (owner reviews it in the EP001 preview v3)",
+   "built_by": "library/props/build_props.py",
+   "collection": "ep_poster_wlb",
+   "date": "2026-12-16",
+   "dims": [
+    0.8200000000000001,
+    0.02,
+    1.04
+   ],
+   "evidence": "build checks: LIB_ materials only, no lights, packed textures; placement + compile checks in tests/stage6_library; visual check in EP001 preview v3",
+   "file": "props/ep_poster_wlb/ep_poster_wlb.blend",
+   "footprint": [
+    [
+     -0.39,
+     -0.02
+    ],
+    [
+     0.39,
+     -0.02
+    ],
+    [
+     0.39,
+     0
+    ],
+    [
+     -0.39,
+     0
+    ]
+   ],
+   "intent": "company 'work-life balance' poster (S38)",
+   "material_prefix": "LIB_",
+   "mount": "wall",
+   "mount_z": 1.62,
+   "objects": [
+    "poster",
+    "poster_back"
+   ],
+   "sha256": "49c93b50692e3e3343456f4b23c45db58d6063529459347d573a186488c35337",
+   "status": "approved-delegated",
+   "style": "Warm Studio (Stage 5 palette, stage5_painter textures)",
+   "text": [
+    "WORK-LIFE",
+    "BALANCE",
+    "initiative"
+   ],
+   "type": "prop",
+   "version": "1.0.0"
+  },
+  "ep_wall_clock": {
+   "anchors": {
+    "look_at": [
+     0,
+     -0.06,
+     2.05
+    ]
+   },
+   "approved_by": "Claude, delegated under D-059 (owner reviews it in the EP001 preview v3)",
+   "built_by": "library/props/build_props.py",
+   "collection": "ep_wall_clock",
+   "date": "2026-12-16",
+   "dims": [
+    0.38,
+    0.07,
+    0.38
+   ],
+   "evidence": "build checks: LIB_ materials only, no lights, packed textures; placement + compile checks in tests/stage6_library; visual check in EP001 preview v3",
+   "file": "props/ep_wall_clock/ep_wall_clock.blend",
+   "footprint": [
+    [
+     -0.17,
+     -0.07
+    ],
+    [
+     0.17,
+     -0.07
+    ],
+    [
+     0.17,
+     0
+    ],
+    [
+     -0.17,
+     0
+    ]
+   ],
+   "intent": "round wall clock for the body-clock beat (S12)",
+   "material_prefix": "LIB_",
+   "mount": "wall",
+   "mount_z": 2.05,
+   "objects": [
+    "clock_face",
+    "clock_rim",
+    "hand_cap",
+    "hand_hour",
+    "hand_minute",
+    "hand_second"
+   ],
+   "sha256": "67eb8fc446a93d5c3fa1561aabb4dec23fac6f7f4de72c77c89789679daf82ed",
+   "status": "approved-delegated",
+   "style": "Warm Studio (Stage 5 palette, stage5_painter textures)",
+   "text": [
+    "12",
+    "3",
+    "6",
+    "9"
+   ],
+   "type": "prop",
+   "version": "1.0.0"
+  }
+ },
+ "schema": "reoddity_library_props/1"
+}
