@@ -31,6 +31,8 @@ def in_frame(c, p, W=540, H=960):
     q = project(c, p, W, H); return q is not None and 0 <= q[0] <= W and 0 <= q[1] <= H
 REST_TOL_DEG = 12.0                                                            # new gate (2026-12-16): arm within this angle of the rig rest (T) pose
 REST_HOLD_FRAMES = 8                                                           # held this many frames while visible -> FAIL
+RAISED_BOTH_DEG = 45.0                                                         # both upper arms above this from straight down = broken base pose. Approved Stage 2
+                                                                               # library max at heading 0 (2026-12-16): 32.9 deg one arm, 28.8 deg both; the heading bug gave 64-70.
 def _ang(a, b):
     na = math.sqrt(sum(x * x for x in a)); nb = math.sqrt(sum(x * x for x in b))
     if na < 1e-9 or nb < 1e-9: return 180.0
@@ -42,7 +44,22 @@ def arm_at_rest(arms, side, tol=REST_TOL_DEG):
     out = [sl[i] - sr[i] for i in range(3)] if side == 0 else [sr[i] - sl[i] for i in range(3)]       # lateral axis pointing to this side
     s, e, w = arms[side][:3]
     return _ang([e[i] - s[i] for i in range(3)], out) <= tol and _ang([w[i] - e[i] for i in range(3)], out) <= tol
-def rest_pose_arms(cams, states, tol=REST_TOL_DEG, hold=REST_HOLD_FRAMES, W=540, H=960):
+def upper_arm_from_down(arms, side):
+    s, e = arms[side][:2]; return _ang([e[i] - s[i] for i in range(3)], [0.0, 0.0, -1.0])
+def rest_pose_arms(cams, states, tol=REST_TOL_DEG, hold=REST_HOLD_FRAMES, raised=RAISED_BOTH_DEG, W=540, H=960):
+    r = _rest_runs(cams, states, tol, hold, W, H)
+    runs, a = [], None                                                         # both upper arms raised above `raised` while an arm is visible
+    for f, (c, s) in enumerate(zip(cams, states)):
+        hit = bool(s.get('arms')) and c.get('preset') != 'prop_insert' and min(upper_arm_from_down(s['arms'], 0), upper_arm_from_down(s['arms'], 1)) > raised and \
+              any(in_frame(c, s['arms'][sd][k], W, H) for sd in (0, 1) for k in (1, 2))
+        if hit and a is None: a = f
+        elif not hit and a is not None: runs.append((a, f - 1)); a = None
+    if a is not None: runs.append((a, len(states) - 1))
+    rr = [dict(start=x, end=y, n=y - x + 1, t=round(x / FPS, 2), max_deg=round(max(min(upper_arm_from_down(states[f]['arms'], 0), upper_arm_from_down(states[f]['arms'], 1)) for f in range(x, y + 1)), 1)) for x, y in runs]
+    r['raised_both'] = dict(limit_deg=raised, held_runs=[x for x in rr if x['n'] >= hold], short_runs=[x for x in rr if x['n'] < hold])
+    r['PASS'] = r['PASS'] and not r['raised_both']['held_runs']
+    return r
+def _rest_runs(cams, states, tol, hold, W, H):
     """held runs where a visible arm sits in the rest (T) pose. Visible = its elbow or wrist projects inside the frame (not prop inserts)."""
     runs, cur = [], {}
     for f, (c, s) in enumerate(zip(cams, states)):
