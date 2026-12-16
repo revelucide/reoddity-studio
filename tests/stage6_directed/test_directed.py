@@ -68,4 +68,11 @@ sg = Pq['face']['segments'][0]
 check('short lead-in absorbed into onset', sg['expr'] == 'EXP_02_DEADPAN' and sg['t'] == 0.0 and abs(sg['onset_s'] - 0.9) < 1e-9 and len(Pq['face']['segments']) == 1, str(sg))
 Pr = plan(); D.apply(Pr, scene(shots=[dict(id='S01', start=0, end=10.0, preset='medium_close_up')], face=[dict(expr='EXP_02_DEADPAN', t=2.0)]), PRESETS, P2, X3, ENV)
 check('long lead-in keeps the neutral start', Pr['face']['segments'][0]['expr'] == 'EXP_01_NEUTRAL' and Pr['face']['segments'][1]['t'] == 2.0)
+# a directed env_establishing without include frames Joe's path (start, via, stop), so a short wide while he stands still has spread
+scp = dict(scene(shots=[dict(id='S01', start=0, end=0.6, preset='env_establishing', viewpoint='vp_a'), dict(id='S02', start=0.6, end=10.0, preset='medium_full')]),
+           marks=dict(a=[-4.2, -1.2], b=[1.0, -0.4]), start=dict(mark='a', heading=90), legs=[dict(via=[[-1.6, -1.2]], stop='b')])
+Ps = plan(); D.apply(Ps, scp, PRESETS, P2, X3, ENV); s0 = Ps['camera']['shots'][0]
+check('establishing gets path include', s0.get('include') == [[-4.2, -1.2, 1.0], [-1.6, -1.2, 1.0], [1.0, -0.4, 1.0]], str(s0.get('include')))
+scq = copy.deepcopy(scp); scq['directed']['shots'][0]['include'] = [[0, 0, 1]]; Pt = plan(); D.apply(Pt, scq, PRESETS, P2, X3, ENV)
+check('explicit include kept', Pt['camera']['shots'][0]['include'] == [[0, 0, 1]])
 print('ALL PASS' if not fails else f'{fails} FAILED'); sys.exit(1 if fails else 0)
