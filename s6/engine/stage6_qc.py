@@ -29,6 +29,55 @@ def face_limits(P):
 def in_frame(c, p, W=540, H=960):
     from stage6_caption_generator import project
     q = project(c, p, W, H); return q is not None and 0 <= q[0] <= W and 0 <= q[1] <= H
+REST_TOL_DEG = 12.0                                                            # new gate (2026-12-16): arm within this angle of the rig rest (T) pose
+REST_HOLD_FRAMES = 8                                                           # held this many frames while visible -> FAIL
+RAISED_BOTH_DEG = 45.0                                                         # both upper arms above this from straight down = broken base pose. Approved Stage 2
+                                                                               # library max at heading 0 (2026-12-16): 32.9 deg one arm, 28.8 deg both; the heading bug gave 64-70.
+def _ang(a, b):
+    na = math.sqrt(sum(x * x for x in a)); nb = math.sqrt(sum(x * x for x in b))
+    if na < 1e-9 or nb < 1e-9: return 180.0
+    return math.degrees(math.acos(max(-1.0, min(1.0, sum(x * y for x, y in zip(a, b)) / (na * nb)))))
+def arm_at_rest(arms, side, tol=REST_TOL_DEG):
+    """True when this arm is in the rig's rest pose: upper arm and forearm both point straight out along the shoulder line
+    (Mixamo rest = T-pose), within tol degrees. arms = [[shoulder, elbow, wrist, fingertip] Left, Right] (stage6_framing.arm_points)."""
+    (sl, _, _, _), (sr, _, _, _) = arms
+    out = [sl[i] - sr[i] for i in range(3)] if side == 0 else [sr[i] - sl[i] for i in range(3)]       # lateral axis pointing to this side
+    s, e, w = arms[side][:3]
+    return _ang([e[i] - s[i] for i in range(3)], out) <= tol and _ang([w[i] - e[i] for i in range(3)], out) <= tol
+def _arm_visible(c, arm, W=540, H=960):
+    """an arm counts as on screen when its shoulder or upper-arm midpoint projects inside the frame (raised arms leave the frame
+    elbow-first in waist-up shots while the raised upper arm stays visible)."""
+    s, e = arm[:2]; return in_frame(c, s, W, H) or in_frame(c, tuple((s[i] + e[i]) / 2 for i in range(3)), W, H)
+def upper_arm_from_down(arms, side):
+    s, e = arms[side][:2]; return _ang([e[i] - s[i] for i in range(3)], [0.0, 0.0, -1.0])
+def rest_pose_arms(cams, states, tol=REST_TOL_DEG, hold=REST_HOLD_FRAMES, raised=RAISED_BOTH_DEG, W=540, H=960):
+    r = _rest_runs(cams, states, tol, hold, W, H)
+    runs, a = [], None                                                         # both upper arms raised above `raised` while an arm is visible
+    for f, (c, s) in enumerate(zip(cams, states)):
+        hit = bool(s.get('arms')) and c.get('preset') != 'prop_insert' and min(upper_arm_from_down(s['arms'], 0), upper_arm_from_down(s['arms'], 1)) > raised and \
+              any(_arm_visible(c, s['arms'][sd], W, H) for sd in (0, 1))
+        if hit and a is None: a = f
+        elif not hit and a is not None: runs.append((a, f - 1)); a = None
+    if a is not None: runs.append((a, len(states) - 1))
+    rr = [dict(start=x, end=y, n=y - x + 1, t=round(x / FPS, 2), max_deg=round(max(min(upper_arm_from_down(states[f]['arms'], 0), upper_arm_from_down(states[f]['arms'], 1)) for f in range(x, y + 1)), 1)) for x, y in runs]
+    r['raised_both'] = dict(limit_deg=raised, held_runs=[x for x in rr if x['n'] >= hold], short_runs=[x for x in rr if x['n'] < hold])
+    r['PASS'] = r['PASS'] and not r['raised_both']['held_runs']
+    return r
+def _rest_runs(cams, states, tol, hold, W, H):
+    """held runs where a visible arm sits in the rest (T) pose. Visible = shoulder or upper-arm midpoint in frame (not prop inserts)."""
+    runs, cur = [], {}
+    for f, (c, s) in enumerate(zip(cams, states)):
+        for side in (0, 1):
+            hit = bool(s.get('arms')) and c.get('preset') != 'prop_insert' and arm_at_rest(s['arms'], side, tol) and \
+                  _arm_visible(c, s['arms'][side], W, H)
+            if hit: cur.setdefault(side, f)
+            elif side in cur: runs.append((side, cur.pop(side), f - 1))
+    runs += [(side, a, len(states) - 1) for side, a in cur.items()]
+    runs = [dict(side=('Left', 'Right')[sd], start=a, end=b, n=b - a + 1, t=round(a / FPS, 2)) for sd, a, b in sorted(runs, key=lambda r: (r[1], r[0]))]
+    held = [r for r in runs if r['n'] >= hold]
+    have = bool(states) and all(s.get('arms') for s in states)          # tracks from an engine without the arm-joint bake cannot be checked: not a pass
+    return dict(method='baked arm joints vs shoulder line' if have else 'NOT CHECKED (no arm joints in tracks; recompile the scene)',
+                tol_deg=tol, hold_frames=hold, rest_frames=sum(r['n'] for r in runs), held_runs=held, short_runs=[r for r in runs if r['n'] < hold], PASS=have and not held)
 def qc_scene(scene_dir, sid):
     P = json.load(open(f'{scene_dir}/{sid}_plan_resolved.json')); TR = json.load(open(f'{scene_dir}/{sid}_tracks.json'))
     C = json.load(open(f'{scene_dir}/{sid}_compile.json')); B = json.load(open(f'{scene_dir}/take/{sid}_blocking.json')); st = TR['states']; cams = TR['cams']; NF = P['frames']
@@ -50,10 +99,10 @@ def qc_scene(scene_dir, sid):
              continuity=dict(max_hips_step_m=round(max(steps), 4), jumps_over_6cm=jumps, PASS=not jumps),
              character=dict(fingerprint_unchanged=C['character_fingerprint']['unchanged'], missing_images=C.get('missing_images', ['(not checked)']),
                             PASS=C['character_fingerprint']['unchanged'] and C.get('missing_images', ['x']) == []),
-             face=fl, camera=dict(shots=len(shots), readability_unresolved=unres, environment_unresolved=env_unres, head_in_frame_frac=round(sum(vis) / max(1, len(vis)), 4),
+             face=fl, pose=rest_pose_arms(cams, st), camera=dict(shots=len(shots), readability_unresolved=unres, environment_unresolved=env_unres, head_in_frame_frac=round(sum(vis) / max(1, len(vis)), 4),
                                   inserts=C['inserts'], short_shots=short, stray_frames=stray[:20], mixed_preset_shots=mixed, hand_framing=hf, occlusion=occ,
                                   PASS=not unres and not env_unres and not short and not stray and not mixed and sum(vis) / max(1, len(vis)) >= 0.97 and hf['PASS'] and occ['PASS']))
-    r['PASS'] = r['take']['status'] == 'PASS' and r['continuity']['PASS'] and r['character']['PASS'] and fl['PASS'] and r['camera']['PASS']
+    r['PASS'] = r['take']['status'] == 'PASS' and r['continuity']['PASS'] and r['character']['PASS'] and fl['PASS'] and r['camera']['PASS'] and r['pose']['PASS']
     return r
 def probe(mp4):
     js = json.loads(subprocess.run(['ffprobe', '-v', 'error', '-show_streams', '-show_format', '-of', 'json', mp4], capture_output=True, text=True).stdout)
