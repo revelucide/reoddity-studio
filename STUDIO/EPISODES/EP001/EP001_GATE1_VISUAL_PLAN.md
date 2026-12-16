@@ -1,5 +1,7 @@
 # EP001 "What If Every Day Lasted 48 Hours?": Gate 1 visual plan (PROPOSED, for owner review)
 
+> **Superseded 2026-12-16 by [PLAN.md](PLAN.md) and [shotlist.json](shotlist.json).** Kept for history.
+
 Status: **proposed**. Nothing here is built or approved. Owner review requested by Regi, 2026-12-16 (preview review: REVISION REQUIRED, item 6).
 Inputs: owner-approved script (6 scenes, 22 phrases), owner TTS narration 93.53 s (sha256 703eddbc…5e70c0c), duration exception approvals/duration_exception.json (owner).
 Preview reviewed: sha256 fc27a609…8f50 (540×960, 2,805 of 2,806 frames; last-frame bug fixed in PR #15).
