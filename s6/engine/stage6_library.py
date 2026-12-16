@@ -76,7 +76,7 @@ def _check_in_place(p, c):
     pts = [o.matrix_world @ Vector(v) for o in c.all_objects if o.type == 'MESH' for v in o.bound_box]
     if not pts: raise RuntimeError(f'{p["id"]}: library collection has no mesh')
     lo = [min(q[i] for q in pts) - 0.02 for i in range(3)]; hi = [max(q[i] for q in pts) + 0.02 for i in range(3)]
-    for k, a in (p['record'].get('anchors') or {}).items():
+    for k, a in (p.get('anchors') or p.get('record', {}).get('anchors') or {}).items():
         if not all(lo[i] <= a[i] <= hi[i] for i in range(3)):
             raise RuntimeError(f'{p["id"]}: anchor {k} {a} lies outside the placed geometry {[round(v, 3) for v in lo]}..{[round(v, 3) for v in hi]}')
 def append_into_scene(placed, env_collection):
