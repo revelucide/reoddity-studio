@@ -158,7 +158,7 @@
       "end": 7.2333,
       "preset": "three_quarter",
       "why": "waist-up: Sounds amazing, right?",
-      "az": 35
+      "az": 50
      },
      {
       "id": "S05",
@@ -166,7 +166,7 @@
       "end": 8.7333,
       "preset": "medium_full",
       "why": "medium: Twice as much time",
-      "az": -20
+      "az": 50
      },
      {
       "id": "S06",
@@ -185,9 +185,9 @@
       "prop": "ep_globe",
       "anchor": "look_at",
       "from": [
-       0.05,
-       0.25,
-       1.2
+       -0.45,
+       -0.05,
+       1.25
       ],
       "framing_m": 0.6
      },
@@ -311,7 +311,7 @@
       "why": "S12 insert: face off screen"
      },
      {
-      "expr": "EXP_09_PANIC",
+      "expr": "LIB_PANIC_SINGLE_BLINK",
       "peak_at": 24.48,
       "word": "screwed. 24.48",
       "why": "S13 anchor"
@@ -582,7 +582,13 @@
       "preset": "prop_insert",
       "why": "insert: his hobbies,",
       "prop": "dumbbell_rack",
-      "anchor": "look_at"
+      "anchor": "look_at",
+      "from": [
+       1.9,
+       2.3,
+       1.3
+      ],
+      "framing_m": 1.1
      },
      {
       "id": "S22",
@@ -596,7 +602,7 @@
       "id": "S23",
       "start": 5.4,
       "end": 7.9,
-      "preset": "slow_push_in",
+      "preset": "medium_full",
       "why": "waist-up: For once, life is actually",
       "az": 0
      },
@@ -770,7 +776,7 @@
       "id": "S32",
       "start": 11.3667,
       "end": 13.3,
-      "preset": "medium_full",
+      "preset": "waist_up",
       "why": "insert: hour shifts!\" Same"
      },
      {
@@ -968,7 +974,7 @@
       "end": 3.0667,
       "preset": "waist_up",
       "why": "waist-up: part.",
-      "az": 0
+      "az": 50
      },
      {
       "id": "S38",
@@ -991,7 +997,7 @@
       "end": 7.4,
       "preset": "medium_close_up",
       "why": "close-up: balance initiative.",
-      "az": 0
+      "az": 35
      },
      {
       "id": "S40",
@@ -999,7 +1005,7 @@
       "end": 10.3333,
       "preset": "medium_full",
       "why": "medium: And just when Joe thinks things can't possibly get",
-      "az": -25
+      "az": 50
      },
      {
       "id": "S41",
@@ -1007,14 +1013,15 @@
       "end": 12.0,
       "preset": "medium_close_up",
       "why": "close-up: worse, another",
-      "az": 0
+      "az": 35
      },
      {
       "id": "S42",
       "start": 12.0,
       "end": 14.1,
       "preset": "quick_reaction_zoom",
-      "why": "insert: notification appears."
+      "why": "insert: notification appears.",
+      "az": 35
      }
     ],
     "body": [
@@ -1166,7 +1173,7 @@
       "id": "S44",
       "start": 3.1,
       "end": 4.4333,
-      "preset": "quick_reaction_zoom",
+      "preset": "medium_close_up",
       "why": "reaction: Eight hours.",
       "az": 0
      },
@@ -1238,7 +1245,7 @@
     ],
     "face": [
      {
-      "expr": "EXP_09_PANIC",
+      "expr": "LIB_PANIC_SINGLE_BLINK",
       "peak_at": 3.107,
       "word": "Eight 79.34",
       "why": "S44 anchor"

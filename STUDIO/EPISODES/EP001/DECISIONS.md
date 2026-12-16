@@ -23,6 +23,11 @@ Studio, QC thresholds/policy, the approved-change label, spending money).
 | D14 | Fixed the directed face layer so an anchored expression right after a scene start absorbs the lead-in (SC4 "Monday.") | The neutral start had no room, so SC4 was rejected | PR #24 |
 | D16 | Fixed the Stage 6 scene-plan schema so approved LIB_* expression ids validate (the frozen 4.1 pattern only allows EXP_nn and RELIEF); desktop run 1 stopped at SCENE_ASSEMBLY on this | Runtime widening like the existing prop_insert one; frozen file untouched | PR #25 |
 | D17 | Directed establishing wides without an include now frame Joe's path (start, via, stops); desktop run 2 stopped at SC4 compile on a zero-spread 0.6 s wide | Frozen Stage 5 lens maths divides by zero when Joe stands still; fixing it in C1 keeps s5 untouched | PR #26 |
+| D18 | Desktop run 3 failed scene QC in all 6 scenes; reproduced byte-exactly in the cloud (owner's duration exception allowed in memory only, no approvals/ file written) and fixed there before re-running on the GPU | Iterating in the cloud is faster than GPU round trips | `v3/cloud_run.py` |
+| D19 | Engine: frame-exact shot times, neighbouring forced blinks >= 0.45 s apart, desk-top insert line of sight ignores its host | Root causes of the short shots, 0.6 s blinks and the globe insert | PR #27 |
+| D20 | LIB_PANIC_SINGLE_BLINK replaces EXP_09_PANIC at S13 and S44 (same face, one blink) | The approved double blink 0.3 s apart fuses into a 0.6 s blink under face QC | PR #27 |
+| D21 | SC1/SC5 (Joe faces the desk): wide presets at az 50, SC5 close-ups at az 35 | Frontal cameras sat in or over the desk/monitor (occlusion, inside-desk) | `v3/generator_log.txt` |
+| D22 | S07 globe insert from (-0.45, -0.05, 1.25); S21 rack insert from (1.9, 2.3, 1.3); S23 slow_push_in -> medium_full; S44 quick_reaction_zoom -> medium_close_up; S32 medium_full -> waist_up | Occlusion within 1 m; held face cut / head out of frame while Joe walks; DISBELIEF unreadable | cloud QC: all 6 scenes PASS |
 | D15 | `captions.safe_tilt` on for EP001 | Uses D2 for this episode | `v3/episode_v3.json` |
 
 Preview v3 itself (path, sha256, QC numbers) is recorded below once rendered.

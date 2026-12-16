@@ -12,23 +12,28 @@ A = {
  'S08': dict(preset='prop_insert', prop='window_N1', anchor='look_at'),
  'S12': dict(preset='prop_insert', prop='bookshelf', anchor='look_at'),
  'S18': dict(preset='prop_insert', prop='window_N1', anchor='look_at', **{'from': [0.2, 1.2, 1.15]}, framing_m=1.0),
- 'S21': dict(preset='prop_insert', prop='dumbbell_rack', anchor='look_at'),
+ 'S21': dict(preset='prop_insert', prop='dumbbell_rack', anchor='look_at', **{'from': [1.9, 2.3, 1.3]}, framing_m=1.1),   # frontal, 1.6 m (default side angle had the rack side within 1 m)
+ 'S23': dict(preset='medium_full'),                                # slow_push_in reached his face while he walks (held face cut)
+ 'S44': dict(preset='medium_close_up'),                            # quick_reaction_zoom lost his head while he walks in
  'S22': dict(preset='medium_full'),
  'S27': dict(preset='prop_insert', prop='desk', anchor='look_at'),
  'S29': 'merge',
- 'S32': dict(preset='medium_full', body='DISBELIEF_HANDS_OUT', expr='EXP_05_DISBELIEF'),
+ 'S32': dict(preset='waist_up', body='DISBELIEF_HANDS_OUT', expr='EXP_05_DISBELIEF'),   # medium_full left DISBELIEF unreadable
  'S38': dict(preset='prop_insert', prop='poster', anchor='look_at'),
  'S42': dict(preset='quick_reaction_zoom', body='SURPRISE_SMALL', expr='EXP_08_SHOCKED'),
  'S43': dict(preset='env_establishing', viewpoint='office_NW_high'),
  'S48': dict(preset='prop_insert', prop='chair', anchor='look_at', **{'from': [2.35, 1.85, 1.2]}, framing_m=1.0),
 }
 PROPS_ON = {   # library props placed with C3 (PLACED below); camera points chosen inside the room, clear of Joe's marks and the desk volume
- 'S07': dict(preset='prop_insert', prop='ep_globe', anchor='look_at', **{'from': [0.05, 0.25, 1.2]}, framing_m=0.6),
+ 'S07': dict(preset='prop_insert', prop='ep_globe', anchor='look_at', **{'from': [-0.45, -0.05, 1.25]}, framing_m=0.6),   # >1 m from globe/desk/monitor (occlusion gate)
  'S12': dict(preset='prop_insert', prop='ep_wall_clock', anchor='look_at', **{'from': [-0.6, 1.0, 1.75]}, framing_m=0.8),
  'S38': dict(preset='prop_insert', prop='ep_poster_wlb', anchor='look_at', **{'from': [-1.6, 0.7, 1.6]}, framing_m=1.3),
  'S48': dict(preset='prop_insert', prop='ep_calendar', anchor='read_center', **{'from': [1.8, 0.3, 1.6]}, framing_m=1.0),
 }
 PLACED = [dict(id='ep_calendar', wall='E', at=0.7), dict(id='ep_poster_wlb', wall='W', at=1.0), dict(id='ep_wall_clock', wall='N', at=-1.0), dict(id='ep_globe', on='desk', pos=[0.5, 0.72, 0.76])]
+SWAP = {'EXP_09_PANIC': 'LIB_PANIC_SINGLE_BLINK'}                  # approved double blink fuses into a 0.6 s blink under face QC
+WIDE_DESK = {'medium_full', 'full_body_wide', 'three_quarter', 'waist_up'}   # SC1/SC5: Joe faces the desk; these sit the camera in/over it
+CLOSE = {'medium_close_up', 'quick_reaction_zoom', 'static_deadpan_hold', 'slow_push_in', 'facial_close_up'}
 NEW = {'NEW_DELIGHTED': 'EXP_11_LAUGHING', 'NEW_CONTENT_SMILE': 'EXP_03_SARCASTIC_SMIRK', 'NEW_DREAD': 'EXP_02_DEADPAN'}
 LIBNAME = {'NEW_DELIGHTED': 'LIB_DELIGHTED', 'NEW_CONTENT_SMILE': 'LIB_CONTENT_SMILE', 'NEW_DREAD': 'LIB_DREAD'}
 GAZE = {'LOOK_UP': (0, 8), 'LOOK_DOWN': (0, -10)}
@@ -55,6 +60,8 @@ for k, sc in enumerate(ep['scenes']):
             vp = o.get('viewpoint') or next((v for v in OFFICE_VP if v in (s['prop_or_graphic'] or '')), None) or ('gym_corner_SE' if sc['environment'] == 'gym' else 'office_NW_high')
             sh['viewpoint'] = vp
         elif s['cam_azimuth_deg'] is not None and pr not in ('reveal',): sh['az'] = s['cam_azimuth_deg']
+        if sc['id'] == 'SC5' and pr in CLOSE and sh.get('az', 0) < 30: log.append(f'{s["id"]}: {pr} az {sh.get("az", 0)} -> 35 (camera clear of the desk edge)'); sh['az'] = 35
+        if sc['id'] in ('SC1', 'SC5') and pr in WIDE_DESK and sh.get('az', 0) < 45: log.append(f'{s["id"]}: {pr} az {sh.get("az", 0)} -> 50 (open floor side, off the desk)'); sh['az'] = 50
         shots.append(sh)
         b = o['body'] if 'body' in o else s['body']
         b = (b or '').split(' ')[0] or None
@@ -66,6 +73,7 @@ for k, sc in enumerate(ep['scenes']):
         e = o.get('expr', s['expression'])
         if e and e.startswith('TR_'): e = {'TR_NEUTRAL_TO_DISBELIEF': 'EXP_05_DISBELIEF'}.get(e, 'EXP_01_NEUTRAL')
         if e in NEW: e = LIBNAME[e] if USE_LIB else NEW[e]
+        if USE_LIB and e in SWAP: e = SWAP[e]
         if e:
             if s.get('anchor_word_start_s') is not None: face.append(dict(expr=e, peak_at=round(s['anchor_word_start_s'] - f0s / 30, 3), word=s['punchline'], why=f'{s["id"]} anchor'))
             elif not face or face[-1]['expr'] != e or face[-1].get('why', '').endswith('insert: face off screen'): face.append(dict(expr=e, t=round(t0, 4), why=s['id']))
