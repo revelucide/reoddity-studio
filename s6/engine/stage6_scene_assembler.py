@@ -196,6 +196,26 @@ def look_signature(sc, material_prefix='S51_'):
     return dict(lights=L, world=[[round(x, 4) for x in w.inputs['Color'].default_value], round(w.inputs['Strength'].default_value, 4)], engine=sc.render.engine,
                 eevee=[e.taa_render_samples, e.use_shadows, e.shadow_ray_count, e.shadow_step_count, e.use_fast_gi], view=[v.view_transform, v.look, round(v.exposure, 3), round(v.gamma, 3)],
                 compositor=bool(sc.compositing_node_group), env_materials=sorted({m.name.split('.')[0] for o in bpy.data.objects if o.type == 'MESH' and o.parent is None for m in o.data.materials if m and m.name.startswith(material_prefix)}))
+import contextlib
+@contextlib.contextmanager
+def carry_pose_at_heading_0():
+    """The approved Stage 2 carry pose (s2_rig.Rig.arm_carry) lowers the arms about the WORLD Y axis, which is only correct when the
+    armature object faces heading 0 (as in the approved v3_ik.blend). Stage 6 walking takes rotate Joe_Rig by the scene's start heading
+    (EP001/EP_BENCH: 90 and 172 deg), which turned "arms down" into arms raised towards the rest pose. Build the Rig (carry_q + axes, both
+    bone-local) with the object rotation temporarily removed, so every scene gets the heading-0 local quaternions. Frozen s2/s41 files are
+    not edited: only the Rig the frozen body compiler constructs is wrapped, for the duration of this call."""
+    import bpy, s2_rig
+    from mathutils import Matrix
+    base = s2_rig.Rig
+    class RigAtHeading0(base):
+        def __init__(self, arm):
+            mw = arm.matrix_world.copy()
+            arm.matrix_world = Matrix.LocRotScale(mw.to_translation(), None, mw.to_scale()); bpy.context.view_layer.update()
+            try: super().__init__(arm)
+            finally: arm.matrix_world = mw; bpy.context.view_layer.update()
+    s2_rig.Rig = RigAtHeading0
+    try: yield
+    finally: s2_rig.Rig = base
 def compile_scene(P, env, OUT, timing_path):
     import bpy
     from mathutils import Matrix, Vector
@@ -205,7 +225,8 @@ def compile_scene(P, env, OUT, timing_path):
     LP = _load('stage5_1_lighting_profiles', f'{R["look_code_dir"]}/stage5_1_lighting_profiles.py')   # release code; its sibling material library loads from code/
     os.makedirs(OUT, exist_ok=True); sid = P['stage6']['scene']; P['_timing_path'] = timing_path
     validate6(P)
-    C41.LOCO_BLEND = P['locomotion']['take']['blend']; body = C41.body_frames(P, f'{OUT}/{sid}_body.pkl')
+    C41.LOCO_BLEND = P['locomotion']['take']['blend']
+    with carry_pose_at_heading_0(): body = C41.body_frames(P, f'{OUT}/{sid}_body_v2.pkl')   # v2: cache built with the heading-independent carry pose
     CI.set_environment(env, P['stage6']['viewpoints']); CI.install()
     RU = json.load(open(f'{W}/s41/stage4_planner_rules.json'))
     gw = [(p['t'], p['t'] + C41.P2['presets'][p['preset']]['length']) for p in P['body']['placements']]
