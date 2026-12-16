@@ -115,8 +115,13 @@ def schema6():
     if _SCHEMA5 is None: _SCHEMA5 = SC5.schema5
     s = _SCHEMA5(); s['$id'] = 'stage6_scene_plan/1'; s['properties']['camera']['properties']['shots']['items']['properties']['preset']['enum'] += ['prop_insert']
     s['properties']['stage6'] = {'type': 'object', 'required': ['scene', 'transition_in', 'episode_offset_s']}; s['required'] = s['required'] + ['stage6']; return s
+def ensure_library():
+    """approved asset-library expressions (D-056) merged into the in-memory Stage 3B tables (files untouched); idempotent."""
+    import stage4_animation_compiler as C41, stage5_scene_compiler as SC5, stage6_directed as DIR
+    return DIR.install_expressions(DIR.library_expressions(), [C41, SC5])
 def validate6(P):
     import jsonschema, stage5_scene_compiler as SC5
+    ensure_library()
     jsonschema.validate(P, schema6())
     orig = _SCHEMA5; SC5.schema5 = schema6                        # Stage 5 semantic checks, with the Stage 6 schema (runtime only)
     try: SC5.validate5(P)
@@ -126,16 +131,19 @@ def validate6(P):
 def insert_cams(P, env, states):
     import stage5_camera_integration as CI, stage4_camera_system as CAM
     out = {}
-    for ins in P['stage6']['inserts']:
-        ph = json.load(open(P['_timing_path']))['phrases'][ins['local_phrase']]
-        t0 = max(0.0, ph['start'] - 0.15); t1 = min(P['duration'], ph['end'] + 0.35)
+    todo = [(i, None) for i in P['stage6']['inserts']] + [(i, (i['t0'], i['t1'])) for i in P['stage6'].get('directed_inserts', [])]
+    for ins, win in todo:
+        if win: t0, t1 = win                                              # directed shot list: the storyboard's exact window
+        else:
+            ph = json.load(open(P['_timing_path']))['phrases'][ins['local_phrase']]
+            t0 = max(0.0, ph['start'] - 0.15); t1 = min(P['duration'], ph['end'] + 0.35)
         pr = next(p for p in env['props'] if p['id'] == ins['prop']); A = pr['anchors'][ins['anchor']]
         frm = ins.get('from') or [A[0], A[1] - 1.6, A[2] + 0.55]; fr = ins.get('framing_m', 1.2)
         d = math.dist(frm, A); lens = max(18.0, min(85.0, (CAM.SENSOR_H / 2) * d / (fr / 2)))
         c = dict(loc=tuple(frm), target=tuple(A), lens=lens, span=fr, dist=d); ign = (ins['prop'],); why = CI.valid(c, [tuple(A)], ign)
         if why: c, note = CI.constrain(c, [tuple(A)], ign)
         else: note = 'valid'
-        out[ins['prop'] + f'@{ins["local_phrase"]}'] = dict(t0=round(t0, 3), t1=round(t1, 3), cam=c, note=note, prop=ins['prop'], anchor=A)
+        out[ins['prop'] + (f'@{ins["id"]}' if win else f'@{ins["local_phrase"]}')] = dict(t0=round(t0, 3), t1=round(t1, 3), cam=c, note=note, prop=ins['prop'], anchor=A, directed=bool(win))
     return out
 def apply_inserts(P, cams, states, env):
     """after the 4.1 readability resolver: split shots for each insert window, keep the insert only if no readability-critical
@@ -149,6 +157,7 @@ def apply_inserts(P, cams, states, env):
             log.append(dict(insert=k, kept=False, why=('face-critical expression ' + crit[0]['expr']) if crit else v['note'])); continue
         sh = P['camera']['shots']; new = []
         for s in sh:                                                      # snap to an existing cut rather than leave a sliver (< 0.5 s) shot
+            if v.get('directed'): break                                   # directed windows are frame-exact by construction
             if s['start'] < v['t0'] < s['end'] and v['t0'] - s['start'] < 0.5: v['t0'] = s['start']
             if s['start'] < v['t1'] < s['end'] and s['end'] - v['t1'] < 0.5: v['t1'] = s['end']
         for s in sh:
@@ -223,7 +232,7 @@ def compile_scene(P, env, OUT, timing_path):
     R = ENVS.get(P['environment']['name']); STYLE = ENVS.style(P['environment']['name'])
     _load('stage5_1_material_library', f'{R["look_code_dir"]}/stage5_1_material_library.py')
     LP = _load('stage5_1_lighting_profiles', f'{R["look_code_dir"]}/stage5_1_lighting_profiles.py')   # release code; its sibling material library loads from code/
-    os.makedirs(OUT, exist_ok=True); sid = P['stage6']['scene']; P['_timing_path'] = timing_path
+    os.makedirs(OUT, exist_ok=True); sid = P['stage6']['scene']; P['_timing_path'] = timing_path; ensure_library()
     validate6(P)
     C41.LOCO_BLEND = P['locomotion']['take']['blend']
     with carry_pose_at_heading_0(): body = C41.body_frames(P, f'{OUT}/{sid}_body_v2.pkl')   # v2: cache built with the heading-independent carry pose

@@ -29,7 +29,13 @@
     "stimulus": {"type": "object", "required": ["prop", "anchor"]},
     "inserts": {"type": "array", "items": {"type": "object", "required": ["phrase", "prop", "anchor"], "properties": {
       "phrase": {"type": "integer"}, "prop": {"type": "string"}, "anchor": {"type": "string"}, "framing_m": {"type": "number"}}}},
-    "viewpoints": {"type": "object"}, "establishing_viewpoint": {"type": "string"}, "follow_viewpoint": {"type": "string"}, "door_point": {"type": "array"}}}},
+    "viewpoints": {"type": "object"}, "establishing_viewpoint": {"type": "string"}, "follow_viewpoint": {"type": "string"}, "door_point": {"type": "array"},
+        "directed": {"type": "object", "description": "C1 directed shot list (stage6_directed.py): the storyboard's shots, Stage 2 body clips, Stage 3B/library faces and gaze for this scene; every existing gate still runs on the result",
+          "required": ["shots"], "properties": {
+            "shots": {"type": "array", "minItems": 1, "items": {"type": "object", "required": ["id", "start", "end", "preset"]}},
+            "body": {"type": "array", "items": {"type": "object", "required": ["preset", "t"]}},
+            "face": {"type": "array", "items": {"type": "object", "required": ["expr"]}},
+            "gaze": {"type": "array", "items": {"type": "object", "required": ["t", "yaw", "pitch"]}}}}}}},
   "render": {"type": "object", "required": ["preview", "final"], "properties": {
     "preview": {"type": "object", "required": ["width", "height", "engine", "samples"]},
     "final": {"type": "object", "required": ["width", "height", "engine", "samples"]}}},
