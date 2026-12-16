@@ -114,7 +114,12 @@ def schema6():
     import stage5_scene_compiler as SC5
     if _SCHEMA5 is None: _SCHEMA5 = SC5.schema5
     s = _SCHEMA5(); s['$id'] = 'stage6_scene_plan/1'; s['properties']['camera']['properties']['shots']['items']['properties']['preset']['enum'] += ['prop_insert']
-    s['properties']['stage6'] = {'type': 'object', 'required': ['scene', 'transition_in', 'episode_offset_s']}; s['required'] = s['required'] + ['stage6']; return s
+    s['properties']['stage6'] = {'type': 'object', 'required': ['scene', 'transition_in', 'episode_offset_s']}; s['required'] = s['required'] + ['stage6']
+    import stage6_directed as DIR                                       # approved library expressions (D-056) are valid ids too; frozen schema file untouched
+    lib = sorted(DIR.library_expressions())
+    ex = s['properties']['face']['properties']['segments']['items']['properties']['expr']
+    if lib and 'pattern' in ex: ex['anyOf'] = [{'pattern': ex.pop('pattern')}, {'enum': lib}]
+    return s
 def ensure_library():
     """approved asset-library expressions (D-056) merged into the in-memory Stage 3B tables (files untouched); idempotent."""
     import stage4_animation_compiler as C41, stage5_scene_compiler as SC5, stage6_directed as DIR
