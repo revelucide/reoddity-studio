@@ -20,4 +20,8 @@ r = OCC.measure(sc, co, fr, exclude={'Joe_Rig', 'JoeBody'}); v = OCC.verdict(r);
 cube('Bookshelf', (0.25, -4.4, 1.5), 0.4)       # 0.6 m in front of the lens, off-centre
 r = OCC.measure(sc, co, fr, exclude={'Joe_Rig', 'JoeBody'}); v = OCC.verdict(r); c2 = not v['PASS'] and r[0]['blockers'].get('Bookshelf', 0) > 0.05; print('blocked:', not v['PASS'], r[0]['blockers'])
 bpy.data.objects['Bookshelf'].location = (0.25, -3.0, 1.5)   # 2 m away: not a foreground blocker
-r = OCC.measure(sc, co, fr, exclude={'Joe_Rig', 'JoeBody'}); v = OCC.verdict(r); c3 = v['PASS']; print('far:', c3, r[0]['blockers']); print('ALL PASS' if c1 and c2 and c3 else 'FAILED'); sys.exit(0 if c1 and c2 and c3 else 1)
+r = OCC.measure(sc, co, fr, exclude={'Joe_Rig', 'JoeBody'}); v = OCC.verdict(r); c3 = v['PASS']; print('far:', c3, r[0]['blockers']); bpy.data.objects['Bookshelf'].location = (0.25, -3.0, 1.5)
+cube('wallpaint_S0', (0.6, -4.6, 1.5), 0.5)     # room shell close to a corner camera: ignored
+r = OCC.measure(sc, co, fr, exclude={'Joe_Rig', 'JoeBody'}); v = OCC.verdict(r); c4 = v['PASS']; print('wall shell ignored:', c4, r[0]['blockers'])
+ok = c1 and c2 and c3 and c4 and OCC.is_structure('S51_ceiling') and OCC.is_structure('wallpaint_S0') and not OCC.is_structure('bookshelf_board4')
+print('ALL PASS' if ok else 'FAILED'); sys.exit(0 if ok else 1)

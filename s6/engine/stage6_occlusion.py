@@ -4,6 +4,10 @@
 NEAR_M = 1.0          # an object nearer than this to the lens is a foreground blocker
 MAX_FRAC = 0.05       # more than this share of the frame covered by one blocker fails
 GRID = (27, 48)       # rays across x, y (9:16)
+import re
+STRUCTURE = re.compile(r'(^|_)(wall|wallpaint|floor|ceiling|baseboard|skirting)', re.I)   # the room shell (Warm Studio: wallpaint_S0,
+                      # S51_ceiling, ...) is the set's edge, not a foreground blocker: a corner camera legitimately sees a wall close by
+def is_structure(name): return bool(STRUCTURE.search(name))
 def sample_frames(shots, fps, nframes):
     """first, middle and last frame of every shot (moves like establishing pans change the view inside a shot)."""
     out = {}
@@ -28,7 +32,7 @@ def measure(sc, cam_obj, frames, exclude, near=NEAR_M, grid=GRID):
                 p = tl + (tr - tl) * u + (bl - tl) * v                         # point on the frame plane (camera space)
                 d = (M.to_3x3() @ p).normalized()
                 ok, loc, nor, idx, ob, mat = sc.ray_cast(dg, o, d, distance=near)
-                if ok and ob is not None and ob.name not in exclude and not (ob.parent and ob.parent.name in exclude):
+                if ok and ob is not None and ob.name not in exclude and not (ob.parent and ob.parent.name in exclude) and not is_structure(ob.name):
                     hits[ob.name] = hits.get(ob.name, 0) + 1
         res.append(dict(frame=f, shot=shot, near_m=near, blockers={k: round(n / (nx * ny), 4) for k, n in sorted(hits.items())}))
     return res
