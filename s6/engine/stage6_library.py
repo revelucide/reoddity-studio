@@ -63,7 +63,7 @@ def resolve(scene, env, lib=None):
         for k, a in L['anchors'].items():
             rx, ry = _rot(a, rot); anchors[k] = [round(pos[0] + rx, 4), round(pos[1] + ry, 4), round((pos[2] if L['mount'] != 'wall' else pos[2]) + a[2], 4)]
         fpw = [[round(pos[0] + q[0], 4), round(pos[1] + q[1], 4)] for q in (_rot(v, rot) for v in L['footprint'])]
-        rec = dict(id=pid, asset=pid, library=True, type=L.get('type', 'prop'), pos=list(pos), rot_deg=rot, height=L['dims'][2], mounted='wall' if L['mount'] == 'wall' else 'surface',
+        rec = dict(id=pid, asset=pid, library=True, type=L.get('type', 'prop'), pos=list(pos), rot_deg=rot, height=L['dims'][2], mounted='wall' if L['mount'] == 'wall' else 'surface', **({'host': sp['on']} if L['mount'] != 'wall' else {}),
                    anchors=anchors, footprint_world=fpw, **({'text': {'lines': L['text']}} if L.get('text') else {}))
         out.append(dict(id=pid, file=f, sha256=L['sha256'], collection=L['collection'], pos=list(pos), rot_deg=rot, record=rec)); ids.add(pid)
     return out

@@ -17,6 +17,7 @@ ENGINE = os.path.dirname(os.path.abspath(__file__)); W = '/home/claude/work'
 GAZE = dict(yaw=16.0, up=10.0, down=12.0)                                # locked limits (CLAUDE.md / Stage 3B)
 JAW_SUSTAIN, JAW_ACCENT = 0.4, 0.5
 LIB_EXPR = f'{W}/library/expressions/library_expressions.json'
+BLINK_GAP = 0.45                 # s between forced blinks of different segments (the 4.1 compiler's own seeded-blink spacing)
 class DirectedRejected(ValueError): pass
 
 def library_expressions(path=LIB_EXPR):
@@ -77,6 +78,8 @@ def apply(P, scene, presets4, P2, X3, env):
     D = scene['directed']; sid = scene['id']; dur = P['duration']; rep = dict(scene=sid, shots=0, inserts=0, body=0, face=0, gaze=0, notes=[])
     # ---------------- camera
     shots = [dict(s) for s in D['shots']]; shots[-1]['end'] = dur if abs(shots[-1]['end'] - dur) <= 1.0 / 30 + 1e-6 else shots[-1]['end']
+    q = lambda t: round(round(t * 30) / 30, 3)                          # frame-exact, rounded like the 4.1 resolver's cuts (else 0.0003 s slivers)
+    for x in shots: x['start'] = q(x['start']); x['end'] = dur if abs(x['end'] - dur) < 1e-6 else q(x['end'])
     _tile(shots, dur, sid)
     env_vp = scene.get('viewpoints', {}); props = {p['id']: p for p in env['props']}
     char, ins = [], []
@@ -141,6 +144,15 @@ def apply(P, scene, presets4, P2, X3, env):
     if segs and 1e-6 < segs[0]['t'] < 0.95:                             # too short a gap for a neutral segment: the first expression starts at 0
         segs[0]['onset_s'] = round(segs[0]['onset_s'] + segs[0]['t'], 3); segs[0]['t'] = 0.0   # and its onset absorbs the gap (peak time unchanged)
     if not segs or segs[0]['t'] > 1e-6: segs.insert(0, dict(expr='EXP_01_NEUTRAL', t=0.0, onset_s=0.4, release=True, release_s=0.4, hold=None, anchor=None, why='directed: neutral start'))
+    forced = []                                                          # an expression's own blinks (blinks_at) from two neighbouring segments
+    for sg in segs:                                                      # must stay >= BLINK_GAP apart, or they fuse into one long blink (face QC)
+        bl = X3['expressions'][sg['expr']].get('blinks_at', [])
+        if not bl: continue
+        clash = max((BLINK_GAP - (sg['t'] + sg['onset_s'] + x - y) for x in bl for y in forced if abs(sg['t'] + sg['onset_s'] + x - y) < BLINK_GAP), default=0.0)
+        if clash > 0:
+            if sg['anchor']: raise DirectedRejected(f'{sid}: {sg["expr"]} at {sg["t"]} s (anchored) blinks within {BLINK_GAP} s of the previous expression\'s blink')
+            sg['t'] = round(sg['t'] + clash + 0.01, 3); rep['notes'].append(f'{sg["expr"]} delayed {clash + 0.01:.2f} s so its blink does not fuse with the previous one')
+        forced += [sg['t'] + sg['onset_s'] + x for x in bl]
     for i, s in enumerate(segs):
         nt = segs[i + 1]['t'] if i + 1 < len(segs) else dur
         room = nt - s['t'] - s['onset_s'] - (s['release_s'] if i + 1 < len(segs) else 0.0)
