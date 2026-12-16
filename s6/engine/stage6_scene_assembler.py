@@ -252,6 +252,10 @@ def compile_scene(P, env, OUT, timing_path):
     arm = bpy.data.objects['Joe_Rig']; arm.matrix_world = Matrix(M_take)
     with bpy.data.libraries.load(P['environment']['blend'], link=False) as (src, dst): dst.collections = [R['collection']]
     sc.collection.children.link(dst.collections[0])
+    placed_rep = []
+    if P['stage6'].get('placed_props'):                                  # C3: asset-library props join the environment collection (lit like it)
+        import stage6_library as LIBP
+        placed_rep = LIBP.append_into_scene(P['stage6']['placed_props'], dst.collections[0])
     arm.animation_data_create(); order = sorted(arm.pose.bones, key=lambda b: len(b.parent_recursive))
     for pb in arm.pose.bones: pb.rotation_mode = 'QUATERNION'
     act = bpy.data.actions.new(f'S6_{sid}_BODY'); act.use_fake_user = True; arm.animation_data.action = act; J = []; FC = []
@@ -287,7 +291,7 @@ def compile_scene(P, env, OUT, timing_path):
     st = copy.deepcopy(STYLE)
     LP.apply(sc, st, EV['lighting'], (x0, y0, x1, y1), list(envc.all_objects), painterly=True, char_names=chars)
     for pr in E['props']:
-        if _asset_type(P['environment']['name'], pr['asset']) == 'door' and EV.get('exterior_light'):
+        if not pr.get('library') and _asset_type(P['environment']['name'], pr['asset']) == 'door' and EV.get('exterior_light'):
             X = EV['exterior_light']; ax, ay = pr['anchors']['outside'][:2]; LP._light(sc, f'S51_exterior_{pr["id"]}', 'AREA', X['color'], X['power_w'], loc=(ax, ay, 2.9), size=X['size_m'])
     if R['light_prefix'] != 'S51_':                                      # release look code names what it creates S51_*; other packages keep their own prefix
         for col in (bpy.data.objects, bpy.data.lights, bpy.data.worlds, bpy.data.node_groups):
@@ -305,7 +309,7 @@ def compile_scene(P, env, OUT, timing_path):
     content_key = DM.sha_obj(dict(plan=vol, tracks=DM.sha_obj(tracks), staged=DM.sha(P['environment']['blend']), character=fp1, look=sig))   # render cache identity
     rep = dict(scene=sid, blend=blend, frames=NF, content_key=content_key, shots=len(P['camera']['shots']), inserts=P['camera'].get('inserts_log', []), env_camera_fixes=P['camera']['environment_log'], framing_fixes=P['camera']['framing_log'], hand_framing=FRAME.summary(cams[:NF], states6),
                readability=P['camera']['readability'], character_fingerprint=dict(candidate=fp0, compiled=fp1, unchanged=fp0 == fp1), missing_images=missing_img, look_signature=sig,
-               occlusion=occ, caption_safe=csafe)
+               occlusion=occ, caption_safe=csafe, placed_props=placed_rep)
     json.dump(rep, open(f'{OUT}/{sid}_compile.json', 'w'), indent=1, default=list); return rep
 def staged_look_signature(staged_blend, env_name=None):
     import bpy

@@ -133,6 +133,11 @@ def s_assembly(E):
         if sc.get('stimulus') and not B['stimulus']['reachable_by_double_take']: raise StageFail(f'{sc["id"]}: stimulus at {B["stimulus"]["azimuth_deg_from_facing"]} deg is outside the approved look range')
         jdump(P1, f'{d}/plan41.json'); jdump(Bt, f'{d}/beats.json')
         P = SA.scene_plan(sc, P1, B, envx, L, E.p('scenes', 'staging', f'ENV_{sc["environment"]}_staged.blend'))
+        if sc.get('placed_props'):                                       # C3: asset-library props placed in this scene (env copy only)
+            import stage6_library as LIBP
+            try: placed = LIBP.resolve(sc, envx)
+            except LIBP.PlacementRejected as e: raise StageFail(f'{sc["id"]}: placed prop rejected: {e}')
+            LIBP.add_to_env(envx, placed); P['stage6']['placed_props'] = [{k: v for k, v in p.items() if k != 'record'} for p in placed]
         if sc.get('directed'):                                           # C1: the storyboard's shots/body/face replace the auto plan; every gate still runs
             import stage6_directed as DIR, stage4_camera_system as CAM, stage4_animation_compiler as C41
             SA.ensure_library()
