@@ -21,6 +21,7 @@ Studio, QC thresholds/policy, the approved-change label, spending money).
 | D12 | Held items use their group-A fallbacks: S02 desk insert, S27 desk insert, S29 merged, S32 medium_full DISBELIEF, S42 reaction zoom, S43 NW_high establishing (graphics, Q6); S21 dumbbell rack, S22 medium_full (Home Kit, PR #10); S11 day light (night lighting not built) | Owner holds Q6 and PR #10 | `v3/make_episode.py` A{} |
 | D13 | Gestures dropped where two would overlap in one continuous take, or where a 2.6-3.4 s clip can't finish before the scene cut (S13, S19, S42 SURPRISE_SMALL; S50 COMEDY_HOLD); the punchline face still peaks on the anchor word | Stage 2 clips share arm channels; a clip may not run past the scene end | `v3/generator_log.txt` |
 | D14 | Fixed the directed face layer so an anchored expression right after a scene start absorbs the lead-in (SC4 "Monday.") | The neutral start had no room, so SC4 was rejected | PR #24 |
+| D16 | Fixed the Stage 6 scene-plan schema so approved LIB_* expression ids validate (the frozen 4.1 pattern only allows EXP_nn and RELIEF); desktop run 1 stopped at SCENE_ASSEMBLY on this | Runtime widening like the existing prop_insert one; frozen file untouched | PR #25 |
 | D15 | `captions.safe_tilt` on for EP001 | Uses D2 for this episode | `v3/episode_v3.json` |
 
 Preview v3 itself (path, sha256, QC numbers) is recorded below once rendered.
