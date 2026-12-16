@@ -3,7 +3,7 @@
  "status": "PROPOSED for Gate 1 (owner review). Nothing built.",
  "episode_id": "EP001",
  "fps": 30,
- "duration_s": 93.53,
+ "duration_s": 93.5333,
  "frames": 2806,
  "timing_source": "s6/episodes/EP001/plan/timing.json on the desktop (PocketSphinx HMM + MFCC-DTW, audio sha256 703eddbc...); 8 of 9 anchors aligned-uncertain (0.01-0.20 s)",
  "conventions": {
@@ -17,14 +17,14 @@
    "environment": "office",
    "transition_in": "open",
    "t0": 0.0,
-   "t1": 10.65,
+   "t1": 10.633,
    "staging": "mid_office"
   },
   {
    "id": "SC2",
    "environment": "office",
    "transition_in": "same_location_cut",
-   "t0": 10.65,
+   "t0": 10.633,
    "t1": 25.43,
    "staging": "mid_office -> window"
   },
@@ -66,7 +66,7 @@
    "transition_in": "same_location_cut",
    "t0": 76.23,
    "t1": 93.53,
-   "staging": "desk_front -> window"
+   "staging": "desk_front -> mid-office"
   }
  ],
  "positions": {
@@ -138,7 +138,7 @@
   {
    "id": "S01",
    "t0": 0.0,
-   "t1": 1.42,
+   "t1": 1.4333,
    "words": "What if every day",
    "beat": "B01",
    "shot_type": "wide",
@@ -153,19 +153,22 @@
    "asset_group": "A",
    "fallback_A": null,
    "punchline": null,
-   "duration_s": 1.42,
+   "duration_s": 1.433,
    "joe_xy": [
     -0.6,
     -0.6
    ],
    "joe_heading_deg": 20,
    "caption_safe": "Joe small, face in upper half",
-   "scene": "SC1"
+   "scene": "SC1",
+   "f0": 0,
+   "f1": 42,
+   "frames": 43
   },
   {
    "id": "S02",
-   "t0": 1.42,
-   "t1": 3.36,
+   "t0": 1.4333,
+   "t1": 3.3667,
    "words": "suddenly lasted forty eight",
    "beat": "B01",
    "shot_type": "insert",
@@ -176,17 +179,20 @@
    "cam_azimuth_deg": null,
    "body": null,
    "expression": null,
-   "prop_or_graphic": "PLACEHOLDER clock card \"24H -> 48H\" (graphic) | fallback: window_N1 insert",
+   "prop_or_graphic": "PLACEHOLDER clock card \"24H -> 48H\" (graphic) | fallback: desk insert",
    "asset_group": "C",
-   "fallback_A": "S02f: insert window_N1 look_at (A)",
+   "fallback_A": "S02f: insert desk look_at from the side (monitor + laptop) (A)",
    "punchline": null,
-   "duration_s": 1.94,
+   "duration_s": 1.933,
    "caption_safe": "prop insert: no face",
-   "scene": "SC1"
+   "scene": "SC1",
+   "f0": 43,
+   "f1": 100,
+   "frames": 58
   },
   {
    "id": "S03",
-   "t0": 3.36,
+   "t0": 3.3667,
    "t1": 5.6,
    "words": "hours instead of twenty four?",
    "beat": "B01",
@@ -202,19 +208,22 @@
    "asset_group": "A",
    "fallback_A": null,
    "punchline": null,
-   "duration_s": 2.24,
+   "duration_s": 2.233,
    "joe_xy": [
     -0.6,
     -0.6
    ],
    "joe_heading_deg": 20,
    "caption_safe": "eyes on upper third; chin above the caption box top",
-   "scene": "SC1"
+   "scene": "SC1",
+   "f0": 101,
+   "f1": 167,
+   "frames": 67
   },
   {
    "id": "S04",
-   "t0": 5.61,
-   "t1": 7.22,
+   "t0": 5.6,
+   "t1": 7.2333,
    "words": "Sounds amazing, right?",
    "beat": "B02",
    "shot_type": "waist-up",
@@ -229,19 +238,22 @@
    "asset_group": "A",
    "fallback_A": null,
    "punchline": null,
-   "duration_s": 1.61,
+   "duration_s": 1.633,
    "joe_xy": [
     -0.6,
     -0.6
    ],
    "joe_heading_deg": 20,
    "caption_safe": "eyes on upper third; chin above the caption box top",
-   "scene": "SC1"
+   "scene": "SC1",
+   "f0": 168,
+   "f1": 216,
+   "frames": 49
   },
   {
    "id": "S05",
-   "t0": 7.22,
-   "t1": 8.73,
+   "t0": 7.2333,
+   "t1": 8.7333,
    "words": "Twice as much time",
    "beat": "B03",
    "shot_type": "medium",
@@ -256,19 +268,22 @@
    "asset_group": "B",
    "fallback_A": "EXP_11_LAUGHING (A)",
    "punchline": null,
-   "duration_s": 1.51,
+   "duration_s": 1.5,
    "joe_xy": [
     -0.6,
     -0.6
    ],
    "joe_heading_deg": 20,
    "caption_safe": "eyes on upper third; chin above the caption box top",
-   "scene": "SC1"
+   "scene": "SC1",
+   "f0": 217,
+   "f1": 261,
+   "frames": 45
   },
   {
    "id": "S06",
-   "t0": 8.73,
-   "t1": 10.63,
+   "t0": 8.7333,
+   "t1": 10.6333,
    "words": "to do whatever you want.",
    "beat": "B03",
    "shot_type": "waist-up",
@@ -290,12 +305,15 @@
    ],
    "joe_heading_deg": 20,
    "caption_safe": "eyes on upper third; chin above the caption box top",
-   "scene": "SC1"
+   "scene": "SC1",
+   "f0": 262,
+   "f1": 318,
+   "frames": 57
   },
   {
    "id": "S07",
-   "t0": 10.66,
-   "t1": 13.39,
+   "t0": 10.6333,
+   "t1": 13.4,
    "words": "You see, if Earth rotated slowly enough,",
    "beat": "B04",
    "shot_type": "insert",
@@ -310,14 +328,17 @@
    "asset_group": "C",
    "fallback_A": "S07f: reveal shot, Joe LOOK_UP toward window (A)",
    "punchline": null,
-   "duration_s": 2.73,
+   "duration_s": 2.767,
    "caption_safe": "prop insert: no face",
-   "scene": "SC2"
+   "scene": "SC2",
+   "f0": 319,
+   "f1": 401,
+   "frames": 83
   },
   {
    "id": "S08",
-   "t0": 13.39,
-   "t1": 15.54,
+   "t0": 13.4,
+   "t1": 15.5333,
    "words": "our days and nights",
    "beat": "B04",
    "shot_type": "insert",
@@ -332,14 +353,17 @@
    "asset_group": "A",
    "fallback_A": null,
    "punchline": null,
-   "duration_s": 2.15,
+   "duration_s": 2.133,
    "caption_safe": "prop insert: no face",
-   "scene": "SC2"
+   "scene": "SC2",
+   "f0": 402,
+   "f1": 465,
+   "frames": 64
   },
   {
    "id": "S09",
-   "t0": 15.54,
-   "t1": 17.56,
+   "t0": 15.5333,
+   "t1": 17.5333,
    "words": "would become twice as long.",
    "beat": "B04",
    "shot_type": "close-up",
@@ -354,19 +378,22 @@
    "asset_group": "A",
    "fallback_A": null,
    "punchline": null,
-   "duration_s": 2.02,
+   "duration_s": 2.0,
    "joe_xy": [
     0.0,
     1.85
    ],
    "joe_heading_deg": 20,
    "caption_safe": "eyes on upper third; chin above the caption box top",
-   "scene": "SC2"
+   "scene": "SC2",
+   "f0": 466,
+   "f1": 525,
+   "frames": 60
   },
   {
    "id": "S10",
-   "t0": 17.55,
-   "t1": 19.66,
+   "t0": 17.5333,
+   "t1": 19.6667,
    "words": "The Sun would stay up longer.",
    "beat": "B05",
    "shot_type": "over-the-shoulder",
@@ -381,19 +408,22 @@
    "asset_group": "A",
    "fallback_A": null,
    "punchline": null,
-   "duration_s": 2.11,
+   "duration_s": 2.133,
    "joe_xy": [
     0.0,
     1.85
    ],
    "joe_heading_deg": 180,
    "caption_safe": "eyes on upper third; chin above the caption box top",
-   "scene": "SC2"
+   "scene": "SC2",
+   "f0": 526,
+   "f1": 589,
+   "frames": 64
   },
   {
    "id": "S11",
-   "t0": 19.66,
-   "t1": 21.78,
+   "t0": 19.6667,
+   "t1": 21.8,
    "words": "Nights would feel endless.",
    "beat": "B06",
    "shot_type": "close-up",
@@ -408,20 +438,23 @@
    "asset_group": "C",
    "fallback_A": "same shot, day lighting (A)",
    "punchline": null,
-   "duration_s": 2.12,
+   "duration_s": 2.133,
    "joe_xy": [
     0.0,
     1.85
    ],
    "joe_heading_deg": 20,
    "caption_safe": "eyes on upper third; chin above the caption box top",
-   "scene": "SC2"
+   "scene": "SC2",
+   "f0": 590,
+   "f1": 653,
+   "frames": 64
   },
   {
    "id": "S12",
-   "t0": 21.81,
-   "t1": 23.54,
-   "words": "And your body clock?",
+   "t0": 21.8,
+   "t1": 24.4667,
+   "words": "And your body clock? Completely",
    "beat": "B07",
    "shot_type": "insert",
    "preset": "prop_insert",
@@ -435,15 +468,18 @@
    "asset_group": "C",
    "fallback_A": "S12f: insert bookshelf look_at (A)",
    "punchline": null,
-   "duration_s": 1.73,
+   "duration_s": 2.667,
    "caption_safe": "prop insert: no face",
-   "scene": "SC2"
+   "scene": "SC2",
+   "f0": 654,
+   "f1": 733,
+   "frames": 80
   },
   {
    "id": "S13",
-   "t0": 23.54,
-   "t1": 25.43,
-   "words": "Completely screwed.",
+   "t0": 24.4667,
+   "t1": 25.4333,
+   "words": "screwed.",
    "beat": "B07",
    "shot_type": "reaction",
    "preset": "quick_reaction_zoom",
@@ -457,19 +493,24 @@
    "asset_group": "A",
    "fallback_A": null,
    "punchline": "screwed. 24.48",
-   "duration_s": 1.89,
+   "duration_s": 0.967,
    "joe_xy": [
     0.0,
     1.85
    ],
    "joe_heading_deg": 20,
    "caption_safe": "eyes on upper third; chin above the caption box top",
-   "scene": "SC2"
+   "scene": "SC2",
+   "f0": 734,
+   "f1": 762,
+   "frames": 29,
+   "anchor_word_start_s": 24.48,
+   "anchor_handling": "cut on the anchor frame (floor(t*30)) AND expression peak keyed at the anchor time (onset begins under the preceding shot, same take)"
   },
   {
    "id": "S14",
-   "t0": 25.43,
-   "t1": 26.57,
+   "t0": 25.4333,
+   "t1": 26.5667,
    "words": "But Joe was",
    "beat": "B08",
    "shot_type": "wide",
@@ -484,19 +525,22 @@
    "asset_group": "A",
    "fallback_A": null,
    "punchline": null,
-   "duration_s": 1.14,
+   "duration_s": 1.133,
    "joe_xy": [
     -1.6,
     -1.2
    ],
    "joe_heading_deg": 90,
    "caption_safe": "Joe small, face in upper half",
-   "scene": "SC3"
+   "scene": "SC3",
+   "f0": 763,
+   "f1": 796,
+   "frames": 34
   },
   {
    "id": "S15",
-   "t0": 26.57,
-   "t1": 28.73,
+   "t0": 26.5667,
+   "t1": 28.7333,
    "words": "absolutely loving it.",
    "beat": "B08",
    "shot_type": "medium",
@@ -511,19 +555,22 @@
    "asset_group": "B",
    "fallback_A": "EXP_11_LAUGHING (A)",
    "punchline": null,
-   "duration_s": 2.16,
+   "duration_s": 2.167,
    "joe_xy": [
     -1.6,
     -1.2
    ],
    "joe_heading_deg": 90,
    "caption_safe": "eyes on upper third; chin above the caption box top",
-   "scene": "SC3"
+   "scene": "SC3",
+   "f0": 797,
+   "f1": 861,
+   "frames": 65
   },
   {
    "id": "S16",
-   "t0": 28.73,
-   "t1": 31.03,
+   "t0": 28.7333,
+   "t1": 31.0333,
    "words": "He finishes his eight-hour shift,",
    "beat": "B09",
    "shot_type": "medium",
@@ -545,39 +592,45 @@
    ],
    "joe_heading_deg": 20,
    "caption_safe": "eyes on upper third; chin above the caption box top",
-   "scene": "SC3"
+   "scene": "SC3",
+   "f0": 862,
+   "f1": 930,
+   "frames": 69
   },
   {
    "id": "S17",
-   "t0": 31.03,
-   "t1": 32.24,
+   "t0": 31.0333,
+   "t1": 32.2333,
    "words": "looks outside,",
    "beat": "B09",
-   "shot_type": "over-the-shoulder",
-   "preset": "reveal",
+   "shot_type": "medium",
+   "preset": "side_profile",
    "camera_move": "static",
    "environment": "office",
    "joe_position": "window",
-   "cam_azimuth_deg": 180,
+   "cam_azimuth_deg": 90,
    "body": "LOOK_UP",
    "expression": "EXP_01_NEUTRAL",
-   "prop_or_graphic": "window_N1 beyond Joe",
+   "prop_or_graphic": "Joe in profile at window_N1 (medium_full size: no profile close-up, collar risk R1)",
    "asset_group": "A",
    "fallback_A": null,
    "punchline": null,
-   "duration_s": 1.21,
+   "duration_s": 1.2,
    "joe_xy": [
     0.0,
     1.85
    ],
    "joe_heading_deg": 180,
    "caption_safe": "eyes on upper third; chin above the caption box top",
-   "scene": "SC3"
+   "scene": "SC3",
+   "f0": 931,
+   "f1": 966,
+   "frames": 36
   },
   {
    "id": "S18",
-   "t0": 32.24,
-   "t1": 34.14,
+   "t0": 32.2333,
+   "t1": 34.1333,
    "words": "and it's still broad",
    "beat": "B09",
    "shot_type": "insert",
@@ -588,18 +641,21 @@
    "cam_azimuth_deg": null,
    "body": null,
    "expression": null,
-   "prop_or_graphic": "window_N1 bright daylight",
+   "prop_or_graphic": "window_N1 framed low: sill + city line, bright daylight (different angle from S08)",
    "asset_group": "A",
    "fallback_A": null,
    "punchline": null,
    "duration_s": 1.9,
    "caption_safe": "prop insert: no face",
-   "scene": "SC3"
+   "scene": "SC3",
+   "f0": 967,
+   "f1": 1023,
+   "frames": 57
   },
   {
    "id": "S19",
-   "t0": 34.14,
-   "t1": 35.17,
+   "t0": 34.1333,
+   "t1": 35.1667,
    "words": "daylight.",
    "beat": "B09",
    "shot_type": "reaction",
@@ -614,19 +670,24 @@
    "asset_group": "B",
    "fallback_A": "EXP_11_LAUGHING (A)",
    "punchline": "daylight. 34.14",
-   "duration_s": 1.03,
+   "duration_s": 1.033,
    "joe_xy": [
     0.0,
     1.85
    ],
    "joe_heading_deg": 20,
    "caption_safe": "eyes on upper third; chin above the caption box top",
-   "scene": "SC3"
+   "scene": "SC3",
+   "f0": 1024,
+   "f1": 1054,
+   "frames": 31,
+   "anchor_word_start_s": 34.14,
+   "anchor_handling": "cut on the anchor frame (floor(t*30)) AND expression peak keyed at the anchor time (onset begins under the preceding shot, same take)"
   },
   {
    "id": "S20",
-   "t0": 35.17,
-   "t1": 37.08,
+   "t0": 35.1667,
+   "t1": 37.0667,
    "words": "He finally has time for the gym,",
    "beat": "B10",
    "shot_type": "wide",
@@ -641,19 +702,22 @@
    "asset_group": "A",
    "fallback_A": null,
    "punchline": null,
-   "duration_s": 1.91,
+   "duration_s": 1.9,
    "joe_xy": [
     0.6,
     -0.9
    ],
    "joe_heading_deg": 90,
    "caption_safe": "Joe small, face in upper half",
-   "scene": "SC4"
+   "scene": "SC4",
+   "f0": 1055,
+   "f1": 1111,
+   "frames": 57
   },
   {
    "id": "S21",
-   "t0": 37.08,
-   "t1": 38.79,
+   "t0": 37.0667,
+   "t1": 38.8,
    "words": "his hobbies,",
    "beat": "B10",
    "shot_type": "insert",
@@ -664,18 +728,21 @@
    "cam_azimuth_deg": null,
    "body": null,
    "expression": null,
-   "prop_or_graphic": "target: hobby props (guitar, console) in a home room | fallback dumbbell_rack insert",
+   "prop_or_graphic": "option H1: Home Kit living room (hobby corner insert), needs PD-PR10 | fallback dumbbell_rack insert",
    "asset_group": "C",
    "fallback_A": "S21f: insert dumbbell_rack look_at (A)",
    "punchline": null,
-   "duration_s": 1.71,
+   "duration_s": 1.733,
    "caption_safe": "prop insert: no face",
-   "scene": "SC4"
+   "scene": "SC4",
+   "f0": 1112,
+   "f1": 1163,
+   "frames": 52
   },
   {
    "id": "S22",
-   "t0": 38.79,
-   "t1": 40.56,
+   "t0": 38.8,
+   "t1": 40.5667,
    "words": "and a decent night's sleep.",
    "beat": "B10",
    "shot_type": "medium",
@@ -686,23 +753,26 @@
    "cam_azimuth_deg": 0,
    "body": "IDLE_RELAXED",
    "expression": "RELIEF",
-   "prop_or_graphic": "target: bedroom (new room) | fallback gym near window_S1",
+   "prop_or_graphic": "option H2: Home Kit bedroom (evening window), Joe beside the bed, needs PD-PR10 | fallback gym near window_S1",
    "asset_group": "C",
    "fallback_A": "S22f: gym medium_full near window (A)",
    "punchline": null,
-   "duration_s": 1.77,
+   "duration_s": 1.767,
    "joe_xy": [
     0.4,
     0.6
    ],
    "joe_heading_deg": 200,
    "caption_safe": "eyes on upper third; chin above the caption box top",
-   "scene": "SC4"
+   "scene": "SC4",
+   "f0": 1164,
+   "f1": 1216,
+   "frames": 53
   },
   {
    "id": "S23",
-   "t0": 40.58,
-   "t1": 43.07,
+   "t0": 40.5667,
+   "t1": 43.0667,
    "words": "For once, life is actually",
    "beat": "B11",
    "shot_type": "waist-up",
@@ -717,18 +787,21 @@
    "asset_group": "A",
    "fallback_A": null,
    "punchline": null,
-   "duration_s": 2.49,
+   "duration_s": 2.5,
    "joe_xy": [
     0.4,
     0.6
    ],
    "joe_heading_deg": 200,
    "caption_safe": "eyes on upper third; chin above the caption box top",
-   "scene": "SC4"
+   "scene": "SC4",
+   "f0": 1217,
+   "f1": 1291,
+   "frames": 75
   },
   {
    "id": "S24",
-   "t0": 43.07,
+   "t0": 43.0667,
    "t1": 44.0,
    "words": "good.",
    "beat": "B11",
@@ -744,14 +817,19 @@
    "asset_group": "B",
    "fallback_A": "EXP_03_SARCASTIC_SMIRK (A)",
    "punchline": "good. 43.07",
-   "duration_s": 0.93,
+   "duration_s": 0.933,
    "joe_xy": [
     0.4,
     0.6
    ],
    "joe_heading_deg": 200,
    "caption_safe": "eyes on upper third; chin above the caption box top",
-   "scene": "SC4"
+   "scene": "SC4",
+   "f0": 1292,
+   "f1": 1319,
+   "frames": 28,
+   "anchor_word_start_s": 43.07,
+   "anchor_handling": "cut on the anchor frame (floor(t*30)) AND expression peak keyed at the anchor time (onset begins under the preceding shot, same take)"
   },
   {
    "id": "S25",
@@ -778,12 +856,15 @@
    ],
    "joe_heading_deg": 0,
    "caption_safe": "Joe small, face in upper half",
-   "scene": "SC5"
+   "scene": "SC5",
+   "f0": 1320,
+   "f1": 1337,
+   "frames": 18
   },
   {
    "id": "S26",
    "t0": 44.6,
-   "t1": 45.59,
+   "t1": 45.6,
    "words": "Monday.",
    "beat": "B12",
    "shot_type": "close-up",
@@ -798,19 +879,24 @@
    "asset_group": "B",
    "fallback_A": "EXP_02_DEADPAN, no calendar (A)",
    "punchline": "Monday. 44.60",
-   "duration_s": 0.99,
+   "duration_s": 1.0,
    "joe_xy": [
     1.0,
     -0.4
    ],
    "joe_heading_deg": 0,
    "caption_safe": "eyes on upper third; chin above the caption box top",
-   "scene": "SC5"
+   "scene": "SC5",
+   "f0": 1338,
+   "f1": 1367,
+   "frames": 30,
+   "anchor_word_start_s": 44.6,
+   "anchor_handling": "cut on the anchor frame (floor(t*30)) AND expression peak keyed at the anchor time (onset begins under the preceding shot, same take)"
   },
   {
    "id": "S27",
    "t0": 45.6,
-   "t1": 47.53,
+   "t1": 47.5333,
    "words": "His boss sends a company-wide",
    "beat": "B13",
    "shot_type": "insert",
@@ -825,14 +911,17 @@
    "asset_group": "C",
    "fallback_A": "S27f: insert desk look_at (monitor back, blank) (A)",
    "punchline": null,
-   "duration_s": 1.93,
+   "duration_s": 1.933,
    "caption_safe": "prop insert: no face",
-   "scene": "SC5"
+   "scene": "SC5",
+   "f0": 1368,
+   "f1": 1425,
+   "frames": 58
   },
   {
    "id": "S28",
-   "t0": 47.53,
-   "t1": 48.79,
+   "t0": 47.5333,
+   "t1": 48.8333,
    "words": "announcement.",
    "beat": "B13",
    "shot_type": "POV",
@@ -847,20 +936,23 @@
    "asset_group": "A",
    "fallback_A": null,
    "punchline": null,
-   "duration_s": 1.26,
+   "duration_s": 1.3,
    "joe_xy": [
     1.0,
     -0.4
    ],
    "joe_heading_deg": 180,
    "caption_safe": "eyes on upper third; chin above the caption box top",
-   "scene": "SC5"
+   "scene": "SC5",
+   "f0": 1426,
+   "f1": 1464,
+   "frames": 39
   },
   {
    "id": "S29",
-   "t0": 48.83,
-   "t1": 50.6,
-   "words": "\"Great news, everyone!",
+   "t0": 48.8333,
+   "t1": 51.5667,
+   "words": "\"Great news, everyone! Since days are",
    "beat": "B14",
    "shot_type": "insert",
    "preset": "prop_insert",
@@ -874,15 +966,18 @@
    "asset_group": "C",
    "fallback_A": "S29f: S28 continues (A)",
    "punchline": null,
-   "duration_s": 1.77,
+   "duration_s": 2.733,
    "caption_safe": "prop insert: no face",
-   "scene": "SC5"
+   "scene": "SC5",
+   "f0": 1465,
+   "f1": 1546,
+   "frames": 82
   },
   {
    "id": "S30",
-   "t0": 50.6,
-   "t1": 53.37,
-   "words": "Since days are now twice as long,",
+   "t0": 51.5667,
+   "t1": 54.3667,
+   "words": "now twice as long, we're introducing",
    "beat": "B14",
    "shot_type": "waist-up",
    "preset": "waist_up",
@@ -896,20 +991,23 @@
    "asset_group": "A",
    "fallback_A": null,
    "punchline": null,
-   "duration_s": 2.77,
+   "duration_s": 2.8,
    "joe_xy": [
     1.0,
     -0.4
    ],
    "joe_heading_deg": 180,
    "caption_safe": "eyes on upper third; chin above the caption box top",
-   "scene": "SC5"
+   "scene": "SC5",
+   "f0": 1547,
+   "f1": 1630,
+   "frames": 84
   },
   {
    "id": "S31",
-   "t0": 53.37,
-   "t1": 55.36,
-   "words": "we're introducing sixteen",
+   "t0": 54.3667,
+   "t1": 55.3667,
+   "words": "sixteen",
    "beat": "B14",
    "shot_type": "reaction",
    "preset": "quick_reaction_zoom",
@@ -923,20 +1021,25 @@
    "asset_group": "A",
    "fallback_A": null,
    "punchline": "sixteen 54.37",
-   "duration_s": 1.99,
+   "duration_s": 1.0,
    "joe_xy": [
     1.0,
     -0.4
    ],
    "joe_heading_deg": 180,
    "caption_safe": "eyes on upper third; chin above the caption box top",
-   "scene": "SC5"
+   "scene": "SC5",
+   "f0": 1631,
+   "f1": 1660,
+   "frames": 30,
+   "anchor_word_start_s": 54.37,
+   "anchor_handling": "cut on the anchor frame (floor(t*30)) AND expression peak keyed at the anchor time (onset begins under the preceding shot, same take)"
   },
   {
    "id": "S32",
-   "t0": 55.36,
-   "t1": 56.92,
-   "words": "hour shifts!\"",
+   "t0": 55.3667,
+   "t1": 57.3,
+   "words": "hour shifts!\" Same",
    "beat": "B14",
    "shot_type": "insert",
    "preset": "prop_insert",
@@ -950,15 +1053,18 @@
    "asset_group": "C",
    "fallback_A": "S32f: medium_full Joe DISBELIEF_HANDS_OUT (A)",
    "punchline": null,
-   "duration_s": 1.56,
+   "duration_s": 1.933,
    "caption_safe": "prop insert: no face",
-   "scene": "SC5"
+   "scene": "SC5",
+   "f0": 1661,
+   "f1": 1718,
+   "frames": 58
   },
   {
    "id": "S33",
-   "t0": 56.92,
-   "t1": 58.75,
-   "words": "Same salary, of course.",
+   "t0": 57.3,
+   "t1": 58.7333,
+   "words": "salary, of course.",
    "beat": "B15",
    "shot_type": "close-up",
    "preset": "medium_close_up",
@@ -972,19 +1078,24 @@
    "asset_group": "A",
    "fallback_A": null,
    "punchline": "salary, 57.30",
-   "duration_s": 1.83,
+   "duration_s": 1.433,
    "joe_xy": [
     1.0,
     -0.4
    ],
    "joe_heading_deg": 180,
    "caption_safe": "eyes on upper third; chin above the caption box top",
-   "scene": "SC5"
+   "scene": "SC5",
+   "f0": 1719,
+   "f1": 1761,
+   "frames": 43,
+   "anchor_word_start_s": 57.3,
+   "anchor_handling": "cut on the anchor frame (floor(t*30)) AND expression peak keyed at the anchor time (onset begins under the preceding shot, same take)"
   },
   {
    "id": "S34",
-   "t0": 58.75,
-   "t1": 60.94,
+   "t0": 58.7333,
+   "t1": 60.9333,
    "words": "Joe just stares",
    "beat": "B16",
    "shot_type": "POV",
@@ -999,19 +1110,22 @@
    "asset_group": "A",
    "fallback_A": null,
    "punchline": null,
-   "duration_s": 2.19,
+   "duration_s": 2.2,
    "joe_xy": [
     1.0,
     -0.4
    ],
    "joe_heading_deg": 180,
    "caption_safe": "eyes on upper third; chin above the caption box top",
-   "scene": "SC5"
+   "scene": "SC5",
+   "f0": 1762,
+   "f1": 1827,
+   "frames": 66
   },
   {
    "id": "S35",
-   "t0": 60.94,
-   "t1": 62.13,
+   "t0": 60.9333,
+   "t1": 62.1333,
    "words": "at the screen.",
    "beat": "B16",
    "shot_type": "over-the-shoulder",
@@ -1026,19 +1140,22 @@
    "asset_group": "A",
    "fallback_A": null,
    "punchline": null,
-   "duration_s": 1.19,
+   "duration_s": 1.2,
    "joe_xy": [
     1.0,
     -0.4
    ],
    "joe_heading_deg": 180,
    "caption_safe": "eyes on upper third; chin above the caption box top",
-   "scene": "SC5"
+   "scene": "SC5",
+   "f0": 1828,
+   "f1": 1863,
+   "frames": 36
   },
   {
    "id": "S36",
-   "t0": 62.13,
-   "t1": 63.81,
+   "t0": 62.1333,
+   "t1": 63.8,
    "words": "But here's the best",
    "beat": "B17",
    "shot_type": "wide",
@@ -1053,18 +1170,21 @@
    "asset_group": "A",
    "fallback_A": null,
    "punchline": null,
-   "duration_s": 1.68,
+   "duration_s": 1.667,
    "joe_xy": [
     -1.6,
     -1.2
    ],
    "joe_heading_deg": 90,
    "caption_safe": "Joe small, face in upper half",
-   "scene": "SC6"
+   "scene": "SC6",
+   "f0": 1864,
+   "f1": 1913,
+   "frames": 50
   },
   {
    "id": "S37",
-   "t0": 63.81,
+   "t0": 63.8,
    "t1": 65.2,
    "words": "part.",
    "beat": "B17",
@@ -1080,19 +1200,22 @@
    "asset_group": "A",
    "fallback_A": null,
    "punchline": null,
-   "duration_s": 1.39,
+   "duration_s": 1.4,
    "joe_xy": [
     1.0,
     -0.4
    ],
    "joe_heading_deg": 0,
    "caption_safe": "eyes on upper third; chin above the caption box top",
-   "scene": "SC6"
+   "scene": "SC6",
+   "f0": 1914,
+   "f1": 1955,
+   "frames": 42
   },
   {
    "id": "S38",
    "t0": 65.2,
-   "t1": 67.38,
+   "t1": 67.3667,
    "words": "The company calls it a work-life",
    "beat": "B18",
    "shot_type": "insert",
@@ -1107,14 +1230,17 @@
    "asset_group": "B",
    "fallback_A": "S38f: insert poster_focus look_at (A)",
    "punchline": null,
-   "duration_s": 2.18,
+   "duration_s": 2.167,
    "caption_safe": "prop insert: no face",
-   "scene": "SC6"
+   "scene": "SC6",
+   "f0": 1956,
+   "f1": 2020,
+   "frames": 65
   },
   {
    "id": "S39",
-   "t0": 67.38,
-   "t1": 69.53,
+   "t0": 67.3667,
+   "t1": 69.5333,
    "words": "balance initiative.",
    "beat": "B18",
    "shot_type": "close-up",
@@ -1129,19 +1255,24 @@
    "asset_group": "A",
    "fallback_A": null,
    "punchline": "balance 67.38",
-   "duration_s": 2.15,
+   "duration_s": 2.167,
    "joe_xy": [
     1.0,
     -0.4
    ],
    "joe_heading_deg": 0,
    "caption_safe": "eyes on upper third; chin above the caption box top",
-   "scene": "SC6"
+   "scene": "SC6",
+   "f0": 2021,
+   "f1": 2085,
+   "frames": 65,
+   "anchor_word_start_s": 67.38,
+   "anchor_handling": "cut on the anchor frame (floor(t*30)) AND expression peak keyed at the anchor time (onset begins under the preceding shot, same take)"
   },
   {
    "id": "S40",
-   "t0": 69.53,
-   "t1": 72.47,
+   "t0": 69.5333,
+   "t1": 72.4667,
    "words": "And just when Joe thinks things can't possibly get",
    "beat": "B19",
    "shot_type": "medium",
@@ -1156,19 +1287,22 @@
    "asset_group": "A",
    "fallback_A": null,
    "punchline": null,
-   "duration_s": 2.94,
+   "duration_s": 2.933,
    "joe_xy": [
     1.0,
     -0.4
    ],
    "joe_heading_deg": 0,
    "caption_safe": "eyes on upper third; chin above the caption box top",
-   "scene": "SC6"
+   "scene": "SC6",
+   "f0": 2086,
+   "f1": 2173,
+   "frames": 88
   },
   {
    "id": "S41",
-   "t0": 72.47,
-   "t1": 74.14,
+   "t0": 72.4667,
+   "t1": 74.1333,
    "words": "worse, another",
    "beat": "B19",
    "shot_type": "close-up",
@@ -1183,19 +1317,22 @@
    "asset_group": "A",
    "fallback_A": null,
    "punchline": null,
-   "duration_s": 1.67,
+   "duration_s": 1.667,
    "joe_xy": [
     1.0,
     -0.4
    ],
    "joe_heading_deg": 0,
    "caption_safe": "eyes on upper third; chin above the caption box top",
-   "scene": "SC6"
+   "scene": "SC6",
+   "f0": 2174,
+   "f1": 2223,
+   "frames": 50
   },
   {
    "id": "S42",
-   "t0": 74.14,
-   "t1": 76.23,
+   "t0": 74.1333,
+   "t1": 76.2333,
    "words": "notification appears.",
    "beat": "B19",
    "shot_type": "insert",
@@ -1210,14 +1347,17 @@
    "asset_group": "C",
    "fallback_A": "S42f: quick_reaction_zoom Joe SURPRISE_SMALL + EXP_08_SHOCKED (A)",
    "punchline": null,
-   "duration_s": 2.09,
+   "duration_s": 2.1,
    "caption_safe": "prop insert: no face",
-   "scene": "SC6"
+   "scene": "SC6",
+   "f0": 2224,
+   "f1": 2286,
+   "frames": 63
   },
   {
    "id": "S43",
-   "t0": 76.23,
-   "t1": 78.33,
+   "t0": 76.2333,
+   "t1": 79.3333,
    "words": "\"Mandatory team-building meeting.",
    "beat": "B20",
    "shot_type": "insert",
@@ -1232,14 +1372,17 @@
    "asset_group": "C",
    "fallback_A": "S43f: wide office from office_NW_high (A)",
    "punchline": null,
-   "duration_s": 2.1,
+   "duration_s": 3.1,
    "caption_safe": "prop insert: no face",
-   "scene": "SC7"
+   "scene": "SC7",
+   "f0": 2287,
+   "f1": 2379,
+   "frames": 93
   },
   {
    "id": "S44",
-   "t0": 78.33,
-   "t1": 80.65,
+   "t0": 79.3333,
+   "t1": 80.6667,
    "words": "Eight hours.",
    "beat": "B20",
    "shot_type": "reaction",
@@ -1254,19 +1397,24 @@
    "asset_group": "A",
    "fallback_A": null,
    "punchline": "Eight 79.34",
-   "duration_s": 2.32,
+   "duration_s": 1.333,
    "joe_xy": [
     1.0,
     -0.4
    ],
    "joe_heading_deg": 180,
    "caption_safe": "eyes on upper third; chin above the caption box top",
-   "scene": "SC7"
+   "scene": "SC7",
+   "f0": 2380,
+   "f1": 2419,
+   "frames": 40,
+   "anchor_word_start_s": 79.34,
+   "anchor_handling": "cut on the anchor frame (floor(t*30)) AND expression peak keyed at the anchor time (onset begins under the preceding shot, same take)"
   },
   {
    "id": "S45",
-   "t0": 80.65,
-   "t1": 82.73,
+   "t0": 80.6667,
+   "t1": 82.7333,
    "words": "Attendance required.\"",
    "beat": "B20",
    "shot_type": "medium",
@@ -1281,45 +1429,51 @@
    "asset_group": "A",
    "fallback_A": null,
    "punchline": null,
-   "duration_s": 2.08,
+   "duration_s": 2.067,
    "joe_xy": [
     1.0,
     -0.4
    ],
    "joe_heading_deg": 180,
    "caption_safe": "eyes on upper third; chin above the caption box top",
-   "scene": "SC7"
+   "scene": "SC7",
+   "f0": 2420,
+   "f1": 2481,
+   "frames": 62
   },
   {
    "id": "S46",
-   "t0": 82.73,
-   "t1": 85.28,
+   "t0": 82.7333,
+   "t1": 85.2667,
    "words": "Turns out Earth didn't give",
    "beat": "B21",
    "shot_type": "wide",
-   "preset": "full_body_wide",
+   "preset": "env_establishing",
    "camera_move": "static",
    "environment": "office",
-   "joe_position": "window",
-   "cam_azimuth_deg": -150,
-   "body": "IDLE_NEUTRAL",
+   "joe_position": "mid_office",
+   "cam_azimuth_deg": null,
+   "body": "walk",
    "expression": "EXP_01_NEUTRAL",
-   "prop_or_graphic": "Joe walks desk -> window, small against window_N1",
+   "prop_or_graphic": "office from office_NW_high, Joe walks desk -> mid-office, small and alone",
    "asset_group": "A",
    "fallback_A": null,
    "punchline": null,
-   "duration_s": 2.55,
+   "duration_s": 2.533,
    "joe_xy": [
-    0.0,
-    1.85
+    -0.6,
+    -0.6
    ],
-   "joe_heading_deg": 180,
+   "joe_heading_deg": 20,
    "caption_safe": "Joe small, face in upper half",
-   "scene": "SC7"
+   "scene": "SC7",
+   "f0": 2482,
+   "f1": 2557,
+   "frames": 76
   },
   {
    "id": "S47",
-   "t0": 85.28,
+   "t0": 85.2667,
    "t1": 87.1,
    "words": "Joe more free time.",
    "beat": "B21",
@@ -1327,7 +1481,7 @@
    "preset": "waist_up",
    "camera_move": "static",
    "environment": "office",
-   "joe_position": "window_turn",
+   "joe_position": "mid_office",
    "cam_azimuth_deg": 0,
    "body": "FRUSTRATED_SIGH",
    "expression": "EXP_06_ANNOYED",
@@ -1335,14 +1489,17 @@
    "asset_group": "A",
    "fallback_A": null,
    "punchline": null,
-   "duration_s": 1.82,
+   "duration_s": 1.833,
    "joe_xy": [
-    0.0,
-    1.85
+    -0.6,
+    -0.6
    ],
    "joe_heading_deg": 20,
    "caption_safe": "eyes on upper third; chin above the caption box top",
-   "scene": "SC7"
+   "scene": "SC7",
+   "f0": 2558,
+   "f1": 2612,
+   "frames": 55
   },
   {
    "id": "S48",
@@ -1358,25 +1515,28 @@
    "cam_azimuth_deg": null,
    "body": null,
    "expression": null,
-   "prop_or_graphic": "PLACEHOLDER wall calendar packed with meetings (new prop) | fallback window insert",
+   "prop_or_graphic": "PLACEHOLDER wall calendar packed with meetings (new prop) | fallback empty chair insert",
    "asset_group": "B",
-   "fallback_A": "S48f: insert window_N1 (A)",
+   "fallback_A": "S48f: insert chair look_at, EP_BENCH-tested angle [2.35,1.85,1.2] (A)",
    "punchline": null,
    "duration_s": 2.9,
    "caption_safe": "prop insert: no face",
-   "scene": "SC7"
+   "scene": "SC7",
+   "f0": 2613,
+   "f1": 2699,
+   "frames": 87
   },
   {
    "id": "S49",
    "t0": 90.0,
-   "t1": 91.4,
-   "words": "to schedule a",
+   "t1": 92.0667,
+   "words": "to schedule a fucking",
    "beat": "B22",
    "shot_type": "close-up",
    "preset": "slow_push_in",
    "camera_move": "push in",
    "environment": "office",
-   "joe_position": "window_turn",
+   "joe_position": "mid_office",
    "cam_azimuth_deg": 0,
    "body": "IDLE_NEUTRAL",
    "expression": "EXP_02_DEADPAN",
@@ -1384,26 +1544,29 @@
    "asset_group": "A",
    "fallback_A": null,
    "punchline": null,
-   "duration_s": 1.4,
+   "duration_s": 2.067,
    "joe_xy": [
-    0.0,
-    1.85
+    -0.6,
+    -0.6
    ],
    "joe_heading_deg": 20,
    "caption_safe": "eyes on upper third; chin above the caption box top",
-   "scene": "SC7"
+   "scene": "SC7",
+   "f0": 2700,
+   "f1": 2761,
+   "frames": 62
   },
   {
    "id": "S50",
-   "t0": 91.4,
-   "t1": 93.53,
-   "words": "fucking meeting.",
+   "t0": 92.0667,
+   "t1": 93.5333,
+   "words": "meeting.",
    "beat": "B22",
    "shot_type": "close-up",
    "preset": "static_deadpan_hold",
    "camera_move": "static",
    "environment": "office",
-   "joe_position": "window_turn",
+   "joe_position": "mid_office",
    "cam_azimuth_deg": 0,
    "body": "COMEDY_HOLD",
    "expression": "EXP_02_DEADPAN",
@@ -1411,14 +1574,19 @@
    "asset_group": "A",
    "fallback_A": null,
    "punchline": "meeting. 92.08 (final punchline)",
-   "duration_s": 2.13,
+   "duration_s": 1.467,
    "joe_xy": [
-    0.0,
-    1.85
+    -0.6,
+    -0.6
    ],
    "joe_heading_deg": 20,
    "caption_safe": "eyes on upper third; chin above the caption box top",
-   "scene": "SC7"
+   "scene": "SC7",
+   "f0": 2762,
+   "f1": 2805,
+   "frames": 44,
+   "anchor_word_start_s": 92.08,
+   "anchor_handling": "cut on the anchor frame (floor(t*30)) AND expression peak keyed at the anchor time (onset begins under the preceding shot, same take)"
   }
  ]
 }
