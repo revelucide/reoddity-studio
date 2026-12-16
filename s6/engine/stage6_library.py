@@ -70,6 +70,15 @@ def resolve(scene, env, lib=None):
 def add_to_env(env, placed):
     for p in placed: env['props'].append(p['record'])
     return env
+def _check_in_place(p, c):
+    """the placed geometry must contain every anchor the cameras aim at (catches props left at the wrong height or behind a wall)."""
+    from mathutils import Vector
+    pts = [o.matrix_world @ Vector(v) for o in c.all_objects if o.type == 'MESH' for v in o.bound_box]
+    if not pts: raise RuntimeError(f'{p["id"]}: library collection has no mesh')
+    lo = [min(q[i] for q in pts) - 0.02 for i in range(3)]; hi = [max(q[i] for q in pts) + 0.02 for i in range(3)]
+    for k, a in (p['record'].get('anchors') or {}).items():
+        if not all(lo[i] <= a[i] <= hi[i] for i in range(3)):
+            raise RuntimeError(f'{p["id"]}: anchor {k} {a} lies outside the placed geometry {[round(v, 3) for v in lo]}..{[round(v, 3) for v in hi]}')
 def append_into_scene(placed, env_collection):
     """Blender side (compile_scene): append each library collection, verify its hash again, move it into place under the environment
     collection (lit by the release lighting like every environment object). Returns a report."""
@@ -82,8 +91,10 @@ def append_into_scene(placed, env_collection):
         c = dst.collections[0]; env_collection.children.link(c)
         if [o for o in c.all_objects if o.type == 'LIGHT']: raise RuntimeError(f'{p["id"]}: library props may not add lights')
         T = Matrix.Translation(p['pos']) @ Matrix.Rotation(math.radians(p['rot_deg']), 4, 'Z')
-        for o in c.all_objects:
-            if o.parent is None: o.matrix_world = T @ o.matrix_world
+        for o in c.all_objects:            # matrix_basis, not matrix_world: a freshly appended object's stored matrix_world can be stale
+            if o.parent is None: o.matrix_world = T @ o.matrix_basis   # (identity when the library file was saved without a depsgraph update)
+        bpy.context.view_layer.update()
+        _check_in_place(p, c)
         mats = sorted({m.name for o in c.all_objects if o.type == 'MESH' for m in o.data.materials if m})
         if any(not m.startswith('LIB_') for m in mats): raise RuntimeError(f'{p["id"]}: non-library materials {mats}')
         rep.append(dict(id=p['id'], sha256=p['sha256'], pos=p['pos'], rot_deg=p['rot_deg'], objects=len(c.all_objects), materials=mats))
