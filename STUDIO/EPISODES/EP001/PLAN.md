@@ -255,8 +255,17 @@ Gate 2 approval of a named batch also adds it to the asset library (D-056). Unap
 ## 7. Storyboard stills (Tier A blockout)
 Blockout stills for key shots are rendered on the desktop from the approved office/gym, with Joe posed from approved clips and approved Stage 3B faces. Missing items appear as grey boxes labelled **PLACEHOLDER**. They are blockouts, not previews or final frames, and the owner passes them to the supervisor. Files: `C:\Claude work\EP001_review\gate1\stills\` (named by shot id).
 
+### 7.1 Blockout findings (17 stills rendered 2026-12-16 on the GTX 1660 Super, 0.8–3.7 s each [M])
+- **Caption zone [M]** (engine face band vs the bottom caption box, which is 662–768 px for 2 lines at 540×960): the wides S01, S10, S20 and S46 are clear. **All 8 face close-ups are not clear as framed** (band bottom 794–877 px, with the chin at the top of the box). A tilt-only aim drop of 9 cm (medium_close_up, quick_reaction_zoom) or 11 cm (static_deadpan_hold) clears all 8 (band bottom ≈ 644 px) with the whole head in frame and span/lens unchanged. This confirms C7 is needed and small.
+- **The monitor faces the chair (+y).** From desk_front Joe sees the back of the monitor. The screen-POV shots (S27, S28, S34, S35) need Joe on the chair side, but the chair occupies stand_front [1.0, 1.65]. **Rework for Gate 1:** stage Joe beside the chair, at about [0.35, 1.7] facing east, slightly turned to the screen (walkability to be checked at C1). Or, the group-A option: keep him at desk_front and drop the screen POV for a front reaction + over-the-shoulder.
+- **S26 calendar:** at 85 mm the wall behind Joe is the window, so a background calendar barely reads. Plan change: S26 becomes a medium_close_up, with the calendar as its own short insert once C3 exists.
+- **Subtle poses at close-up size:** SURPRISE_SMALL's hands are out of frame, and LOOK_UP barely reads from behind (S10). Reaction beats should lean on the face, or widen to medium_full where the body carries the beat. NEW_DREAD reads flat at the proposed weights; raise it within the limits at G2-A.
+- **S18 window insert is mostly bright sky:** frame lower, to include the sill and the city line.
+Stills and the per-shot report: `C:\Claude work\EP001_review\gate1\stills\` (`stills_report.json`).
+
 ## 8. Owner decisions requested at Gate 1
 1. Approve this storyboard, or mark the shots to change.
 2. Approve building C1 + C7 (engine PRs) and a group-A preview v3 after them.
 3. Choose which B/C items to pursue for EP001: G2-A expressions, G2-B props (+ C3), G2-C graphics (+ C2, Q6). Everything else stays on its fallback.
 4. Confirm Stage 3B's state (R7) and the room-prop status (R8).
+5. Screen shots: chair-side staging, or the front-reaction fallback (§7.1).
