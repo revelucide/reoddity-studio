@@ -120,7 +120,8 @@ def s_story(E):
         d = E.p('plan', sc['id']); jdump(L, f'{d}/timing.json'); jdump(B, f'{d}/beats.json'); jdump(P, f'{d}/plan41_pass1.json')
         out.append(dict(scene=sc['id'], window=w, beats=len(B['beats']), roles=[b['story_role'] for b in B['beats']], flags=P['timing_flags']))
     jdump(W, E.p('plan', 'scene_windows.json')); return dict(scenes=out)
-def k_assembly(E): return DM.key('assembly', engine_version(), E.st['stages']['STORY_PLANNING']['key'], E.st['stages']['ASSET_RESOLUTION']['key'], E.ep['scenes'])
+def library_files(): R = os.path.dirname(os.path.dirname(ENGINE)); return [f for f in (f'{R}/library/expressions/library_expressions.json', f'{R}/library/props/library_props.json') if os.path.exists(f)]
+def k_assembly(E): return DM.key('assembly', engine_version(), E.st['stages']['STORY_PLANNING']['key'], E.st['stages']['ASSET_RESOLUTION']['key'], E.ep['scenes'], files=library_files())
 def s_assembly(E):
     import stage6_episode_planner as EPL, stage6_scene_assembler as SA
     res = []; W = jload(E.p('plan', 'scene_windows.json'))
@@ -131,7 +132,14 @@ def s_assembly(E):
         side = (B.get('stimulus') or {}).get('side'); Bt, P1 = EPL.plan_scene(L, EPL.scene_context(sc, env, side))
         if sc.get('stimulus') and not B['stimulus']['reachable_by_double_take']: raise StageFail(f'{sc["id"]}: stimulus at {B["stimulus"]["azimuth_deg_from_facing"]} deg is outside the approved look range')
         jdump(P1, f'{d}/plan41.json'); jdump(Bt, f'{d}/beats.json')
-        P = SA.scene_plan(sc, P1, B, envx, L, E.p('scenes', 'staging', f'ENV_{sc["environment"]}_staged.blend')); SA.validate6(dict(P, camera=dict(P['camera'])))
+        P = SA.scene_plan(sc, P1, B, envx, L, E.p('scenes', 'staging', f'ENV_{sc["environment"]}_staged.blend'))
+        if sc.get('directed'):                                           # C1: the storyboard's shots/body/face replace the auto plan; every gate still runs
+            import stage6_directed as DIR, stage4_camera_system as CAM, stage4_animation_compiler as C41
+            SA.ensure_library()
+            try: drep = DIR.apply(P, sc, set(CAM.PRESETS), C41.P2, C41.X3, envx)
+            except DIR.DirectedRejected as e: raise StageFail(f'{sc["id"]}: directed shot list rejected: {e}')
+            P['stage6']['directed_report'] = drep
+        SA.validate6(dict(P, camera=dict(P['camera'])))
         jdump(P, f'{d}/scene_plan.json'); jdump(envx, f'{d}/env.json')
         res.append(dict(scene=sc['id'], take=os.path.basename(B['blend']), take_frames=B['frames'], scene_frames=P['frames'], stimulus=B.get('stimulus'), notes=B['notes'],
                         gestures=[p['preset'] for p in P['body']['placements']], shots=[s['preset'] for s in P['camera']['shots']]))
