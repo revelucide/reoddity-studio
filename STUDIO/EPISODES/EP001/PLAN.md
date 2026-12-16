@@ -274,7 +274,7 @@ Gate 2 approval of a named batch also adds it to the asset library (D-056). Unap
 - **Loudness [M, preview v2]:** the mix is normalised to −14.0 LUFS integrated, true peak −4.5 dBTP, narration correlation 1.0, longest silence 0.0 s. The proposed target stays at **−14 LUFS integrated, true peak ≤ −1 dBTP**, measured on the full mix (narration + bed + any SFX) (Q3 answered: no SFX).
 - **SFX: none (owner decision Q3, 2026-12-16: "No SFX, narration only").** `audio.sfx` stays false. The mix is the owner's narration with its built-in bed, normalised to −14 LUFS. Structure is carried by the cuts, not by sound.
 
-**Q4 (open, owner):** music under the voice validated only 13 of 182 words. Accept phrase-level timing for non-anchor moments, plus manual corrections for the 9 anchors? (Recommended: yes. The corrections file is needed for the final anyway.)
+**Q4 answered (owner, 2026-12-16):** phrase-level timing for non-anchor moments, plus manual corrections for the 9 anchors. **Conflict found [M]:** FINAL_QC also requires every caption word to be word-timed (`all_word_timed`: `aligned-validated` or `manual` only, `stage6_episode_runner.py` s_avfinal/s_fqc). With 169 words aligned-uncertain, the final would fail that gate. Two ways through, without weakening anything silently: **(a, recommended)** a corrections sheet pre-filled with the aligned times for all 182 words, which the owner confirms, so every word becomes `manual` and the gate passes unchanged; **(b)** an owner-approved caption-policy exception for EP001 (phrase-level captions for non-anchor words in the final), recorded as a QC policy change [DECISION].
 
 ## 7. Storyboard stills (Tier A blockout)
 Blockout stills for key shots are rendered on the desktop from the approved office/gym, with Joe posed from approved clips and approved Stage 3B faces. Missing items appear as grey boxes labelled **PLACEHOLDER**. They are blockouts, not previews or final frames, and the owner passes them to the supervisor. Files: `C:\Claude work\EP001_review\gate1\stills\` (named by shot id).
@@ -294,14 +294,14 @@ Stills and the per-shot report: `C:\Claude work\EP001_review\gate1\stills\` (`st
 4. Answer Q8 (Stage 2/3B approval wording, R7).
 5. Screen shots: chair-side staging, or the front-reaction fallback (§7.1).
 6. Home Kit: promote PR #10 (PD-PR10) if you want H1/H2. The gym fallbacks stay either way.
-7. Sound: answer Q4 (§6.5). Q3 is answered: no SFX.
+7. Captions in the final: (a) confirm a pre-filled 182-word timing sheet, or (b) a caption-policy exception (§6.5). Q3 (no SFX) and Q4 (phrase timing + anchor fixes) are answered.
 
 ## 9. Cross-examination corrections (2026-12-16)
 | # | Correction | Where |
 |---|---|---|
 | 1 | Anchor shots cut on the anchor frame and key the expression peak at the anchor; §3.1 claim corrected | §3.1, shotlist.json `anchor_*` |
 | 2 | All 50 shots snapped to frames, tiling 0–2805 exactly | §3.1–3.3, shotlist.json `f0`/`f1` |
-| 3 | Sound section: loudness, Q3 answered (no SFX), Q4 open | §6.5 |
+| 3 | Sound section: loudness; Q3 answered (no SFX); Q4 answered, with a final-caption gate conflict flagged | §6.5 |
 | 4 | Home Kit options H1/H2 for S21/S22 (PD-PR10); gym fallbacks kept | §5C C6, shotlist S21/S22 |
 | 5 | Benchmark look verdict per frame | §6.3 |
 | 6 | Window repetition cut to 2 inserts + 2 angles; fallbacks varied | §3.3 note, shotlist |
