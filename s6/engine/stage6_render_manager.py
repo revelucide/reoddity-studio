@@ -68,7 +68,7 @@ def assemble(timeline, frame_dirs, audio, ass, out_mp4, w, h, fontsdir='/usr/sha
     vf = f"subtitles={ass}:fontsdir={fontsdir}" if ass else 'null'
     cmd = ['ffmpeg', '-y', '-loglevel', 'error', '-framerate', '30', '-i', f'{seq}/f%05d.png', '-i', audio, '-map', '0:v', '-map', '1:a', '-vf', vf,
            '-c:v', 'libx264', '-preset', 'medium', '-crf', str(crf), '-pix_fmt', 'yuv420p', '-profile:v', 'high', '-r', '30', '-frames:v', str(timeline['frames']),
-           '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-ac', '2', '-shortest', '-movflags', '+faststart', out_mp4]
+           '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-ac', '2', '-af', 'apad', '-shortest', '-movflags', '+faststart', out_mp4]
     subprocess.run(cmd, check=True); return out_mp4
 if __name__ == '__main__':
     if sys.argv[1] == 'render':
