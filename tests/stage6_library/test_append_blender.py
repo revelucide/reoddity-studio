@@ -16,7 +16,8 @@ GOOD = [dict(id='ep_calendar', wall='E', at=0.7), dict(id='ep_poster_wlb', wall=
 bpy.ops.wm.read_factory_settings(use_empty=True)
 envc = bpy.data.collections.new('ENV'); bpy.context.scene.collection.children.link(envc)
 placed = L.resolve(dict(placed_props=GOOD), copy.deepcopy(ENV))
-rep = L.append_into_scene(placed, envc)
+plan = [dict({k: v for k, v in p.items() if k != 'record'}, anchors=p['record']['anchors']) for p in placed]   # as the runner hands them to compile
+rep = L.append_into_scene(plan, envc)
 check('all 4 appended', len(rep) == 4, str([r['id'] for r in rep]))
 def bb(cid):
     pts = [o.matrix_world @ Vector(v) for o in bpy.data.collections[cid].all_objects if o.type == 'MESH' for v in o.bound_box]
@@ -36,7 +37,7 @@ for p in placed:
 bpy.ops.wm.read_factory_settings(use_empty=True)
 envc = bpy.data.collections.new('ENV'); bpy.context.scene.collection.children.link(envc)
 clk = [p for p in placed if p['id'] == 'ep_wall_clock']
-bad = copy.deepcopy(clk); bad[0]['record']['anchors'] = {'look_at': [-1.0, 2.44, 0.0]}
+bad = [dict({k: v for k, v in clk[0].items() if k != 'record'}, anchors={'look_at': [-1.0, 2.44, 0.0]})]
 try: L.append_into_scene(bad, envc); check('anchor outside geometry is refused', False, 'accepted')
 except RuntimeError as e: check('anchor outside geometry is refused', 'outside the placed geometry' in str(e), str(e)[:90])
 print('ALL PASS' if not fails else f'{fails} FAILED'); sys.exit(1 if fails else 0)

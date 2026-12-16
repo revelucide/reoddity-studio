@@ -137,7 +137,7 @@ def s_assembly(E):
             import stage6_library as LIBP
             try: placed = LIBP.resolve(sc, envx)
             except LIBP.PlacementRejected as e: raise StageFail(f'{sc["id"]}: placed prop rejected: {e}')
-            LIBP.add_to_env(envx, placed); P['stage6']['placed_props'] = [{k: v for k, v in p.items() if k != 'record'} for p in placed]
+            LIBP.add_to_env(envx, placed); P['stage6']['placed_props'] = [dict({k: v for k, v in p.items() if k != 'record'}, anchors=p['record'].get('anchors', {})) for p in placed]
         if sc.get('directed'):                                           # C1: the storyboard's shots/body/face replace the auto plan; every gate still runs
             import stage6_directed as DIR, stage4_camera_system as CAM, stage4_animation_compiler as C41
             SA.ensure_library()
