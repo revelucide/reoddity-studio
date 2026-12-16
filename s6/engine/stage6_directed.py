@@ -124,6 +124,8 @@ def apply(P, scene, presets4, P2, X3, env):
         segs.append(dict(expr=f['expr'], t=round(max(0.0, t), 3), onset_s=on, release=True, release_s=f.get('release_s', e.get('release', 0.4)), hold=f.get('hold'),
                          anchor=dict(t=f['peak_at'], word=f.get('word', ''), confidence='manual') if 'peak_at' in f else None, why=f.get('why', 'directed')))
     segs.sort(key=lambda s: s['t'])
+    if segs and 1e-6 < segs[0]['t'] < 0.95:                             # too short a gap for a neutral segment: the first expression starts at 0
+        segs[0]['onset_s'] = round(segs[0]['onset_s'] + segs[0]['t'], 3); segs[0]['t'] = 0.0   # and its onset absorbs the gap (peak time unchanged)
     if not segs or segs[0]['t'] > 1e-6: segs.insert(0, dict(expr='EXP_01_NEUTRAL', t=0.0, onset_s=0.4, release=True, release_s=0.4, hold=None, anchor=None, why='directed: neutral start'))
     for i, s in enumerate(segs):
         nt = segs[i + 1]['t'] if i + 1 < len(segs) else dur

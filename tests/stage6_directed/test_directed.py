@@ -62,4 +62,10 @@ m = M(); m.X3 = copy.deepcopy(X3)
 try: D.install_expressions({'EXP_02_DEADPAN': ok}, [m]); check('library cannot shadow an approved Stage 3B expression', False)
 except D.DirectedRejected: check('library cannot shadow an approved Stage 3B expression', True)
 n = D.install_expressions({'LIB_OK': ok}, [m]); check('install merges in memory only', n == ['LIB_OK'] and 'LIB_OK' in m.X3['expressions'] and 'LIB_OK' not in X3['expressions'])
+# an anchored expression right after the scene start: no neutral segment fits, so its onset absorbs the gap and the peak stays on the word
+Pq = plan(); D.apply(Pq, scene(shots=[dict(id='S01', start=0, end=10.0, preset='medium_close_up')], face=[dict(expr='EXP_02_DEADPAN', peak_at=0.9, word='Monday.')]), PRESETS, P2, X3, ENV)
+sg = Pq['face']['segments'][0]
+check('short lead-in absorbed into onset', sg['expr'] == 'EXP_02_DEADPAN' and sg['t'] == 0.0 and abs(sg['onset_s'] - 0.9) < 1e-9 and len(Pq['face']['segments']) == 1, str(sg))
+Pr = plan(); D.apply(Pr, scene(shots=[dict(id='S01', start=0, end=10.0, preset='medium_close_up')], face=[dict(expr='EXP_02_DEADPAN', t=2.0)]), PRESETS, P2, X3, ENV)
+check('long lead-in keeps the neutral start', Pr['face']['segments'][0]['expr'] == 'EXP_01_NEUTRAL' and Pr['face']['segments'][1]['t'] == 2.0)
 print('ALL PASS' if not fails else f'{fails} FAILED'); sys.exit(1 if fails else 0)
