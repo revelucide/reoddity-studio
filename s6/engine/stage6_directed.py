@@ -53,6 +53,17 @@ def install_expressions(extra, modules):
         X['expressions'].update(copy.deepcopy(extra))
     return sorted(extra)
 
+def _path_points(scene, env):
+    """[x, y, 1.0] for the scene's start mark, every via point and every leg stop (scene marks, then room marks)."""
+    M = dict(env.get('marks', {}), **scene.get('marks', {})); pts = []
+    def add(p):
+        if isinstance(p, str): p = M.get(p)
+        if p and [round(p[0], 3), round(p[1], 3), 1.0] not in pts: pts.append([round(p[0], 3), round(p[1], 3), 1.0])
+    add((scene.get('start') or {}).get('mark'))
+    for lg in scene.get('legs', []):
+        for v in lg.get('via', []): add(v)
+        add(lg.get('stop'))
+    return pts
 def _tile(shots, dur, sid):
     if not shots: raise DirectedRejected(f'{sid}: directed.shots is empty')
     if abs(shots[0]['start']) > 1e-6 or abs(shots[-1]['end'] - dur) > 1.0 / 30 + 1e-6: raise DirectedRejected(f'{sid}: directed shots must tile 0..{dur} (got {shots[0]["start"]}..{shots[-1]["end"]})')
@@ -82,6 +93,9 @@ def apply(P, scene, presets4, P2, X3, env):
         c = dict(id=s['id'], preset=pr, start=s['start'], end=s['end'], beat=s.get('beat', s['id']), why=s.get('why', 'directed shot list'), directed=True)
         for k in ('az', 'span', 'viewpoint', 'include', 'target_z'):
             if k in s: c[k] = s[k]
+        if pr == 'env_establishing' and 'include' not in s:            # frame Joe's whole path (start, via, stops): a short wide while he
+            inc = _path_points(scene, env)                               # stands still otherwise has zero spread (frozen Stage 5 lens maths)
+            if inc: c['include'] = inc; rep['notes'].append(f'{s["id"]}: env_establishing frames Joe\'s path {len(inc)} points')
         char.append(c)
     if not char: raise DirectedRejected(f'{sid}: a scene needs at least one character shot')
     # insert windows are carried by the neighbouring character shot during solving, then cut in by apply_inserts (existing path)
