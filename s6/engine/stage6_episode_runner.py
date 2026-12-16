@@ -41,10 +41,28 @@ class Episode:
         with open(self.p('logs', log), 'a') as lg:
             r = subprocess.run(['python3', '-I', os.path.abspath(__file__), *args], stdout=lg, stderr=subprocess.STDOUT)
         if r.returncode != 0: raise StageFail(f'{args[0]} failed (rc={r.returncode}); see logs/{log}')
+DURATION_WINDOW = (35.0, 65.0)                                       # 40-60 s episode target +-5 s tolerance (studio default)
+DURATION_CEILING = 120.0                                             # no exception may go past this
+def duration_exception_file(E): return E.p('approvals', 'duration_exception.json')
+def duration_window(E):
+    """(min, max, source). The default window, unless the OWNER recorded a per-episode exception in approvals/duration_exception.json:
+    {"episode_id": "<EPID>", "max_duration_s": <float>, "approved_by": "user", "reason": "..."}. Claude never writes this file.
+    Only the maximum can be raised (the minimum stays 35 s), never past DURATION_CEILING, and the record must name this episode."""
+    f = duration_exception_file(E)
+    if not os.path.exists(f): return DURATION_WINDOW + ('default',)
+    try: X = jload(f)
+    except Exception as x: raise StageFail(f'approvals/duration_exception.json is not valid JSON: {x}')
+    if X.get('episode_id') != E.ep['episode_id']: raise StageFail(f'approvals/duration_exception.json names episode {X.get("episode_id")!r}, not {E.ep["episode_id"]!r}')
+    if X.get('approved_by') != 'user': raise StageFail('approvals/duration_exception.json must say "approved_by": "user"')
+    mx = X.get('max_duration_s')
+    if not isinstance(mx, (int, float)) or isinstance(mx, bool) or not DURATION_WINDOW[1] < mx <= DURATION_CEILING:
+        raise StageFail(f'approvals/duration_exception.json max_duration_s must be a number in ({DURATION_WINDOW[1]:g}, {DURATION_CEILING:g}]')
+    return (DURATION_WINDOW[0], float(mx), 'owner exception')
+def duration_files(E): return [duration_exception_file(E)] if os.path.exists(duration_exception_file(E)) else []
 # ------------------------------------------------------------------ stage implementations: each returns (key_inputs, fn)
 def k_input(E):
     files = [E.p('episode.json'), E.p(E.ep['inputs']['script'])] + ([E.p(E.ep['inputs']['narration'])] if E.ep['inputs']['narration'] else [])
-    return DM.key('input', files=files)
+    return DM.key('input', files=files + duration_files(E))
 def s_input(E):
     import jsonschema, stage6_episode_planner as EPL
     jsonschema.validate(E.ep, jload(f'{ENGINE}/stage6_episode_schema.json'))
@@ -63,7 +81,8 @@ def s_input(E):
         r = subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration:stream=codec_name,channels,sample_rate', '-of', 'json', E.p(nar)], capture_output=True, text=True)
         if r.returncode: raise StageFail('narration cannot be decoded')
         info = json.loads(r.stdout); dur = float(info['format']['duration'])
-        if not 35 <= dur <= 65: raise StageFail(f'narration {dur:.1f}s is outside the 40-60 s episode target (+-5 s tolerance)')
+        lo, hi, src = duration_window(E)
+        if not lo <= dur <= hi: raise StageFail(f'narration {dur:.1f}s is outside the allowed {lo:g}-{hi:g} s ({src}); the default is the 40-60 s episode target +-5 s')
     elif not E.ep['approvals'].get('fixture'): raise StageFail('no narration supplied (only engineering fixtures may run without it)')
     return dict(phrases=len(parsed['phrases']), scenes=ids, narration=info, approvals=E.ep['approvals'],
                 acceptance_possible=bool(E.ep['approvals']['script_approved'] and E.ep['approvals']['narration_real'] and not E.ep['approvals'].get('fixture')))
@@ -80,12 +99,13 @@ def s_assets(E):
     jdump(dict(verify=v, staging=st), E.p('qc', 'STAGE6_MASTER_HASH_CHECK.json')); return dict(frozen=v['frozen'], env_release=v['env_release']['release'], staging={k: x['staged_sha256'] for k, x in st.items()})
 def k_align(E):
     c = E.ep['inputs'].get('corrections'); files = [E.p(E.ep['inputs']['script'])] + ([E.p(E.ep['inputs']['narration'])] if E.ep['inputs']['narration'] else []) + ([E.p(c)] if c else [])
-    return DM.key('align', E.ep.get('punchlines', []), code_key(), files=files)
+    return DM.key('align', E.ep.get('punchlines', []), code_key(), files=files + duration_files(E))
 def s_align(E):
     import stage6_episode_planner as EPL
     T, audio = EPL.align(E.ep, E.d, E.p('plan', 'timing.json')); parsed = EPL.parse_script(E.p(E.ep['inputs']['script'])); AR = EPL.anchor_report(E.ep, T, parsed)
     jdump(AR, E.p('plan', 'anchor_report.json'))
-    if not 40 - 5 <= T['duration'] <= 60 + 5: raise StageFail(f'narration duration {T["duration"]}s outside 40-60 s')
+    lo, hi, src = duration_window(E)
+    if not lo <= T['duration'] <= hi: raise StageFail(f'narration duration {T["duration"]}s outside the allowed {lo:g}-{hi:g} s ({src})')
     if E.ep['inputs']['narration'] and AR['unverified']:
         import stage4_narration_timing as NA
         NA.review(audio, E.p('plan', 'timing.json'), E.p('plan', 'anchor_review.png'), E.p('plan', 'corrections_template.json'))
