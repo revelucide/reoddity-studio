@@ -44,6 +44,10 @@ def arm_at_rest(arms, side, tol=REST_TOL_DEG):
     out = [sl[i] - sr[i] for i in range(3)] if side == 0 else [sr[i] - sl[i] for i in range(3)]       # lateral axis pointing to this side
     s, e, w = arms[side][:3]
     return _ang([e[i] - s[i] for i in range(3)], out) <= tol and _ang([w[i] - e[i] for i in range(3)], out) <= tol
+def _arm_visible(c, arm, W=540, H=960):
+    """an arm counts as on screen when its shoulder or upper-arm midpoint projects inside the frame (raised arms leave the frame
+    elbow-first in waist-up shots while the raised upper arm stays visible)."""
+    s, e = arm[:2]; return in_frame(c, s, W, H) or in_frame(c, tuple((s[i] + e[i]) / 2 for i in range(3)), W, H)
 def upper_arm_from_down(arms, side):
     s, e = arms[side][:2]; return _ang([e[i] - s[i] for i in range(3)], [0.0, 0.0, -1.0])
 def rest_pose_arms(cams, states, tol=REST_TOL_DEG, hold=REST_HOLD_FRAMES, raised=RAISED_BOTH_DEG, W=540, H=960):
@@ -51,7 +55,7 @@ def rest_pose_arms(cams, states, tol=REST_TOL_DEG, hold=REST_HOLD_FRAMES, raised
     runs, a = [], None                                                         # both upper arms raised above `raised` while an arm is visible
     for f, (c, s) in enumerate(zip(cams, states)):
         hit = bool(s.get('arms')) and c.get('preset') != 'prop_insert' and min(upper_arm_from_down(s['arms'], 0), upper_arm_from_down(s['arms'], 1)) > raised and \
-              any(in_frame(c, s['arms'][sd][k], W, H) for sd in (0, 1) for k in (1, 2))
+              any(_arm_visible(c, s['arms'][sd], W, H) for sd in (0, 1))
         if hit and a is None: a = f
         elif not hit and a is not None: runs.append((a, f - 1)); a = None
     if a is not None: runs.append((a, len(states) - 1))
@@ -60,19 +64,20 @@ def rest_pose_arms(cams, states, tol=REST_TOL_DEG, hold=REST_HOLD_FRAMES, raised
     r['PASS'] = r['PASS'] and not r['raised_both']['held_runs']
     return r
 def _rest_runs(cams, states, tol, hold, W, H):
-    """held runs where a visible arm sits in the rest (T) pose. Visible = its elbow or wrist projects inside the frame (not prop inserts)."""
+    """held runs where a visible arm sits in the rest (T) pose. Visible = shoulder or upper-arm midpoint in frame (not prop inserts)."""
     runs, cur = [], {}
     for f, (c, s) in enumerate(zip(cams, states)):
         for side in (0, 1):
             hit = bool(s.get('arms')) and c.get('preset') != 'prop_insert' and arm_at_rest(s['arms'], side, tol) and \
-                  (in_frame(c, s['arms'][side][1], W, H) or in_frame(c, s['arms'][side][2], W, H))
+                  _arm_visible(c, s['arms'][side], W, H)
             if hit: cur.setdefault(side, f)
             elif side in cur: runs.append((side, cur.pop(side), f - 1))
     runs += [(side, a, len(states) - 1) for side, a in cur.items()]
     runs = [dict(side=('Left', 'Right')[sd], start=a, end=b, n=b - a + 1, t=round(a / FPS, 2)) for sd, a, b in sorted(runs, key=lambda r: (r[1], r[0]))]
     held = [r for r in runs if r['n'] >= hold]
-    return dict(method='baked arm joints vs shoulder line' if states and states[0].get('arms') else 'not available (no arm joints in tracks)',
-                tol_deg=tol, hold_frames=hold, rest_frames=sum(r['n'] for r in runs), held_runs=held, short_runs=[r for r in runs if r['n'] < hold], PASS=not held)
+    have = bool(states) and all(s.get('arms') for s in states)          # tracks from an engine without the arm-joint bake cannot be checked: not a pass
+    return dict(method='baked arm joints vs shoulder line' if have else 'NOT CHECKED (no arm joints in tracks; recompile the scene)',
+                tol_deg=tol, hold_frames=hold, rest_frames=sum(r['n'] for r in runs), held_runs=held, short_runs=[r for r in runs if r['n'] < hold], PASS=have and not held)
 def qc_scene(scene_dir, sid):
     P = json.load(open(f'{scene_dir}/{sid}_plan_resolved.json')); TR = json.load(open(f'{scene_dir}/{sid}_tracks.json'))
     C = json.load(open(f'{scene_dir}/{sid}_compile.json')); B = json.load(open(f'{scene_dir}/take/{sid}_blocking.json')); st = TR['states']; cams = TR['cams']; NF = P['frames']

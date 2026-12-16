@@ -37,7 +37,8 @@ r = QC.rest_pose_arms([away] * 20, [st(T_L, T_R)] * 20)
 check('rest pose off screen -> PASS', r['PASS'] and r['rest_frames'] == 0)
 ins = dict(CAM, preset='prop_insert')
 check('prop insert frames are ignored', QC.rest_pose_arms([ins] * 20, [st(T_L, T_R)] * 20)['PASS'])
-check('tracks without arm joints -> not available, PASS', QC.rest_pose_arms([CAM] * 10, [dict(head=(0, 0, 1.7))] * 10)['PASS'])
+r = QC.rest_pose_arms([CAM] * 10, [dict(head=(0, 0, 1.7))] * 10)
+check('tracks without arm joints -> NOT CHECKED, not a pass', not r['PASS'] and r['method'].startswith('NOT CHECKED'))
 r = QC.rest_pose_arms([CAM] * 20, [st(UP_L, UP_R)] * 20)
 check('both upper arms ~65 deg from down for 20 frames -> FAIL (raised_both)', not r['PASS'] and r['raised_both']['held_runs'] and r['raised_both']['held_runs'][0]['n'] == 20 and not r['held_runs'], r['raised_both'])
 r = QC.rest_pose_arms([CAM] * 20, [st(UP_L, DOWN_R)] * 20)
@@ -45,6 +46,10 @@ check('one arm raised only -> PASS', r['PASS'])
 check('strongest approved gesture (~29 deg) -> PASS', QC.rest_pose_arms([CAM] * 20, [st(WIDE_L, WIDE_R)] * 20)['PASS'])
 r = QC.rest_pose_arms([CAM] * 20, [st(DOWN_L, DOWN_R)] * 15 + [st(UP_L, UP_R)] * 5)
 check('5-frame raise -> PASS, short run', r['PASS'] and len(r['raised_both']['short_runs']) == 1)
+tight = dict(CAM, loc=(0.0, -1.2, 1.55), target=(0.0, 0.0, 1.55), lens=50.0)      # waist-up-ish: shoulders in frame, raised elbows out
+assert not QC.in_frame(tight, UP_L[0]) and QC.in_frame(tight, SL), 'fixture: elbow off screen, shoulder on screen'
+r = QC.rest_pose_arms([tight] * 20, [st(UP_L, UP_R)] * 20)
+check('raised arms with elbows off screen but shoulders visible -> FAIL', not r['PASS'] and r['raised_both']['held_runs'], r['raised_both'])
 print('ALL PASS' if not fails else f'{fails} FAILED')
 if len(sys.argv) > 1:
     out = {}
