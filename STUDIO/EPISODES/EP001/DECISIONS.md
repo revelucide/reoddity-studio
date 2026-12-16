@@ -32,3 +32,9 @@ Studio, QC thresholds/policy, the approved-change label, spending money).
 | D15 | `captions.safe_tilt` on for EP001 | Uses D2 for this episode | `v3/episode_v3.json` |
 
 Preview v3 itself (path, sha256, QC numbers) is recorded below once rendered.
+
+## Preview v3 (run 5, main 9f5a955)
+- File: `C:\Claude work\EP001_review\preview_v3\MC01_STAGE6_EP001_Preview.mp4`, sha256 `1735de9e9a441930e7a7854ff206cfc619549f7d28570e89ffe1c7189df1c14b`; contact sheet sha256 `49d3a833c8d414b4c6fd0513d8ce165566f615ee598e18f26e210d729231d765`.
+- 2,806 frames, 93.533 s, 540x960, 30 fps, h264 + AAC stereo 48 kHz. PREVIEW_RENDER 52.6 min (GTX 1660 Super).
+- preview_qc PASS: media (no black frames, no flicker, max non-cut step 5.68); captions (55 groups, 182/182 word-timed, bottom fixed; report-only face overlap groups 14,16,17,28,34,44,45,54 = 260 frames); audio (-14.0 LUFS, -4.5 dBTP, correlation 1.0).
+- Status: awaiting the owner's preview review. Superseded run 4 output f457af42… (failed media QC).
