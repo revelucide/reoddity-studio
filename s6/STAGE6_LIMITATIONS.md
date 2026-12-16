@@ -39,7 +39,7 @@
 ## Audio and captions
 - **Sound effects are synthesised locally** (whoosh, reveal sting, accent, awkward sting): original, licence-free and structure-driven, at most one per 1.5 s.
 - **No music:** none is bundled. A music request without a licensed track you supply is reported, never improvised.
-- **Captions:** Inter ExtraBold, white with black outline, yellow highlight on the spoken word, bottom safe area. A caption group moves to the top when the projected face would overlap it.
+- **Captions:** Inter ExtraBold, white with black outline, yellow highlight on the spoken word, bottom safe area for the whole reel (owner decision 2026-12-16); captions never move to the top. Face overlap with the caption zone is reported; camera and staging keep the face clear.
 
 ## Inherited and recorded
 - The Stage 4/4.1 registry segment-label discrepancy (0.3–0.5 s) is unchanged and documented.

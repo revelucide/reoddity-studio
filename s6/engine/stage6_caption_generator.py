@@ -1,8 +1,9 @@
 # MC_01 Stage 6 — word-by-word captions (ASS). Bold white text, black outline, the spoken word highlighted.
 # Word highlight timing is used only where the word time is accepted (validated / manual / exact-synthetic fixture). Otherwise the
 # group falls back to phrase-level display with no per-word highlight, and the caption is marked preview-only (final release blocked).
-# Placement: bottom safe area by default; a group moves to the top safe area when the projected face (head..chin) would fall inside
-# the caption box during that group (checked per frame from the compiled camera + body tracks).
+# Placement: every group stays in the bottom safe area for the whole reel (owner decision 2026-12-16: captions never move to the top).
+# Keeping Joe's face clear of the caption zone is a camera/staging job. The projected face (head..chin) is still checked per frame against
+# the bottom caption box, from the compiled camera + body tracks, and reported (face_overlap_frames_bottom / face_overlap_remaining).
 import json, math, re
 FPS = 30; SENSOR_H = 36.0
 def _ass_color(hexrgb, alpha=0): h = hexrgb.lstrip('#'); return f'&H{alpha:02X}{h[4:6]}{h[2:4]}{h[0:2]}'.upper()
@@ -48,12 +49,11 @@ def face_band(tracks, f, W, H):
 BR = chr(92) + 'N'                                                      # ASS hard line break
 def build(ep, T, timeline, scene_tracks, accepted, W, H, out_path):
     cs = ep['captions']; st = cs['style']; mw, mc = cs.get('max_words', 4), cs.get('max_chars_per_line', 18)
-    fs = round(st['size_px_at_1920'] * H / 1920); ol = round(st['outline_px_at_1920'] * H / 1920, 1); mb = round(st['margin_bottom_frac'] * H); mt = round(0.12 * H)
+    fs = round(st['size_px_at_1920'] * H / 1920); ol = round(st['outline_px_at_1920'] * H / 1920, 1); mb = round(st['margin_bottom_frac'] * H)
     line_h = fs * 1.15
     hdr = ['[Script Info]', 'ScriptType: v4.00+', f'PlayResX: {W}', f'PlayResY: {H}', 'WrapStyle: 2', 'ScaledBorderAndShadow: yes', '',
            '[V4+ Styles]', 'Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding',
            f"Style: Bottom,{st['font']} {st.get('weight', 'ExtraBold')},{fs},{_ass_color(st['primary'])},{_ass_color(st['highlight'])},{_ass_color(st['outline'])},&H64000000,-1,0,0,0,100,100,0,0,1,{ol},0,2,40,40,{mb},1",
-           f"Style: Top,{st['font']} {st.get('weight', 'ExtraBold')},{fs},{_ass_color(st['primary'])},{_ass_color(st['highlight'])},{_ass_color(st['outline'])},&H64000000,-1,0,0,0,100,100,0,0,1,{ol},0,8,40,40,{mt},1",
            '', '[Events]', 'Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text']
     ts = lambda s: f'{int(s // 3600)}:{int(s % 3600 // 60):02d}:{s % 60:05.2f}'
     side = 40; max_px = W - 2 * side - 2 * ol - 8
@@ -63,18 +63,12 @@ def build(ep, T, timeline, scene_tracks, accepted, W, H, out_path):
         t0 = g['words'][0]['start']; nxt = G[gi + 1]['words'][0]['start'] if gi + 1 < len(G) else timeline['duration']
         t1 = min(nxt, g['words'][-1]['end'] + 0.35)
         ok = all(w.get('confidence') in accepted for w in g['words']); L = lines(g['words'], fs, max_px) or [[w['word'] for w in g['words']]]; nl = len(L)
-        # placement: frames of this group; does the face band intersect the bottom caption box?
+        # placement: always the bottom safe area; count the frames where the face band falls inside the bottom caption box (reported only)
         box_b = (H - mb - nl * line_h, H - mb); overlap = 0; frames = range(int(t0 * FPS), min(int(t1 * FPS) + 1, timeline['frames']))
         for f in frames:
             sc = next(s for s in scenes if s['frames'][0] <= f <= s['frames'][1]); tr = scene_tracks[sc['id']]; fb = face_band(tr, f - sc['frames'][0], W, H)
             if fb and fb[1] > box_b[0] and fb[0] < box_b[1]: overlap += 1
-        style = 'Top' if overlap > 0 else 'Bottom'
-        if style == 'Top':
-            box_t = (mt, mt + nl * line_h); ov_t = 0
-            for f in frames:
-                sc = next(s for s in scenes if s['frames'][0] <= f <= s['frames'][1]); fb = face_band(scene_tracks[sc['id']], f - sc['frames'][0], W, H)
-                if fb and fb[1] > box_t[0] and fb[0] < box_t[1]: ov_t += 1
-            if ov_t >= overlap: style = 'Bottom'
+        style = 'Bottom'
         words = g['words']
         if ok:                                                         # one event per spoken word, that word highlighted
             for k, w in enumerate(words):
@@ -103,5 +97,6 @@ def build(ep, T, timeline, scene_tracks, accepted, W, H, out_path):
     too_wide = [g['group'] for g in rep if max(g['line_px']) > g['max_px']]
     return dict(groups=len(rep), events=len(ev), all_word_timed=all(g['word_timing'] == 'word' for g in rep), text_matches_narration=words_in == words_cap,
                 markup_errors=bad_markup[:5], lines_too_wide=too_wide, PASS=not bad_markup and not too_wide and words_in == words_cap,
-                max_lines=max(g['lines'] for g in rep), moved_to_top=[g['group'] for g in rep if g['style'] == 'Top'],
-                face_overlap_remaining=sum(g['face_overlap_frames_bottom'] for g in rep if g['style'] == 'Bottom'), detail=rep)
+                max_lines=max(g['lines'] for g in rep), moved_to_top=[], placement='bottom (fixed)',
+                face_overlap_groups=[g['group'] for g in rep if g['face_overlap_frames_bottom']],
+                face_overlap_remaining=sum(g['face_overlap_frames_bottom'] for g in rep), detail=rep)
