@@ -1,0 +1,26 @@
+# EP001 — delegated decisions log (D-059)
+
+The owner approved Gate 1 on 2026-12-16 (22:31 SGT) and delegated everything through preview v3 under D-059 (PR #20). Each entry
+records what Claude decided, why, and the evidence, so the owner can see and reverse it. Held for the owner, and not decided here:
+graphics cards (Q6), Home Kit shots (PR #10), and the owner-reserved list (new characters/rooms/visual style, changes to Joe or Warm
+Studio, QC thresholds/policy, the approved-change label, spending money).
+
+| # | Decision | Why | Evidence |
+|---|---|---|---|
+| D1 | Built **C1 directed shot list** and merged it | The storyboard needs exact shots, gestures and punchline faces; the auto planner can't guarantee them | PR #21 (unit tests, EP_BENCH plans byte-identical, directed fixture through TECHNICAL_QC) |
+| D2 | Built **C7 caption-safe tilt**, opt-in, report only; merged | Captions are fixed at the bottom (PR #19); tight shots put the face in the caption box | PR #22: fixture caption overlap 521 -> 122 frames; no QC threshold changed; overlap stays a reported number |
+| D3 | C7 may change focal length (x0.85-1.30, refine's range) when tilt alone would add an elbow/shoulder cut | Pure tilt added elbow cuts on close-ups (owner rule: no limb cut at a joint) | PR #22 diagnostics: tilt -0.20 on an MCU added 43 elbow frames; with x1.025 none |
+| D4 | Built the 4 props (calendar, poster, clock, globe) in the Warm Studio palette, `approved-delegated` in `library/` | Gate 2 batch G2-B; fits the approved style (Stage 5 palette, approved painter, LIB_ materials, no lights) | PR #23; `library/props/library_props.json` (sha256 per file) |
+| D5 | Built the 3 expressions LIB_DELIGHTED, LIB_CONTENT_SMILE, LIB_DREAD, `approved-delegated` | Gate 2 batch G2-A; within the locked facial limits | PR #23: limits check, 0 flipped/collapsed Face triangles at peak, nearest approved peak 0.39-0.65 mm RMS (closest approved pair 0.16 mm) |
+| D6 | LIB_DREAD raised above the Gate 1 draft (inner brows 0.85, frown 0.65, lip press 0.55, lids 0.40, gaze -8 deg) | The draft weights read flat next to the approved set (their peaks reach ~0.95) | `library/expressions/library_expressions.json` |
+| D7 | Built **C3 prop placement** (library props per scene, env copy + compiled scene copy only) and merged | The new props must sit in the approved office without editing the locked environment | PR #23 (21 placement tests, fixture compile with all 4 props, look signature unchanged) |
+| D8 | Prop positions: calendar E wall y=0.7 (centre 1.50 m); poster W wall y=1.0 (1.62 m); clock N wall x=-1.0 (2.05 m); globe on the desk at (0.5, 0.72) | Clear of the window, door, bookshelf, plant and existing poster; globe off the monitor/laptop | `v3/make_episode.py` PLACED; placement validator |
+| D9 | Insert cameras: globe from (0.05, 0.25, 1.2); clock from (-0.6, 1.0, 1.75); poster from (-1.6, 0.7, 1.6); calendar from (1.8, 0.3, 1.6) | Inside the room, clear of Joe's marks and the desk volume, frontal to each prop | `v3/make_episode.py` PROPS_ON |
+| D10 | **Screen staging: front reaction.** Joe stays at desk_front; no chair-side staging, no shot from behind the monitor | The monitor faces the chair (+y) and the chair blocks stand_front (blockout §7.1); a screen POV needs the notification graphic (Q6, held) | PLAN §7.1; S27/S28 use their fallbacks (desk insert; frontal MCU) |
+| D11 | Keep the 6 validated preview-v2 scenes and cuts (frames 0/763/1055/1320/1864/2287) instead of re-staging 7 scenes | They pass every take/pose/occlusion check already; the directed shots realise the storyboard inside them | preview v2 QC (all PASS) |
+| D12 | Held items use their group-A fallbacks: S02 desk insert, S27 desk insert, S29 merged, S32 medium_full DISBELIEF, S42 reaction zoom, S43 NW_high establishing (graphics, Q6); S21 dumbbell rack, S22 medium_full (Home Kit, PR #10); S11 day light (night lighting not built) | Owner holds Q6 and PR #10 | `v3/make_episode.py` A{} |
+| D13 | Gestures dropped where two would overlap in one continuous take, or where a 2.6-3.4 s clip can't finish before the scene cut (S13, S19, S42 SURPRISE_SMALL; S50 COMEDY_HOLD); the punchline face still peaks on the anchor word | Stage 2 clips share arm channels; a clip may not run past the scene end | `v3/generator_log.txt` |
+| D14 | Fixed the directed face layer so an anchored expression right after a scene start absorbs the lead-in (SC4 "Monday.") | The neutral start had no room, so SC4 was rejected | PR #24 |
+| D15 | `captions.safe_tilt` on for EP001 | Uses D2 for this episode | `v3/episode_v3.json` |
+
+Preview v3 itself (path, sha256, QC numbers) is recorded below once rendered.

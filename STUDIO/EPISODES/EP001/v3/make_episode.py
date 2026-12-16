@@ -1,0 +1,98 @@
+# EP001 preview v3: shotlist.json (Gate 1, revised) -> episode.json with C1 `directed` blocks per scene.
+import json, copy, sys
+sys.path.insert(0, '/home/claude/g1/v3'); from base_episode import EP
+USE_PROPS = '--props' in sys.argv; USE_LIB = '--lib' in sys.argv
+SL = json.load(open('/home/claude/g1/shotlist.json'))['shots']
+SCF = [0, 763, 1055, 1320, 1864, 2287, 2806]                     # validated preview-v2 scene cuts (scene_windows)
+OFFICE_VP = {"office_NW_high": [-2.6, 2.2, 2.1], "office_S_west_high": [-0.8, -2.3, 2.0], "office_S_mid": [0.4, -2.25, 1.6], "office_E_mid": [2.7, 0.3, 1.65]}
+# group-A realisation of every shot whose storyboard needs a held item (graphics Q6, Home Kit PR #10) or a prop not yet in the library
+A = {
+ 'S02': dict(preset='prop_insert', prop='desk', anchor='look_at', **{'from': [2.5, 0.0, 1.45]}, framing_m=1.1),
+ 'S07': dict(preset='reveal', body=None, gaze=(0, 8)),
+ 'S08': dict(preset='prop_insert', prop='window_N1', anchor='look_at'),
+ 'S12': dict(preset='prop_insert', prop='bookshelf', anchor='look_at'),
+ 'S18': dict(preset='prop_insert', prop='window_N1', anchor='look_at', **{'from': [0.2, 1.2, 1.15]}, framing_m=1.0),
+ 'S21': dict(preset='prop_insert', prop='dumbbell_rack', anchor='look_at'),
+ 'S22': dict(preset='medium_full'),
+ 'S27': dict(preset='prop_insert', prop='desk', anchor='look_at'),
+ 'S29': 'merge',
+ 'S32': dict(preset='medium_full', body='DISBELIEF_HANDS_OUT', expr='EXP_05_DISBELIEF'),
+ 'S38': dict(preset='prop_insert', prop='poster', anchor='look_at'),
+ 'S42': dict(preset='quick_reaction_zoom', body='SURPRISE_SMALL', expr='EXP_08_SHOCKED'),
+ 'S43': dict(preset='env_establishing', viewpoint='office_NW_high'),
+ 'S48': dict(preset='prop_insert', prop='chair', anchor='look_at', **{'from': [2.35, 1.85, 1.2]}, framing_m=1.0),
+}
+PROPS_ON = {   # library props placed with C3 (PLACED below); camera points chosen inside the room, clear of Joe's marks and the desk volume
+ 'S07': dict(preset='prop_insert', prop='ep_globe', anchor='look_at', **{'from': [0.05, 0.25, 1.2]}, framing_m=0.6),
+ 'S12': dict(preset='prop_insert', prop='ep_wall_clock', anchor='look_at', **{'from': [-0.6, 1.0, 1.75]}, framing_m=0.8),
+ 'S38': dict(preset='prop_insert', prop='ep_poster_wlb', anchor='look_at', **{'from': [-1.6, 0.7, 1.6]}, framing_m=1.3),
+ 'S48': dict(preset='prop_insert', prop='ep_calendar', anchor='read_center', **{'from': [1.8, 0.3, 1.6]}, framing_m=1.0),
+}
+PLACED = [dict(id='ep_calendar', wall='E', at=0.7), dict(id='ep_poster_wlb', wall='W', at=1.0), dict(id='ep_wall_clock', wall='N', at=-1.0), dict(id='ep_globe', on='desk', pos=[0.5, 0.72, 0.76])]
+NEW = {'NEW_DELIGHTED': 'EXP_11_LAUGHING', 'NEW_CONTENT_SMILE': 'EXP_03_SARCASTIC_SMIRK', 'NEW_DREAD': 'EXP_02_DEADPAN'}
+LIBNAME = {'NEW_DELIGHTED': 'LIB_DELIGHTED', 'NEW_CONTENT_SMILE': 'LIB_CONTENT_SMILE', 'NEW_DREAD': 'LIB_DREAD'}
+GAZE = {'LOOK_UP': (0, 8), 'LOOK_DOWN': (0, -10)}
+STAGE1 = {'IDLE_NEUTRAL', 'IDLE_RELAXED', 'LOOK_UP', 'LOOK_DOWN', 'HEAD_TILT', 'walk', 'walk in'}
+P2 = json.load(open('/home/claude/work/s2/stage2_presets.json'))['presets']
+ep = copy.deepcopy(EP); log = []
+for k, sc in enumerate(ep['scenes']):
+    f0s, f1s = SCF[k], SCF[k + 1]; dur = (f1s - f0s) / 30
+    if sc['environment'] == 'office': sc['viewpoints'] = dict(OFFICE_VP, **sc['viewpoints'])
+    if USE_PROPS and sc['environment'] == 'office': sc['placed_props'] = copy.deepcopy(PLACED)
+    shots, body, face, gaze = [], [], [], []
+    for s in [x for x in SL if f0s <= x['f0'] < f1s]:
+        o = A.get(s['id'], {})
+        if USE_PROPS and s['id'] in PROPS_ON: o = PROPS_ON[s['id']]
+        t0 = (s['f0'] - f0s) / 30; t1 = (s['f1'] + 1 - f0s) / 30
+        if o == 'merge': shots[-1]['end'] = round(t1, 4); log.append(f'{s["id"]} merged into the previous shot (group-A fallback)'); continue
+        pr = o.get('preset', s['preset'])
+        sh = dict(id=s['id'], start=round(t0, 4), end=round(t1, 4), preset=pr, why=f"{s['shot_type']}: {s['words']}")
+        if pr == 'prop_insert':
+            sh.update({kk: o[kk] for kk in ('prop', 'anchor', 'from', 'framing_m') if kk in o})
+            face.append(dict(expr='EXP_01_NEUTRAL', t=round(t0, 4), onset_s=0.3, why=f'{s["id"]} insert: face off screen'))
+            shots.append(sh); continue
+        if pr == 'env_establishing':
+            vp = o.get('viewpoint') or next((v for v in OFFICE_VP if v in (s['prop_or_graphic'] or '')), None) or ('gym_corner_SE' if sc['environment'] == 'gym' else 'office_NW_high')
+            sh['viewpoint'] = vp
+        elif s['cam_azimuth_deg'] is not None and pr not in ('reveal',): sh['az'] = s['cam_azimuth_deg']
+        shots.append(sh)
+        b = o['body'] if 'body' in o else s['body']
+        b = (b or '').split(' ')[0] or None
+        if b in GAZE: g = GAZE[b]; gaze.append(dict(t=round(t0 + 0.1, 3), yaw=g[0], pitch=g[1], dur=0.35)); gaze.append(dict(t=round(t1 - 0.3, 3), yaw=0, pitch=0, dur=0.3))
+        elif 'gaze' in o: g = o['gaze']; gaze.append(dict(t=round(t0 + 0.1, 3), yaw=g[0], pitch=g[1], dur=0.35)); gaze.append(dict(t=round(t1 - 0.3, 3), yaw=0, pitch=0, dur=0.3))
+        elif b and b not in STAGE1 and b in P2:
+            tb = round(t0, 3) if s.get('anchor_word_start_s') is None else round(max(0.0, s['anchor_word_start_s'] - f0s / 30 - 0.3), 3)
+            body.append(dict(preset=b, t=tb, _anchor=s.get('anchor_word_start_s') is not None, _id=s['id']))
+        e = o.get('expr', s['expression'])
+        if e and e.startswith('TR_'): e = {'TR_NEUTRAL_TO_DISBELIEF': 'EXP_05_DISBELIEF'}.get(e, 'EXP_01_NEUTRAL')
+        if e in NEW: e = LIBNAME[e] if USE_LIB else NEW[e]
+        if e:
+            if s.get('anchor_word_start_s') is not None: face.append(dict(expr=e, peak_at=round(s['anchor_word_start_s'] - f0s / 30, 3), word=s['punchline'], why=f'{s["id"]} anchor'))
+            elif not face or face[-1]['expr'] != e or face[-1].get('why', '').endswith('insert: face off screen'): face.append(dict(expr=e, t=round(t0, 4), why=s['id']))
+    sel = []
+    for c in sorted(body, key=lambda c: (not c['_anchor'], c['t'])):
+        L = P2[c['preset']]['length']
+        if c['t'] + L > dur:                                          # pull it earlier so it ends with the scene, if it still covers the word
+            t2 = round(dur - L - 0.05, 3); K = P2[c['preset']]['keys']
+            pk = max((k for k in K if k[0] != 'hold'), key=lambda k: sum(abs(v) for v in k[2].values() if isinstance(v, (int, float))))[0]
+            he = next((k[1] for k in K if k[0] == 'hold'), pk + 0.4); aw = c['t'] + 0.3   # the word lands 0.3 s after the planned start
+            if c['_anchor'] and t2 >= 0 and t2 + pk - 0.15 <= aw <= t2 + he:   # the word still lands between the gesture's peak and the end of its hold
+                log.append(f'{c["_id"]}: {c["preset"]} moved {c["t"]:.2f}->{t2:.2f} s to end inside the scene'); c['t'] = t2
+            else: log.append(f'{c["_id"]}: {c["preset"]} dropped (would run past the scene end)'); continue
+        if any(c['t'] < x['t'] + P2[x['preset']]['length'] and x['t'] < c['t'] + L for x in sel): log.append(f'{c["_id"]}: {c["preset"]} dropped (overlaps a kept gesture)'); continue
+        sel.append(c)
+    body = [dict(preset=c['preset'], t=c['t']) for c in sorted(sel, key=lambda c: c['t'])]
+    # thin out face changes that cannot fit (onset + release + 0.15 s): keep anchors, drop the earlier non-anchor
+    def start(f): return f['peak_at'] - 0.4 if 'peak_at' in f else f['t']
+    face.sort(key=start); out = []
+    for f in face:
+        if out and start(f) - start(out[-1]) < 0.95:
+            if 'peak_at' in out[-1] and 'peak_at' not in f: log.append(f'{sc["id"]}: {f["expr"]} at {start(f):.2f} dropped (too close after an anchor)'); continue
+            log.append(f'{sc["id"]}: {out[-1]["expr"]} at {start(out[-1]):.2f} dropped (no room before {f["expr"]})'); out.pop()
+        if out and out[-1]['expr'] == f['expr'] and 'peak_at' not in f: continue
+        out.append(f)
+    sc['directed'] = dict(shots=shots, body=body, face=out, gaze=sorted(gaze, key=lambda g: g['t']))
+ep['captions']['safe_tilt'] = True                               # C7: tight shots tilt so the face clears the bottom caption box
+ep['_notes'] = ['preview v3: scenes keep the validated preview-v2 stagings and cuts (f 0/763/1055/1320/1864/2287); the Gate 1 storyboard is applied with the C1 directed shot list. Decisions: STUDIO/EPISODES/EP001/DECISIONS.md']
+json.dump(ep, open(sys.argv[1], 'w'), indent=1)
+print('\n'.join(log)); print({sc['id']: (len(sc['directed']['shots']), len(sc['directed']['body']), len(sc['directed']['face'])) for sc in ep['scenes']})
