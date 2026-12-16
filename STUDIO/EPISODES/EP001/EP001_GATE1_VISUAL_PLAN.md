@@ -13,6 +13,7 @@ Preview reviewed: sha256 fc27a609…8f50 (540×960, 2,805 of 2,806 frames; last-
 - Each scene is one continuous take ≤ 31 s (Stage 5 cap, 940 frames); Joe moves only by walking within the locomotion envelope.
 
 ## 2. Beat → visual map
+Times: scene boundaries are from plan/scene_windows.json; times inside a scene are approximate (from the alignment anchors).
 Sort: **A** = approved asset, usable now · **N** = new asset, buildable now but needs owner approval before use · **B** = blocked by engine or registry.
 
 | # | t (s) | Narration beat | Wanted visual | Best now (A) | Full version needs | Sort |
