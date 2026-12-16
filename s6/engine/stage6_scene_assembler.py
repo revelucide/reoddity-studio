@@ -263,6 +263,11 @@ def compile_scene(P, env, OUT, timing_path):
         J.append(FRAME.arm_points(arm)); FC.append(FRAME.face_points(arm, FR_RIG))   # baked arm joints + face landmarks (what renders) for the framing gates
     states6 = [dict(body['states'][f], arms=J[f], face=FC[f]) for f in range(NF)]
     cams, P['camera']['framing_log'] = FRAME.refine(cams, states6, P['props'], RU['readability'], CAM.FACE_H)   # owner rule: no limb cut at a joint by the frame edge
+    csafe = None
+    if P['stage6'].get('caption_box'):                                   # C7 (opt-in): tilt tight shots so the face clears the bottom caption box
+        import stage6_caption_safe as CSAFE
+        cams, P['camera']['caption_safe_log'] = CSAFE.apply(cams, states6, P['props'], P['stage6']['caption_box'], RU['readability'], CAM.FACE_H)
+        csafe = CSAFE.summary(cams[:NF], states6, P['stage6']['caption_box'], P['camera']['caption_safe_log'])
     for mn in ('Face', 'Eyes', 'Mouth'):
         key = bpy.data.objects[mn].data.shape_keys; key.animation_data_create(); fa = bpy.data.actions.new(f'S6_{sid}_FACE_' + mn); fa.use_fake_user = True
         key.animation_data.action = fa; names = [kb.name for kb in key.key_blocks[1:]]
@@ -300,7 +305,7 @@ def compile_scene(P, env, OUT, timing_path):
     content_key = DM.sha_obj(dict(plan=vol, tracks=DM.sha_obj(tracks), staged=DM.sha(P['environment']['blend']), character=fp1, look=sig))   # render cache identity
     rep = dict(scene=sid, blend=blend, frames=NF, content_key=content_key, shots=len(P['camera']['shots']), inserts=P['camera'].get('inserts_log', []), env_camera_fixes=P['camera']['environment_log'], framing_fixes=P['camera']['framing_log'], hand_framing=FRAME.summary(cams[:NF], states6),
                readability=P['camera']['readability'], character_fingerprint=dict(candidate=fp0, compiled=fp1, unchanged=fp0 == fp1), missing_images=missing_img, look_signature=sig,
-               occlusion=occ)
+               occlusion=occ, caption_safe=csafe)
     json.dump(rep, open(f'{OUT}/{sid}_compile.json', 'w'), indent=1, default=list); return rep
 def staged_look_signature(staged_blend, env_name=None):
     import bpy
