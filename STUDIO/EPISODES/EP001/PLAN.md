@@ -271,24 +271,10 @@ Gate 2 approval of a named batch also adds it to the asset library (D-056). Unap
 
 ### 6.5 Sound
 - **Bed:** the owner's TTS narration already carries a faint music bed (owner, 2026-12-16). No second music track is added (`audio.music: false`).
-- **Loudness [M, preview v2]:** the mix is normalised to −14.0 LUFS integrated, true peak −4.5 dBTP, narration correlation 1.0, longest silence 0.0 s. The proposed target stays at **−14 LUFS integrated, true peak ≤ −1 dBTP**, measured on the full mix (narration + bed + any SFX) [DECISION: Q3].
-- **SFX policy (if Q3 allows):** structure marks only, at most 1 per 1.5 s, ducked under the voice, never on a spoken anchor word itself, only synthesised or CC0 with licence recorded. Currently `audio.sfx: false`.
+- **Loudness [M, preview v2]:** the mix is normalised to −14.0 LUFS integrated, true peak −4.5 dBTP, narration correlation 1.0, longest silence 0.0 s. The proposed target stays at **−14 LUFS integrated, true peak ≤ −1 dBTP**, measured on the full mix (narration + bed + any SFX) (Q3 answered: no SFX).
+- **SFX: none (owner decision Q3, 2026-12-16: "No SFX, narration only").** `audio.sfx` stays false. The mix is the owner's narration with its built-in bed, normalised to −14 LUFS. Structure is carried by the cuts, not by sound.
 
-| Beat / shot | Cue | Placement | Why |
-|---|---|---|---|
-| B01 S01 | none | | the hook is voice-led |
-| B04 S07 | soft whoosh | on the cut to the globe insert | science segment starts |
-| B07 S13 | comic "boing" sting | on "screwed." (24.47 s) | absurd beat |
-| B08 S14 | door open | 25.43 s | location/time jump |
-| B10 S20 | gym door / ambience swell | 35.17 s | location change |
-| B12 S25–S26 | record scratch or a hard silence-cut of the SFX layer | 44.00 s | tonal turn ("Until Monday") |
-| B13 S27 | notification ping | 45.60 s | announcement arrives |
-| B14 S31 | short dramatic sting | 54.37 s | "sixteen" |
-| B19 S42 | notification ping (second, slightly higher) | 74.14 s | callback |
-| B20 S44 | low thud | 79.33 s | "Eight hours" |
-| B22 S50 | none after the final word; the bed carries to the end | | let the deadpan land |
-
-**Q3 (open, owner):** are SFX allowed over the music bed, and does −14 LUFS apply to the full mix? **Q4 (open, owner):** music under the voice validated only 13 of 182 words. Accept phrase-level timing for non-anchor moments, plus manual corrections for the 9 anchors? (Recommended: yes. The corrections file is needed for the final anyway.)
+**Q4 (open, owner):** music under the voice validated only 13 of 182 words. Accept phrase-level timing for non-anchor moments, plus manual corrections for the 9 anchors? (Recommended: yes. The corrections file is needed for the final anyway.)
 
 ## 7. Storyboard stills (Tier A blockout)
 Blockout stills for key shots are rendered on the desktop from the approved office/gym, with Joe posed from approved clips and approved Stage 3B faces. Missing items appear as grey boxes labelled **PLACEHOLDER**. They are blockouts, not previews or final frames, and the owner passes them to the supervisor. Files: `C:\Claude work\EP001_review\gate1\stills\` (named by shot id).
@@ -308,14 +294,14 @@ Stills and the per-shot report: `C:\Claude work\EP001_review\gate1\stills\` (`st
 4. Answer Q8 (Stage 2/3B approval wording, R7).
 5. Screen shots: chair-side staging, or the front-reaction fallback (§7.1).
 6. Home Kit: promote PR #10 (PD-PR10) if you want H1/H2. The gym fallbacks stay either way.
-7. Sound: answer Q3 and Q4 (§6.5).
+7. Sound: answer Q4 (§6.5). Q3 is answered: no SFX.
 
 ## 9. Cross-examination corrections (2026-12-16)
 | # | Correction | Where |
 |---|---|---|
 | 1 | Anchor shots cut on the anchor frame and key the expression peak at the anchor; §3.1 claim corrected | §3.1, shotlist.json `anchor_*` |
 | 2 | All 50 shots snapped to frames, tiling 0–2805 exactly | §3.1–3.3, shotlist.json `f0`/`f1` |
-| 3 | Sound section: SFX cues, loudness, Q3/Q4 | §6.5 |
+| 3 | Sound section: loudness, Q3 answered (no SFX), Q4 open | §6.5 |
 | 4 | Home Kit options H1/H2 for S21/S22 (PD-PR10); gym fallbacks kept | §5C C6, shotlist S21/S22 |
 | 5 | Benchmark look verdict per frame | §6.3 |
 | 6 | Window repetition cut to 2 inserts + 2 angles; fallbacks varied | §3.3 note, shotlist |
