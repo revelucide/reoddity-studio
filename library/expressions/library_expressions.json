@@ -89,6 +89,84 @@
    "release": 0.5,
    "status": "approved-delegated",
    "version": "1.0.0"
+  },
+  "LIB_PANIC_SINGLE_BLINK": {
+   "approved_by": "Claude, delegated under D-059 (owner reviews it in the EP001 preview v3)",
+   "blinks_at": [
+    0.05
+   ],
+   "date": "2026-12-16",
+   "evidence": "variant of the approved EXP_09_PANIC (identical keys/onset/hold/release/gaze/living); only blinks_at [0.05, 0.35] -> [0.05]: the approved double blink 0.3 s apart fuses into one 0.6 s run under Stage 6 face QC (blink <= 0.35 s); limits check passes",
+   "gaze": [
+    [
+     0.15,
+     13,
+     0
+    ],
+    [
+     0.45,
+     13,
+     0
+    ],
+    [
+     0.6,
+     -13,
+     1
+    ],
+    [
+     0.95,
+     -13,
+     1
+    ],
+    [
+     1.1,
+     11,
+     -3
+    ],
+    [
+     1.45,
+     11,
+     -3
+    ],
+    [
+     1.6,
+     -6,
+     0
+    ],
+    [
+     2.2,
+     -6,
+     0
+    ],
+    [
+     2.4,
+     0,
+     0
+    ]
+   ],
+   "hold": 1.9,
+   "intent": "EXP_09_PANIC with one quick blink instead of two: same keys, timing and gaze darts",
+   "keys": {
+    "BROW_INNER_UP_L": 1.0,
+    "BROW_INNER_UP_R": 1.0,
+    "BROW_UP_L": 0.3214,
+    "BROW_UP_R": 0.3214,
+    "JAW_OPEN": 0.35,
+    "LIPS_PART": 0.7,
+    "MOUTH_STRETCH_L": 0.9286,
+    "MOUTH_STRETCH_R": 0.9286,
+    "WIDE_L": 0.85,
+    "WIDE_R": 0.85
+   },
+   "lead": {
+    "eyes": -0.05
+   },
+   "living": 0.08,
+   "no_blink_hold": true,
+   "onset": 0.2,
+   "release": 0.55,
+   "status": "approved-delegated",
+   "version": "1.0.0"
   }
  },
  "schema": "reoddity_library_expressions/1"

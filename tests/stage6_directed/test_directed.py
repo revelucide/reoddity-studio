@@ -75,4 +75,14 @@ Ps = plan(); D.apply(Ps, scp, PRESETS, P2, X3, ENV); s0 = Ps['camera']['shots'][
 check('establishing gets path include', s0.get('include') == [[-4.2, -1.2, 1.0], [-1.6, -1.2, 1.0], [1.0, -0.4, 1.0]], str(s0.get('include')))
 scq = copy.deepcopy(scp); scq['directed']['shots'][0]['include'] = [[0, 0, 1]]; Pt = plan(); D.apply(Pt, scq, PRESETS, P2, X3, ENV)
 check('explicit include kept', Pt['camera']['shots'][0]['include'] == [[0, 0, 1]])
+# shot times are snapped to frames and rounded to ms like the 4.1 resolver (EP001: 15.5333 vs 15.533 left 0.0003 s slivers)
+Pu = plan(); D.apply(Pu, scene(shots=[dict(id='S01', start=0, end=1.1333, preset='medium_full'), dict(id='S02', start=1.1333, end=10.0, preset='medium_close_up')]), PRESETS, P2, X3, ENV)
+check('shot times frame-exact at ms', [ (x['start'], x['end']) for x in Pu['camera']['shots']] == [(0.0, 1.133), (1.133, 10.0)], str([(x['start'], x['end']) for x in Pu['camera']['shots']]))
+# forced blinks of neighbouring expressions must not fuse: a non-anchor expression is delayed, an anchored one is rejected
+SH1 = [dict(id='S01', start=0, end=10.0, preset='medium_close_up')]
+Pv = plan(); rv = D.apply(Pv, scene(shots=SH1, face=[dict(expr='EXP_08_SHOCKED', peak_at=2.0, word='x'), dict(expr='EXP_05_DISBELIEF', t=3.0)]), PRESETS, P2, X3, ENV)
+dis = next(x for x in Pv['face']['segments'] if x['expr'] == 'EXP_05_DISBELIEF'); sho = next(x for x in Pv['face']['segments'] if x['expr'] == 'EXP_08_SHOCKED')
+b1 = sho['t'] + sho['onset_s'] + X3['expressions']['EXP_08_SHOCKED']['blinks_at'][0]; b2 = dis['t'] + dis['onset_s'] + X3['expressions']['EXP_05_DISBELIEF']['blinks_at'][0]
+check('neighbour blink delayed apart', dis['t'] > 3.0 and b2 - b1 >= D.BLINK_GAP - 1e-9, f'{b1:.2f} {b2:.2f} {rv["notes"][-1:]}')
+rejects('anchored blink clash', shots=SH1, face=[dict(expr='EXP_08_SHOCKED', peak_at=2.0, word='x'), dict(expr='EXP_05_DISBELIEF', peak_at=3.35, word='y')])
 print('ALL PASS' if not fails else f'{fails} FAILED'); sys.exit(1 if fails else 0)

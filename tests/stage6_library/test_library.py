@@ -22,6 +22,7 @@ check('clock on N wall facing south', P['ep_wall_clock']['pos'][1] == 2.5 and P[
 check('poster on W wall facing east', P['ep_poster_wlb']['pos'][0] == -3.0 and P['ep_poster_wlb']['anchors']['look_at'][0] > -3.0)
 check('globe anchor above the desk top', abs(P['ep_globe']['anchors']['look_at'][2] - (0.76 + LIB['ep_globe']['anchors']['look_at'][2])) < 1e-6)
 check('wall prop heights from library', abs(P['ep_calendar']['anchors']['look_at'][2] - LIB['ep_calendar']['mount_z']) < 1e-6)
+check('surface prop records its host', P['ep_globe'].get('host') == 'desk' and 'host' not in P['ep_calendar'])
 check('records flagged library', all(P[k].get('library') for k in ('ep_calendar', 'ep_globe')))
 rej('unknown prop', [dict(id='ep_nope', wall='N', at=0)])
 rej('candidate status refused', [dict(id='ep_calendar', wall='E', at=0.7)], {**LIB, 'ep_calendar': dict(LIB['ep_calendar'], status='candidate')})

@@ -145,7 +145,7 @@ def insert_cams(P, env, states):
         pr = next(p for p in env['props'] if p['id'] == ins['prop']); A = pr['anchors'][ins['anchor']]
         frm = ins.get('from') or [A[0], A[1] - 1.6, A[2] + 0.55]; fr = ins.get('framing_m', 1.2)
         d = math.dist(frm, A); lens = max(18.0, min(85.0, (CAM.SENSOR_H / 2) * d / (fr / 2)))
-        c = dict(loc=tuple(frm), target=tuple(A), lens=lens, span=fr, dist=d); ign = (ins['prop'],); why = CI.valid(c, [tuple(A)], ign)
+        c = dict(loc=tuple(frm), target=tuple(A), lens=lens, span=fr, dist=d); ign = (ins['prop'],) + ((pr['host'],) if pr.get('host') else ()); why = CI.valid(c, [tuple(A)], ign)   # a prop ON a desk is seen over it, not through it
         if why: c, note = CI.constrain(c, [tuple(A)], ign)
         else: note = 'valid'
         out[ins['prop'] + (f'@{ins["id"]}' if win else f'@{ins["local_phrase"]}')] = dict(t0=round(t0, 3), t1=round(t1, 3), cam=c, note=note, prop=ins['prop'], anchor=A, directed=bool(win))
