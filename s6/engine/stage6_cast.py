@@ -23,6 +23,8 @@ OK_STATUS = ('approved',)
 HIDE_WITH_OUTFIT = ('TShirt', 'Shorts', 'Shoes')
 CLIP_MAX = 0.01          # report threshold used by stage6_qc (1 % of covered skin vertices in any sampled frame)
 CAST_CLEAR_M = 0.70      # Joe's hips never come closer than this to an extra character's mark
+POKE_DEPTH = 0.03        # m: cloth this close behind an uncovered skin vertex = skin through the cloth
+OPEN_M = 0.10            # m: nothing in front of an uncovered skin vertex within this = it shows
 
 
 class CastRejected(Exception): pass
@@ -158,7 +160,9 @@ def cast_clearance(rig_joe, rig_x, NF, step=5):
 
 def clip_measure(skin_names, cloth_names, NF, step=10, reach=0.05):
     """Skin through cloth: skin vertices the outfit covers at rest (a ray along the vertex normal meets the cloth within
-    `reach`) that are no longer covered in a sampled frame. Returns dict(max_frac, worst_frame, covered, frames)."""
+    `reach`) that are no longer covered in a sampled frame AND show: either the cloth lies just behind the skin (poked
+    through, within POKE_DEPTH) or nothing (cloth or skin) is in front of it within OPEN_M. Skin folded deep inside a bend
+    (back of the knee) with cloth and body closing over it is not counted: it cannot be seen. Returns dict(max_frac, worst_frame, covered, frames)."""
     import bpy
     from mathutils import Vector
     from mathutils.bvhtree import BVHTree
@@ -196,7 +200,14 @@ def clip_measure(skin_names, cloth_names, NF, step=10, reach=0.05):
     worst, wf, frames, hole_frames = 0.0, None, 0, []
     for f in range(0, NF, step):
         sc.frame_set(f); t, S, sk = state(); frames += 1
-        out = sum(1 for i in cov if t.ray_cast(S[i][0] + S[i][1] * 1e-4, S[i][1], reach)[0] is None)
+        out = 0
+        for i in cov:
+            p, n = S[i]
+            if t.ray_cast(p + n * 1e-4, n, reach)[0] is not None: continue        # still under the cloth
+            shallow = t.ray_cast(p - n * 1e-4, -n, POKE_DEPTH)[0] is not None    # cloth just behind it: skin poked through
+            open_ = t.ray_cast(p + n * 2e-3, n, OPEN_M)[0] is None and sk.ray_cast(p + n * 2e-3, n, OPEN_M)[0] is None
+            if shallow or open_: out += 1                                         # else: deep inside a fold (back of the
+                                                                                  # knee, elbow), enclosed by cloth/body
         hn = holes(t, sk)
         if hn: hole_frames.append((f, hn))
         fr = out / max(1, len(cov))

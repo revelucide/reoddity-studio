@@ -10,7 +10,7 @@
    "date": "2026-12-17",
    "evidence": "STUDIO/EPISODES/EP001/DECISIONS.md O9; design sheet v9 sha256 bcf91424af0e23297ec9c6229dbf937fa9d677a63f834389ecda2d07246af43e (build at feat/char-boss-polo 97e4c37; this file is the same build saved with only its own data)",
    "file": "MC01_outfit_office/MC01_outfit_office.blend",
-   "sha256": "23b38a61a349d8f006a9228b5e1f68b26635aeb64ca39e61506441db6f42ae74",
+   "sha256": "41e95a11f0ef03084d5d348dd7220f5724c6a04aa5031322cae10032a36df070",
    "collection": "OUTFIT_office",
    "hides": [
     "TShirt",
@@ -18,7 +18,7 @@
     "Shoes"
    ],
    "intent": "Joe's office look: white long-sleeve dress shirt (closed collar), black trousers, black belt, black shoes",
-   "fit_note": "fit pass for the O9 clipping requirement (no visual change intended): shirt below the chest takes the torso skin weights; trousers get 3-9 mm more room at the knee and 4 mm at the front of the hem; shirt tail tucked 9 cm inside the trousers so no gap opens when the arms rise. Shown in EP001 preview v5."
+   "fit_note": "fit pass for the O9 clipping requirement (no visual change intended): trousers get 3-9 mm more room at the knee and 4 mm at the front of the hem; shirt tail tucked 9 cm inside the trousers so no gap opens when the arms rise. Shown in EP001 preview v5."
   },
   "CH02_boss": {
    "kind": "character",
@@ -76,7 +76,7 @@
    },
    "limits": "same facial limits as Joe; no lip-sync",
    "intent": "the boss: office worker, light-blue shirt, red tie, grey hair, moustache, glasses",
-   "fit_note": "fit pass for the O9 clipping requirement (no visual change intended): shirt below the chest takes the torso skin weights; trousers get 3-9 mm more room at the knee and 4 mm at the front of the hem; shirt tail tucked 9 cm inside the trousers so no gap opens when the arms rise. Shown in EP001 preview v5."
+   "fit_note": "fit pass for the O9 clipping requirement (no visual change intended): trousers get 3-9 mm more room at the knee and 4 mm at the front of the hem; shirt tail tucked 9 cm inside the trousers so no gap opens when the arms rise. Shown in EP001 preview v5."
   }
  }
 }

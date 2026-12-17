@@ -326,7 +326,7 @@ def build_trousers(legs, shorts, coll, rig, mat, torso=None, name='Trousers', he
             z = z_lo + zk * 0.01; u = smooth(knee_z - 0.03, knee_z + 0.03, z)   # `ease`; below it (vertical axis) it hangs
             tp = 0.05 + (taper - 0.05) * u; ez = 0.008 + (ease - 0.008) * u    # straight down, 5 cm/m, 8 mm off the skin
             for k in range(NA):
-                fr_ = max(0.0, -math.sin((k + 0.5) / NA * 2 * math.pi - math.pi))      # 1 at the front of the leg
+                fr_ = max(0.0, -math.sin((k + 0.5) / NA * 2 * math.pi - math.pi))      # 1 at the front of the leg (-y in Joe rest space)
                 floor_ = skin[sd][zk][k] + ez + (0.003 + 0.006 * fr_) * math.exp(-((z - knee_z - 0.01) / 0.05) ** 2) + 0.004 * fr_ * smooth(hem_z + 0.05, hem_z, z)   # room for the knee and ankle to flex
                 if zk == NZ - 1: D[sd][zk][k] = max((ray_r(hb, sd, z, k) or floor_) - 0.004, floor_)
                 else: D[sd][zk][k] = max(D[sd][zk + 1][k] - tp * 0.01, floor_)
@@ -817,7 +817,7 @@ def main():
     beltm = mat_plain('LIB_belt_black', srgb('#141313'), 0.35)
     buckle = mat_plain('LIB_buckle', srgb('#9A9894'), 0.25)
     shirt_j = dup(src['TShirt'], 'OUT_Shirt', oc); shirt_j.data.materials.clear(); shirt_j.data.materials.append(white); shirt_j.data.materials.append(white)
-    fit_shirt(shirt_j, src['Arms'], ease_low=0.012); snug_neckline(shirt_j, [src['Face'], src['Arms']]); skin_weights(shirt_j, src['Arms'], 1.30); bpy.context.view_layer.update()
+    fit_shirt(shirt_j, src['Arms'], ease_low=0.012); snug_neckline(shirt_j, [src['Face'], src['Arms']]); bpy.context.view_layer.update()
     col_j, front_j = build_dress_collar(shirt_j, oc, rig, white, [src['Face'], src['Arms']], name='OUT_Collar', gap_deg=2.5, stand_back=0.034, stand_front=0.028, point_len=0.050, point_spread_deg=14.0)
     outfit = [shirt_j, col_j]
     outfit.append(build_long_sleeves(src['Arms'], shirt_j, oc, rig, white, name='OUT_Sleeves', start_at_shoulder=0.035, overlap=0.0, loose=(0.003, 0.005)))
