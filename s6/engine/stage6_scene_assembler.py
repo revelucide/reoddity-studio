@@ -315,9 +315,11 @@ def compile_scene(P, env, OUT, timing_path):
     import stage6_occlusion as OCC                                        # foreground blockers in front of the lens (QC judges it)
     occ = OCC.measure(sc, co, OCC.sample_frames(P['camera']['shots'], FPS, NF), exclude={'Joe_Rig', *chars})
     if cast_plan:
-        if worn: cast_rep['wardrobe']['clip'] = CAST.clip_measure(('Legs', 'Arms'), worn, NF)
+        if worn: cast_rep['wardrobe']['clip'] = CAST.wardrobe_clip(cast_rep['wardrobe'], worn, NF)
         if worn: cast_rep['wardrobe']['band_stretch'] = CAST.band_stretch([n for n in worn if n.endswith('_Belt')], NF)   # report only
         for c in cast_rep['cast']: c['min_clear_m'] = CAST.cast_clearance(bpy.data.objects['Joe_Rig'], bpy.data.objects[c.pop('_rig')], NF); c['limit_m'] = CAST.CAST_CLEAR_M
+    import stage6_brand as BRANDQ                                         # O10: report only (which shots show the channel mark, never under captions/on a face)
+    brand_rep = BRANDQ.measure(sc, cams, states6, P['camera']['shots'], FPS, NF, P['stage6'].get('caption_box'))
     fp1 = char_fingerprint(); sig = look_signature(sc, R['material_prefix'])
     missing_img = sorted({im.filepath for im in bpy.data.images if im.filepath and not im.packed_file and not os.path.exists(bpy.path.abspath(im.filepath))})
     sc['stage6_scene'] = sid; sc['stage6_plan_sha256'] = DM.sha_obj(P)
@@ -328,7 +330,7 @@ def compile_scene(P, env, OUT, timing_path):
     content_key = DM.sha_obj(dict(plan=vol, tracks=DM.sha_obj(tracks), staged=DM.sha(P['environment']['blend']), character=fp1, look=sig))   # render cache identity
     rep = dict(scene=sid, blend=blend, frames=NF, content_key=content_key, shots=len(P['camera']['shots']), inserts=P['camera'].get('inserts_log', []), env_camera_fixes=P['camera']['environment_log'], framing_fixes=P['camera']['framing_log'], hand_framing=FRAME.summary(cams[:NF], states6),
                readability=P['camera']['readability'], character_fingerprint=dict(candidate=fp0, compiled=fp1, unchanged=fp0 == fp1), missing_images=missing_img, look_signature=sig,
-               occlusion=occ, caption_safe=csafe, placed_props=placed_rep, screen=screen_rep, cast=cast_rep if cast_plan else None)
+               occlusion=occ, caption_safe=csafe, placed_props=placed_rep, screen=screen_rep, cast=cast_rep if cast_plan else None, brand=brand_rep)
     json.dump(rep, open(f'{OUT}/{sid}_compile.json', 'w'), indent=1, default=list); return rep
 def staged_look_signature(staged_blend, env_name=None):
     import bpy

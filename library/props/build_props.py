@@ -154,7 +154,117 @@ def p_briefcase(coll, d):
     return dict(mount='floor', dims=[W_ + 0.01, D_ + 0.02, H_ + 0.075], anchors={'look_at': [0, 0, H_ * 0.6]},
                 footprint=[[-W_ / 2, -D_ / 2 - 0.01], [W_ / 2, -D_ / 2 - 0.01], [W_ / 2, D_ / 2], [-W_ / 2, D_ / 2]],
                 intent="Joe's briefcase, set down beside the office desk ('Until Monday.')")
-PROPS = dict(ep_wall_clock=p_wall_clock, ep_wall_clock_tl=p_wall_clock_tl, ep_poster_wlb=p_poster_wlb, ep_calendar=p_calendar, ep_globe=p_globe, ep_briefcase=p_briefcase)
+# ------------------------------------------------------------------ channel watermark (owner decision O10): REODDITY printed in-world
+BRAND = 'REODDITY'; BRAND_FONT = '/usr/share/fonts/opentype/inter/Inter-ExtraBold.otf'   # the caption font
+def brand_tex(d, name, aspect, px=1024):
+    """white REODDITY on a transparent canvas of aspect w:h, text filling 92 % of the width (no outline, shadow or 2nd colour)."""
+    W_ = px; H_ = max(8, int(round(px / aspect))); img = Image.new('RGBA', (W_, H_), (255, 255, 255, 0)); g = ImageDraw.Draw(img)
+    sz = H_; f = ImageFont.truetype(BRAND_FONT, sz)
+    while True:
+        l, t, r, b = g.textbbox((0, 0), BRAND, font=f)
+        if r - l <= W_ * 0.92 and b - t <= H_ * 0.80: break
+        sz = int(sz * 0.96); f = ImageFont.truetype(BRAND_FONT, sz)
+    g.text(((W_ - (r - l)) / 2 - l, (H_ - (b - t)) / 2 - t), BRAND, font=f, fill=(255, 255, 255, 255))
+    p = f'{d}/{name}.png'; img.save(p); return p
+def decal_material(name, image):
+    """the printed mark: white ink taking the scene light (same roughness as the props), alpha from the text."""
+    m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree; b = nt.nodes.get('Principled BSDF')
+    b.inputs['Roughness'].default_value = 0.85
+    if 'Specular IOR Level' in b.inputs: b.inputs['Specular IOR Level'].default_value = 0.15
+    img = bpy.data.images.load(image); img.pack(); n = nt.nodes.new('ShaderNodeTexImage'); n.image = img; n.interpolation = 'Linear'
+    nt.links.new(n.outputs['Color'], b.inputs['Base Color']); nt.links.new(n.outputs['Alpha'], b.inputs['Alpha']); nt.nodes.active = n
+    if hasattr(m, 'surface_render_method'): m.surface_render_method = 'DITHERED'
+    m.diffuse_color = (1, 1, 1, 1); return m
+def patch(fn, nu, nv):
+    """a grid surface P = fn(u, v), u, v in 0..1, with UV = (u, v)."""
+    bm = bmesh.new(); uv = bm.loops.layers.uv.new(); V = [[bm.verts.new(fn(i / nu, j / nv)) for j in range(nv + 1)] for i in range(nu + 1)]
+    for i in range(nu):
+        for j in range(nv):
+            f = bm.faces.new((V[i][j], V[i + 1][j], V[i + 1][j + 1], V[i][j + 1]))
+            for l, (a, b) in zip(f.loops, ((i, j), (i + 1, j), (i + 1, j + 1), (i, j + 1))): l[uv].uv = (a / nu, b / nv)
+    return bm
+def brand_on_plane(coll, d, key, w, h, loc, rot=(0, 0, 0)):
+    """a flat printed mark w x h facing -Y at loc (0.6 mm proud of the surface it sits on)."""
+    tex = brand_tex(d, f'brand_{key}', w / h); o = obj(coll, f'brand_{key}', plane_xz(w, h), decal_material(f'LIB_brand_{key}', tex), loc, rot)
+    o['brand'] = BRAND; return o
+def p_briefcase_brand(coll, d):
+    """the briefcase (same build as ep_briefcase, which stays as it is) with REODDITY printed on the front below the latches."""
+    m = p_briefcase(coll, d); W_, D_ = 0.42, 0.11
+    brand_on_plane(coll, d, 'briefcase', 0.20, 0.032, (0, -D_ / 2 - 0.0006, 0.115)); m['intent'] = "Joe's briefcase with the channel mark (O10), beside the office desk"
+    m['brand'] = dict(surface='briefcase front', text=BRAND); return m
+def p_mug_brand(coll, d):
+    """dark desk mug, REODDITY printed round the front."""
+    R, H = 0.042, 0.095; MUG = SLATE
+    bm = bmesh.new(); bmesh.ops.create_cone(bm, cap_ends=True, segments=48, radius1=R, radius2=R, depth=H); bmesh.ops.translate(bm, verts=bm.verts, vec=(0, 0, H / 2))
+    o = obj(coll, 'mug_body', bm, material('LIB_ep_mug_glaze', MUG)); [setattr(p_, 'use_smooth', True) for p_ in o.data.polygons]
+    ib = bmesh.new(); bmesh.ops.create_cone(ib, cap_ends=True, segments=48, radius1=R - 0.004, radius2=R - 0.004, depth=0.004)
+    obj(coll, 'mug_coffee', ib, material('LIB_ep_mug_coffee', '#3a2416'), (0, 0, H - 0.012))
+    hb = bmesh.new(); prof = [(math.cos(a) * 0.006, math.sin(a) * 0.006) for a in (i * math.pi / 4 for i in range(8))]; rings = []
+    for k in range(17):
+        a = -math.pi / 2 + math.pi * k / 16; x = R + 0.022 * math.cos(a); z = H / 2 + 0.030 * math.sin(a)
+        rings.append([hb.verts.new((x + px * math.cos(a), py, z + px * math.sin(a))) for px, py in prof])
+    for a_, b_ in zip(rings, rings[1:]):
+        for i in range(8): hb.faces.new((a_[i], a_[(i + 1) % 8], b_[(i + 1) % 8], b_[i]))
+    ho = obj(coll, 'mug_handle', hb, material('LIB_ep_mug_glaze_h', MUG), (0, 0, 0), (0, 0, 0)); ho.rotation_euler = (0, 0, math.radians(0))
+    [setattr(p_, 'use_smooth', True) for p_ in ho.data.polygons]
+    span = math.radians(95); rr = R + 0.0006; zc, hh = H * 0.50, 0.016
+    def cyl(u, v): a = -math.pi / 2 - span / 2 + span * u; return (rr * math.cos(a), rr * math.sin(a), zc - hh / 2 + hh * v)
+    tex = brand_tex(d, 'brand_mug', (span * rr) / hh); o = obj(coll, 'brand_mug', patch(cyl, 24, 1), decal_material('LIB_brand_mug', tex)); o['brand'] = BRAND
+    return dict(mount='surface', dims=[2 * R + 0.035, 2 * R, H], anchors={'look_at': [0, 0, H * 0.5]}, footprint=[[-R, -R], [R + 0.03, -R], [R + 0.03, R], [-R, R]],
+                intent='dark desk mug with the channel mark (O10); handle points +X', brand=dict(surface='mug front', text=BRAND))
+def p_notebook_brand(coll, d):
+    """closed red hardcover notebook lying on the desk, REODDITY across the cover."""
+    W_, L_, T_ = 0.15, 0.21, 0.018
+    cv = cube((W_, L_, T_)); bmesh.ops.bevel(cv, geom=list(cv.edges), offset=0.002, segments=2, affect='EDGES'); obj(coll, 'nb_cover', cv, material('LIB_ep_notebook_cover', RED), (0, 0, T_ / 2))
+    obj(coll, 'nb_pages', cube((W_ - 0.008, L_ - 0.006, T_ - 0.004)), material('LIB_ep_notebook_pages', CREAM), (0.004, 0, T_ / 2))
+    obj(coll, 'nb_band', cube((0.006, L_ + 0.001, T_ + 0.001)), material('LIB_ep_notebook_band', INK), (W_ / 2 - 0.022, 0, T_ / 2))
+    brand_on_plane(coll, d, 'notebook', 0.105, 0.017, (-0.010, 0, T_ + 0.0006), (math.radians(-90), 0, 0))
+    return dict(mount='surface', dims=[W_, L_, T_], anchors={'look_at': [0, 0, T_]}, footprint=[[-W_ / 2, -L_ / 2], [W_ / 2, -L_ / 2], [W_ / 2, L_ / 2], [-W_ / 2, L_ / 2]],
+                intent='closed red notebook on the desk with the channel mark (O10)', brand=dict(surface='notebook cover', text=BRAND))
+def p_kettlebell_brand(coll, d):
+    """black gym kettlebell on the floor, REODDITY printed on the front of the bell."""
+    R = 0.095; KB = INK
+    bm = bmesh.new(); bmesh.ops.create_uvsphere(bm, u_segments=40, v_segments=24, radius=R); bmesh.ops.scale(bm, vec=(1, 1, 0.92), verts=bm.verts)
+    bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], plane_co=(0, 0, -R * 0.80), plane_no=(0, 0, -1), clear_outer=True)
+    bmesh.ops.translate(bm, verts=bm.verts, vec=(0, 0, R * 0.80 * 0.92)); o = obj(coll, 'kb_bell', bm, material('LIB_ep_kettlebell_iron', KB)); [setattr(p_, 'use_smooth', True) for p_ in o.data.polygons]
+    zc0 = R * 0.80 * 0.92; hb = bmesh.new(); prof = [(math.cos(a) * 0.014, math.sin(a) * 0.014) for a in (i * math.pi / 4 for i in range(8))]; rings = []
+    for k in range(21):
+        a = math.pi * k / 20; x = 0.070 * math.cos(a); z = zc0 + R * 0.62 + 0.085 * math.sin(a)
+        rings.append([hb.verts.new((x + px * math.cos(a), py, z + px * math.sin(a))) for px, py in prof])
+    for a_, b_ in zip(rings, rings[1:]):
+        for i in range(8): hb.faces.new((a_[i], a_[(i + 1) % 8], b_[(i + 1) % 8], b_[i]))
+    ho = obj(coll, 'kb_handle', hb, material('LIB_ep_kettlebell_iron_h', KB)); [setattr(p_, 'use_smooth', True) for p_ in ho.data.polygons]
+    span, el = math.radians(70), math.radians(13); rr = R + 0.0008
+    def sph(u, v):
+        a = -math.pi / 2 - span / 2 + span * u; e = -el / 2 + el * v
+        return (rr * math.cos(e) * math.cos(a), rr * math.cos(e) * math.sin(a), zc0 + rr * 0.92 * math.sin(e))
+    tex = brand_tex(d, 'brand_kettlebell', (span * rr) / (el * rr * 0.92)); o = obj(coll, 'brand_kettlebell', patch(sph, 24, 4), decal_material('LIB_brand_kettlebell', tex)); o['brand'] = BRAND
+    return dict(mount='floor', dims=[2 * R, 2 * R, zc0 + R * 0.62 + 0.1], anchors={'look_at': [0, 0, zc0]}, footprint=[[-R, -R], [R, -R], [R, R], [-R, R]],
+                intent='black gym kettlebell with the channel mark (O10)', brand=dict(surface='kettlebell front', text=BRAND))
+def p_cushion_brand(coll, d):
+    """deep blue cushion (sofa or bed), standing against a back rest, REODDITY across the front."""
+    W_, H_, T_ = 0.42, 0.40, 0.13; CU = '#2f4a7a'
+    def puff(x, z): return (1 - (2 * x / W_) ** 2) * (1 - (2 * z / H_) ** 2)
+    bm = bmesh.new(); uv = bm.loops.layers.uv.new(); n = 16; Vf, Vb = {}, {}
+    for i in range(n + 1):
+        for j in range(n + 1):
+            x = -W_ / 2 + W_ * i / n; z = -H_ / 2 + H_ * j / n; y = T_ / 2 * max(0.15, puff(x, z)) ** 0.5
+            Vf[i, j] = bm.verts.new((x, -y, z + H_ / 2)); Vb[i, j] = bm.verts.new((x, y, z + H_ / 2))
+    for i in range(n):
+        for j in range(n):
+            bm.faces.new((Vf[i, j], Vf[i + 1, j], Vf[i + 1, j + 1], Vf[i, j + 1])); bm.faces.new((Vb[i, j], Vb[i, j + 1], Vb[i + 1, j + 1], Vb[i + 1, j]))
+    for k in range(n):
+        for a_, b_ in (((k, 0), (k + 1, 0)), ((n, k), (n, k + 1)), ((k + 1, n), (k, n)), ((0, k + 1), (0, k))):
+            bm.faces.new((Vf[a_], Vb[a_], Vb[b_], Vf[b_]))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces); o = obj(coll, 'cushion', bm, material('LIB_ep_cushion_fabric', CU)); [setattr(p_, 'use_smooth', True) for p_ in o.data.polygons]
+    tw, th = 0.22, 0.036
+    def front(u, v):
+        x = -tw / 2 + tw * u; z = -th / 2 + th * v; return (x, -(T_ / 2 * max(0.15, puff(x, z)) ** 0.5) - 0.0008, z + H_ / 2)
+    tex = brand_tex(d, 'brand_cushion', tw / th); o = obj(coll, 'brand_cushion', patch(front, 20, 3), decal_material('LIB_brand_cushion', tex)); o['brand'] = BRAND
+    return dict(mount='surface', dims=[W_, T_, H_], anchors={'look_at': [0, 0, H_ / 2]}, footprint=[[-W_ / 2, -T_ / 2], [W_ / 2, -T_ / 2], [W_ / 2, T_ / 2], [-W_ / 2, T_ / 2]],
+                intent='deep blue cushion for the home sofa or bed with the channel mark (O10)', brand=dict(surface='cushion front', text=BRAND))
+PROPS = dict(ep_wall_clock=p_wall_clock, ep_wall_clock_tl=p_wall_clock_tl, ep_poster_wlb=p_poster_wlb, ep_calendar=p_calendar, ep_globe=p_globe, ep_briefcase=p_briefcase,
+             ep_briefcase_brand=p_briefcase_brand, ep_mug_brand=p_mug_brand, ep_notebook_brand=p_notebook_brand, ep_kettlebell_brand=p_kettlebell_brand, ep_cushion_brand=p_cushion_brand)
 def sha(p): return hashlib.sha256(open(p, 'rb').read()).hexdigest()
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True); meta = {}
