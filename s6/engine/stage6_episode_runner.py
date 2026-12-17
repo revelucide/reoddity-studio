@@ -147,6 +147,7 @@ def s_assembly(E):
             import stage6_cast as CAST
             try: P['stage6']['cast_plan'] = CAST.resolve(sc, envx)
             except CAST.CastRejected as e: raise StageFail(f'{sc["id"]}: cast/wardrobe rejected: {e}')
+            CAST.add_to_env(envx, P['stage6']['cast_plan'])
         if sc.get('directed'):                                           # C1: the storyboard's shots/body/face replace the auto plan; every gate still runs
             import stage6_directed as DIR, stage4_camera_system as CAM, stage4_animation_compiler as C41
             SA.ensure_library()

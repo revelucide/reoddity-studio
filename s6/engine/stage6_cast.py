@@ -3,7 +3,8 @@
 A scene may list
     "wardrobe": "MC01_outfit_office"                       Joe wears this library outfit (his tee, shorts and sneakers are hidden)
     "cast": [{"id": "CH02_boss", "pos": [x, y], "heading": deg, "expression": "smug grin"}]
-                                                           extra library characters standing at a mark with a small idle
+                                                           extra library characters standing at a mark with a small idle;
+                                                           a prop_insert with prop=<id>, anchor face|look_at|body frames them
 Library: library/characters/library_characters.json. Only status approved entries whose sha256 matches are used. Joe's own
 objects are never edited: the outfit's meshes are separate objects deformed by Joe_Rig (not parented, so the character
 fingerprint is unchanged), and his tee/shorts/sneakers are only hidden.
@@ -72,11 +73,20 @@ def resolve(scene, env, lib=None):
                 if any(_inside(q, [tuple(v) for v in fw]) for q in ring): raise CastRejected(f'{c["id"]}: stands in {p["id"]}')
         ex = c.get('expression', 'neutral')
         if ex not in C['expressions']: raise CastRejected(f'{c["id"]}: expression {ex!r} not in {sorted(C["expressions"])}')
-        cast.append(dict(id=c['id'], file=C['path'], sha256=C['sha256'], collection=C['collection'], rig=C['rig'], faces=C['faces'],
+        rec = dict(id=c['id'], asset=c['id'], library=True, type='character', pos=[x, y, 0.0], rot_deg=float(c.get('heading', 0.0)), height=1.85, mounted='floor',
+                   anchors={'face': [x, y, 1.64], 'look_at': [x, y, 1.45], 'body': [x, y, 1.05]},
+                   footprint_world=[[round(x + dx, 4), round(y + dy, 4)] for dx, dy in ((-0.25, -0.25), (0.25, -0.25), (0.25, 0.25), (-0.25, 0.25))])
+        cast.append(dict(id=c['id'], record=rec, file=C['path'], sha256=C['sha256'], collection=C['collection'], rig=C['rig'], faces=C['faces'],
                          pos=[x, y], heading=float(c.get('heading', 0.0)), expression=ex, shape_keys=C['expressions'][ex],
                          head=C.get('head_attitude', {}).get(ex, [0.0, 0.0])))
     if cast: out['cast'] = cast
     return out
+
+
+def add_to_env(env, plan):
+    """Extra characters become env floor items (id = library id, anchors face/look_at/body): cameras keep clear of them and a
+    prop_insert can frame them like any prop."""
+    for c in plan.get('cast', []): env['props'].append(c['record'])
 
 
 def _append(path, coll):
