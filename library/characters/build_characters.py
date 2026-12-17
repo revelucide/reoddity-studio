@@ -467,8 +467,27 @@ def _periodic(samples):
     return f
 
 
+def snug_neckline(shirt, skin, ease=0.004, depth=0.06):
+    """Closed dress-shirt neck: pull the shirt's top (the tee's crew neckline and the 6 cm below it) in toward the neck skin,
+    only inward, fading out with depth, so a collar built on it buttons snugly around the neck."""
+    loop = max(boundary_loops(shirt, NECK_TOP - 0.06), key=lambda l: sum((shirt.matrix_world @ shirt.data.vertices[i].co).z for i in l) / len(l))
+    P = [shirt.matrix_world @ shirt.data.vertices[i].co for i in loop]
+    c = sum(P, Vector()) / len(P); c.z = 0
+    zn = _periodic([(math.atan2(p.y - c.y, p.x - c.x), p.z) for p in P]); sk = [bvh_of(o) for o in skin]; new = {}
+    for i, p in enumerate(world_verts(shirt)):
+        th = math.atan2(p.y - c.y, p.x - c.x); w = smooth(zn(th) - depth, zn(th) - 0.005, p.z)
+        if w <= 0: continue
+        o = Vector((math.cos(th), math.sin(th), 0)); r = math.hypot(p.x - c.x, p.y - c.y); rs = 0.0
+        for t in sk:
+            h = t.ray_cast(Vector((c.x, c.y, p.z)) + o * 0.30, -o, 0.30)
+            if h[0] is not None: rs = max(rs, math.hypot(h[0].x - c.x, h[0].y - c.y))
+        if not rs or rs + ease >= r: continue
+        rr = r + (rs + ease - r) * w; new[i] = Vector((c.x, c.y, p.z)) + o * rr
+    set_world(shirt, new)
+
+
 def build_dress_collar(shirt, coll, rig, mat, skin, name='Collar', gap_deg=8.0, stand_back=0.020, stand_front=0.015,
-                       flap_drop=0.004, point_len=0.068, point_spread_deg=18.0, cols=44):
+                       flap_drop=0.004, point_len=0.068, point_spread_deg=18.0, cols=44, hug=0.004):
     """Dress-shirt collar on the neckline: a stand hugging the neck (open at the front for the tie knot), a fold, and a flap
     that falls back over the stand and ends in two points on the chest. Returns (object, front) where front gives the
     stand's front-centre (x, y, z_bottom, z_top) for the tie knot."""
@@ -492,7 +511,7 @@ def build_dress_collar(shirt, coll, rig, mat, skin, name='Collar', gap_deg=8.0, 
         w = smooth(g + math.radians(55), g, phi)                               # 1 at the collar points
         o = Vector((math.cos(th), math.sin(th), 0))
         zb = zn(th) - 0.004; zt = zb + hs
-        rb = max(ray_r(sk, zb + 0.004, o) + 0.004, rn(th) - 0.003); rt = max(ray_r(sk, zt, o) + 0.005, rb - 0.004)
+        rb = max(ray_r(sk, zb + 0.004, o) + 0.004, rn(th) - 0.003); rt = max(ray_r(sk, zt, o) + 0.005, rb - hug)
         side = 1 if math.sin(th - front) > 0 else -1                           # spread the points outward
         th2 = th + side * math.radians(point_spread_deg) * w; o2 = Vector((math.cos(th2), math.sin(th2), 0))
         zl = (zt - hs - flap_drop) * (1 - w) + (zt - point_len) * w
@@ -763,8 +782,8 @@ def main():
     beltm = mat_plain('LIB_belt_black', srgb('#141313'), 0.35)
     buckle = mat_plain('LIB_buckle', srgb('#9A9894'), 0.25)
     shirt_j = dup(src['TShirt'], 'OUT_Shirt', oc); shirt_j.data.materials.clear(); shirt_j.data.materials.append(white); shirt_j.data.materials.append(white)
-    fit_shirt(shirt_j, src['Arms'], ease_low=0.012); bpy.context.view_layer.update()
-    col_j, front_j = build_dress_collar(shirt_j, oc, rig, white, [src['Face'], src['Arms']], name='OUT_Collar', gap_deg=13.0, stand_back=0.016, stand_front=0.011, point_len=0.050, point_spread_deg=12.0)
+    fit_shirt(shirt_j, src['Arms'], ease_low=0.012); snug_neckline(shirt_j, [src['Face'], src['Arms']]); bpy.context.view_layer.update()
+    col_j, front_j = build_dress_collar(shirt_j, oc, rig, white, [src['Face'], src['Arms']], name='OUT_Collar', gap_deg=2.5, stand_back=0.034, stand_front=0.028, point_len=0.050, point_spread_deg=14.0)
     outfit = [shirt_j, col_j]
     outfit.append(build_long_sleeves(src['Arms'], shirt_j, oc, rig, white, name='OUT_Sleeves', start_at_shoulder=0.035, overlap=0.0, loose=(0.003, 0.005)))
     bm = bmesh.new(); bm.from_mesh(shirt_j.data)                        # the tee's short sleeves go, long sleeves replace them
