@@ -150,7 +150,7 @@ def boundary_loops(o, zmin):
 
 
 # ---------------------------------------------------------------- clothing builders
-def build_collar(shirt, coll, rig, mat, skin, stand=0.011, flap=0.040, front_gap=0.012, name='Collar'):
+def build_collar(shirt, coll, rig, mat, skin, stand=0.011, flap=0.040, front_gap=0.012, name='Collar', point=-0.3):
     """Fold-down collar on the shirt neckline: a stand that clears the neck skin, a fold, and a flap lying on the shirt."""
     loop = max(boundary_loops(shirt, NECK_TOP - 0.06), key=lambda l: sum((shirt.matrix_world @ shirt.data.vertices[i].co).z for i in l) / len(l))
     P = [shirt.matrix_world @ shirt.data.vertices[i].co for i in loop]
@@ -172,7 +172,7 @@ def build_collar(shirt, coll, rig, mat, skin, stand=0.011, flap=0.040, front_gap
         front = max(0.0, -o.y) ** 6; gap = front * front_gap
         zt = p.z + stand
         rb = max(r0 + 0.002, skin_r(p.z + 0.004, o) + 0.003); rt = max(rb, skin_r(zt, o) + 0.004)
-        rf = rt + flap * (1 - 0.3 * front); rm = (rt + rf) / 2
+        rf = rt + flap * (1 + point * front); rm = (rt + rf) / 2
         def at(r, z): return Vector((c.x, c.y, z)) + o * r
         rings.append([at(rb, p.z - 0.003), at(rt, zt), at(rt + 0.006, zt + 0.002),
                       at(rm, on_shirt(*at(rm, 0).xy, p.z) + 0.004 - gap * 0.5),
@@ -229,7 +229,7 @@ def leg_centres(pts):
     return out
 
 
-def build_trousers(legs, shorts, coll, rig, mat, name='Trousers', hem_z=0.125, cut_z=0.60, knee_z=0.46, R_knee=0.062, R_hem=0.057):
+def build_trousers(legs, shorts, coll, rig, mat, name='Trousers', hem_z=0.125, cut_z=0.60, knee_z=0.46, R_knee=0.068, R_hem=0.060):
     """Trousers = shorts copy above the cuff + leg tubes made from the leg skin (same weights) pushed outward.
     Lower leg: straight fall (radius at least R). Top: meets the shorts copy just inside it, so there is no step."""
     hips = dup(shorts, f'{name}_hips', coll); hips.data.materials.clear(); hips.data.materials.append(mat)
@@ -242,13 +242,20 @@ def build_trousers(legs, shorts, coll, rig, mat, name='Trousers', hem_z=0.125, c
     bmesh.ops.delete(bm, geom=list(kill), context='VERTS'); bm.to_mesh(tube.data); bm.free(); tube.data.update()
     for p in tube.data.polygons: p.material_index = 0
     P = world_verts(tube); C = leg_centres(P); hb = bvh_of(hips); new = {}
+    def shorts_r(sd, z):                                                # mean shorts radius around the leg at height z
+        c = C.get((sd, round(z, 2))) or next(v for kk, v in C.items() if kk[0] == sd); rs = []
+        for a in range(16):
+            d = Vector((math.cos(a * math.pi / 8), math.sin(a * math.pi / 8), 0)); h = hb.ray_cast(Vector((c.x, c.y, z)) + d * 0.005, d, 0.25)
+            if h[0] is not None: rs.append((Vector((h[0].x - c.x, h[0].y - c.y, 0))).length)
+        return sum(rs) / len(rs) if rs else R_knee + 0.02
+    R_top = {sd: shorts_r(sd, cut_z + 0.01) - 0.004 for sd in (-1, 1)}
+    def prof(z, sd):                                                    # target radius: shorts at the top, taper to knee, straight to the hem
+        if z >= knee_z: t = smooth(knee_z, cut_z, z); return R_knee + (R_top[sd] - R_knee) * t
+        t = (knee_z - z) / (knee_z - hem_z); return R_knee + (R_hem - R_knee) * t
     for i, p in enumerate(P):
         k = (1 if p.x > 0 else -1, round(p.z, 2)); c = C.get(k, p)
         rv = Vector((p.x - c.x, p.y - c.y, 0)); r = rv.length or 1e-6; d = rv / r
-        base = r + 0.013
-        wf = 1 - smooth(knee_z - 0.05, knee_z + 0.07, p.z)            # straight fall below the knee, eased in over 12 cm
-        t = min(1.0, max(0.0, (knee_z - p.z) / (knee_z - hem_z)))
-        base = base * (1 - wf) + max(base, R_knee + (R_hem - R_knee) * t) * wf
+        base = max(r + 0.010, prof(p.z, k[0]))                         # loose round trouser leg, no step anywhere
         if p.z > cut_z - 0.06:                                          # blend into the shorts copy
             hit = hb.ray_cast(Vector((c.x, c.y, p.z)) + d * 0.005, d, 0.25)
             if hit[0] is not None:
@@ -280,7 +287,7 @@ def _proj(p, ch):
     return best[1], best[2]
 
 
-def build_long_sleeves(arms, shirt, coll, rig, mat, name='Sleeves', cuff_back=0.015, overlap=0.03):
+def build_long_sleeves(arms, shirt, coll, rig, mat, name='Sleeves', cuff_back=0.015, overlap=0.03, start_at_shoulder=None):
     """Long sleeves from the arm skin (same weights): skin between the short sleeve's end and the wrist, pushed out
     perpendicular to the arm bones."""
     sl = dup(arms, name, coll); sl.data.materials.clear(); sl.data.materials.append(mat)
@@ -290,6 +297,7 @@ def build_long_sleeves(arms, shirt, coll, rig, mat, name='Sleeves', cuff_back=0.
     sleeve_v = {v for p in shirt.data.polygons if p.material_index == 1 for v in p.vertices}   # T-shirt_Sleeves slot
     for i in sleeve_v:
         p = W[i]; t, _ = _proj(p, ch[side(p)]); end[side(p)] = max(end.get(side(p), 0.0), t)
+    if start_at_shoulder: end = {s_: start_at_shoulder for s_ in ch}
     wrist = {s: (ch[s][1] - ch[s][0]).length + (ch[s][2] - ch[s][1]).length - cuff_back for s in ch}
     bm = bmesh.new(); bm.from_mesh(sl.data); M = sl.matrix_world; kill = []
     for v in bm.verts:
@@ -307,6 +315,40 @@ def build_long_sleeves(arms, shirt, coll, rig, mat, name='Sleeves', cuff_back=0.
     return sl
 
 
+def build_tie_knot(shirt, coll, rig, mat, w_top=0.034, w_bot=0.020, h=0.032):
+    """Four-in-hand knot: a tapered block at the collar front, its top tucked under the collar."""
+    loop = max(boundary_loops(shirt, NECK_TOP - 0.06), key=lambda l: sum((shirt.matrix_world @ shirt.data.vertices[i].co).z for i in l) / len(l))
+    P = [shirt.matrix_world @ shirt.data.vertices[i].co for i in loop]; f = min(P, key=lambda q: q.y)
+    t = bvh_of(shirt); zt = f.z + 0.006; zb = zt - h
+    def surf(x, z):
+        hh = t.ray_cast(Vector((x, -0.6, z)), Vector((0, 1, 0))); return hh[0].y if hh[0] else f.y
+    vs = []
+    for z, w, dep in ((zt, w_top, 0.016), (zb, w_bot, 0.012)):
+        y0 = surf(0.0, z) - 0.002
+        vs += [Vector((-w / 2, y0, z)), Vector((w / 2, y0, z)), Vector((w / 2 * 0.8, y0 - dep, z)), Vector((-w / 2 * 0.8, y0 - dep, z))]
+    faces = [(0, 1, 2, 3), (7, 6, 5, 4), (0, 4, 5, 1), (1, 5, 6, 2), (2, 6, 7, 3), (3, 7, 4, 0)]
+    o = add_mesh('Boss_TieKnot', vs, faces, coll, rig, mat)
+    bv = o.modifiers.new('Bevel', 'BEVEL'); bv.width = 0.004; bv.segments = 3
+    copy_weights_nearest(o, shirt, range(len(vs))); return o
+
+
+def build_mustache(face, coll, rig, mat, half_w=0.029, z0=1.522, z1=1.539, off=0.0035):
+    """Short grey moustache on the upper lip (stays clear of the mouth corners, so smiles do not pass through it)."""
+    t = bvh_of(face); cols, rows = 15, 6; verts = []
+    for r in range(rows):
+        for c in range(cols):
+            x = -half_w + 2 * half_w * c / (cols - 1); a = abs(x) / half_w
+            zb = z0 - 0.004 * a * a; ztp = z1 - 0.007 * a * a; z = zb + (ztp - zb) * r / (rows - 1)
+            hh = t.ray_cast(Vector((x, -0.6, z)), Vector((0, 1, 0)))
+            y = (hh[0].y if hh[0] else -0.14) - off * (1 - 0.5 * a)
+            verts.append(Vector((x, y, z)))
+    faces = [(r * cols + c, r * cols + c + 1, (r + 1) * cols + c + 1, (r + 1) * cols + c) for r in range(rows - 1) for c in range(cols - 1)]
+    o = add_mesh('Boss_Mustache', verts, faces, coll, rig, mat)
+    sol = o.modifiers.new('Solidify', 'SOLIDIFY'); sol.thickness = 0.003; sol.offset = 1
+    sub = o.modifiers.new('Subsurf', 'SUBSURF'); sub.levels = sub.render_levels = 1
+    copy_weights_nearest(o, face, range(len(verts))); return o
+
+
 # ---------------------------------------------------------------- boss reshaping fields (rest pose, world space)
 def smooth(a, b, x):
     t = min(1.0, max(0.0, (x - a) / (b - a))); return t * t * (3 - 2 * t)
@@ -321,6 +363,15 @@ def boss_field(p):
     d.x += p.x * 0.10 * jw
     d.y += max(0.0, p.y + 0.02) * 0.06 * jw                     # a little fuller under the jaw at the back
     d.z += -0.004 * jw * smooth(-0.05, -0.12, p.y)              # chin slightly lower
+    # a different face on the same topology: bigger nose, fuller cheeks, double chin, heavier brow (eyes untouched)
+    nc = Vector((0.0, -0.140, 1.548)); dn = (p - nc).length
+    if dn < 0.032 and p.y < -0.118: d += (p - nc) * 0.28 * (1 - smooth(0.012, 0.032, dn))
+    ch_w = smooth(1.465, 1.49, p.z) * (1 - smooth(1.545, 1.565, p.z)) * smooth(0.035, 0.06, abs(p.x)) * smooth(-0.04, -0.07, p.y)
+    d.x += math.copysign(0.007, p.x) * ch_w; d.y += -0.004 * ch_w
+    dc = smooth(1.40, 1.425, p.z) * (1 - smooth(1.455, 1.475, p.z)) * smooth(-0.02, -0.06, p.y) * (1 - smooth(0.03, 0.07, abs(p.x)))
+    d.y += -0.011 * dc; d.z += -0.004 * dc
+    bw = smooth(1.598, 1.606, p.z) * (1 - smooth(1.625, 1.64, p.z)) * smooth(-0.105, -0.125, p.y)
+    d.y += -0.003 * bw; d.z += -0.0015 * bw
     # belly: forward bulge centred at z 1.0, plus some width
     bz = math.exp(-((p.z - 1.0) / 0.13) ** 2)
     bx = math.exp(-(p.x / 0.17) ** 2)
@@ -407,6 +458,8 @@ def face_boss(px, w, h):
     a = _sm(0.16, 0.06, lum) * _sm(1.0, 1.25, oval)
     n = rng.random((h, w)); gl = (0.16 + 0.30 * n * n + lum * 1.5)
     grey = np.stack([gl * 1.02, gl, gl * 0.97], -1)
+    brow = (v > 0.70) & (v < 0.80) & (np.abs(u - 0.5) > 0.03) & (np.abs(u - 0.5) < 0.21) & (lum < 0.22)
+    a = np.maximum(a, np.where(brow, 0.75 * _sm(0.22, 0.10, lum), 0))
     px[..., :3] = rgb * (1 - a[..., None]) + grey * a[..., None]; return px
 
 
@@ -475,17 +528,23 @@ def main():
     char = mat_plain('LIB_trousers_charcoal', srgb('#33363B'), 0.7, bump_scale=0.12, sheen=0.2)
     gl = mat_plain('LIB_glasses', srgb('#2A1D17'), 0.35)
     belt = mat_plain('LIB_belt', srgb('#1C1A19'), 0.4)
+    mous = mat_plain('LIB_mustache_grey', srgb('#8C8883'), 0.9, bump_scale=0.6)
     shirt = dup(src['TShirt'], 'Boss_Shirt', bc); shirt.parent = brig; shirt.modifiers['Armature'].object = brig
     shirt.data.materials.clear(); shirt.data.materials.append(shirt_c); shirt.data.materials.append(shirt_s)
+    sleeve_param = None
     shorts = dup(src['Shorts'], 'Boss_tmp_shorts', bc); legs_src = src['Legs']
     shoes_b = dup(src['Shoes'], 'Boss_Shoes', bc); shoes_b.parent = brig; shoes_b.modifiers['Armature'].object = brig
     shoes_b.data.materials[0] = mat_tinted(src['Shoes'].data.materials[0], 'CH02_shoes', imgs)
     # reshape skin + clothes with one field (before building the derived clothing)
     for o in list(body.values()) + [shirt, shorts, shoes_b]: apply_field(o, boss_field)
     bpy.context.view_layer.update()
-    parts = [shirt, build_collar(shirt, bc, brig, shirt_c, [body['Face'], body['Arms']], stand=0.028, flap=0.040, front_gap=0.006, name='Boss_Collar')]
-    parts += front_strip(shirt, bc, brig, tie, NECK_TOP - 0.40, NECK_TOP - 0.010, lambda t: 0.024 + 0.045 * t ** 1.4 if t > 0.08 else 0.03, 'Boss_Tie', lift=0.004)
-    parts.append(build_long_sleeves(body['Arms'], shirt, bc, brig, shirt_s, name='Boss_Sleeves'))
+    parts = [shirt, build_collar(shirt, bc, brig, shirt_c, [body['Face'], body['Arms']], stand=0.017, flap=0.028, front_gap=0.004, name='Boss_Collar', point=0.7)]
+    parts += front_strip(shirt, bc, brig, tie, NECK_TOP - 0.40, NECK_TOP - 0.035, lambda t: 0.024 + 0.045 * t ** 1.4 if t > 0.08 else 0.03, 'Boss_Tie', lift=0.004)
+    parts.append(build_long_sleeves(body['Arms'], shirt, bc, brig, shirt_s, name='Boss_Sleeves', start_at_shoulder=0.035, overlap=0.0))
+    bm = bmesh.new(); bm.from_mesh(shirt.data)                          # dress shirt: the tee's short sleeves go, long sleeves replace them
+    bmesh.ops.delete(bm, geom=[f for f in bm.faces if f.material_index == 1], context='FACES'); bm.to_mesh(shirt.data); bm.free()
+    parts.append(build_tie_knot(shirt, bc, brig, tie))
+    parts.append(build_mustache(body['Face'], bc, brig, mous))
     tr = build_trousers(body['Legs'], shorts, bc, brig, char, name='Boss_Trousers')
     for o in tr: o.parent = brig; o.modifiers['Armature'].object = brig
     bpy.data.objects.remove(shorts)

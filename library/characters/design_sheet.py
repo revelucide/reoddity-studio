@@ -21,8 +21,8 @@ FLOOR_Y = 0.05
 
 EXPR = {
     'neutral': {},
-    'smug grin': {'SMILE_L': 1.0, 'SMILE_R': 0.45, 'SQUINT_L': 0.45, 'SQUINT_R': 0.35, 'LID_DROOP_L': 0.35, 'LID_DROOP_R': 0.35,
-                  'BROW_DOWN_R': 0.5, 'BROW_UP_L': 0.6, 'MOUTH_SHIFT_L': 0.5},
+    'smug grin': {'SMILE_L': 1.0, 'SMILE_R': 0.25, 'SQUINT_L': 0.5, 'SQUINT_R': 0.6, 'LID_DROOP_L': 0.5, 'LID_DROOP_R': 0.5,
+                  'BROW_DOWN_R': 0.7, 'BROW_UP_L': 0.9, 'MOUTH_SHIFT_L': 0.8, 'SNEER_L': 0.25},
     'fake-cheerful': {'SMILE_L': 1.0, 'SMILE_R': 1.0, 'BROW_UP_L': 1.0, 'BROW_UP_R': 1.0, 'BROW_INNER_UP_L': 0.5, 'BROW_INNER_UP_R': 0.5,
                       'WIDE_L': 0.5, 'WIDE_R': 0.5, 'LIPS_PART': 0.6, 'JAW_OPEN': 0.25},
 }
