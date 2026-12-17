@@ -74,3 +74,8 @@ Preview v3 itself (path, sha256, QC numbers) is recorded below once rendered.
 | D41 | "SAME SALARY" screen (O8): new C2 screen ep_scr_same_salary (script words only, plus "of course." as the sub line from the script) on an insert S33b (frames 1746-1790); S33 and S34 are deadpan holds to camera (az 0, EXP_02_DEADPAN), S35 folded into S34 | O8 | PR #35 (merged); stage6_screen ALL PASS |
 | D42 | Stronger reactions on the punch words (O8): S20 gym full_body_wide with LIB_DELIGHTED, S24 medium close-up LIB_DELIGHTED, S31 SURPRISE_SMALL + EXP_08_SHOCKED, S44 COMEDY_DOUBLE_TAKE. SURPRISE_RECOIL was tried on S31/S44 but Stage 2 rejects its weight shift on a walking base | O8 | cloud SCENE_ASSEMBLY |
 | D43 | Briefcase placed in SC7-SC9 at [1.9, 1.5, 0] rot 90 (beside the desk, clear of Joe's marks) | O7 | cloud v5 config 7fc5cbe9: all 9 scenes QC PASS with the lens gate, caption face precheck 0 frames, TECHNICAL_QC PASS |
+
+## Owner approval of the character design sheet (Regi, 2026-12-17 09:00 UTC, thread message "i approve this")
+| ID | Decision | Evidence |
+|---|---|---|
+| O9 | Design sheet v9 APPROVED: the boss CH02 (light-blue shirt, red tie, grey hair, moustache, glasses, broader face) and Joe's office outfit (white long-sleeve dress shirt with closed snug collar, tucked, black trousers, black belt, black shoes). Earlier asks on the way: v7 rejected (polo replaced by Regi's white dress-shirt reference; boss face too close to Joe's), v8 collar too loose | branch feat/char-boss-polo 97e4c37; sheet sha256 bcf91424af0e23297ec9c6229dbf937fa9d677a63f834389ecda2d07246af43e (cloud Cycles render, attached in the thread); build outputs MC01_outfit_office.blend d3ba4b0c..., CH02_boss.blend cac53019... |
