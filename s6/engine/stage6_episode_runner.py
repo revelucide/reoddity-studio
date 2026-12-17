@@ -144,7 +144,7 @@ def s_assembly(E):
             try: drep = DIR.apply(P, sc, set(CAM.PRESETS), C41.P2, C41.X3, envx)
             except DIR.DirectedRejected as e: raise StageFail(f'{sc["id"]}: directed shot list rejected: {e}')
             P['stage6']['directed_report'] = drep
-        if (E.ep.get('captions') or {}).get('safe_tilt'):                 # C7: caption box geometry for the compile-time caption-safe tilt
+        if (E.ep.get('captions') or {}).get('safe_tilt', True):                 # C7: caption box geometry for the compile-time caption-safe tilt
             import stage6_caption_safe as CSAFE
             P['stage6']['caption_box'] = CSAFE.caption_box(E.ep['captions'])
         SA.validate6(dict(P, camera=dict(P['camera'])))

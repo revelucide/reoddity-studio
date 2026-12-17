@@ -47,4 +47,21 @@ dz = [round(o['target'][2] - b['target'][2], 9) for o, b in zip(out5, b5)]
 check('constant tilt per shot', len(set(dz[:8])) == 1 and len(set(dz[8:])) == 1 and len(log5) == 2)
 sm = CS.summary(out5, s5, box, log5)
 check('summary is report-only', sm['gate'].startswith('report only') and sm['overlap_frames_after'] == 0 and sm['shots_tilted'] == 2)
+# 7) owner 2026-12-17: a tight level close-up with the face low (EP001 static_deadpan_hold: 85 mm, aim at 1.62 m, head 1.53 m) is
+#    cleared by the wider search (lens down to x0.40, tilt up to 1.5), with the crown kept in frame and readability kept
+c7 = [dict(shot='H', preset='static_deadpan_hold', loc=(0.0, -1.1, 1.62), target=(0.0, 0.0, 1.62), lens=85.0, span=0.46, face_px=490) for _ in range(12)]
+s7 = [st(1.53) for _ in range(12)]
+check('tight close-up fixture overlaps', all(CS.overlaps(c, s, box) for c, s in zip(c7, s7)))
+check('tight close-up was out of the old range', not any(all(not CS.overlaps(FRAME._reframe(c7[0], sc, 0.0, -k / 100, 0.235), s7[0], box) and CS.crown_in(FRAME._reframe(c7[0], sc, 0.0, -k / 100, 0.235), s7[0])
+      for _ in [0]) for sc in FRAME.SCALES for k in range(31)))
+RDX = dict(face_px_min=150, facing_max_deg=60)
+out7, log7 = CS.apply(c7, s7, [], box, RDX, 0.235)
+check('tight close-up cleared', log7 and log7[0]['overlap_frames_after'] == 0, log7[0]['note'] if log7 else '')
+check('crown kept in frame', all(CS.crown_in(c, s) for c, s in zip(out7, s7)))
+check('still readable', all(c['face_px'] >= 150 for c in out7), str(out7[0].get('face_px')))
+check('camera position unchanged', all(c['loc'] == (0.0, -1.1, 1.62) for c in out7))
+# 8) a reframe that would push the crown out of frame is refused
+c8 = [dict(shot='K', preset='medium_close_up', loc=(0.0, -1.1, 1.62), target=(0.0, 0.0, 1.62), lens=85.0) for _ in range(6)]   # no span: tilt only
+out8, log8 = CS.apply(c8, [st(1.53) for _ in range(6)], [], box, RDX, 0.235)
+check('tilt-only shot keeps headroom (no change rather than a cut crown)', all(CS.crown_in(c, st(1.53)) for c in out8) and log8 and log8[0]['tilt'] == 0.0, log8[0]['note'] if log8 else '')
 print('ALL PASS' if not fails else f'{fails} FAILED'); sys.exit(1 if fails else 0)
