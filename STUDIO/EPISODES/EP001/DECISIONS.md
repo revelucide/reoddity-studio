@@ -113,3 +113,14 @@ Preview v3 itself (path, sha256, QC numbers) is recorded below once rendered.
 | ID | Decision | Evidence |
 |---|---|---|
 | O12 | Owner reported (14:10 UTC, screenshot) the belt breaking up while Joe walks. Fix: belt, trousers top and tucked shirt share one smooth, mostly-pelvis waist binding (belt stretch 113% -> 11% max in EP001 office walks). Owner approved the fixed outfit with "ok" (15:17 UTC) after the before/after frames and the decision card; the gym close-up tee mark (43.5 s) is kept as rendered. MC01_outfit_office sha256 41e95a11...f070 -> bf6a0dc265f0c62ceb8cb4e94a6c5612f7ca56f7c2a69f52a4854926c9fe56b8. Preview v6 (0722b8d4...5a5f) superseded: the next preview carries the fix | Thread messages; PR #36 19c57a5 + c067e45; review/v6_checks/belt_fix_before_after.png |
+
+## Owner review of preview v6b (Regi, 2026-12-17 16:28 UTC; v6b 725f91d8 not approved)
+| ID | Decision | Evidence |
+|---|---|---|
+| O13 | Three changes: (1) a night filter on "Nights would feel endless" (0:20); (2) Joe actually uses the bed at "a decent night's sleep" (0:39); (3) in the hobbies beat Joe does something instead of standing still. Decision card 16:32 UTC: "Video games on the sofa" (two-palm controller hold = owner-requested exception to "no unsupported hand-prop contact") | Owner thread messages + card |
+| O14 | Owner (16:35 UTC, "im going to bed, verify the approvals yourself go with your recommendations") delegated the v7 design approvals: pose library JOE_SIT_SOFA_GAMING + JOE_LIE_BED, props ep_game_controller + ep_duvet_single, expression LIB_ASLEEP, the night look. Not covered: approvals/ files, the preview approval, the final release, QC policy merges | Owner thread message |
+
+## Preview v7 (delegated under O14)
+| ID | Decision | Basis | Evidence |
+|---|---|---|---|
+| D49 | Preview v7 = v6 config + SC1 looks night 19.6667-21.8 s (= shot S11 exactly), SC4 hold_pose JOE_SIT_SOFA_GAMING (controller under both palms, head to the TV), SC5 hold_pose JOE_LIE_BED + ep_duvet_single on the bed at [-0.36, 0.15, 0.57] + LIB_ASLEEP (lids 0.8 cap + squint 1.0, no blinks; truly shut eyes would need blink keys held past the 0.35 s blink limit, left for the owner). Pose sheet v1 approved under O14 | O13, O14 | Cloud QC 9/9 PASS, TECHNICAL_QC PASS, caption face 0 frames; duvet poke test 0 vertices; pose sheet review/pose_sheet_v1/pose_sheet_v1.png fd8828e1...c700; engine PRs #39 (night look) and #40 (poses; includes a QC change for the owner: raised-arms check uses his body axis in a held pose); render branch preview/EP001-v7; config v7/episode_v7.json 785bc68b442dfd105a58c736e60de8607e5e170fdeb7485b57c55ee2206259ef. Brand: cushion out of the new S21 framing, so 1 branded item (gym tee, SC3/SC6), within O10b |
