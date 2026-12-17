@@ -253,6 +253,7 @@ def compile_scene(P, env, OUT, timing_path):
     shots, rep = CAM.resolve(P['camera']['shots'], body['states'], P['props'], FPS, P['face']['segments'], RU['readability'], RU['min_shot_s'], gw)
     P['camera']['shots'] = shots; P['camera']['resolved'] = True; P['camera']['readability'] = rep
     cams = CI.solve5(shots, body['states'], P['props'], FPS); P['camera']['environment_log'] = list(CI.LOG)
+    if hold and hold.get('camera'): cams, P['camera']['hold_camera_log'] = PH.hold_cameras(cams, body['states'], hold, CI, CAM)   # O13: raised camera over a held pose
     cams = apply_inserts(P, cams, body['states'], env); P.pop('_timing_path'); validate6(P)   # (apply_inserts also prunes superseded env-log entries)
     faces, finfo, blinks = C41.face_frames(P); NF = P['frames']
     bpy.ops.wm.open_mainfile(filepath=P['locomotion']['take']['blend']); M_take = [list(r) for r in bpy.data.objects['Joe_Rig'].matrix_world]

@@ -32,6 +32,30 @@ def resolve(scene, env_name=None, path=LIB_POSES, props_path=LIB_PROPS):
         spec['prop_file'], spec['prop_sha256'], spec['prop_collection'] = f, L['sha256'], L['collection']
     return spec
 
+def hold_cameras(cams, states, spec, CI, CAM):
+    """Character shots of a held pose whose library entry sets camera {el_deg, toward_hips_m}: the preset's span, lens and horizontal
+    side are kept; the camera rises to el_deg above his upper body (lying flat, a standing-height camera sees only the duvet).
+    One placement per shot (from its first frame), checked against the set like every camera. Every later gate runs on the result."""
+    import math
+    hc = spec.get('camera')
+    if not hc: return cams, []
+    out, log, by_shot = list(cams), [], {}
+    for f, c in enumerate(cams): by_shot.setdefault(c['shot'], []).append(f)
+    for sid, frs in by_shot.items():
+        c0 = cams[frs[0]]
+        if c0.get('preset') not in CAM.PRESETS or CAM.PRESETS[c0['preset']].get('move') in ('establish', 'reveal'): continue
+        st = states[frs[0]]; hd, hp = st['head'], st['hips']; v = [hp[i] - hd[i] for i in range(3)]; n = math.sqrt(sum(x * x for x in v))
+        tgt = tuple(hd[i] + v[i] / n * hc.get('toward_hips_m', 0.0) for i in range(3))
+        dx, dy = c0['loc'][0] - c0['target'][0], c0['loc'][1] - c0['target'][1]; m = math.hypot(dx, dy); dx, dy = dx / m, dy / m
+        fov = 2 * math.atan(CAM.SENSOR_H / 2 / c0['lens']); d = (c0['span'] / 2) / math.tan(fov / 2); e = math.radians(hc['el_deg'])
+        c = dict(c0, loc=(tgt[0] + dx * d * math.cos(e), tgt[1] + dy * d * math.cos(e), tgt[2] + d * math.sin(e)), target=tgt, dist=d)
+        why = CI.valid(c, [tuple(hd)]); note = 'valid'
+        if why: c, note = CI.constrain(c, [tuple(hd)])
+        if CI.valid(c, [tuple(hd)]): raise PoseRejected(f"{spec['pose']}: no valid raised camera for {sid}: {why}")
+        for f in frs: out[f] = dict(c, shot=c0['shot'], preset=cams[f]['preset'], face_px=cams[f]['face_px'], facing_deg=round(CAM.facing(states[f], c['loc']), 1))
+        log.append(dict(shot=sid, el_deg=hc['el_deg'], loc=[round(x, 3) for x in c['loc']], target=[round(x, 3) for x in tgt], note=note))
+    return out, log
+
 def refine_host(env, spec):
     """camera-placement copy of the set: the host furniture's single footprint x height box becomes the pose's measured profile
     (e.g. the bed = mattress + pillows up to 0.64 m, headboard strip to 1.1 m), so a camera can see Joe lying on top of it.
