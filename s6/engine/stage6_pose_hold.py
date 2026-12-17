@@ -141,7 +141,8 @@ def sit_sofa_gaming(fr, rest, M, spec, t):
     for side in ('Left', 'Right'):                                         # thighs forward, shins down
         _rot_about(fr, sub(PFX + side + 'UpLeg'), _joint(fr, rest, PFX + side + 'UpLeg'), Quaternion(L, -math.radians(spec['hip_flex_deg'])))
         _rot_about(fr, sub(PFX + side + 'Leg'), _joint(fr, rest, PFX + side + 'Leg'), Quaternion(L, math.radians(spec['knee_deg'])))
-    _rot_about(fr, sub(PFX + 'Spine'), _joint(fr, rest, PFX + 'Spine'), Quaternion(L, -math.radians(spec['recline_deg'])))
+    u = min(1.0, t / spec['lean_s']) if spec.get('lean_s') else 0.0; u = u * u * (3 - 2 * u)   # leans in toward the game as the shot plays
+    _rot_about(fr, sub(PFX + 'Spine'), _joint(fr, rest, PFX + 'Spine'), Quaternion(L, -math.radians(spec['recline_deg'] - spec.get('lean_deg', 0.0) * u)))
     # rigid placement: hips joint onto the seat point, facing the requested heading (forward(h) = (sin h, -cos h) in the world)
     hw = math.radians(spec['heading']); Fw = Vector((math.sin(hw), -math.cos(hw), 0)); Fa = (Mi.to_3x3() @ Fw); Fa.z = 0; Fa.normalize()
     yaw = F.rotation_difference(Fa); hips = _joint(fr, rest, PFX + 'Hips'); tgt = Mi @ Vector(spec['pos'])
