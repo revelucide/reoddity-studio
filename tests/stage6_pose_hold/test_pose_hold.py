@@ -24,6 +24,14 @@ with tempfile.TemporaryDirectory() as d:
     Q = json.load(open(PROPS)); Q['props']['ep_game_controller']['sha256'] = '0' * 64; os.makedirs(f'{d}/lib/props', exist_ok=True)
     os.symlink(f'{R}/library/props/ep_game_controller', f'{d}/lib/props/ep_game_controller'); os.makedirs(f'{d}/lib/x', exist_ok=True); json.dump(Q, open(f'{d}/lib/x/q.json', 'w'))
     check('held prop with a wrong sha256 is rejected', 'sha256' in (rejected(dict(environment='home_living', hold_pose=dict(pose='JOE_SIT_SOFA_GAMING')), props_path=f'{d}/lib/x/q.json') or ''))
+env = dict(props=[dict(id='bed', mounted='floor', height=1.1, footprint_world=[[-0.85, 0.0], [0.85, 0.0], [0.85, 2.18], [-0.85, 2.18]])])
+E2 = PH.refine_host(env, lie)
+check('lie: bed box becomes mattress + headboard for camera checks', sorted(p['height'] for p in E2['props']) == [0.64, 1.1] and all(p['id'] == 'bed' for p in E2['props']) and env['props'][0]['height'] == 1.1)
+bad = dict(lie, host_profile=[dict(y=[0.0, 2.5], height=0.6)])
+try: PH.refine_host(env, bad); ok = False
+except PH.PoseRejected: ok = True
+check('host profile outside the footprint is rejected', ok)
+check('sit pose without a profile leaves the set as is', PH.refine_host(env, sit) is env)
 lib = json.load(open(PROPS))['props']
 check('held/duvet props are registered with LIB_ materials', all(lib[k]['material_prefix'] == 'LIB_' and lib[k]['status'] in ('approved', 'approved-delegated') for k in ('ep_game_controller', 'ep_duvet_single')))
 
