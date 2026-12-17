@@ -38,3 +38,11 @@ Preview v3 itself (path, sha256, QC numbers) is recorded below once rendered.
 - 2,806 frames, 93.533 s, 540x960, 30 fps, h264 + AAC stereo 48 kHz. PREVIEW_RENDER 52.6 min (GTX 1660 Super).
 - preview_qc PASS: media (no black frames, no flicker, max non-cut step 5.68); captions (55 groups, 182/182 word-timed, bottom fixed; report-only face overlap groups 14,16,17,28,34,44,45,54 = 260 frames); audio (-14.0 LUFS, -4.5 dBTP, correlation 1.0).
 - Status: awaiting the owner's preview review. Superseded run 4 output f457af42… (failed media QC).
+
+## Owner decisions after preview v3 review (Regi, 2026-12-17 01:52 UTC)
+| ID | Decision | Owner / delegated | Evidence |
+|---|---|---|---|
+| O1 | Captions must never cover Joe's face. Face band (brows to chin) above the bottom caption box in every captioned shot; full headroom and no limb cut at a joint kept. Face-under-caption overlap becomes a failing gate at 0 frames (prop inserts excluded), replacing the report-only number. Fix framing, not captions. | Owner (QC policy) | Owner message; preview v3 1735de9e had 8 groups / 260 frames |
+| O2 | Q6 graphics style approved: boss messages on Joe's monitor screen (email/notification on the screen plane, filmed by the camera, Warm Studio palette, caption font). Build C2. Beats S27, S29, S32, S42, S43; any screen POV / over-the-shoulder staging that passes occlusion. S02 clock card: Claude's call. | Owner (style) | Owner message |
+| O3 | Home Kit promotion (PR #10) authorized; Claude prepares release asset + approval evidence, owner adds approved-change. After merge: H1 living room for "his hobbies", H2 bedroom (Joe beside the bed) for "a decent night's sleep". | Owner | Owner message; PR #10 comment 2026-12-17 |
+| D24 | PR #10: merged main into the branch, switched the four home records to approved-locked citing O3, added ENV_HOME_KIT_v1.0 APPROVAL_LOG.md; release digest and VERIFY PASS checked | Delegated (D-059) | PR #10 head 4ca61b7 |
