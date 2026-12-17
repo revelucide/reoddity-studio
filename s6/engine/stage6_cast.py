@@ -10,7 +10,8 @@ objects are never edited: the outfit's meshes are separate objects deformed by J
 fingerprint is unchanged), and his tee/shorts/sneakers are only hidden.
 QC numbers this module reports (stage6_qc judges them):
   wardrobe.clip_max_frac  largest share, over sampled frames, of the skin vertices the outfit covers at rest that end up
-                          outside it (skin through cloth)
+                          outside it and visible (cloth within 3 cm behind it, or nothing within 10 cm in front of
+                          it); skin folded inside a bend under closed cloth is not counted
   wardrobe.see_through    sampled frames where a horizontal ray at waist..chest height passes through Joe (a gap between
                           garments over a part of the body the base model leaves open)
   cast[i].min_clear_m     closest approach of Joe's hips to the extra character's mark over the scene
