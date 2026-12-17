@@ -177,17 +177,18 @@ def p_game_controller(coll, d):
 
 
 def p_duvet_single(coll, d):
-    """A duvet for one sleeper lying on his back, from the foot of a double bed to his waist (owner O13: 'make Joe actually use
-    the bed'). Built over the pose library's JOE_LIE_BED body: a soft heightfield with leg and feet ridges, edges dropping over
-    the mattress side. Local frame: Y runs foot (-Y) to head (+Y), origin at the foot end on the mattress top, centred on him."""
+    """A duvet for one sleeper lying on his back, from his feet to his chest, over his arms (owner O13: 'make Joe actually use
+    the bed'). Built over the pose library's JOE_LIE_BED body: a soft heightfield with leg and feet ridges and a torso dome that
+    covers his arms at his sides, edges dropping over the mattress side. Local frame: Y runs foot (-Y) to head (+Y), origin at the foot end on the mattress top, centred on him."""
     COL = '#8fb3c9'
-    LEN, WID, NX, NY = 1.10, 0.80, 40, 52
+    LEN, WID, NX, NY = 1.32, 0.80, 40, 60
     def h(x, y):
         t = y / LEN; base = 0.035
         legs = sum(0.155 * math.exp(-((x - sx) / 0.095) ** 2) for sx in (-0.11, 0.11)) * (0.75 + 0.25 * t)
         feet = sum(0.19 * math.exp(-((x - sx) / 0.085) ** 2) * math.exp(-((y - 0.11) / 0.09) ** 2) for sx in (-0.12, 0.12))
-        hips = 0.23 * math.exp(-(x / 0.21) ** 2) * math.exp(-((y - LEN) / 0.25) ** 2)
-        g = base + max(legs, feet, hips) * 1.0 + 0.04 * math.exp(-(x / 0.25) ** 2)
+        hips = 0.23 * math.exp(-(x / 0.21) ** 2) * math.exp(-((y - (LEN - 0.20)) / 0.25) ** 2)
+        torso = 0.22 * math.exp(-(x / 0.30) ** 4) / (1 + math.exp(-(y - (LEN - 0.60)) / 0.05))   # over his belly, chest and both arms
+        g = base + max(legs, feet, hips, torso) * 1.0 + 0.04 * math.exp(-(x / 0.25) ** 2)
         e = min(1.0, (WID / 2 - abs(x)) / 0.08)                          # soft fall at the sides
         return g * max(0.0, e) ** 0.5
     bm = bmesh.new(); grid = []
@@ -210,9 +211,9 @@ def p_duvet_single(coll, d):
     o = obj(coll, 'duvet', bm, material('LIB_ep_duvet', COL))
     sol = o.modifiers.new('Solidify', 'SOLIDIFY'); sol.thickness = 0.012; sol.offset = 1.0
     for p_ in o.data.polygons: p_.use_smooth = True
-    return dict(mount='surface', dims=[WID + 0.06, LEN + 0.03, 0.30], anchors={'look_at': [0, LEN * 0.5, 0.12]},
+    return dict(mount='surface', dims=[WID + 0.06, LEN + 0.03, 0.32], anchors={'look_at': [0, LEN * 0.5, 0.12]},
                 footprint=[[-WID / 2 - 0.03, -0.03], [WID / 2 + 0.03, -0.03], [WID / 2 + 0.03, LEN], [-WID / 2 - 0.03, LEN]],
-                intent="Joe's duvet over his legs when he lies in bed ('a decent night's sleep'), pose library JOE_LIE_BED")
+                intent="Joe's duvet from his feet to his chest when he lies in bed ('a decent night's sleep'), pose library JOE_LIE_BED")
 
 
 # ------------------------------------------------------------------ channel watermark (owner decision O10): REODDITY printed in-world
