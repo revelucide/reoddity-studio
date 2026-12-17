@@ -247,7 +247,7 @@ def compile_scene(P, env, OUT, timing_path):
         bpy.ops.wm.open_mainfile(filepath=C41.CAND); rest = {b.name: dict(head=list(b.head_local), tail=list(b.tail_local), parent=b.parent.name if b.parent else None) for b in bpy.data.objects['Joe_Rig'].data.bones}
         bpy.ops.wm.open_mainfile(filepath=P['locomotion']['take']['blend']); M0 = [list(r) for r in bpy.data.objects['Joe_Rig'].matrix_world]
         body, pad, hold_rep = PH.apply(body, hold, M0, rest, FPS)
-    CI.set_environment(env, P['stage6']['viewpoints']); CI.install()
+    CI.set_environment(PH.refine_host(env, hold) if hold else env, P['stage6']['viewpoints']); CI.install()   # O13: Joe on the bed/sofa: camera checks use the host's measured profile
     RU = json.load(open(f'{W}/s41/stage4_planner_rules.json'))
     gw = [(p['t'], p['t'] + C41.P2['presets'][p['preset']]['length']) for p in P['body']['placements']]
     shots, rep = CAM.resolve(P['camera']['shots'], body['states'], P['props'], FPS, P['face']['segments'], RU['readability'], RU['min_shot_s'], gw)

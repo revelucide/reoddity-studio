@@ -32,6 +32,25 @@ def resolve(scene, env_name=None, path=LIB_POSES, props_path=LIB_PROPS):
         spec['prop_file'], spec['prop_sha256'], spec['prop_collection'] = f, L['sha256'], L['collection']
     return spec
 
+def refine_host(env, spec):
+    """camera-placement copy of the set: the host furniture's single footprint x height box becomes the pose's measured profile
+    (e.g. the bed = mattress + pillows up to 0.64 m, headboard strip to 1.1 m), so a camera can see Joe lying on top of it.
+    The env used for everything else is unchanged; cameras still may not stand inside any box."""
+    import copy
+    prof = spec.get('host_profile')
+    if not prof: return env
+    E = copy.deepcopy(env); host = next((p for p in E['props'] if p['id'] == spec['host']), None)
+    if host is None: raise PoseRejected(f"{spec['pose']}: host {spec['host']} not in the set")
+    xs = [q[0] for q in host['footprint_world']]; ys = [q[1] for q in host['footprint_world']]
+    parts = []
+    for pr in prof:
+        x0, x1 = pr.get('x', [min(xs), max(xs)]); y0, y1 = pr.get('y', [min(ys), max(ys)])
+        if not (min(xs) - 1e-6 <= x0 < x1 <= max(xs) + 1e-6 and min(ys) - 1e-6 <= y0 < y1 <= max(ys) + 1e-6): raise PoseRejected(f"{spec['pose']}: host profile leaves the {spec['host']} footprint")
+        if pr['height'] > host['height'] + 1e-6: raise PoseRejected(f"{spec['pose']}: host profile taller than {spec['host']}")
+        parts.append(dict(host, footprint_world=[[x0, y0], [x1, y0], [x1, y1], [x0, y1]], height=pr['height']))
+    i = E['props'].index(host); E['props'][i:i + 1] = parts
+    return E
+
 def attach_prop(spec, pad, env_collection, NF):
     """Blender side: append the held prop (hash checked again), parent its roots to one empty keyed to the pad matrix per frame.
     Returns (object names, report)."""
@@ -145,10 +164,12 @@ def lie_bed(fr, rest, M, spec, t, base=None):
     for b in fr: fr[b] = base @ fr[b]
     return fr, base
 
-def states_of(fr, rest, M, heading):
+def states_of(fr, rest, M, heading, face_up=False):
+    """face_up (lying): his face points at the ceiling, so it reads from any raised side; the camera side is the pose's camera_heading."""
     from mathutils import Vector
     J = lambda b: tuple(M @ _joint(fr, rest, PFX + b)); T = lambda b: tuple(M @ _tail(fr, rest, PFX + b))
     RH = (M @ fr[PFX + 'Head']).to_3x3(); hv = RH @ Vector((0, -1, 0)); n = max(1e-6, math.hypot(hv.x, hv.y))
+    if face_up: hv, n = Vector((math.sin(heading), -math.cos(heading), 0)), 1.0
     return dict(hips=J('Hips'), head=J('Head'), heading=heading, feet={s: J(s + 'Foot') for s in ('Left', 'Right')},
                 hands=[T('LeftHand'), T('RightHand')], head_fwd=(hv.x / n, hv.y / n))
 
@@ -163,6 +184,6 @@ def apply(body, spec, M_list, rest, fps=30):
         elif spec['kind'] == 'lie': fr, base = lie_bed(fr, rest, M, spec, t, base)
         else: raise PoseRejected(f"unknown pose kind {spec['kind']}")
         mats.append({b: [list(r) for r in m] for b, m in fr.items()})
-        st = dict(body['states'][f], **states_of(fr, rest, M, math.radians(spec['camera_heading']))); st['hold_pose'] = spec['pose']; states.append(st)
+        st = dict(body['states'][f], **states_of(fr, rest, M, math.radians(spec['camera_heading']), spec['kind'] == 'lie')); st['hold_pose'] = spec['pose']; states.append(st)
     rep = dict(pose=spec['pose'], frames=len(mats), prop=spec.get('prop'), hips_first=states[0]['hips'], head_first=states[0]['head'])
     return dict(body, mats=mats, states=states, key=f"{body.get('key')}+{spec['pose']}"), (props or None), rep
