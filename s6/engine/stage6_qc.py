@@ -114,6 +114,8 @@ def cast_verdict(c):
         cl = w.get('clip')
         if not cl: fails.append('outfit clipping not measured')
         elif cl['max_frac'] > cl['limit']: fails.append(f"skin through the outfit: {cl['max_frac']:.4f} of covered skin at frame {cl['worst_frame']} (limit {cl['limit']})")
+        if cl and cl.get('see_through'): fails.append(f"see-through gap in the outfit at frames {[f for f, _ in cl['see_through']]}")
+        if cl and 'see_through' not in cl: fails.append('outfit see-through not measured')
     for x in c.get('cast', []):
         if x.get('min_clear_m') is None or x['min_clear_m'] < x['limit_m']: fails.append(f"Joe passes {x.get('min_clear_m')} m from {x['id']} (min {x['limit_m']})")
     return dict(wardrobe=w, cast=c.get('cast', []), fails=fails, PASS=not fails)

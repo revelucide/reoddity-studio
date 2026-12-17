@@ -755,14 +755,27 @@ WAIST_Z = 0.958           # top of the shorts / trousers waistband (rest pose, w
 
 
 def tuck_and_belt(shirt, trousers, coll, rig, mat, buckle_mat, name, h=0.032):
-    """Tucked-in shirt: the shirt ends inside a belt band (h tall, top at WAIST_Z) that sits 3 mm outside both the
+    """Tucked-in shirt: the shirt runs on inside the trousers under a belt band (h tall, top at WAIST_Z) that sits 3 mm outside both the
     trousers and the shirt; a flat buckle on the front. Weights from the trousers."""
     z1 = WAIST_Z + 0.002; z0 = z1 - h
     bm = bmesh.new(); bm.from_mesh(shirt.data); M = shirt.matrix_world
-    bmesh.ops.delete(bm, geom=[f for f in bm.faces if max((M @ v.co).z for v in f.verts) < z0 + 0.010], context='FACES')
+    bmesh.ops.delete(bm, geom=[f for f in bm.faces if max((M @ v.co).z for v in f.verts) < WAIST_Z - 0.09], context='FACES')
     bmesh.ops.delete(bm, geom=[v for v in bm.verts if not v.link_faces], context='VERTS')
     bm.to_mesh(shirt.data); bm.free(); shirt.data.update()
-    trees = [bvh_of(trousers), bvh_of(shirt)]; c = Vector((0, 0.01, 0)); N = 72; verts = []
+    # the tail stays tucked 9 cm into the trousers (4 mm inside them) and moves with them, so a raised arm can't open a gap
+    c = Vector((0, 0.01, 0)); tt = bvh_of(trousers); new = {}; low = []
+    for i, p in enumerate(world_verts(shirt)):
+        if p.z > WAIST_Z + 0.01: continue
+        o = Vector((p.x - c.x, p.y - c.y, 0)); r = o.length or 1e-6; o /= r
+        h = tt.ray_cast(Vector((c.x, c.y, p.z)) + o * 0.4, -o, 0.4)
+        if h[0] is None: continue
+        rt = math.hypot(h[0].x - c.x, h[0].y - c.y) - 0.004; w = smooth(WAIST_Z + 0.01, WAIST_Z - 0.01, p.z)
+        new[i] = Vector((c.x, c.y, p.z)) + o * (r + (min(r, rt) - r) * w)
+        if p.z < WAIST_Z - 0.01: low.append(i)
+    set_world(shirt, new)
+    for vg in shirt.vertex_groups: vg.remove(low)
+    copy_weights_nearest(shirt, trousers, low)
+    trees = [bvh_of(trousers), bvh_of(shirt)]; N = 72; verts = []
     for z in (z0, z1):
         for k in range(N):
             th = 2 * math.pi * k / N; o = Vector((math.cos(th), math.sin(th), 0)); r = 0.0

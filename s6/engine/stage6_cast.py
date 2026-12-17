@@ -11,6 +11,8 @@ fingerprint is unchanged), and his tee/shorts/sneakers are only hidden.
 QC numbers this module reports (stage6_qc judges them):
   wardrobe.clip_max_frac  largest share, over sampled frames, of the skin vertices the outfit covers at rest that end up
                           outside it (skin through cloth)
+  wardrobe.see_through    sampled frames where a horizontal ray at waist..chest height passes through Joe (a gap between
+                          garments over a part of the body the base model leaves open)
   cast[i].min_clear_m     closest approach of Joe's hips to the extra character's mark over the scene
 """
 import json, math, os, hashlib
@@ -158,10 +160,20 @@ def clip_measure(skin_names, cloth_names, NF, step=10, reach=0.05):
     """Skin through cloth: skin vertices the outfit covers at rest (a ray along the vertex normal meets the cloth within
     `reach`) that are no longer covered in a sampled frame. Returns dict(max_frac, worst_frame, covered, frames)."""
     import bpy
+    from mathutils import Vector
     from mathutils.bvhtree import BVHTree
     sc = bpy.context.scene; dg = bpy.context.evaluated_depsgraph_get()
     skins = [bpy.data.objects[n] for n in skin_names if n in bpy.data.objects]
     cloth = [bpy.data.objects[n] for n in cloth_names if bpy.data.objects[n].type == 'MESH']
+    rig = bpy.data.objects['Joe_Rig']
+    def holes(t, sk):
+        """see-through: horizontal rays aimed at the hips axis (waist to chest) that pass through cloth and skin both"""
+        h = rig.matrix_world @ rig.pose.bones['mixamorig:Hips'].head; n = 0
+        for z in [h.z + 0.05 * k for k in range(-1, 8)]:
+            for a in range(24):
+                o = Vector((math.cos(a * math.pi / 12), math.sin(a * math.pi / 12), 0)); st = Vector((h.x, h.y, z)) + o * 0.6
+                if t.ray_cast(st, -o, 1.2)[0] is None and sk.ray_cast(st, -o, 1.2)[0] is None: n += 1
+        return n
     def state():
         dg.update(); V, Fc = [], []
         for o in cloth:
@@ -171,17 +183,23 @@ def clip_measure(skin_names, cloth_names, NF, step=10, reach=0.05):
         for o in skins:
             e = o.evaluated_get(dg); me = e.to_mesh(); M = e.matrix_world; R = M.to_3x3()
             S += [(M @ v.co, (R @ v.normal).normalized()) for v in me.vertices]; e.to_mesh_clear()
-        return BVHTree.FromPolygons(V, Fc), S
+        SV, SF = [], []
+        for o in skins:
+            e = o.evaluated_get(dg); me = e.to_mesh(); M = e.matrix_world; k = len(SV)
+            SV += [M @ v.co for v in me.vertices]; SF += [[k + i for i in p.vertices] for p in me.polygons]; e.to_mesh_clear()
+        return BVHTree.FromPolygons(V, Fc), S, BVHTree.FromPolygons(SV, SF)
     cur = sc.frame_current; sc.frame_set(0)
     for o in [bpy.data.objects[n] for n in ('Joe_Rig',) if n in bpy.data.objects]:
         pp = o.data.pose_position; o.data.pose_position = 'REST'
-    t, S = state(); cov = [i for i, (p, n) in enumerate(S) if t.ray_cast(p + n * 1e-4, n, reach)[0] is not None]
+    t, S, _ = state(); cov = [i for i, (p, n) in enumerate(S) if t.ray_cast(p + n * 1e-4, n, reach)[0] is not None]
     for o in [bpy.data.objects[n] for n in ('Joe_Rig',) if n in bpy.data.objects]: o.data.pose_position = pp
-    worst, wf, frames = 0.0, None, 0
+    worst, wf, frames, hole_frames = 0.0, None, 0, []
     for f in range(0, NF, step):
-        sc.frame_set(f); t, S = state(); frames += 1
+        sc.frame_set(f); t, S, sk = state(); frames += 1
         out = sum(1 for i in cov if t.ray_cast(S[i][0] + S[i][1] * 1e-4, S[i][1], reach)[0] is None)
+        hn = holes(t, sk)
+        if hn: hole_frames.append((f, hn))
         fr = out / max(1, len(cov))
         if fr > worst: worst, wf = fr, f
     sc.frame_set(cur)
-    return dict(max_frac=round(worst, 5), worst_frame=wf, covered=len(cov), frames=frames, limit=CLIP_MAX)
+    return dict(max_frac=round(worst, 5), worst_frame=wf, covered=len(cov), frames=frames, limit=CLIP_MAX, see_through=hole_frames[:20])
