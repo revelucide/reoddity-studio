@@ -48,18 +48,23 @@ def _arm_visible(c, arm, W=540, H=960):
     """an arm counts as on screen when its shoulder or upper-arm midpoint projects inside the frame (raised arms leave the frame
     elbow-first in waist-up shots while the raised upper arm stays visible)."""
     s, e = arm[:2]; return in_frame(c, s, W, H) or in_frame(c, tuple((s[i] + e[i]) / 2 for i in range(3)), W, H)
-def upper_arm_from_down(arms, side):
-    s, e = arms[side][:2]; return _ang([e[i] - s[i] for i in range(3)], [0.0, 0.0, -1.0])
+def body_down(st):
+    """'down' for the raised-arms check: world down while he stands or walks; in a held library pose (O13: sitting, lying in bed)
+    his own head-to-hips axis, so arms resting along his sides while he lies flat don't count as raised. Same limit, same hold."""
+    if not st.get('hold_pose'): return [0.0, 0.0, -1.0]
+    return [st['hips'][i] - st['head'][i] for i in range(3)]
+def upper_arm_from_down(arms, side, down=(0.0, 0.0, -1.0)):
+    s, e = arms[side][:2]; return _ang([e[i] - s[i] for i in range(3)], list(down))
 def rest_pose_arms(cams, states, tol=REST_TOL_DEG, hold=REST_HOLD_FRAMES, raised=RAISED_BOTH_DEG, W=540, H=960):
     r = _rest_runs(cams, states, tol, hold, W, H)
     runs, a = [], None                                                         # both upper arms raised above `raised` while an arm is visible
     for f, (c, s) in enumerate(zip(cams, states)):
-        hit = bool(s.get('arms')) and c.get('preset') != 'prop_insert' and min(upper_arm_from_down(s['arms'], 0), upper_arm_from_down(s['arms'], 1)) > raised and \
+        hit = bool(s.get('arms')) and c.get('preset') != 'prop_insert' and min(upper_arm_from_down(s['arms'], 0, body_down(s)), upper_arm_from_down(s['arms'], 1, body_down(s))) > raised and \
               any(_arm_visible(c, s['arms'][sd], W, H) for sd in (0, 1))
         if hit and a is None: a = f
         elif not hit and a is not None: runs.append((a, f - 1)); a = None
     if a is not None: runs.append((a, len(states) - 1))
-    rr = [dict(start=x, end=y, n=y - x + 1, t=round(x / FPS, 2), max_deg=round(max(min(upper_arm_from_down(states[f]['arms'], 0), upper_arm_from_down(states[f]['arms'], 1)) for f in range(x, y + 1)), 1)) for x, y in runs]
+    rr = [dict(start=x, end=y, n=y - x + 1, t=round(x / FPS, 2), max_deg=round(max(min(upper_arm_from_down(states[f]['arms'], 0, body_down(states[f])), upper_arm_from_down(states[f]['arms'], 1, body_down(states[f]))) for f in range(x, y + 1)), 1)) for x, y in runs]
     r['raised_both'] = dict(limit_deg=raised, held_runs=[x for x in rr if x['n'] >= hold], short_runs=[x for x in rr if x['n'] < hold])
     r['PASS'] = r['PASS'] and not r['raised_both']['held_runs']
     return r
