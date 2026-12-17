@@ -98,3 +98,13 @@ Preview v3 itself (path, sha256, QC numbers) is recorded below once rendered.
 | ID | Decision | Evidence |
 |---|---|---|
 | O11 | Preview v5 APPROVED (sha256 ee183400059435d3f75da080007fe42a501fd2ba2c4e97c86b6987f265f50fe4) and brand design sheet v1 APPROVED (sha256 f9b1992719ab85bbf396c494a37ec2ae46a7e8046e38feec32958b7f1881594e: charcoal gym tee, briefcase, mug, notebook, kettlebell, cushion). Because O10 applies from EP001 on, the next step is preview v6 (v5 + the branded items), not a final of v5; the owner's preview approval file will name v6's sha | Thread message "approve"; decision card option "Both" |
+
+## Owner decision: watermark quantity (Regi, 2026-12-17 13:31 UTC, thread message)
+| ID | Decision | Evidence |
+|---|---|---|
+| O10b | A reel needs only 1 to 3 branded items in total, not one per scene (narrows O10's "one branded surface in most scenes") | Owner message "you dont need to place a branded item every scene just 1 two or 3 for video would suffice" |
+
+## Preview v6 (delegated, D-059)
+| ID | Decision | Basis | Evidence |
+|---|---|---|---|
+| D48 | Preview v6 = v5 config + 2 approved branded items: gym tee MC01_tee_gym_brand in both gym scenes (SC3, SC6) and ep_cushion_brand on the living-room sofa at [0.3, 1.72, 0.44] (SC4, right of Joe in S21). Office mug dropped: at the desk it was hidden by the globe in S07 or sat under the captions; at x 0.0 the cushion was behind Joe's arms | O10, O10a, O10b, O11 | Cloud QC: 9/9 scenes PASS, TECHNICAL_QC PASS, caption face precheck 0 frames; brand line SC3 1/1, SC4 1/1, SC6 2/2 shots, under captions never, on a face never; cushion mark unoccluded on all 38 frames of S21; tee clip = baseline (SC3 0.0976, SC6 0.0893), see-through 0; config v6/episode_v6.json 1576804170ee1bdd1cbc5a161eecb592f6d87aa9099317c946a3785ed4629cf2 |
