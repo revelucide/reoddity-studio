@@ -93,3 +93,8 @@ Preview v3 itself (path, sha256, QC numbers) is recorded below once rendered.
 |---|---|---|
 | O10 | Every reel from EP001 on carries REODDITY (plain white bold uppercase, caption font, nothing else) printed in-world as a texture/decal on darker or saturated surfaces, small and quiet; never an overlay, on a face/skin, under the caption box or on boss-message screen text; one branded surface in most scenes, varied object; branded items are QC'd library assets with sha256; Joe's approved assets, Warm Studio and locked rooms unchanged (C3 placement); rule in CLAUDE.md + episode workflow; report-only brand-visibility line in preview QC; branded items shown on a design sheet for owner approval. (Regi asked for "O9"; O9 was already the sheet-v9 approval, so this is O10.) | Owner message; docs PR #37 |
 | O10a | The white mark is NOT put on the pale office shirts (Joe's white shirt, the boss's light-blue shirt); clothing marks go on the gym tee variant, office scenes get marks on dark props | Decision card 2026-12-17 10:15 UTC, option "Skip the pale shirts" |
+
+## Owner approvals, 2026-12-17 13:21 UTC (Regi, "approve" + decision card "Both")
+| ID | Decision | Evidence |
+|---|---|---|
+| O11 | Preview v5 APPROVED (sha256 ee183400059435d3f75da080007fe42a501fd2ba2c4e97c86b6987f265f50fe4) and brand design sheet v1 APPROVED (sha256 f9b1992719ab85bbf396c494a37ec2ae46a7e8046e38feec32958b7f1881594e: charcoal gym tee, briefcase, mug, notebook, kettlebell, cushion). Because O10 applies from EP001 on, the next step is preview v6 (v5 + the branded items), not a final of v5; the owner's preview approval file will name v6's sha | Thread message "approve"; decision card option "Both" |
