@@ -767,9 +767,9 @@ def tuck_and_belt(shirt, trousers, coll, rig, mat, buckle_mat, name, h=0.032):
     for i, p in enumerate(world_verts(shirt)):
         if p.z > WAIST_Z + 0.01: continue
         o = Vector((p.x - c.x, p.y - c.y, 0)); r = o.length or 1e-6; o /= r
-        h = tt.ray_cast(Vector((c.x, c.y, p.z)) + o * 0.4, -o, 0.4)
-        if h[0] is None: continue
-        rt = math.hypot(h[0].x - c.x, h[0].y - c.y) - 0.004; w = smooth(WAIST_Z + 0.01, WAIST_Z - 0.01, p.z)
+        hit = tt.ray_cast(Vector((c.x, c.y, p.z)) + o * 0.4, -o, 0.4)
+        if hit[0] is None: continue
+        rt = math.hypot(hit[0].x - c.x, hit[0].y - c.y) - 0.004; w = smooth(WAIST_Z + 0.01, WAIST_Z - 0.01, p.z)
         new[i] = Vector((c.x, c.y, p.z)) + o * (r + (min(r, rt) - r) * w)
         if p.z < WAIST_Z - 0.01: low.append(i)
     set_world(shirt, new)
