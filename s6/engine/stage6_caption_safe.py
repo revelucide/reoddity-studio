@@ -7,8 +7,9 @@
 # A change is accepted only if, on every frame of the shot, it keeps the head in frame where it was, keeps readable frames readable,
 # adds no hand/wrist cut frames, no elbow/shoulder cut frames, no held face-cut frames and no face cut on a frame that had none, and keeps
 # a reveal's sign in frame. The cheapest change that clears every frame wins; otherwise the one leaving the fewest
-# overlap frames, if it clears at least MIN_GAIN of them. What remains is reported per shot. This is NOT a QC gate: overlap stays a
-# reported number (owner policy). Runs after FRAME.refine, so the limb/face framing gates judge the final cameras.
+# overlap frames, if it clears at least MIN_GAIN of them. What remains is reported per shot; the gate is the caption generator's face
+# overlap check (owner 2026-12-17: 0 frames), judged at CAMERA_VALIDATION. Runs after FRAME.refine, so the limb/face framing gates judge
+# the final cameras.
 # Owner decision 2026-12-17 (after EP001 preview v3): captions must never cover Joe's face, and the fix is framing, never moving the captions.
 # So C7 now runs for every episode with captions (captions.safe_tilt defaults to true), searches a wider range (focal length x0.40..x1.30,
 # tilt up to 1.5 frame units, i.e. down to a medium shot with Joe's face high in frame), and keeps full headroom: the crown of the head
@@ -93,4 +94,4 @@ def apply(cams, states, props, box, readability=None, face_h=None):
 def summary(cams, states, box, log):
     n = sum(1 for c, st in zip(cams, states) if c.get('preset') != 'prop_insert' and overlaps(c, st, box))
     return dict(box=box, margin=MARGIN, max_tilt=MAX_TILT, shots_tilted=sum(1 for r in log if r['tilt']), overlap_frames_after=n,
-                residual_shots=[r['shot'] for r in log if r['overlap_frames_after']], gate='report only (caption overlap is not a QC threshold)', log=log)
+                residual_shots=[r['shot'] for r in log if r['overlap_frames_after']], gate='caption face gate: 0 frames (owner 2026-12-17), judged at CAMERA_VALIDATION and on the preview/final captions', log=log)

@@ -46,7 +46,7 @@ b5 = copy.deepcopy(cams5); out5, log5 = CS.apply(cams5, s5, [], box)
 dz = [round(o['target'][2] - b['target'][2], 9) for o, b in zip(out5, b5)]
 check('constant tilt per shot', len(set(dz[:8])) == 1 and len(set(dz[8:])) == 1 and len(log5) == 2)
 sm = CS.summary(out5, s5, box, log5)
-check('summary is report-only', sm['gate'].startswith('report only') and sm['overlap_frames_after'] == 0 and sm['shots_tilted'] == 2)
+check('summary names the caption face gate', sm['gate'].startswith('caption face gate: 0 frames') and sm['overlap_frames_after'] == 0 and sm['shots_tilted'] == 2)
 # 7) owner 2026-12-17: a tight level close-up with the face low (EP001 static_deadpan_hold: 85 mm, aim at 1.62 m, head 1.53 m) is
 #    cleared by the wider search (lens down to x0.40, tilt up to 1.5), with the crown kept in frame and readability kept
 c7 = [dict(shot='H', preset='static_deadpan_hold', loc=(0.0, -1.1, 1.62), target=(0.0, 0.0, 1.62), lens=85.0, span=0.46, face_px=490) for _ in range(12)]

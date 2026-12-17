@@ -179,6 +179,14 @@ def s_camera(E):
     T = jload(E.p('plan', 'timing.json')); W = jload(E.p('plan', 'scene_windows.json')); AR = jload(E.p('plan', 'anchor_report.json'))
     creps = [jload(E.p('scenes', s['id'], f'{s["id"]}_compile.json')) for s in E.ep['scenes']]; plans = [jload(E.p('scenes', s['id'], f'{s["id"]}_plan_resolved.json')) for s in E.ep['scenes']]
     tl = TL.compile_timeline(E.ep, W, creps, plans, T, AR); jdump(tl, E.p('plan', f'MC01_STAGE6_{E.ep["episode_id"]}_Timeline.json'))
+    # owner QC decision 2026-12-17: captions never cover Joe's face (0 frames). Judge it now from the compiled cameras, before any render.
+    import stage6_caption_generator as CG, stage6_episode_planner as EPL
+    tier = _tier(E, 'A'); tracks = {s['id']: jload(E.p('scenes', s['id'], f'{s["id"]}_tracks.json')) for s in tl['scenes']}
+    pre = CG.build(E.ep, T, tl, tracks, EPL.WORD_OK, tier['width'], tier['height'], E.p('qc', 'caption_face_precheck.ass'))
+    face = dict(face_overlap_remaining=pre['face_overlap_remaining'], face_overlap_groups=pre['face_overlap_groups'], max_frames=CG.FACE_OVERLAP_MAX,
+                groups=[dict(group=g['group'], text=g['text'], t=g['t'], frames=g['face_overlap_frames_bottom']) for g in pre['detail'] if g['face_overlap_frames_bottom']])
+    jdump(face, E.p('qc', 'caption_face_precheck.json'))
+    if face['face_overlap_remaining'] > CG.FACE_OVERLAP_MAX: raise StageFail(f'caption face gate: Joe\'s face is under the captions on {face["face_overlap_remaining"]} frames {[(g["text"], g["frames"]) for g in face["groups"]]}: reframe (C7/staging), never move the captions')
     perf = dict(schema='stage6_performance_plan/1', episode=E.ep['episode_id'], scenes=[dict(scene=s['id'], environment=s['environment'], transition_in=s['transition_in'],
                 beats=jload(E.p('plan', s['id'], 'beats.json'))['beats'], gestures=p['body']['placements'], gesture_choices=p.get('gesture_choices'), face=p['face']['segments'],
                 shots=p['camera']['shots'], inserts=p['camera'].get('inserts_log'), blocking=p['blocking']) for s, p in zip(E.ep['scenes'], plans)])
@@ -236,7 +244,7 @@ def s_preview(E):
     jdump(r, E.p('qc', 'preview_qc.json'))
     if not r['media']['PASS']: raise StageFail(f'preview media QC failed: {json.dumps({k: v for k, v in r["media"].items() if k != "probe"})}')
     if not r['audio']['PASS']: raise StageFail(f'preview audio QC failed: {r["audio"]}')
-    if not r['captions']['PASS']: raise StageFail(f'preview caption QC failed: {json.dumps({k: r["captions"][k] for k in ("markup_errors", "lines_too_wide", "text_matches_narration")})}')
+    if not r['captions']['PASS']: raise StageFail(f'preview caption QC failed: {json.dumps({k: r["captions"][k] for k in ("markup_errors", "lines_too_wide", "text_matches_narration", "face_overlap_remaining", "face_overlap_groups")})}')
     return dict(mp4=out, sha256=r['sha256'], captions_word_timed=r['captions']['all_word_timed'], audio=r['audio'], media_pass=r['media']['PASS'])
 def k_review(E): return DM.key('review', E.st['stages']['PREVIEW_RENDER']['key'], files=[E.p('approvals', 'preview_approved.json')])
 def s_review(E):
