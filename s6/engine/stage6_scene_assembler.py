@@ -316,7 +316,7 @@ def compile_scene(P, env, OUT, timing_path):
     occ = OCC.measure(sc, co, OCC.sample_frames(P['camera']['shots'], FPS, NF), exclude={'Joe_Rig', *chars})
     if cast_plan:
         if worn: cast_rep['wardrobe']['clip'] = CAST.clip_measure(('Legs', 'Arms'), worn, NF)
-        for c in cast_rep['cast']: c['min_clear_m'] = CAST.cast_clearance(rig, bpy.data.objects[c.pop('_rig')], NF); c['limit_m'] = CAST.CAST_CLEAR_M
+        for c in cast_rep['cast']: c['min_clear_m'] = CAST.cast_clearance(bpy.data.objects['Joe_Rig'], bpy.data.objects[c.pop('_rig')], NF); c['limit_m'] = CAST.CAST_CLEAR_M
     fp1 = char_fingerprint(); sig = look_signature(sc, R['material_prefix'])
     missing_img = sorted({im.filepath for im in bpy.data.images if im.filepath and not im.packed_file and not os.path.exists(bpy.path.abspath(im.filepath))})
     sc['stage6_scene'] = sid; sc['stage6_plan_sha256'] = DM.sha_obj(P)
