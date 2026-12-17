@@ -104,7 +104,7 @@ def apply_wardrobe(W, sc, arm):
     extra = [o for o in set(bpy.data.objects) - before if o not in set(c.all_objects)]   # the library's own copy of the rig
     names = []
     for o in c.all_objects:
-        o.parent = None; o.matrix_world = Matrix.Identity(4)               # authored in rest-pose world space
+        o.parent = None; o.matrix_world = arm.matrix_world.copy()         # authored in Joe_Rig's rest space: sit where the rig sits
         for md in o.modifiers:
             if md.type == 'ARMATURE': md.object = arm
         names.append(o.name)
