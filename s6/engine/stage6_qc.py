@@ -104,6 +104,7 @@ def qc_scene(scene_dir, sid):
                                   PASS=not unres and not env_unres and not short and not stray and not mixed and sum(vis) / max(1, len(vis)) >= 0.97 and hf['PASS'] and occ['PASS']))
     r['PASS'] = r['take']['status'] == 'PASS' and r['continuity']['PASS'] and r['character']['PASS'] and fl['PASS'] and r['camera']['PASS'] and r['pose']['PASS']
     cv = cast_verdict(C.get('cast')); r['cast'] = cv; r['PASS'] = r['PASS'] and cv['PASS']           # O9: outfit clipping + extra-character clearance
+    import stage6_brand as BRANDQ; r['brand'] = dict(C.get('brand') or {}, line=BRANDQ.line(C.get('brand')), report_only=True)   # O10: never changes PASS
     return r
 def cast_verdict(c):
     """O9 checks: Joe's skin must not come through the library outfit (stage6_cast.CLIP_MAX of the covered skin vertices in

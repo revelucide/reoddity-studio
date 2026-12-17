@@ -23,6 +23,7 @@ LIB = f'{ROOT}/library/characters'
 OK_STATUS = ('approved',)
 HIDE_WITH_OUTFIT = ('TShirt', 'Shorts', 'Shoes')
 CLIP_MAX = 0.01          # report threshold used by stage6_qc (1 % of covered skin vertices in any sampled frame)
+CLIP_TOL = 0.002          # an outfit built on Joe's own garment meshes may clip this much more than his approved clothes
 CAST_CLEAR_M = 0.70      # Joe's hips never come closer than this to an extra character's mark
 POKE_DEPTH = 0.03        # m: cloth this close behind an uncovered skin vertex = skin through the cloth
 OPEN_M = 0.10            # m: nothing in front of an uncovered skin vertex within this = it shows
@@ -66,7 +67,8 @@ def resolve(scene, env, lib=None):
     lib = library() if lib is None else lib; out = {}
     if scene.get('wardrobe'):
         W = _entry(lib, scene['wardrobe'], 'outfit')
-        out['wardrobe'] = dict(id=scene['wardrobe'], file=W['path'], sha256=W['sha256'], collection=W['collection'], hides=W.get('hides', list(HIDE_WITH_OUTFIT)))
+        out['wardrobe'] = dict(id=scene['wardrobe'], file=W['path'], sha256=W['sha256'], collection=W['collection'], hides=W.get('hides', list(HIDE_WITH_OUTFIT)),
+                              same_geometry_as=list(W.get('same_geometry_as', [])))
     x0, y0, x1, y1 = env['room']['bounds']; cast = []
     for c in scene.get('cast', []):
         C = _entry(lib, c['id'], 'character'); x, y = (float(v) for v in c['pos'][:2])
@@ -120,7 +122,26 @@ def apply_wardrobe(W, sc, arm):
         if o: o.hide_render = o.hide_viewport = True
     mats = sorted({m.name for o in c.all_objects if o.type == 'MESH' for m in o.data.materials if m})
     if any(not m.startswith('LIB_') for m in mats): raise RuntimeError(f'{W["id"]}: non-library materials {mats}')
-    return names, dict(id=W['id'], sha256=W['sha256'], objects=len(names), hidden=list(W['hides']), materials=mats)
+    kept = [n for n in HIDE_WITH_OUTFIT if n not in W['hides'] and n in bpy.data.objects]   # Joe's own clothes still worn
+    return names, dict(id=W['id'], sha256=W['sha256'], objects=len(names), hidden=list(W['hides']), materials=mats, kept=kept,
+                       same_geometry_as=list(W.get('same_geometry_as', [])))
+
+
+def wardrobe_clip(rep, worn, NF):
+    """clip_measure of what Joe wears in the scene (the outfit plus any of his own clothes it leaves on). An outfit that
+    reuses Joe's approved garment meshes unchanged (same_geometry_as) is held to what his own clothes measure in the same
+    scene: it may not be worse than the approved look (+ CLIP_TOL), even where that is above CLIP_MAX."""
+    cl = clip_measure(('Legs', 'Arms'), list(worn) + rep['kept'], NF)
+    if rep.get('same_geometry_as'):
+        import bpy
+        own = [bpy.data.objects[n] for n in HIDE_WITH_OUTFIT if n in bpy.data.objects]; was = [o.hide_viewport for o in own]
+        for o in own: o.hide_viewport = False                          # hidden objects are not posed by the depsgraph
+        try: base = clip_measure(('Legs', 'Arms'), [o.name for o in own], NF)
+        finally:
+            for o, h in zip(own, was): o.hide_viewport = h
+        cl['baseline'] = dict(of=list(HIDE_WITH_OUTFIT), max_frac=base['max_frac'], see_through=base['see_through'])
+        cl['limit'] = round(max(CLIP_MAX, base['max_frac'] + CLIP_TOL), 5)
+    return cl
 
 
 def apply_cast(C, sc, NF, fps):
