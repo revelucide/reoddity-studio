@@ -89,9 +89,17 @@ def image_copy(src, name, fn):
 def world_verts(o): M = o.matrix_world; return [M @ v.co for v in o.data.vertices]
 
 
+def drop_custom_normals(me):
+    """A reshaped copy must not keep the source mesh's custom split normals: they no longer match the surface and render as
+    dark bands and tears (trousers at the knee, v4 sheet). Normals then come from the geometry (smooth, sharp edges kept)."""
+    if 'custom_normal' in me.attributes: me.attributes.remove(me.attributes['custom_normal'])
+    for p in me.polygons: p.use_smooth = True
+
+
 def set_world(o, idx_pos):
     Mi = o.matrix_world.inverted()
     for i, p in idx_pos.items(): o.data.vertices[i].co = Mi @ p
+    if idx_pos: drop_custom_normals(o.data)
 
 
 def delete_verts(o, pred):
@@ -247,10 +255,13 @@ def smax(a, b, k=0.012):
     return (a + b + math.sqrt((a - b) ** 2 + k * k)) / 2
 
 
-def build_trousers(legs, shorts, coll, rig, mat, name='Trousers', hem_z=0.105, cut_z=0.60, knee_z=0.46, ease=0.014, R_knee=0.066, R_hem=0.062):
-    """Trousers = shorts copy above cut_z + leg tubes made from the leg skin (same weights) pushed out from the leg bone axis.
-    The shorts copy is drawn in at its hem to a circle of radius R_top and the tube meets the same circle, so the seam has no ledge.
-    Radius profile: thigh (skin + ease) -> knee -> straight fall to a flat hem; a smooth max with the skin keeps the calf covered."""
+def build_trousers(legs, shorts, coll, rig, mat, torso=None, name='Trousers', hem_z=0.105, knee_z=0.46, top_z=0.75,
+                   ease=0.012, R_hem=0.056, taper=0.12):
+    """Trousers = the shorts copy (seat and waist) + one tube per leg made from the leg skin (same weights).
+    Both are placed on one drape surface D(side, angle, height) around the leg bone axis: it starts at the shorts' radius at
+    top_z and falls downward, drawing in by at most `taper` per metre but never closer than `ease` to the skin (and not below
+    R_hem under the knee). The shorts copy sits 4 mm outside D (covering the tube top), the tube on D (+3 mm solidify), so the
+    seam at the shorts' lower edge has a 1 mm lip and no bulge; the hem is one flat ring."""
     hips = dup(shorts, f'{name}_hips', coll); hips.data.materials.clear(); hips.data.materials.append(mat)
     tube = dup(legs, f'{name}_legs', coll); tube.data.materials.clear(); tube.data.materials.append(mat)
     feet_idx = [i for i, m in enumerate(legs.data.materials) if m and 'feet' in m.name.lower()]
@@ -261,38 +272,77 @@ def build_trousers(legs, shorts, coll, rig, mat, name='Trousers', hem_z=0.105, c
     bmesh.ops.delete(bm, geom=list(kill), context='VERTS'); bm.to_mesh(tube.data); bm.free(); tube.data.update()
     for p in tube.data.polygons: p.material_index = 0
     AX = {sd: leg_axis(rig, sd) for sd in (-1, 1)}
-    P = world_verts(tube)
     def polar(p):
         sd = 1 if p.x > 0 else -1; c = axis_at(AX[sd], p.z); rv = Vector((p.x - c.x, p.y - c.y, 0)); r = rv.length or 1e-6
         return sd, c, r, rv / r
-    skin_top = {sd: [] for sd in (-1, 1)}
+    # 1) the shorts hem is a fold: drop its inner layer (faces with another shorts face just outside them)
+    hb0 = bvh_of(hips); bm = bmesh.new(); bm.from_mesh(hips.data); Mh = hips.matrix_world; inner = []
+    for f in bm.faces:
+        c = Mh @ f.calc_center_median()
+        if c.z > 0.70: continue
+        sd, a, r, d = polar(c)
+        if hb0.ray_cast(c + d * 0.0015, d, 0.03)[0] is not None: inner.append(f)
+    bmesh.ops.delete(bm, geom=inner, context='FACES')
+    low = [e for e in bm.edges if min((Mh @ v.co).z for v in e.verts) < top_z + 0.05]   # denser below the seat, so its flat
+    bmesh.ops.subdivide_edges(bm, edges=low, cuts=2, use_grid_fill=True)                   # faces follow the drape closely
+    bm.to_mesh(hips.data); bm.free(); hips.data.update()
+    # 2) skin radius grid (side, 1 cm height bin, 10 deg angle bin) from the leg skin; above the skin's top the last row repeats
+    NA, z_lo = 36, hem_z; NZ = int(round((top_z - z_lo) / 0.01)) + 1
+    zi = lambda z: min(NZ - 1, max(0, int(round((z - z_lo) / 0.01))))
+    ai = lambda d: int(((math.atan2(d.y, d.x) + math.pi) / (2 * math.pi)) * NA) % NA
+    P = world_verts(tube); skin = {sd: [[0.0] * NA for _ in range(NZ)] for sd in (-1, 1)}
     for p in P:
-        if abs(p.z - cut_z) < 0.01: sd, c, r, d = polar(p); skin_top[sd].append(r)
-    R_top = {sd: sum(v) / len(v) + ease for sd, v in skin_top.items()}
-    # 1) draw the shorts copy in at its hem: radius <= R_top at cut_z, back to its own shape 10 cm higher
-    H = world_verts(hips); newh = {}
-    for i, p in enumerate(H):
-        if p.z >= cut_z + 0.10 or p.z < cut_z - 0.01: continue
-        sd, c, r, d = polar(p); w = smooth(cut_z, cut_z + 0.10, p.z)
-        newh[i] = Vector((c.x, c.y, p.z)) + d * (R_top[sd] * (1 - w) + r * w)
+        sd, c, r, d = polar(p); row = skin[sd][zi(p.z)]; k = ai(d); row[k] = max(row[k], r)
+    for sd in skin:
+        rows = skin[sd]
+        for zk in range(NZ):
+            row = rows[zk]
+            if not any(row): rows[zk] = list(rows[zk - 1]) if zk else row; continue
+            for _ in range(NA):
+                if all(row): break
+                for k in range(NA):
+                    if not row[k]: row[k] = max(row[k - 1], row[(k + 1) % NA])
+    # 3) drape from the shorts' radius at top_z downward
+    def ray_r(tree, sd, z, k):
+        c = axis_at(AX[sd], z); t_ = (k + 0.5) / NA * 2 * math.pi - math.pi; d = Vector((math.cos(t_), math.sin(t_), 0))
+        h = tree.ray_cast(Vector((c.x, c.y, z)) + d * 0.005, d, 0.3)
+        return (Vector((h[0].x - c.x, h[0].y - c.y, 0))).length if h[0] is not None else None
+    hb = bvh_of(hips); D = {sd: [[0.0] * NA for _ in range(NZ)] for sd in (-1, 1)}
+    for sd in (-1, 1):
+        for zk in range(NZ - 1, -1, -1):
+            z = z_lo + zk * 0.01
+            for k in range(NA):
+                floor_ = skin[sd][zk][k] + ease
+                if zk == NZ - 1: D[sd][zk][k] = max((ray_r(hb, sd, z, k) or floor_) - 0.004, floor_)
+                else: D[sd][zk][k] = max(D[sd][zk + 1][k] - taper * 0.01, floor_, R_hem if z < knee_z else 0.0)
+        for _ in range(3):                                              # soften: 1-2-1 blur over angle and height
+            D[sd] = [[(D[sd][zk][k - 1] + 2 * D[sd][zk][k] + D[sd][zk][(k + 1) % NA]) / 4 for k in range(NA)] for zk in range(NZ)]
+            D[sd] = [[(D[sd][max(0, zk - 1)][k] + 2 * D[sd][zk][k] + D[sd][min(NZ - 1, zk + 1)][k]) / 4 for k in range(NA)] for zk in range(NZ)]
+    def drape(sd, z, d):
+        f = (math.atan2(d.y, d.x) + math.pi) / (2 * math.pi) * NA - 0.5; k0 = math.floor(f); fa = f - k0
+        g = min(NZ - 1.0, max(0.0, (z - z_lo) / 0.01)); z0 = min(NZ - 2, int(g)); fz = g - z0
+        v = lambda zk, k: D[sd][zk][k % NA]
+        return (v(z0, k0) * (1 - fa) + v(z0, k0 + 1) * fa) * (1 - fz) + (v(z0 + 1, k0) * (1 - fa) + v(z0 + 1, k0 + 1) * fa) * fz
+    # 4) shorts copy: 4 mm outside D below top_z (blending back to its own shape above)
+    newh = {}; HW = world_verts(hips); e0 = {sd: min([q.z for q in HW if (q.x > 0) == (sd > 0)] or [0.6]) for sd in (-1, 1)}
+    for i, p in enumerate(HW):
+        if p.z >= top_z + 0.05: continue
+        sd, c, r, d = polar(p); w = smooth(top_z + 0.05, top_z, p.z)
+        off = 0.0032 + 0.0008 * smooth(e0[sd], e0[sd] + 0.02, p.z)     # its lower edge lies just on the tube's outer shell
+        newh[i] = Vector((c.x, c.y, p.z)) + d * (r * (1 - w) + (drape(sd, p.z, d) + off) * w)
     set_world(hips, newh)
-    def prof(z, sd):
-        if z >= knee_z: t = smooth(knee_z, cut_z, z); return R_knee + (R_top[sd] - R_knee) * t
-        t = (knee_z - z) / (knee_z - hem_z); return R_knee + (R_hem - R_knee) * t
+    # 5) tube on D (tucked 6 mm further in once it is under the shorts copy, so it never pokes through), flat hem
+    HZ = world_verts(hips); edge = {sd: min([q.z for q in HZ if (q.x > 0) == (sd > 0)] or [0.6]) for sd in (-1, 1)}
     new = {}
     for i, p in enumerate(P):
-        sd, c, r, d = polar(p)
-        base = smax(r + 0.006, prof(p.z, sd))
-        w = smooth(cut_z - 0.06, cut_z, p.z)                            # meet the drawn-in shorts copy on the same circle
-        base = max(base * (1 - w) + (R_top[sd] - 0.001) * w, r + 0.004)
-        new[i] = Vector((c.x, c.y, p.z)) + d * base
+        sd, c, r, d = polar(p); tuck = 0.006 * smooth(edge[sd] + 0.004, edge[sd] + 0.02, p.z)
+        new[i] = Vector((c.x, c.y, p.z)) + d * max(drape(sd, p.z, d) - tuck, r + 0.003)
     bm = bmesh.new(); bm.from_mesh(tube.data)
     bnd = set(v.index for v in bm.verts if v.is_boundary and P[v.index].z < hem_z + 0.05); bm.free()
-    for i in bnd: new[i].z = hem_z                                    # one flat hem line
+    for i in bnd: new[i].z = hem_z
     set_world(tube, new)
-    delete_verts(hips, lambda q: q.z < cut_z - 0.005)
+    sol = tube.modifiers.new('Solidify', 'SOLIDIFY'); sol.thickness = 0.003; sol.offset = 1
     for o in (tube, hips):
-        sol = o.modifiers.new('Solidify', 'SOLIDIFY'); sol.thickness = 0.003; sol.offset = 1
         for p in o.data.polygons: p.use_smooth = True
     return [hips, tube]
 
@@ -311,6 +361,25 @@ def _proj(p, ch):
         if best is None or d < best[0]: best = (d, acc + t * L, q)
         acc += L
     return best[1], best[2]
+
+
+def fit_shirt(shirt, arms):
+    """Dress-shirt fit: pull the tee body in toward the torso skin (Torso material of the Arms mesh only): 7 mm at the
+    shoulders and armholes, 10 mm on the upper chest, up to 30 mm lower down. Fades out above z 1.30 so the neckline stays."""
+    from mathutils.bvhtree import BVHTree
+    M = arms.matrix_world; V = [M @ v.co for v in arms.data.vertices]
+    ti = [i for i, m in enumerate(arms.data.materials) if m and 'torso' in m.name.lower()]
+    polys = [list(p.vertices) for p in arms.data.polygons if p.material_index in ti]
+    t = BVHTree.FromPolygons(V, polys); new = {}
+    for i, p in enumerate(world_verts(shirt)):
+        q, _, _, d = t.find_nearest(p)
+        if q is None or (abs(q.x) > 0.19 and q.z < 1.30) or math.hypot(q.x, q.y) > math.hypot(p.x, p.y): continue   # never onto the arm, never outward
+        arm = smooth(0.10, 0.17, abs(p.x)) * smooth(1.15, 1.25, p.z); up = smooth(1.05, 1.25, p.z)
+        ease = 0.030 + (0.010 - 0.030) * up; ease = ease + (0.007 - ease) * arm
+        if d <= ease: continue
+        k = smooth(1.36, 1.30, p.z)                                      # 1 below 1.30, 0 at the neckline
+        new[i] = p.lerp(q + (p - q).normalized() * ease, k)
+    set_world(shirt, new)
 
 
 def build_long_sleeves(arms, shirt, coll, rig, mat, name='Sleeves', cuff_back=0.015, overlap=0.03, start_at_shoulder=None):
@@ -498,7 +567,7 @@ def apply_field(o, field):
         for kb in o.data.shape_keys.key_blocks:
             for i, dlt in enumerate(deltas): kb.data[i].co += dlt
     for i, dlt in enumerate(deltas): o.data.vertices[i].co += dlt
-    o.data.update()
+    drop_custom_normals(o.data); o.data.update()
 
 
 # ---------------------------------------------------------------- glasses
@@ -607,7 +676,7 @@ def main():
     polo = dup(src['TShirt'], 'OUT_Polo', oc); polo.data.materials.clear(); polo.data.materials.append(navy); polo.data.materials.append(navy_sl)
     outfit = [polo, build_collar(polo, oc, rig, navy, [src['Face'], src['Arms']], name='OUT_PoloCollar')]
     outfit += front_strip(polo, oc, rig, navy, NECK_TOP - 0.13, NECK_TOP - 0.012, 0.028, 'OUT_PoloPlacket', buttons=2, button_mat=btn)
-    outfit += build_trousers(src['Legs'], src['Shorts'], oc, rig, grey, name='OUT_Trousers')
+    outfit += build_trousers(src['Legs'], src['Shorts'], oc, rig, grey, torso=src['Arms'], name='OUT_Trousers')
     shoe_img = {'Shoes_BC.png': image_copy(bpy.data.images['Shoes_BC.png'], 'LIB_shoes_brown_BC', px_tint((0.55, 0.36, 0.22)))}
     shoes = dup(src['Shoes'], 'OUT_Shoes', oc); shoes.data.materials[0] = mat_tinted(src['Shoes'].data.materials[0], 'LIB_shoes_brown', shoe_img)
     outfit.append(shoes)
@@ -649,6 +718,7 @@ def main():
     # reshape skin + clothes with one field (before building the derived clothing)
     for o in list(body.values()) + [shirt, shorts, shoes_b]: apply_field(o, boss_field)
     bpy.context.view_layer.update()
+    fit_shirt(shirt, body['Arms']); bpy.context.view_layer.update()
     collar, cfront = build_dress_collar(shirt, bc, brig, shirt_c, [body['Face'], body['Arms']], name='Boss_Collar')
     knot, knot_zb = build_tie_knot(shirt, bc, brig, tie, cfront)
     parts = [shirt, collar, knot]
@@ -657,7 +727,7 @@ def main():
     bm = bmesh.new(); bm.from_mesh(shirt.data)                          # dress shirt: the tee's short sleeves go, long sleeves replace them
     bmesh.ops.delete(bm, geom=[f for f in bm.faces if f.material_index == 1], context='FACES'); bm.to_mesh(shirt.data); bm.free()
     parts.append(build_mustache(body['Face'], bc, brig, mous))
-    tr = build_trousers(body['Legs'], shorts, bc, brig, char, name='Boss_Trousers')
+    tr = build_trousers(body['Legs'], shorts, bc, brig, char, torso=body['Arms'], name='Boss_Trousers')
     for o in tr: o.parent = brig; o.modifiers['Armature'].object = brig
     bpy.data.objects.remove(shorts)
     parts += tr + [shoes_b, build_glasses(bc, brig, gl, body['Face'])]

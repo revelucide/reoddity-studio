@@ -126,6 +126,7 @@ def sw_render(path, W, H):
 def main():
     a = argparse.ArgumentParser(); a.add_argument('--scene', required=True); a.add_argument('--out', required=True)
     a.add_argument('--sw', action='store_true'); a.add_argument('--samples', type=int, default=32)
+    a.add_argument('--cycles', action='store_true', help='Cycles on the CPU (cloud check; the sheet itself is EEVEE)'); a.add_argument('--pct', type=int, default=100)
     a.add_argument('--only', default=''); args = a.parse_args(sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else sys.argv[1:])
     os.makedirs(args.out, exist_ok=True)
     bpy.ops.wm.open_mainfile(filepath=args.scene); sc = bpy.context.scene
@@ -155,6 +156,9 @@ def main():
     sc.render.engine = 'BLENDER_EEVEE'
     try: sc.eevee.taa_render_samples = args.samples
     except Exception: pass
+    if args.cycles:
+        sc.render.engine = 'CYCLES'; sc.cycles.device = 'CPU'; sc.cycles.samples = args.samples; sc.cycles.use_denoising = False
+        sc.render.use_compositing = False; sc.render.use_sequencer = False
     sc.render.film_transparent = False; sc.frame_set(0)
     shots = []
     for view, yaw in (('front', 0), ('three-quarter', 35), ('side', 90)):
@@ -172,7 +176,7 @@ def main():
         sc.camera = cam; p = os.path.join(args.out, name.replace(' ', '_') + '.png'); files.append((name, p))
         if args.sw: dv = int(os.environ.get('SW_DIV', '5')); sw_render(p, W // dv, H // dv)
         else:
-            sc.render.resolution_x, sc.render.resolution_y, sc.render.resolution_percentage = W, H, 100
+            sc.render.resolution_x, sc.render.resolution_y, sc.render.resolution_percentage = W, H, args.pct
             sc.render.filepath = p; bpy.ops.render.render(write_still=True)
         print('SHOT', name, p, flush=True)
     compose(files, os.path.join(args.out, 'design_sheet.png'))
