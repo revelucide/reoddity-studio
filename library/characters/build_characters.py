@@ -72,13 +72,18 @@ def mat_tinted(src, name, img_map, mul=None, hue_sat=None):
 
 
 def image_copy(src, name, fn):
-    """New packed image = fn(pixels of src as a float32 numpy array h x w x 4). Never edits src."""
-    import numpy as np
+    """New packed image = fn(pixels of src as a float32 numpy array h x w x 4). Never edits src.
+    Written to a PNG beside the outputs and loaded back, so the packed data is a real PNG (generated images do not pack)."""
+    import numpy as np, tempfile
     w, h = src.size; px = np.empty(w * h * 4, np.float32); src.pixels.foreach_get(px)
-    px = fn(px.reshape(h, w, 4), w, h).astype(np.float32).ravel()
-    im = bpy.data.images.new(name, w, h, alpha=True); im.pixels.foreach_set(px)
-    im.colorspace_settings.name = src.colorspace_settings.name
-    im.file_format = 'PNG'; im.pack(); return im
+    px = np.clip(fn(px.reshape(h, w, 4), w, h), 0, 1).astype(np.float32).ravel()
+    tmp = bpy.data.images.new(name + '_tmp', w, h, alpha=True); tmp.pixels.foreach_set(px)
+    path = os.path.join(tempfile.mkdtemp(), name + '.png'); tmp.filepath_raw = path; tmp.file_format = 'PNG'; tmp.save()
+    bpy.data.images.remove(tmp)
+    im = bpy.data.images.load(path); im.name = name; im.colorspace_settings.name = src.colorspace_settings.name
+    im.alpha_mode = src.alpha_mode; im.pack(); im.filepath = im.filepath_raw = f'//{name}.png'
+    assert im.packed_file is not None, name
+    return im
 
 
 def world_verts(o): M = o.matrix_world; return [M @ v.co for v in o.data.vertices]
@@ -145,7 +150,7 @@ def boundary_loops(o, zmin):
 
 
 # ---------------------------------------------------------------- clothing builders
-def build_collar(shirt, coll, rig, mat, skin, stand=0.022, flap=0.034, front_gap=0.012, name='Collar'):
+def build_collar(shirt, coll, rig, mat, skin, stand=0.011, flap=0.040, front_gap=0.012, name='Collar'):
     """Fold-down collar on the shirt neckline: a stand that clears the neck skin, a fold, and a flap lying on the shirt."""
     loop = max(boundary_loops(shirt, NECK_TOP - 0.06), key=lambda l: sum((shirt.matrix_world @ shirt.data.vertices[i].co).z for i in l) / len(l))
     P = [shirt.matrix_world @ shirt.data.vertices[i].co for i in loop]
@@ -169,9 +174,9 @@ def build_collar(shirt, coll, rig, mat, skin, stand=0.022, flap=0.034, front_gap
         rb = max(r0 + 0.002, skin_r(p.z + 0.004, o) + 0.003); rt = max(rb, skin_r(zt, o) + 0.004)
         rf = rt + flap * (1 - 0.3 * front); rm = (rt + rf) / 2
         def at(r, z): return Vector((c.x, c.y, z)) + o * r
-        rings.append([at(rb, p.z - 0.004), at(rt, zt), at(rt + 0.007, zt + 0.003),
-                      at(rm, max(on_shirt(*at(rm, 0).xy, p.z) + 0.006, p.z + stand * 0.45) - gap * 0.5),
-                      at(rf, on_shirt(*at(rf, 0).xy, p.z) + 0.004 - gap)])
+        rings.append([at(rb, p.z - 0.003), at(rt, zt), at(rt + 0.006, zt + 0.002),
+                      at(rm, on_shirt(*at(rm, 0).xy, p.z) + 0.004 - gap * 0.5),
+                      at(rf, on_shirt(*at(rf, 0).xy, p.z) + 0.003 - gap)])
     n, R = len(P), len(rings[0]); verts = [v for r in rings for v in r]; faces = []
     for i in range(n):
         j = (i + 1) % n
@@ -224,7 +229,7 @@ def leg_centres(pts):
     return out
 
 
-def build_trousers(legs, shorts, coll, rig, mat, name='Trousers', hem_z=0.105, cut_z=0.60, knee_z=0.46, R_knee=0.062, R_hem=0.057):
+def build_trousers(legs, shorts, coll, rig, mat, name='Trousers', hem_z=0.125, cut_z=0.60, knee_z=0.46, R_knee=0.062, R_hem=0.057):
     """Trousers = shorts copy above the cuff + leg tubes made from the leg skin (same weights) pushed outward.
     Lower leg: straight fall (radius at least R). Top: meets the shorts copy just inside it, so there is no step."""
     hips = dup(shorts, f'{name}_hips', coll); hips.data.materials.clear(); hips.data.materials.append(mat)
@@ -240,16 +245,17 @@ def build_trousers(legs, shorts, coll, rig, mat, name='Trousers', hem_z=0.105, c
     for i, p in enumerate(P):
         k = (1 if p.x > 0 else -1, round(p.z, 2)); c = C.get(k, p)
         rv = Vector((p.x - c.x, p.y - c.y, 0)); r = rv.length or 1e-6; d = rv / r
-        base = r + (0.010 if p.z > knee_z else 0.012)
-        if p.z < knee_z:                                                # straight fall below the knee
-            t = (knee_z - p.z) / (knee_z - hem_z); base = max(base, R_knee + (R_hem - R_knee) * t)
+        base = r + 0.013
+        wf = 1 - smooth(knee_z - 0.05, knee_z + 0.07, p.z)            # straight fall below the knee, eased in over 12 cm
+        t = min(1.0, max(0.0, (knee_z - p.z) / (knee_z - hem_z)))
+        base = base * (1 - wf) + max(base, R_knee + (R_hem - R_knee) * t) * wf
         if p.z > cut_z - 0.06:                                          # blend into the shorts copy
             hit = hb.ray_cast(Vector((c.x, c.y, p.z)) + d * 0.005, d, 0.25)
             if hit[0] is not None:
                 rs = (Vector((hit[0].x - c.x, hit[0].y - c.y, 0))).length - 0.003
                 w = min(1.0, max(0.0, (p.z - (cut_z - 0.06)) / 0.06)); w = w * w * (3 - 2 * w)
                 base = base * (1 - w) + max(rs, r + 0.006) * w
-        new[i] = Vector((c.x, c.y, p.z)) + d * base
+        new[i] = Vector((c.x, c.y, max(p.z, hem_z) if p.z < hem_z + 0.012 else p.z)) + d * base
     set_world(tube, new)
     delete_verts(hips, lambda q: q.z < cut_z)
     for o in (tube, hips):
@@ -294,7 +300,7 @@ def build_long_sleeves(arms, shirt, coll, rig, mat, name='Sleeves', cuff_back=0.
     new = {}
     for i, p in enumerate(world_verts(sl)):
         s_ = side(p); t, q = _proj(p, ch[s_]); rv = p - q; r = rv.length or 1e-6
-        loose = 0.010 + 0.006 * max(0.0, min(1.0, (t - end.get(s_, 0.1)) / 0.12))
+        loose = 0.006 + 0.004 * max(0.0, min(1.0, (t - end.get(s_, 0.1)) / 0.12))
         new[i] = q + rv / r * (r + loose)
     set_world(sl, new)
     sol = sl.modifiers.new('Solidify', 'SOLIDIFY'); sol.thickness = 0.003; sol.offset = 1
@@ -320,7 +326,7 @@ def boss_field(p):
     bx = math.exp(-(p.x / 0.17) ** 2)
     front = smooth(0.02, -0.08, p.y)
     if abs(p.x) < 0.26 and 0.78 < p.z < 1.28:
-        d.y += -0.055 * bz * bx * front
+        d.y += -0.042 * bz * bx * front
         d.x += p.x * 0.08 * bz
     return d
 
@@ -391,25 +397,17 @@ def _sm(a, b, x):
 
 
 def face_boss(px, w, h):
-    """Face albedo: grey the painted scalp hair (salt and pepper), recede the hairline at the temples, light stubble
-    on the jaw. Blender pixel rows run bottom-up, so v = row / h (forehead upper middle, chin lower middle)."""
+    """Face albedo: the painted scalp hair turns salt-and-pepper grey (dark pixels outside the face oval, blended by
+    darkness so there is no edge). Blender rows run bottom-up: v = row / h."""
     import numpy as np
     rng = np.random.default_rng(7)
     v = (np.arange(h) / (h - 1))[:, None] * np.ones((1, w)); u = np.ones((h, 1)) * (np.arange(w) / (w - 1))[None, :]
     rgb = px[..., :3]; lum = rgb @ np.array([0.2126, 0.7152, 0.0722], np.float32)
-    skin = rgb[int(0.70 * (h - 1)), int(0.45 * (w - 1)):int(0.55 * (w - 1))].mean(0)
-    hair = (v > 0.62) & (lum < 0.10)
-    n = rng.random((h, w)); gl = 0.10 + 0.22 * n * n
-    rgb[hair] = np.stack([gl * 1.02, gl, gl * 0.97], -1)[hair]
-    for cu in (0.33, 0.67):
-        dd = ((u - cu) / 0.07) ** 2 + ((v - 0.80) / 0.07) ** 2
-        a = np.clip(1 - dd, 0, 1) ** 1.5
-        rgb[:] = rgb * (1 - a[..., None]) + skin[None, None, :] * a[..., None]
-    lip = ((u - 0.5) / 0.09) ** 2 + ((v - 0.31) / 0.04) ** 2
-    s = 0.10 * _sm(0.12, 0.20, v) * (1 - _sm(0.30, 0.36, v)) * (0.6 + 0.4 * rng.random((h, w)))
-    s = np.where((lip > 1) & (u > 0.25) & (u < 0.75), s, 0)
-    rgb[..., 0] *= 1 - s; rgb[..., 1] *= 1 - s * 1.05; rgb[..., 2] *= 1 - s * 1.08
-    px[..., :3] = rgb; return px
+    oval = ((u - 0.5) / 0.25) ** 2 + ((v - 0.47) / 0.34) ** 2                     # face centre (eyes, nostrils, lips stay)
+    a = _sm(0.16, 0.06, lum) * _sm(1.0, 1.25, oval)
+    n = rng.random((h, w)); gl = (0.16 + 0.30 * n * n + lum * 1.5)
+    grey = np.stack([gl * 1.02, gl, gl * 0.97], -1)
+    px[..., :3] = rgb * (1 - a[..., None]) + grey * a[..., None]; return px
 
 
 def hair_grey(px, w, h):
@@ -438,9 +436,9 @@ def main():
 
     # ---------- Joe's office outfit
     oc = bpy.data.collections.new('OUTFIT_office'); bpy.context.scene.collection.children.link(oc)
-    navy = mat_plain('LIB_polo_navy', srgb('#2B3A52'), 0.82, bpy.data.images['inim_vest_b01_n.png'], 0.7, sheen=0.3)
-    navy_sl = mat_plain('LIB_polo_navy_sleeve', srgb('#2B3A52'), 0.82, bpy.data.images['inim_arm_b01_n.png'], 0.7, sheen=0.3)
-    grey = mat_plain('LIB_trousers_grey', srgb('#6B6A66'), 0.78, bump_scale=0.15, sheen=0.2)
+    navy = mat_plain('LIB_polo_navy', srgb('#2B3A52'), 0.85, bump_scale=0.25, sheen=0.3)
+    navy_sl = navy
+    grey = mat_plain('LIB_trousers_grey', srgb('#575C64'), 0.78, bump_scale=0.15, sheen=0.2)
     btn = mat_plain('LIB_button', srgb('#E8E2D6'), 0.4)
     polo = dup(src['TShirt'], 'OUT_Polo', oc); polo.data.materials.clear(); polo.data.materials.append(navy); polo.data.materials.append(navy_sl)
     outfit = [polo, build_collar(polo, oc, rig, navy, [src['Face'], src['Arms']], name='OUT_PoloCollar')]
@@ -471,8 +469,8 @@ def main():
         for k, m in enumerate(o.data.materials):
             o.data.materials[k] = mat_tinted(m, f'CH02_{m.name}', imgs)
         body[n] = o
-    shirt_c = mat_plain('LIB_shirt_blue', srgb('#B9CCE0'), 0.7, bpy.data.images['inim_vest_b01_n.png'], 0.45)
-    shirt_s = mat_plain('LIB_shirt_blue_sleeve', srgb('#B9CCE0'), 0.7, bpy.data.images['inim_arm_b01_n.png'], 0.45)
+    shirt_c = mat_plain('LIB_shirt_blue', srgb('#9DB6D3'), 0.65, bump_scale=0.08)
+    shirt_s = shirt_c
     tie = mat_plain('LIB_tie_red', srgb('#9E2A22'), 0.45, sheen=0.2)
     char = mat_plain('LIB_trousers_charcoal', srgb('#33363B'), 0.7, bump_scale=0.12, sheen=0.2)
     gl = mat_plain('LIB_glasses', srgb('#2A1D17'), 0.35)

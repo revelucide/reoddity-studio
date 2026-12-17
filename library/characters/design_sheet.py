@@ -21,8 +21,10 @@ FLOOR_Y = 0.05
 
 EXPR = {
     'neutral': {},
-    'smug grin': {'SMILE_L': 0.75, 'SMILE_R': 0.30, 'LID_DROOP_L': 0.35, 'LID_DROOP_R': 0.35, 'BROW_DOWN_R': 0.25, 'BROW_UP_L': 0.30, 'MOUTH_SHIFT_L': 0.25},
-    'fake-cheerful': {'SMILE_L': 0.85, 'SMILE_R': 0.85, 'BROW_UP_L': 0.65, 'BROW_UP_R': 0.65, 'WIDE_L': 0.30, 'WIDE_R': 0.30, 'LIPS_PART': 0.35, 'JAW_OPEN': 0.12},
+    'smug grin': {'SMILE_L': 1.0, 'SMILE_R': 0.45, 'SQUINT_L': 0.45, 'SQUINT_R': 0.35, 'LID_DROOP_L': 0.35, 'LID_DROOP_R': 0.35,
+                  'BROW_DOWN_R': 0.5, 'BROW_UP_L': 0.6, 'MOUTH_SHIFT_L': 0.5},
+    'fake-cheerful': {'SMILE_L': 1.0, 'SMILE_R': 1.0, 'BROW_UP_L': 1.0, 'BROW_UP_R': 1.0, 'BROW_INNER_UP_L': 0.5, 'BROW_INNER_UP_R': 0.5,
+                      'WIDE_L': 0.5, 'WIDE_R': 0.5, 'LIPS_PART': 0.6, 'JAW_OPEN': 0.25},
 }
 
 
@@ -65,6 +67,7 @@ def set_expr(face_objs, name):
     for f in face_objs:
         if not f.data.shape_keys: continue
         for kb in f.data.shape_keys.key_blocks[1:]: kb.value = EXPR[name].get(kb.name, 0.0)
+        f.data.update()
 
 
 def camera(name, loc, look, lens):
