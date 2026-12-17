@@ -77,6 +77,27 @@
    "limits": "same facial limits as Joe; no lip-sync",
    "intent": "the boss: office worker, light-blue shirt, red tie, grey hair, moustache, glasses",
    "fit_note": "fit pass for the O9 clipping requirement (no visual change intended): trousers get 3-9 mm more room at the knee and 4 mm at the front of the hem; shirt tail tucked 9 cm inside the trousers so no gap opens when the arms rise. Shown in EP001 preview v5."
+  },
+  "MC01_tee_gym_brand": {
+   "kind": "outfit",
+   "status": "approved",
+   "approved_by": "user (Regi), decision card 'Both' 2026-12-17 13:21 UTC: brand design sheet v1 approved",
+   "evidence": "O11; brand sheet v1 sha256 f9b1992719ab85bbf396c494a37ec2ae46a7e8046e38feec32958b7f1881594e",
+   "file": "MC01_tee_gym_brand/MC01_tee_gym_brand.blend",
+   "sha256": "6fdfa7c8fd37e20683a62980bab4b6dc6184c0558a72c35e0ad4593fc6ee3f1d",
+   "collection": "OUTFIT_gym_brand",
+   "hides": [
+    "TShirt"
+   ],
+   "same_geometry_as": [
+    "TShirt"
+   ],
+   "built_by": "library/characters/build_gym_tee.py",
+   "brand": {
+    "surface": "tee chest",
+    "text": "REODDITY"
+   },
+   "note": "Joe's own T-shirt mesh and weights unchanged, recoloured deep charcoal (#2B2D31) with REODDITY printed on the chest; his approved tee is not modified"
   }
  }
 }
