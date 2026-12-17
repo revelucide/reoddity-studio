@@ -60,8 +60,11 @@ SCREENS = {
     'ep_scr_16h_shifts':   lambda: mail('16-HOUR\nSHIFTS', 'story_red', 170),                           # S32 "...we're introducing sixteen hour shifts!"
     'ep_scr_notification': lambda: toast('New notification', 'New message'),                           # S42 "another notification appears."
     'ep_scr_meeting':      lambda: mail('MANDATORY\nTEAM-BUILDING\nMEETING', 'terracotta', 112),        # S43 "Mandatory team-building meeting."
+    'ep_scr_same_salary':  lambda: mail('SAME\nSALARY', 'story_red', 150, sub='of course.'),                # S33 "Same salary, of course." (comedy pass, O8)
 }
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True)
+    only = [x for x in os.environ.get('SCREENS_ONLY', '').split(',') if x]
     for k, fn in SCREENS.items():
+        if only and k not in only: continue
         p = f'{OUT}/{k}.png'; fn().save(p, optimize=False); print(k, hashlib.sha256(open(p, 'rb').read()).hexdigest())

@@ -144,6 +144,29 @@
    "status": "approved-delegated",
    "approved_by": "Claude, delegated under D-059 in the owner-approved Q6 style (owner reviews it in the EP001 preview v4)",
    "date": "2026-12-17"
+  },
+  "ep_scr_same_salary": {
+   "file": "screens/ep_scr_same_salary.png",
+   "sha256": "2ec1c9b83bea0c9bd8841aad103d1e8f7565abbd1cc289f4adfd513a302dd2b4",
+   "kind": "screen",
+   "px": [
+    1280,
+    768
+   ],
+   "text": [
+    "Inbox",
+    "From: Boss",
+    "To: Everyone",
+    "SAME SALARY",
+    "of course."
+   ],
+   "intent": "EP001 S33 'Same salary, of course.' on the office monitor (comedy pass, O8)",
+   "style": "Warm Studio palette + Inter (caption font); owner-approved screen-graphics style (Q6, 2026-12-17)",
+   "built_by": "library/graphics/build_screens.py",
+   "version": "1.0.0",
+   "status": "approved-delegated",
+   "approved_by": "Claude, delegated by the owner (O8 comedy pass) in the owner-approved Q6 style (owner reviews it in the EP001 preview v5)",
+   "date": "2026-12-17"
   }
  }
 }
