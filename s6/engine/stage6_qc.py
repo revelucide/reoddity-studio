@@ -103,7 +103,23 @@ def qc_scene(scene_dir, sid):
                                   inserts=C['inserts'], short_shots=short, stray_frames=stray[:20], mixed_preset_shots=mixed, hand_framing=hf, occlusion=occ,
                                   PASS=not unres and not env_unres and not short and not stray and not mixed and sum(vis) / max(1, len(vis)) >= 0.97 and hf['PASS'] and occ['PASS']))
     r['PASS'] = r['take']['status'] == 'PASS' and r['continuity']['PASS'] and r['character']['PASS'] and fl['PASS'] and r['camera']['PASS'] and r['pose']['PASS']
+    cv = cast_verdict(C.get('cast')); r['cast'] = cv; r['PASS'] = r['PASS'] and cv['PASS']           # O9: outfit clipping + extra-character clearance
     return r
+def cast_verdict(c):
+    """O9 checks: Joe's skin must not come through the library outfit (stage6_cast.CLIP_MAX of the covered skin vertices in
+    any sampled frame) and Joe's hips must keep stage6_cast.CAST_CLEAR_M from every extra character's mark."""
+    if not c: return dict(PASS=True, note='no wardrobe or cast in this scene')
+    fails = []; w = c.get('wardrobe')
+    if w:
+        cl = w.get('clip')
+        if not cl: fails.append('outfit clipping not measured')
+        elif cl['max_frac'] > cl['limit']: fails.append(f"skin through the outfit: {cl['max_frac']:.4f} of covered skin at frame {cl['worst_frame']} (limit {cl['limit']})")
+        if cl and cl.get('see_through'): fails.append(f"see-through gap in the outfit at frames {[f for f, _ in cl['see_through']]}")
+        if cl and 'see_through' not in cl: fails.append('outfit see-through not measured')
+    notes = [f"{n} stretches {b['max']:.0%} at frame {b['frame']}: check the waist by eye" for n, b in ((w or {}).get('band_stretch') or {}).items() if b['max'] > b['note_above']]   # report only
+    for x in c.get('cast', []):
+        if x.get('min_clear_m') is None or x['min_clear_m'] < x['limit_m']: fails.append(f"Joe passes {x.get('min_clear_m')} m from {x['id']} (min {x['limit_m']})")
+    return dict(wardrobe=w, cast=c.get('cast', []), fails=fails, notes=notes, PASS=not fails)
 def probe(mp4):
     js = json.loads(subprocess.run(['ffprobe', '-v', 'error', '-show_streams', '-show_format', '-of', 'json', mp4], capture_output=True, text=True).stdout)
     v = next(s for s in js['streams'] if s['codec_type'] == 'video'); a = next((s for s in js['streams'] if s['codec_type'] == 'audio'), None)
