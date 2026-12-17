@@ -32,6 +32,12 @@ try: PH.refine_host(env, bad); ok = False
 except PH.PoseRejected: ok = True
 check('host profile outside the footprint is rejected', ok)
 check('sit pose without a profile leaves the set as is', PH.refine_host(env, sit) is env)
+import stage6_qc as QC
+arms_side = [[(0.2, 1.2, 0.7), (0.2, 0.9, 0.7), (0.2, 0.65, 0.7), (0.2, 0.55, 0.7)], [(-0.2, 1.2, 0.7), (-0.2, 0.9, 0.7), (-0.2, 0.65, 0.7), (-0.2, 0.55, 0.7)]]
+lying = dict(arms=arms_side, head=(0, 1.5, 0.72), hips=(0, 0.9, 0.64), hold_pose='JOE_LIE_BED')
+standing = dict(arms=arms_side, head=(0, 1.2, 1.6), hips=(0, 1.2, 0.95))
+check('QC: arms along his sides while lying are not raised', QC.upper_arm_from_down(arms_side, 0, QC.body_down(lying)) < 10)
+check('QC: the same arms on a standing Joe still count as raised (world down unchanged)', QC.upper_arm_from_down(arms_side, 0, QC.body_down(standing)) > 80 and QC.body_down(standing) == [0.0, 0.0, -1.0])
 lib = json.load(open(PROPS))['props']
 check('held/duvet props are registered with LIB_ materials', all(lib[k]['material_prefix'] == 'LIB_' and lib[k]['status'] in ('approved', 'approved-delegated') for k in ('ep_game_controller', 'ep_duvet_single')))
 
