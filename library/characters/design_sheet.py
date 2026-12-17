@@ -21,8 +21,8 @@ FLOOR_Y = 0.05
 
 EXPR = {
     'neutral': {},
-    'smug grin': {'SMILE_L': 1.0, 'SMILE_R': 0.25, 'SQUINT_L': 0.5, 'SQUINT_R': 0.6, 'LID_DROOP_L': 0.5, 'LID_DROOP_R': 0.5,
-                  'BROW_DOWN_R': 0.7, 'BROW_UP_L': 0.9, 'MOUTH_SHIFT_L': 0.8, 'SNEER_L': 0.25},
+    'smug grin': {'SMILE_L': 1.0, 'SMILE_R': 0.35, 'SQUINT_L': 0.85, 'SQUINT_R': 0.7, 'LID_DROOP_L': 0.45, 'LID_DROOP_R': 0.45,
+                  'BROW_DOWN_R': 0.8, 'BROW_UP_L': 1.0, 'MOUTH_SHIFT_L': 1.0, 'SNEER_L': 0.5, 'LIP_PRESS': 0.4},
     'fake-cheerful': {'SMILE_L': 1.0, 'SMILE_R': 1.0, 'BROW_UP_L': 1.0, 'BROW_UP_R': 1.0, 'BROW_INNER_UP_L': 0.5, 'BROW_INNER_UP_R': 0.5,
                       'WIDE_L': 0.5, 'WIDE_R': 0.5, 'LIPS_PART': 0.6, 'JAW_OPEN': 0.25},
 }
@@ -57,6 +57,15 @@ def arm_down_pose(rig):
             R = cur.rotation_difference(tgt).to_matrix().to_4x4()
             pb.matrix = Matrix.Translation(head) @ R @ Matrix.Translation(-head) @ M
             bpy.context.view_layer.update()
+
+
+HEAD = {'smug grin': (7.0, 5.0), 'fake-cheerful': (0.0, -5.0)}       # (pitch: positive = chin up, roll) in degrees
+
+
+def head_tilt(rig, expr):
+    """Small head attitude per expression (Head bone only; within the approved range of head motion)."""
+    pb = rig.pose.bones['mixamorig:Head']; pb.rotation_mode = 'XYZ'
+    p, r = HEAD.get(expr, (0.0, 0.0)); pb.rotation_euler = (math.radians(p), 0.0, math.radians(r)); bpy.context.view_layer.update()
 
 
 def place(rig, x, yaw_deg):
@@ -139,7 +148,7 @@ def main():
     d = append(BOSS, colls=['CH02_boss'])
     for c in d.collections: sc.collection.children.link(c)
     rig3 = bpy.data.objects['Boss_Rig']
-    rigs = [rig1, rig2, rig3]; faces = [j1['Face'], j1['Mouth'], j2['Face'], j2['Mouth'], bpy.data.objects['Boss_Face'], bpy.data.objects['Boss_Mouth']]
+    rigs = [rig1, rig2, rig3]; faces = [j1['Face'], j1['Mouth'], j2['Face'], j2['Mouth'], bpy.data.objects['Boss_Face'], bpy.data.objects['Boss_Mouth'], bpy.data.objects['Boss_Mustache']]
     for r in rigs: r.animation_data_clear(); arm_down_pose(r)
     for f in faces:
         if f.data.shape_keys: f.data.shape_keys.animation_data_clear()
@@ -159,8 +168,9 @@ def main():
         for r, (_, x) in zip(rigs, SLOTS): place(r, x, yaw)
         set_expr(faces[4:] if name.startswith('boss') else faces, ex) if name.startswith('boss') else set_expr(faces, 'neutral')
         if name.startswith('boss'): set_expr(faces[4:], ex)
+        head_tilt(rig3, ex if name.startswith('boss') else 'neutral')
         sc.camera = cam; p = os.path.join(args.out, name.replace(' ', '_') + '.png'); files.append((name, p))
-        if args.sw: sw_render(p, W // 5, H // 5)
+        if args.sw: dv = int(os.environ.get('SW_DIV', '5')); sw_render(p, W // dv, H // dv)
         else:
             sc.render.resolution_x, sc.render.resolution_y, sc.render.resolution_percentage = W, H, 100
             sc.render.filepath = p; bpy.ops.render.render(write_still=True)
