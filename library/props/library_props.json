@@ -292,6 +292,75 @@
    ],
    "type": "prop",
    "version": "1.0.0"
+  },
+  "ep_wall_clock_tl": {
+   "anchors": {
+    "look_at": [
+     0,
+     -0.06,
+     2.05
+    ]
+   },
+   "animated": {
+    "hour": null,
+    "minute": 120.0,
+    "second": 0.6
+   },
+   "approved_by": "Claude, delegated by the owner (O8 comedy pass, preview v4 review 2026-12-17); owner sees it in EP001 preview v5",
+   "built_by": "library/props/build_props.py",
+   "collection": "ep_wall_clock_tl",
+   "date": "2026-12-17",
+   "dims": [
+    0.38,
+    0.07,
+    0.38
+   ],
+   "evidence": "build checks: LIB_ materials only, no lights, packed textures; cyclic hand animation; placement checks in tests/stage6_library; visual check in EP001 preview v5",
+   "file": "props/ep_wall_clock_tl/ep_wall_clock_tl.blend",
+   "footprint": [
+    [
+     -0.17,
+     -0.07
+    ],
+    [
+     0.17,
+     -0.07
+    ],
+    [
+     0.17,
+     0
+    ],
+    [
+     -0.17,
+     0
+    ]
+   ],
+   "intent": "time-lapse wall clock: the second hand races, the minute hand barely moves ('forty eight hours', S02)",
+   "material_prefix": "LIB_",
+   "mount": "wall",
+   "mount_z": 2.05,
+   "objects": [
+    "clock_face",
+    "clock_rim",
+    "hand_cap",
+    "hand_hour",
+    "hand_hour_pivot",
+    "hand_minute",
+    "hand_minute_pivot",
+    "hand_second",
+    "hand_second_pivot"
+   ],
+   "sha256": "6d47af5696dd1b25f20bd28064a14aeed537867bfec90269e7d32d50696d6434",
+   "status": "approved-delegated",
+   "style": "Warm Studio (Stage 5 palette, stage5_painter textures)",
+   "text": [
+    "12",
+    "3",
+    "6",
+    "9"
+   ],
+   "type": "prop",
+   "version": "1.0.0"
   }
  },
  "schema": "reoddity_library_props/1"

@@ -45,7 +45,7 @@ def save(img, d, name): p = f'{d}/{name}.png'; img.convert('RGB').save(p); retur
 def painted(img, base, seed):
     rnd = random.Random(seed); img = PT.strokes(img, rnd, PT.hexrgb(base), 120, img.size[0] * 0.3, img.size[1] * 0.05, 0.10); return PT.edge_shade(img, 0.18, 0.04)
 # ------------------------------------------------------------------ props
-def p_wall_clock(coll, d):
+def p_wall_clock(coll, d, spin=None):
     R, Z = 0.17, 2.05; S = 1024; img = Image.new('RGBA', (S, S), PT.hexrgb(CREAM) + (255,)); img = painted(img, CREAM, 'clock'); g = ImageDraw.Draw(img); c = S / 2
     for i in range(60):
         a = math.radians(i * 6); r0 = c * (0.80 if i % 5 else 0.70); r1 = c * 0.88; w = 14 if i % 5 == 0 else 5
@@ -59,11 +59,33 @@ def p_wall_clock(coll, d):
     obj(coll, 'clock_face', cylinder_y(R, 0.002), material('LIB_ep_wall_clock_face', CREAM, face), (0, -0.051, Z))   # a disc, so no square corners
     hm = material('LIB_ep_wall_clock_hands', INK); sm = material('LIB_ep_wall_clock_second', RED)
     for name, L, w, ang, m in (('hand_hour', 0.085, 0.018, -60, hm), ('hand_minute', 0.13, 0.012, 150, hm), ('hand_second', 0.14, 0.005, 95, sm)):   # 10:25 and a bit
-        o = obj(coll, name, cube((w, 0.004, L)), m, (0, -0.056, Z), (0, math.radians(ang), 0))
-        o.location = (L / 2 * math.sin(math.radians(ang)), -0.056 - 0.003 * ('second' in name), Z + L / 2 * math.cos(math.radians(ang)))
+        y = -0.056 - 0.003 * ('second' in name)
+        if spin is None:
+            o = obj(coll, name, cube((w, 0.004, L)), m, (0, -0.056, Z), (0, math.radians(ang), 0))
+            o.location = (L / 2 * math.sin(math.radians(ang)), y, Z + L / 2 * math.cos(math.radians(ang)))
+        else:                                   # animated: the hand turns about the clock centre (an empty pivot), linear and cyclic
+            pv = bpy.data.objects.new(f'{name}_pivot', None); coll.objects.link(pv); pv.location = (0, y, Z); pv.rotation_euler = (0, math.radians(ang), 0)
+            o = obj(coll, name, cube((w, 0.004, L)), m, (0, 0, L / 2)); o.parent = pv
+            per = spin[name.split('_')[1]]      # seconds per turn (None: still)
+            if per:
+                pv.keyframe_insert('rotation_euler', index=1, frame=1)
+                pv.rotation_euler[1] = math.radians(ang + 360); pv.keyframe_insert('rotation_euler', index=1, frame=1 + per * 30)
+                for fc in fcurves(pv):
+                    for k in fc.keyframe_points: k.interpolation = 'LINEAR'
+                    fc.modifiers.new('CYCLES')
     obj(coll, 'hand_cap', cylinder_y(0.012, 0.01, 24), hm, (0, -0.062, Z))
-    return dict(mount='wall', mount_z=Z, dims=[2 * R + 0.04, 0.07, 2 * R + 0.04], anchors={'look_at': [0, -0.06, Z]}, footprint=[[-R, -0.07], [R, -0.07], [R, 0], [-R, 0]],
-                text=['12', '3', '6', '9'], intent='round wall clock for the body-clock beat (S12)')
+    rec = dict(mount='wall', mount_z=Z, dims=[2 * R + 0.04, 0.07, 2 * R + 0.04], anchors={'look_at': [0, -0.06, Z]}, footprint=[[-R, -0.07], [R, -0.07], [R, 0], [-R, 0]],
+               text=['12', '3', '6', '9'], intent='round wall clock for the body-clock beat (S12)')
+    if spin: rec.update(animated={k: v for k, v in spin.items()}, intent="time-lapse wall clock: the second hand races, the minute hand barely moves ('forty eight hours', S02)")
+    return rec
+def fcurves(ob):
+    """F-curves of an object's action (Blender 5 layered actions, or the legacy list)."""
+    a = ob.animation_data.action
+    if hasattr(a, 'layers') and a.layers:
+        return [fc for st in a.layers[0].strips for fc in st.channelbag(ob.animation_data.action_slot).fcurves]
+    return list(a.fcurves)
+def p_wall_clock_tl(coll, d):
+    return p_wall_clock(coll, d, spin={'second': 0.6, 'minute': 120.0, 'hour': None})   # time-lapse that barely moves
 def p_poster_wlb(coll, d):
     w, h, Z = 0.78, 1.0, 1.62
     p = PT.paint({'kind': 'sign', 'color': YELLOW, 'lines': ['WORK-LIFE', 'BALANCE', 'initiative'], 'sizes': [0.17, 0.17, 0.09], 'ink': [INK, RED, INK], 'border': INK, 'px': [780, 1000]}, d)
@@ -132,7 +154,7 @@ def p_briefcase(coll, d):
     return dict(mount='floor', dims=[W_ + 0.01, D_ + 0.02, H_ + 0.075], anchors={'look_at': [0, 0, H_ * 0.6]},
                 footprint=[[-W_ / 2, -D_ / 2 - 0.01], [W_ / 2, -D_ / 2 - 0.01], [W_ / 2, D_ / 2], [-W_ / 2, D_ / 2]],
                 intent="Joe's briefcase, set down beside the office desk ('Until Monday.')")
-PROPS = dict(ep_wall_clock=p_wall_clock, ep_poster_wlb=p_poster_wlb, ep_calendar=p_calendar, ep_globe=p_globe, ep_briefcase=p_briefcase)
+PROPS = dict(ep_wall_clock=p_wall_clock, ep_wall_clock_tl=p_wall_clock_tl, ep_poster_wlb=p_poster_wlb, ep_calendar=p_calendar, ep_globe=p_globe, ep_briefcase=p_briefcase)
 def sha(p): return hashlib.sha256(open(p, 'rb').read()).hexdigest()
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True); meta = {}
