@@ -78,7 +78,7 @@ def resolve(scene, env, lib=None):
         ex = c.get('expression', 'neutral')
         if ex not in C['expressions']: raise CastRejected(f'{c["id"]}: expression {ex!r} not in {sorted(C["expressions"])}')
         rec = dict(id=c['id'], asset=c['id'], library=True, type='character', pos=[x, y, 0.0], rot_deg=float(c.get('heading', 0.0)), height=1.85, mounted='floor',
-                   anchors={'face': [x, y, 1.64], 'look_at': [x, y, 1.45], 'body': [x, y, 1.05]},
+                   anchors={'face': [x, y, 1.56], 'look_at': [x, y, 1.45], 'body': [x, y, 1.05]},
                    footprint_world=[[round(x + dx, 4), round(y + dy, 4)] for dx, dy in ((-0.25, -0.25), (0.25, -0.25), (0.25, 0.25), (-0.25, 0.25))])
         cast.append(dict(id=c['id'], record=rec, file=C['path'], sha256=C['sha256'], collection=C['collection'], rig=C['rig'], faces=C['faces'],
                          pos=[x, y], heading=float(c.get('heading', 0.0)), expression=ex, shape_keys=C['expressions'][ex],
