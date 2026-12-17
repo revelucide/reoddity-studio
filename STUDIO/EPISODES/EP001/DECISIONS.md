@@ -108,3 +108,8 @@ Preview v3 itself (path, sha256, QC numbers) is recorded below once rendered.
 | ID | Decision | Basis | Evidence |
 |---|---|---|---|
 | D48 | Preview v6 = v5 config + 2 approved branded items: gym tee MC01_tee_gym_brand in both gym scenes (SC3, SC6) and ep_cushion_brand on the living-room sofa at [0.3, 1.72, 0.44] (SC4, right of Joe in S21). Office mug dropped: at the desk it was hidden by the globe in S07 or sat under the captions; at x 0.0 the cushion was behind Joe's arms | O10, O10a, O10b, O11 | Cloud QC: 9/9 scenes PASS, TECHNICAL_QC PASS, caption face precheck 0 frames; brand line SC3 1/1, SC4 1/1, SC6 2/2 shots, under captions never, on a face never; cushion mark unoccluded on all 38 frames of S21; tee clip = baseline (SC3 0.0976, SC6 0.0893), see-through 0; config v6/episode_v6.json 1576804170ee1bdd1cbc5a161eecb592f6d87aa9099317c946a3785ed4629cf2 |
+
+## Owner report + approval: office belt (Regi, 2026-12-17)
+| ID | Decision | Evidence |
+|---|---|---|
+| O12 | Owner reported (14:10 UTC, screenshot) the belt breaking up while Joe walks. Fix: belt, trousers top and tucked shirt share one smooth, mostly-pelvis waist binding (belt stretch 113% -> 11% max in EP001 office walks). Owner approved the fixed outfit with "ok" (15:17 UTC) after the before/after frames and the decision card; the gym close-up tee mark (43.5 s) is kept as rendered. MC01_outfit_office sha256 41e95a11...f070 -> bf6a0dc265f0c62ceb8cb4e94a6c5612f7ca56f7c2a69f52a4854926c9fe56b8. Preview v6 (0722b8d4...5a5f) superseded: the next preview carries the fix | Thread messages; PR #36 19c57a5 + c067e45; review/v6_checks/belt_fix_before_after.png |
