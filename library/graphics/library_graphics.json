@@ -1,0 +1,149 @@
+{
+ "schema": "stage6_library_graphics/1",
+ "_note": "C2 screen graphics. A scene shows them on a registered screen host (a display surface of an approved environment). Status approved / approved-delegated only.",
+ "hosts": {
+  "office_monitor": {
+   "environment": "office",
+   "object": "monitor",
+   "center": [
+    1.0,
+    0.7665,
+    1.0
+   ],
+   "normal": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "size": [
+    0.51,
+    0.306
+   ],
+   "bounds": [
+    [
+     0.725,
+     0.735,
+     0.83
+    ],
+    [
+     1.275,
+     0.765,
+     1.17
+    ]
+   ],
+   "host_prop": "desk",
+   "emission": 1.0,
+   "note": "Warm Studio office monitor: a plain box, screen side +y (faces the chair). The graphic plane sits 1.5 mm in front of that face."
+  }
+ },
+ "graphics": {
+  "ep_scr_announcement": {
+   "file": "screens/ep_scr_announcement.png",
+   "sha256": "3242d09b7210d09ac42c8a42bc67a8fe27221d6f64cbf18778b0bb2fae975cb1",
+   "kind": "screen",
+   "px": [
+    1280,
+    768
+   ],
+   "text": [
+    "New message",
+    "From: Boss",
+    "Company-wide announcement"
+   ],
+   "intent": "EP001 S27 boss message on the office monitor",
+   "style": "Warm Studio palette + Inter (caption font); owner-approved screen-graphics style (Q6, 2026-12-17)",
+   "built_by": "library/graphics/build_screens.py",
+   "version": "1.0.0",
+   "status": "approved-delegated",
+   "approved_by": "Claude, delegated under D-059 in the owner-approved Q6 style (owner reviews it in the EP001 preview v4)",
+   "date": "2026-12-17"
+  },
+  "ep_scr_great_news": {
+   "file": "screens/ep_scr_great_news.png",
+   "sha256": "f2ef716860e5ed0effb385331fe6fc78dbaf58f11dcb3b187841c6216f399e58",
+   "kind": "screen",
+   "px": [
+    1280,
+    768
+   ],
+   "text": [
+    "Inbox",
+    "From: Boss",
+    "To: Everyone",
+    "Great news, everyone!"
+   ],
+   "intent": "EP001 S29 boss message on the office monitor",
+   "style": "Warm Studio palette + Inter (caption font); owner-approved screen-graphics style (Q6, 2026-12-17)",
+   "built_by": "library/graphics/build_screens.py",
+   "version": "1.0.0",
+   "status": "approved-delegated",
+   "approved_by": "Claude, delegated under D-059 in the owner-approved Q6 style (owner reviews it in the EP001 preview v4)",
+   "date": "2026-12-17"
+  },
+  "ep_scr_16h_shifts": {
+   "file": "screens/ep_scr_16h_shifts.png",
+   "sha256": "c8ae40965c969195ce9897fe524379c49c2db1cc179570e591209da00caa41e3",
+   "kind": "screen",
+   "px": [
+    1280,
+    768
+   ],
+   "text": [
+    "Inbox",
+    "From: Boss",
+    "To: Everyone",
+    "16-HOUR SHIFTS"
+   ],
+   "intent": "EP001 S32 boss message on the office monitor",
+   "style": "Warm Studio palette + Inter (caption font); owner-approved screen-graphics style (Q6, 2026-12-17)",
+   "built_by": "library/graphics/build_screens.py",
+   "version": "1.0.0",
+   "status": "approved-delegated",
+   "approved_by": "Claude, delegated under D-059 in the owner-approved Q6 style (owner reviews it in the EP001 preview v4)",
+   "date": "2026-12-17"
+  },
+  "ep_scr_notification": {
+   "file": "screens/ep_scr_notification.png",
+   "sha256": "91fb97b7b48a570c7b571624e5cbfaaecc3f7f201e538775326887f64360f173",
+   "kind": "screen",
+   "px": [
+    1280,
+    768
+   ],
+   "text": [
+    "New message",
+    "From: Boss",
+    "New notification"
+   ],
+   "intent": "EP001 S42 boss message on the office monitor",
+   "style": "Warm Studio palette + Inter (caption font); owner-approved screen-graphics style (Q6, 2026-12-17)",
+   "built_by": "library/graphics/build_screens.py",
+   "version": "1.0.0",
+   "status": "approved-delegated",
+   "approved_by": "Claude, delegated under D-059 in the owner-approved Q6 style (owner reviews it in the EP001 preview v4)",
+   "date": "2026-12-17"
+  },
+  "ep_scr_meeting": {
+   "file": "screens/ep_scr_meeting.png",
+   "sha256": "881baf30c47bac5e61514f0c63ab7df9833d19598d86ca57d19ff0a18ad50adf",
+   "kind": "screen",
+   "px": [
+    1280,
+    768
+   ],
+   "text": [
+    "Inbox",
+    "From: Boss",
+    "To: Everyone",
+    "MANDATORY TEAM-BUILDING MEETING"
+   ],
+   "intent": "EP001 S43 boss message on the office monitor",
+   "style": "Warm Studio palette + Inter (caption font); owner-approved screen-graphics style (Q6, 2026-12-17)",
+   "built_by": "library/graphics/build_screens.py",
+   "version": "1.0.0",
+   "status": "approved-delegated",
+   "approved_by": "Claude, delegated under D-059 in the owner-approved Q6 style (owner reviews it in the EP001 preview v4)",
+   "date": "2026-12-17"
+  }
+ }
+}
