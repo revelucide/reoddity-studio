@@ -43,7 +43,7 @@ def render(scene_blend, out_dir, tier, f0=None, f1=None, lock_path=None, frames=
         print('FRAME', f, round(times[-1], 2), flush=True)
     rep = dict(blend=scene_blend, blend_sha256=bsha, tier=tier, key=k, rendered=len(times), mean_s=round(sum(times) / len(times), 2) if times else None,
                frames=[a, b]); json.dump(rep, open(f'{out_dir}/render_report.json', 'w'), indent=1); print('RENDER DONE', json.dumps(rep)); return rep
-CHUNK = 100                                                              # EEVEE (llvmpipe) memory grows per frame: one Blender process per chunk
+CHUNK = 50                                                               # EEVEE (llvmpipe) memory grows per frame: one Blender process per chunk
 def run_scene(scene_blend, out_dir, tier, nframes, log, timeout_s=None, content_key=None, chunk=CHUNK):
     """subprocess wrapper used by the runner: Blender restarted every `chunk` frames (bounded memory), resumable per frame."""
     for a in range(0, nframes, chunk):
@@ -68,7 +68,7 @@ def assemble(timeline, frame_dirs, audio, ass, out_mp4, w, h, fontsdir='/usr/sha
     vf = f"subtitles={ass}:fontsdir={fontsdir}" if ass else 'null'
     cmd = ['ffmpeg', '-y', '-loglevel', 'error', '-framerate', '30', '-i', f'{seq}/f%05d.png', '-i', audio, '-map', '0:v', '-map', '1:a', '-vf', vf,
            '-c:v', 'libx264', '-preset', 'medium', '-crf', str(crf), '-pix_fmt', 'yuv420p', '-profile:v', 'high', '-r', '30', '-frames:v', str(timeline['frames']),
-           '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-ac', '2', '-shortest', '-movflags', '+faststart', out_mp4]
+           '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-ac', '2', '-af', 'apad', '-shortest', '-movflags', '+faststart', out_mp4]
     subprocess.run(cmd, check=True); return out_mp4
 if __name__ == '__main__':
     if sys.argv[1] == 'render':

@@ -14,11 +14,12 @@ The repo must be at `/home/claude/work` (the approved engines use that root). If
 - Never change Joe's geometry, skeleton, skin weights, materials or textures. No MC_01 v4 / v4-Face without approval.
 - Facial limits: sustained jaw ≤ 0.4, accents ≤ 0.5, quick blinks, gaze in range, **no lip-sync**.
 - Framing: medium/waist-up fine; no visible limb cut at a joint.
-- Never auto-approve, auto-promote or auto-publish (YouTube, TikTok, Facebook). Don't use Higgsfield.
+- Never auto-publish (YouTube, TikTok, Facebook). Approve or promote only what the delegation in `STUDIO/DOCUMENTATION/APPROVAL_RULES.md` allows (owner decision 2026-12-16: run as automatically as quality allows; the owner keeps inputs, one preview review, the final release and anything that defines the studio). Log every delegated decision in the episode's `DECISIONS.md`. Don't use Higgsfield.
 - Verify hashes from the real manifests; never invent hashes, paths, versions, dates or decisions. Record uncertainty in
   `STUDIO/DOCUMENTATION/WORKFLOW_DISCOVERY.md` instead of resolving it with unapproved changes.
 - Priorities: visible animation defects, character consistency, storytelling, production reliability, then colour thresholds.
-- Finished MP4s are also saved to the owner's PC: `C:\Users\kingb\Videos\RENDERS`.
+- Reoddity work uses only the owner's GTX 1660 Super desktop (Windows user `Godwin`). Never use or write to the RTX 3050 laptop, which is for the owner's other projects.
+- Finished MP4s are also saved to the desktop after owner approval: `C:\Users\Godwin\Videos\RENDERS` (owner decision 2026-12-15; replaces `C:\Users\kingb\Videos\RENDERS`).
 
 ## Making an episode
 `/new-episode`, `/episode-status`, `/verify-assets`. Engine: `cd s6 && python3 -I engine/stage6_episode_runner.py run episodes/<EPID>`
@@ -26,4 +27,4 @@ The repo must be at `/home/claude/work` (the approved engines use that root). If
 Open questions blocking EP001 (Q1 duration gate 35–65 s vs 87.43 s, Q3 SFX over BGM, Q7 render cost): see WORKFLOW_DISCOVERY.
 
 ## Git
-Branch per change, PR to `main`; the owner reviews (CODEOWNERS). CI verifies protected hashes. No force-push, no release deletion.
+Branch per change, PR to `main`. PRs that touch no protected path and no QC threshold are merged by Claude once CI is green and tests + regression evidence are in the PR; protected paths still need the owner's `approved-change` label (CODEOWNERS). CI verifies protected hashes. No force-push, no release deletion.

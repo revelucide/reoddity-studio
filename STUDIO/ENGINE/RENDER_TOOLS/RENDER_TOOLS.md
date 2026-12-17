@@ -18,5 +18,5 @@
 - **Memory:** Blender memory grows about 30 MB per frame; one long process was OOM-killed at 6.1 GB. Keep the chunked mode.
 - **Never upscale a preview and call it final.**
 - **Tier B scales the painterly radius with resolution** (`painterly_scale_with_resolution`). This was flagged for your confirmation at the first native final.
-- **Where renders run:** in the cloud for now (your PC shell has no GPU access). Save every finished MP4 to `C:\Users\kingb\Videos\RENDERS` when your PC is connected.
+- **Where renders run:** in the cloud for now (your PC shell has no GPU access). Save every finished MP4 to `C:\Users\Godwin\Videos\RENDERS` on the GTX 1660 Super desktop when it is connected (owner decision 2026-12-15; never the RTX 3050 laptop).
 - **Backlog:** local PC/GPU (RTX 3050) render optimisation, not started by instruction.

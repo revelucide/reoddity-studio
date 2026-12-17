@@ -36,7 +36,7 @@ Sources: Stage 6 brief; this brief.
 - Reusable rigs, animation libraries, environments, props and graphics.
 - Modular scene/shot rendering, deterministic operations, caching, checkpoints, resumable jobs.
 - **No paid APIs** for facial/narration work (Stage 3 brief).
-- **Rendering location (your stated preference, Dec 2026):** your PC shell turned out to be a GPU-less VM, so renders run in the cloud and every finished MP4 is saved to `C:\Users\kingb\Videos\RENDERS`. Local PC/GPU render optimisation stays in the backlog (Stage 4–6 briefs). *Not verified now: your PC was not connected during this inspection.*
+- **Rendering location (your stated preference, Dec 2026):** your PC shell turned out to be a GPU-less VM, so renders run in the cloud and every finished MP4 is saved to `C:\Users\kingb\Videos\RENDERS`. **Updated 2026-12-15 (owner):** Reoddity work uses only the GTX 1660 Super desktop, and finished MP4s go to `C:\Users\Godwin\Videos\RENDERS` there; the RTX 3050 laptop stays untouched. Local PC/GPU render optimisation stays in the backlog (Stage 4–6 briefs). *Not verified now: your PC was not connected during this inspection.*
 - Priority order (24 Nov 2026): visible animation defects, character consistency, storytelling quality and production reliability **before** arbitrary colour thresholds.
 
 ## 5. Character and environment history (verified against files)

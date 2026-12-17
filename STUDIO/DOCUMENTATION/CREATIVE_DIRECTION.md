@@ -40,7 +40,7 @@
   - Keep spatial continuity, screen direction and the 180° rule; important gestures stay visible; faces stay readable on mobile; preserve headroom.
   - Move the camera only with a reason.
   - Hard cuts are preferred. No unmotivated cuts between identical framings (the Stage 6 merge rule).
-- **Captions (Stage 6 style, pending EP001 decision Q5):** Inter ExtraBold, white with a black outline, the spoken word highlighted, bottom safe area. They move to the top when the face would be covered.
+- **Captions (Stage 6 style):** Inter ExtraBold, white with a black outline, the spoken word highlighted, fixed in the bottom safe area for the whole reel (owner decision 2026-12-16; never moved to the top). Camera and staging keep Joe's face out of the caption zone.
 - **Sound:** narration first, sound effects second, music supporting.
   - Sound effects mark story structure only (location changes, reveals, punchlines, payoff), at most one per 1.5 s.
   - No commercial music without rights. Never a second copy of music that is already in the narration (EP001).

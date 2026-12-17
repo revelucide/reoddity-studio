@@ -114,9 +114,19 @@ def schema6():
     import stage5_scene_compiler as SC5
     if _SCHEMA5 is None: _SCHEMA5 = SC5.schema5
     s = _SCHEMA5(); s['$id'] = 'stage6_scene_plan/1'; s['properties']['camera']['properties']['shots']['items']['properties']['preset']['enum'] += ['prop_insert']
-    s['properties']['stage6'] = {'type': 'object', 'required': ['scene', 'transition_in', 'episode_offset_s']}; s['required'] = s['required'] + ['stage6']; return s
+    s['properties']['stage6'] = {'type': 'object', 'required': ['scene', 'transition_in', 'episode_offset_s']}; s['required'] = s['required'] + ['stage6']
+    import stage6_directed as DIR                                       # approved library expressions (D-056) are valid ids too; frozen schema file untouched
+    lib = sorted(DIR.library_expressions())
+    ex = s['properties']['face']['properties']['segments']['items']['properties']['expr']
+    if lib and 'pattern' in ex: ex['anyOf'] = [{'pattern': ex.pop('pattern')}, {'enum': lib}]
+    return s
+def ensure_library():
+    """approved asset-library expressions (D-056) merged into the in-memory Stage 3B tables (files untouched); idempotent."""
+    import stage4_animation_compiler as C41, stage5_scene_compiler as SC5, stage6_directed as DIR
+    return DIR.install_expressions(DIR.library_expressions(), [C41, SC5])
 def validate6(P):
     import jsonschema, stage5_scene_compiler as SC5
+    ensure_library()
     jsonschema.validate(P, schema6())
     orig = _SCHEMA5; SC5.schema5 = schema6                        # Stage 5 semantic checks, with the Stage 6 schema (runtime only)
     try: SC5.validate5(P)
@@ -126,16 +136,19 @@ def validate6(P):
 def insert_cams(P, env, states):
     import stage5_camera_integration as CI, stage4_camera_system as CAM
     out = {}
-    for ins in P['stage6']['inserts']:
-        ph = json.load(open(P['_timing_path']))['phrases'][ins['local_phrase']]
-        t0 = max(0.0, ph['start'] - 0.15); t1 = min(P['duration'], ph['end'] + 0.35)
+    todo = [(i, None) for i in P['stage6']['inserts']] + [(i, (i['t0'], i['t1'])) for i in P['stage6'].get('directed_inserts', [])]
+    for ins, win in todo:
+        if win: t0, t1 = win                                              # directed shot list: the storyboard's exact window
+        else:
+            ph = json.load(open(P['_timing_path']))['phrases'][ins['local_phrase']]
+            t0 = max(0.0, ph['start'] - 0.15); t1 = min(P['duration'], ph['end'] + 0.35)
         pr = next(p for p in env['props'] if p['id'] == ins['prop']); A = pr['anchors'][ins['anchor']]
         frm = ins.get('from') or [A[0], A[1] - 1.6, A[2] + 0.55]; fr = ins.get('framing_m', 1.2)
         d = math.dist(frm, A); lens = max(18.0, min(85.0, (CAM.SENSOR_H / 2) * d / (fr / 2)))
-        c = dict(loc=tuple(frm), target=tuple(A), lens=lens, span=fr, dist=d); ign = (ins['prop'],); why = CI.valid(c, [tuple(A)], ign)
+        c = dict(loc=tuple(frm), target=tuple(A), lens=lens, span=fr, dist=d); ign = (ins['prop'],) + ((pr['host'],) if pr.get('host') else ()); why = CI.valid(c, [tuple(A)], ign)   # a prop ON a desk is seen over it, not through it
         if why: c, note = CI.constrain(c, [tuple(A)], ign)
         else: note = 'valid'
-        out[ins['prop'] + f'@{ins["local_phrase"]}'] = dict(t0=round(t0, 3), t1=round(t1, 3), cam=c, note=note, prop=ins['prop'], anchor=A)
+        out[ins['prop'] + (f'@{ins["id"]}' if win else f'@{ins["local_phrase"]}')] = dict(t0=round(t0, 3), t1=round(t1, 3), cam=c, note=note, prop=ins['prop'], anchor=A, directed=bool(win))
     return out
 def apply_inserts(P, cams, states, env):
     """after the 4.1 readability resolver: split shots for each insert window, keep the insert only if no readability-critical
@@ -149,6 +162,7 @@ def apply_inserts(P, cams, states, env):
             log.append(dict(insert=k, kept=False, why=('face-critical expression ' + crit[0]['expr']) if crit else v['note'])); continue
         sh = P['camera']['shots']; new = []
         for s in sh:                                                      # snap to an existing cut rather than leave a sliver (< 0.5 s) shot
+            if v.get('directed'): break                                   # directed windows are frame-exact by construction
             if s['start'] < v['t0'] < s['end'] and v['t0'] - s['start'] < 0.5: v['t0'] = s['start']
             if s['start'] < v['t1'] < s['end'] and s['end'] - v['t1'] < 0.5: v['t1'] = s['end']
         for s in sh:
@@ -196,6 +210,26 @@ def look_signature(sc, material_prefix='S51_'):
     return dict(lights=L, world=[[round(x, 4) for x in w.inputs['Color'].default_value], round(w.inputs['Strength'].default_value, 4)], engine=sc.render.engine,
                 eevee=[e.taa_render_samples, e.use_shadows, e.shadow_ray_count, e.shadow_step_count, e.use_fast_gi], view=[v.view_transform, v.look, round(v.exposure, 3), round(v.gamma, 3)],
                 compositor=bool(sc.compositing_node_group), env_materials=sorted({m.name.split('.')[0] for o in bpy.data.objects if o.type == 'MESH' and o.parent is None for m in o.data.materials if m and m.name.startswith(material_prefix)}))
+import contextlib
+@contextlib.contextmanager
+def carry_pose_at_heading_0():
+    """The approved Stage 2 carry pose (s2_rig.Rig.arm_carry) lowers the arms about the WORLD Y axis, which is only correct when the
+    armature object faces heading 0 (as in the approved v3_ik.blend). Stage 6 walking takes rotate Joe_Rig by the scene's start heading
+    (EP001/EP_BENCH: 90 and 172 deg), which turned "arms down" into arms raised towards the rest pose. Build the Rig (carry_q + axes, both
+    bone-local) with the object rotation temporarily removed, so every scene gets the heading-0 local quaternions. Frozen s2/s41 files are
+    not edited: only the Rig the frozen body compiler constructs is wrapped, for the duration of this call."""
+    import bpy, s2_rig
+    from mathutils import Matrix
+    base = s2_rig.Rig
+    class RigAtHeading0(base):
+        def __init__(self, arm):
+            mw = arm.matrix_world.copy()
+            arm.matrix_world = Matrix.LocRotScale(mw.to_translation(), None, mw.to_scale()); bpy.context.view_layer.update()
+            try: super().__init__(arm)
+            finally: arm.matrix_world = mw; bpy.context.view_layer.update()
+    s2_rig.Rig = RigAtHeading0
+    try: yield
+    finally: s2_rig.Rig = base
 def compile_scene(P, env, OUT, timing_path):
     import bpy
     from mathutils import Matrix, Vector
@@ -203,9 +237,10 @@ def compile_scene(P, env, OUT, timing_path):
     R = ENVS.get(P['environment']['name']); STYLE = ENVS.style(P['environment']['name'])
     _load('stage5_1_material_library', f'{R["look_code_dir"]}/stage5_1_material_library.py')
     LP = _load('stage5_1_lighting_profiles', f'{R["look_code_dir"]}/stage5_1_lighting_profiles.py')   # release code; its sibling material library loads from code/
-    os.makedirs(OUT, exist_ok=True); sid = P['stage6']['scene']; P['_timing_path'] = timing_path
+    os.makedirs(OUT, exist_ok=True); sid = P['stage6']['scene']; P['_timing_path'] = timing_path; ensure_library()
     validate6(P)
-    C41.LOCO_BLEND = P['locomotion']['take']['blend']; body = C41.body_frames(P, f'{OUT}/{sid}_body.pkl')
+    C41.LOCO_BLEND = P['locomotion']['take']['blend']
+    with carry_pose_at_heading_0(): body = C41.body_frames(P, f'{OUT}/{sid}_body_v2.pkl')   # v2: cache built with the heading-independent carry pose
     CI.set_environment(env, P['stage6']['viewpoints']); CI.install()
     RU = json.load(open(f'{W}/s41/stage4_planner_rules.json'))
     gw = [(p['t'], p['t'] + C41.P2['presets'][p['preset']]['length']) for p in P['body']['placements']]
@@ -222,6 +257,10 @@ def compile_scene(P, env, OUT, timing_path):
     arm = bpy.data.objects['Joe_Rig']; arm.matrix_world = Matrix(M_take)
     with bpy.data.libraries.load(P['environment']['blend'], link=False) as (src, dst): dst.collections = [R['collection']]
     sc.collection.children.link(dst.collections[0])
+    placed_rep = []
+    if P['stage6'].get('placed_props'):                                  # C3: asset-library props join the environment collection (lit like it)
+        import stage6_library as LIBP
+        placed_rep = LIBP.append_into_scene(P['stage6']['placed_props'], dst.collections[0])
     arm.animation_data_create(); order = sorted(arm.pose.bones, key=lambda b: len(b.parent_recursive))
     for pb in arm.pose.bones: pb.rotation_mode = 'QUATERNION'
     act = bpy.data.actions.new(f'S6_{sid}_BODY'); act.use_fake_user = True; arm.animation_data.action = act; J = []; FC = []
@@ -233,6 +272,11 @@ def compile_scene(P, env, OUT, timing_path):
         J.append(FRAME.arm_points(arm)); FC.append(FRAME.face_points(arm, FR_RIG))   # baked arm joints + face landmarks (what renders) for the framing gates
     states6 = [dict(body['states'][f], arms=J[f], face=FC[f]) for f in range(NF)]
     cams, P['camera']['framing_log'] = FRAME.refine(cams, states6, P['props'], RU['readability'], CAM.FACE_H)   # owner rule: no limb cut at a joint by the frame edge
+    csafe = None
+    if P['stage6'].get('caption_box'):                                   # C7 (opt-in): tilt tight shots so the face clears the bottom caption box
+        import stage6_caption_safe as CSAFE
+        cams, P['camera']['caption_safe_log'] = CSAFE.apply(cams, states6, P['props'], P['stage6']['caption_box'], RU['readability'], CAM.FACE_H)
+        csafe = CSAFE.summary(cams[:NF], states6, P['stage6']['caption_box'], P['camera']['caption_safe_log'])
     for mn in ('Face', 'Eyes', 'Mouth'):
         key = bpy.data.objects[mn].data.shape_keys; key.animation_data_create(); fa = bpy.data.actions.new(f'S6_{sid}_FACE_' + mn); fa.use_fake_user = True
         key.animation_data.action = fa; names = [kb.name for kb in key.key_blocks[1:]]
@@ -252,12 +296,14 @@ def compile_scene(P, env, OUT, timing_path):
     st = copy.deepcopy(STYLE)
     LP.apply(sc, st, EV['lighting'], (x0, y0, x1, y1), list(envc.all_objects), painterly=True, char_names=chars)
     for pr in E['props']:
-        if _asset_type(P['environment']['name'], pr['asset']) == 'door' and EV.get('exterior_light'):
+        if not pr.get('library') and _asset_type(P['environment']['name'], pr['asset']) == 'door' and EV.get('exterior_light'):
             X = EV['exterior_light']; ax, ay = pr['anchors']['outside'][:2]; LP._light(sc, f'S51_exterior_{pr["id"]}', 'AREA', X['color'], X['power_w'], loc=(ax, ay, 2.9), size=X['size_m'])
     if R['light_prefix'] != 'S51_':                                      # release look code names what it creates S51_*; other packages keep their own prefix
         for col in (bpy.data.objects, bpy.data.lights, bpy.data.worlds, bpy.data.node_groups):
             for idb in col:
                 if idb.name.startswith('S51_') and (col is not bpy.data.objects or idb.type == 'LIGHT'): idb.name = R['light_prefix'] + idb.name[4:]
+    import stage6_occlusion as OCC                                        # foreground blockers in front of the lens (QC judges it)
+    occ = OCC.measure(sc, co, OCC.sample_frames(P['camera']['shots'], FPS, NF), exclude={'Joe_Rig', *chars})
     fp1 = char_fingerprint(); sig = look_signature(sc, R['material_prefix'])
     missing_img = sorted({im.filepath for im in bpy.data.images if im.filepath and not im.packed_file and not os.path.exists(bpy.path.abspath(im.filepath))})
     sc['stage6_scene'] = sid; sc['stage6_plan_sha256'] = DM.sha_obj(P)
@@ -267,7 +313,8 @@ def compile_scene(P, env, OUT, timing_path):
     vol = copy.deepcopy(P); vol['locomotion']['take'].pop('sha256', None); vol['locomotion']['take'].pop('blend', None); vol['environment'].pop('blend', None)
     content_key = DM.sha_obj(dict(plan=vol, tracks=DM.sha_obj(tracks), staged=DM.sha(P['environment']['blend']), character=fp1, look=sig))   # render cache identity
     rep = dict(scene=sid, blend=blend, frames=NF, content_key=content_key, shots=len(P['camera']['shots']), inserts=P['camera'].get('inserts_log', []), env_camera_fixes=P['camera']['environment_log'], framing_fixes=P['camera']['framing_log'], hand_framing=FRAME.summary(cams[:NF], states6),
-               readability=P['camera']['readability'], character_fingerprint=dict(candidate=fp0, compiled=fp1, unchanged=fp0 == fp1), missing_images=missing_img, look_signature=sig)
+               readability=P['camera']['readability'], character_fingerprint=dict(candidate=fp0, compiled=fp1, unchanged=fp0 == fp1), missing_images=missing_img, look_signature=sig,
+               occlusion=occ, caption_safe=csafe, placed_props=placed_rep)
     json.dump(rep, open(f'{OUT}/{sid}_compile.json', 'w'), indent=1, default=list); return rep
 def staged_look_signature(staged_blend, env_name=None):
     import bpy
