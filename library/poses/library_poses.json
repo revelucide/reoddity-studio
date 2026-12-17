@@ -87,7 +87,8 @@
     "el_deg": 40,
     "toward_hips_m": 0.3
    },
-   "camera_note": "camera from the foot-right of the bed, raised 40 deg over his upper body, so the 9:16 frame runs along him (head at the top)"
+   "camera_note": "camera from the foot-right of the bed, raised 40 deg over his upper body, so the 9:16 frame runs along him (head at the top)",
+   "head_tuck_deg": 20
   }
  }
 }
