@@ -183,6 +183,10 @@ def lie_bed(fr, rest, M, spec, t, base=None):
         for sd in ('Left', 'Right'):
             S_, E_, W_ = (_joint(fr, rest, PFX + sd + b) for b in ('Arm', 'ForeArm', 'Hand'))
             _align(fr, K(PFX + sd + 'ForeArm'), E_, W_ - E_, E_ - S_)
+    if spec.get('head_tuck_deg'):                                        # chin toward his chest on the pillow (his idle head points at the headboard)
+        from mathutils import Quaternion
+        Lx = _joint(fr, rest, PFX + 'LeftUpLeg') - _joint(fr, rest, PFX + 'RightUpLeg'); Lx.z = 0; Lx.normalize()
+        _rot_about(fr, _children(rest)(PFX + 'Neck'), _joint(fr, rest, PFX + 'Neck'), Quaternion(Lx, math.radians(spec['head_tuck_deg'])))
     if base is None:
         hips, head = _joint(fr, rest, PFX + 'Hips'), _joint(fr, rest, PFX + 'Head')
         L = (_joint(fr, rest, PFX + 'LeftUpLeg') - _joint(fr, rest, PFX + 'RightUpLeg')); L.z = 0; L.normalize(); up = Vector((0, 0, 1)); F = L.cross(up).normalized()

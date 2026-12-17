@@ -4,12 +4,14 @@
   "LIB_ASLEEP": {
    "approved_by": "Claude, delegated by the owner (O14, 2026-12-17 16:35 UTC); owner sees it in EP001 preview v7",
    "date": "2026-12-18",
-   "evidence": "locked limits checked (stage6_directed.check_expression); lids at the measured fold-free cap 0.8 read as closed at shot distance (Cycles check, pose sheet v1); blinks suppressed during the hold (no_blink_hold), so no long blink",
+   "evidence": "locked limits checked (stage6_directed.check_expression); LID_DROOP 0.8 alone left the irises visible from the bed camera, + SQUINT 1.0 reads closed (Cycles crop, EP001 SC5 frame 22); blinks suppressed during the hold (no_blink_hold), so no long blink",
    "hold": 2.0,
-   "intent": "asleep in bed: lids lowered to the fold-free cap, brows and mouth at rest, no blinks",
+   "intent": "asleep in bed: upper lids at the fold-free cap 0.8 and lower lids raised (squint) so the eyes read closed; brows and mouth at rest, no blinks",
    "keys": {
     "LID_DROOP_L": 0.8,
-    "LID_DROOP_R": 0.8
+    "LID_DROOP_R": 0.8,
+    "SQUINT_L": 1.0,
+    "SQUINT_R": 1.0
    },
    "no_blink_hold": true,
    "onset": 0.2,

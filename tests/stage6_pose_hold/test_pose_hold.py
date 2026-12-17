@@ -67,6 +67,6 @@ else:
             c = Matrix(pad[0]).translation; hands = [Vector(x) for x in nb['states'][0]['hands']]
             check('sit: controller between both hands', all((c - x).length < 0.16 for x in hands), [round((c - x).length, 3) for x in hands])
         else:
-            hd = nb['states'][0]['head']; check('lie: head on the pillow mark', (Vector(hd) - Vector(spec['head_at'])).length < 0.05, hd)
+            hd = nb['states'][0]['head']; check('lie: head on the pillow mark', (Vector(hd) - Vector(spec['head_at'])).length < 0.07, hd)   # head_tuck lifts the head joint ~5 cm (chin to chest)
             check('lie: lying flat (head and hips within 0.15 m height)', abs(hd[2] - nb['states'][0]['hips'][2]) < 0.15)
 print('ALL PASS' if not fails else f'FAILED: {fails}'); sys.exit(1 if fails else 0)
