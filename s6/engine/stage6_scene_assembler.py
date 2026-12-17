@@ -316,6 +316,7 @@ def compile_scene(P, env, OUT, timing_path):
     occ = OCC.measure(sc, co, OCC.sample_frames(P['camera']['shots'], FPS, NF), exclude={'Joe_Rig', *chars})
     if cast_plan:
         if worn: cast_rep['wardrobe']['clip'] = CAST.wardrobe_clip(cast_rep['wardrobe'], worn, NF)
+        if worn: cast_rep['wardrobe']['band_stretch'] = CAST.band_stretch([n for n in worn if n.endswith('_Belt')], NF)   # report only
         for c in cast_rep['cast']: c['min_clear_m'] = CAST.cast_clearance(bpy.data.objects['Joe_Rig'], bpy.data.objects[c.pop('_rig')], NF); c['limit_m'] = CAST.CAST_CLEAR_M
     import stage6_brand as BRANDQ                                         # O10: report only (which shots show the channel mark, never under captions/on a face)
     brand_rep = BRANDQ.measure(sc, cams, states6, P['camera']['shots'], FPS, NF, P['stage6'].get('caption_box'))

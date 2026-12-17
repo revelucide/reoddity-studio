@@ -129,6 +129,38 @@ def copy_weights_nearest(dst, src, idx_list):
             dst.vertex_groups[names[g.group]].add([i], g.weight, 'REPLACE')
 
 
+def interp_weights(src, tree, p):
+    """Vertex-group weights of src at world point p: inverse-distance blend over the corners of the nearest face (a
+    single nearest vertex snaps neighbouring points to different bones, which tore the belt on a walk, v5 review)."""
+    loc, _, fi, _ = tree.find_nearest(p)
+    if fi is None: return {}
+    poly = src.data.polygons[fi]; M = src.matrix_world; names = {g.index: g.name for g in src.vertex_groups}; acc = {}; tot = 0.0
+    for vi in poly.vertices:
+        w = 1.0 / ((M @ src.data.vertices[vi].co - loc).length + 1e-4); tot += w
+        for g in src.data.vertices[vi].groups: acc[names[g.group]] = acc.get(names[g.group], 0.0) + w * g.weight
+    return {k: v / tot for k, v in acc.items()}
+
+
+def set_weights(o, i, wd):
+    for vg in o.vertex_groups: vg.remove([i])
+    s = sum(wd.values()) or 1.0
+    for n, w in wd.items():
+        if w / s < 1e-3: continue
+        (o.vertex_groups.get(n) or o.vertex_groups.new(name=n)).add([i], w / s, 'REPLACE')
+
+
+def ring_smooth(rings, half=4):
+    """Circular smoothing of per-angle weight dicts (triangular window), so neighbouring belt segments move together."""
+    N = len(rings); out = []
+    for k in range(N):
+        acc = {}; tot = 0.0
+        for d in range(-half, half + 1):
+            w = half + 1 - abs(d); tot += w
+            for n, v in rings[(k + d) % N].items(): acc[n] = acc.get(n, 0.0) + w * v
+        out.append({n: v / tot for n, v in acc.items()})
+    return out
+
+
 def add_mesh(name, verts, faces, coll, rig, mat):
     me = bpy.data.meshes.new(name); me.from_pydata([tuple(v) for v in verts], [], faces); me.update()
     o = bpy.data.objects.new(name, me); coll.objects.link(o); o.parent = rig
@@ -751,30 +783,31 @@ def eyes_brown(px, w, h):
     px[..., 0] = np.where(m, lum * 1.25, r); px[..., 1] = np.where(m, lum * 0.82, g); px[..., 2] = np.where(m, lum * 0.50, b); return px
 
 
+TAIL_M = 0.036           # tucked shirt tail: ends 6 mm under the belt (was 9 cm, which poked out at the hip fold on a stride)
+TUCK_IN = 0.008          # the tail sits this far inside the trousers (was 4 mm: it poked out at the hip fold on a stride)
+HIPS_SHARE = 0.7         # share of the pelvis bone in the waist field (belt, trousers top, tucked shirt)
 WAIST_Z = 0.958           # top of the shorts / trousers waistband (rest pose, world z)
 
 
-def tuck_and_belt(shirt, trousers, coll, rig, mat, buckle_mat, name, h=0.032):
+def tuck_and_belt(shirt, trousers, coll, rig, mat, buckle_mat, name, h=0.032, front_parts=()):
     """Tucked-in shirt: the shirt runs on inside the trousers under a belt band (h tall, top at WAIST_Z) that sits 3 mm outside both the
     trousers and the shirt; a flat buckle on the front. Weights from the trousers."""
     z1 = WAIST_Z + 0.002; z0 = z1 - h
     bm = bmesh.new(); bm.from_mesh(shirt.data); M = shirt.matrix_world
-    bmesh.ops.delete(bm, geom=[f for f in bm.faces if max((M @ v.co).z for v in f.verts) < WAIST_Z - 0.09], context='FACES')
+    bmesh.ops.delete(bm, geom=[f for f in bm.faces if max((M @ v.co).z for v in f.verts) < WAIST_Z - TAIL_M], context='FACES')
     bmesh.ops.delete(bm, geom=[v for v in bm.verts if not v.link_faces], context='VERTS')
     bm.to_mesh(shirt.data); bm.free(); shirt.data.update()
-    # the tail stays tucked 9 cm into the trousers (4 mm inside them) and moves with them, so a raised arm can't open a gap
+    # the tail stays tucked TAIL_M into the trousers (TUCK_IN inside them) and moves with them, so a raised arm can't open a gap
     c = Vector((0, 0.01, 0)); tt = bvh_of(trousers); new = {}; low = []
     for i, p in enumerate(world_verts(shirt)):
         if p.z > WAIST_Z + 0.01: continue
         o = Vector((p.x - c.x, p.y - c.y, 0)); r = o.length or 1e-6; o /= r
         hit = tt.ray_cast(Vector((c.x, c.y, p.z)) + o * 0.4, -o, 0.4)
         if hit[0] is None: continue
-        rt = math.hypot(hit[0].x - c.x, hit[0].y - c.y) - 0.004; w = smooth(WAIST_Z + 0.01, WAIST_Z - 0.01, p.z)
+        rt = math.hypot(hit[0].x - c.x, hit[0].y - c.y) - TUCK_IN; w = smooth(WAIST_Z + 0.01, WAIST_Z - 0.01, p.z)
         new[i] = Vector((c.x, c.y, p.z)) + o * (r + (min(r, rt) - r) * w)
         if p.z < WAIST_Z - 0.01: low.append(i)
     set_world(shirt, new)
-    for vg in shirt.vertex_groups: vg.remove(low)
-    copy_weights_nearest(shirt, trousers, low)
     trees = [bvh_of(trousers), bvh_of(shirt)]; N = 72; verts = []
     for z in (z0, z1):
         for k in range(N):
@@ -786,12 +819,54 @@ def tuck_and_belt(shirt, trousers, coll, rig, mat, buckle_mat, name, h=0.032):
     faces = [(k, (k + 1) % N, N + (k + 1) % N, N + k) for k in range(N)]
     belt = add_mesh(name, verts, faces, coll, rig, mat)
     sol = belt.modifiers.new('Solidify', 'SOLIDIFY'); sol.thickness = 0.004; sol.offset = 0
-    copy_weights_nearest(belt, trousers, range(len(verts)))
+    # One smooth waist weight field (v5 review: the belt tore on a walk because each belt vertex copied its single nearest
+    # trousers vertex, mostly thigh bones). Per angle round the waist: trousers weights interpolated at the belt edges and
+    # smoothed round the ring. The belt takes it outright; the trousers' top and the tucked shirt blend into it, so all three
+    # move together at the waist and neither the shirt nor the waistband can show past the belt on a stride.
+    ttw = bvh_of(trousers); per = []
+    for k in range(N):
+        a, b = interp_weights(trousers, ttw, verts[k]), interp_weights(trousers, ttw, verts[N + k])
+        per.append({n: (a.get(n, 0.0) + b.get(n, 0.0)) / 2 for n in set(a) | set(b)})
+    per = ring_smooth(per)
+    # the shorts' waist is ~99% thigh-weighted, so a stride shears the whole waistband; a belt is stiff and rides on the
+    # pelvis, so the field is mostly Hips (HIPS_SHARE) with the smoothed trousers weights for the rest
+    per = [{n: (1 - HIPS_SHARE) * v for n, v in w.items()} for w in per]
+    for w in per: w['mixamorig:Hips'] = w.get('mixamorig:Hips', 0.0) + HIPS_SHARE
+
+    def field(p):
+        t = (math.atan2(p.y - c.y, p.x - c.x) / (2 * math.pi)) % 1.0 * N; k0 = int(t) % N; k1 = (k0 + 1) % N; u = t - int(t)
+        return {n: (1 - u) * per[k0].get(n, 0.0) + u * per[k1].get(n, 0.0) for n in set(per[k0]) | set(per[k1])}
+
+    a_tr = lambda z: smooth(WAIST_Z - 0.10, WAIST_Z - 0.045, z)                           # trousers: full field from 4.5 cm below the top
+    a_sh = lambda z: smooth(WAIST_Z + 0.045, WAIST_Z + 0.005, z)                           # shirt: trousers' binding from the belt top down
+
+    def target(p):                                    # what the trousers will carry at p: their own weights blended into the field
+        a = a_tr(p.z); wt = interp_weights(trousers, ttw, p) if a < 1 else {}; wf = field(p)
+        return {n: (1 - a) * wt.get(n, 0.0) + a * wf.get(n, 0.0) for n in set(wt) | set(wf)}
+
+    def rebind(o, a_of, tgt):
+        names = {g.index: g.name for g in o.vertex_groups}; snap = {}
+        for i, p in enumerate(world_verts(o)):
+            a = a_of(p.z)
+            if a <= 0: continue
+            wo = {names[g.group]: g.weight for g in o.data.vertices[i].groups}; wf = tgt(p)
+            snap[i] = {n: (1 - a) * wo.get(n, 0.0) + a * wf.get(n, 0.0) for n in set(wo) | set(wf)}
+        return snap
+
+    # the tucked shirt and its placket follow exactly what the trousers will do there (computed before the trousers change)
+    jobs = [(o, rebind(o, a_sh, target)) for o in (shirt, *front_parts)] + [(trousers, rebind(trousers, a_tr, field))]
+    for o, snap in jobs:
+        for i, wd in snap.items(): set_weights(o, i, wd)
+    for k in range(N): set_weights(belt, k, per[k]); set_weights(belt, N + k, per[k])
     fy = min(v.y for v in verts) - 0.005; zc = (z0 + z1) / 2; bw, bh = 0.022, h + 0.004
     bv = [Vector((x, fy, z)) for z in (zc - bh / 2, zc + bh / 2) for x in (-bw / 2, bw / 2)]
     bo = add_mesh(f'{name}_Buckle', bv, [(0, 1, 3, 2)], coll, rig, buckle_mat)
     s2 = bo.modifiers.new('Solidify', 'SOLIDIFY'); s2.thickness = 0.003; s2.offset = 0
-    copy_weights_nearest(bo, trousers, range(len(bv)))
+    front = [k for k in range(N) if abs(verts[k].x - c.x) < 0.03 and verts[k].y < c.y]       # the buckle moves rigidly with the belt front
+    bw_ = {}
+    for k in front:
+        for n, v in per[k].items(): bw_[n] = bw_.get(n, 0.0) + v / len(front)
+    for i in range(len(bv)): set_weights(bo, i, bw_)
     for o in (belt, bo):
         for p in o.data.polygons: p.use_smooth = True
     return [belt, bo]
@@ -823,9 +898,10 @@ def main():
     outfit.append(build_long_sleeves(src['Arms'], shirt_j, oc, rig, white, name='OUT_Sleeves', start_at_shoulder=0.035, overlap=0.0, loose=(0.003, 0.005)))
     bm = bmesh.new(); bm.from_mesh(shirt_j.data)                        # the tee's short sleeves go, long sleeves replace them
     bmesh.ops.delete(bm, geom=[f for f in bm.faces if f.material_index == 1], context='FACES'); bm.to_mesh(shirt_j.data); bm.free()
-    outfit += front_strip(shirt_j, oc, rig, white, WAIST_Z - 0.026, front_j[2] - 0.004, 0.024, 'OUT_Placket', lift=0.0009, buttons=5, button_mat=btn)
+    placket = front_strip(shirt_j, oc, rig, white, WAIST_Z - 0.026, front_j[2] - 0.004, 0.024, 'OUT_Placket', lift=0.0009, buttons=5, button_mat=btn)
+    outfit += placket
     tr_j = build_trousers(src['Legs'], src['Shorts'], oc, rig, black, torso=src['Arms'], name='OUT_Trousers')
-    outfit += tr_j + tuck_and_belt(shirt_j, tr_j[0], oc, rig, beltm, buckle, 'OUT_Belt')
+    outfit += tr_j + tuck_and_belt(shirt_j, tr_j[0], oc, rig, beltm, buckle, 'OUT_Belt', front_parts=[o for o in placket if o.type == 'MESH'])
     shoe_img = {'Shoes_BC.png': image_copy(bpy.data.images['Shoes_BC.png'], 'LIB_shoes_black_BC', px_tint((0.20, 0.18, 0.17)))}
     shoes = dup(src['Shoes'], 'OUT_Shoes', oc); shoes.data.materials[0] = mat_tinted(src['Shoes'].data.materials[0], 'LIB_shoes_black', shoe_img)
     outfit.append(shoes)

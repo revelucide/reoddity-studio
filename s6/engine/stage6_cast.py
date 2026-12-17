@@ -180,6 +180,27 @@ def cast_clearance(rig_joe, rig_x, NF, step=5):
     return round(best, 3)
 
 
+BAND_STRETCH_NOTE = 0.20 # report: a worn band (belt) whose edges stretch more than this on any sampled frame is flagged for review
+
+
+def band_stretch(names, NF, step=2):
+    """Report only (v5 review: the belt tore on a walk). Worst edge-length change of each worn band (belt) against its rest
+    mesh over the scene, every `step` frames: a stiff band that stretches a lot is splitting or shearing on screen."""
+    import bpy
+    sc = bpy.context.scene; out = {}
+    for n in names:
+        o = bpy.data.objects[n]; E = [tuple(e.vertices) for e in o.data.edges]; R = [v.co.copy() for v in o.data.vertices]
+        L0 = [(R[i] - R[j]).length or 1e-6 for i, j in E]; worst = (0.0, 0)
+        hid = o.hide_viewport; o.hide_viewport = False
+        for f in range(0, NF, step):
+            sc.frame_set(f); dg = bpy.context.evaluated_depsgraph_get(); e = o.evaluated_get(dg); me = e.to_mesh()
+            P = [v.co.copy() for v in me.vertices][:len(R)]; e.to_mesh_clear()
+            r = max(abs((P[i] - P[j]).length / L0[k] - 1) for k, (i, j) in enumerate(E))
+            if r > worst[0]: worst = (r, f)
+        o.hide_viewport = hid; out[n] = dict(max=round(worst[0], 3), frame=worst[1], note_above=BAND_STRETCH_NOTE)
+    return out
+
+
 def clip_measure(skin_names, cloth_names, NF, step=10, reach=0.05):
     """Skin through cloth: skin vertices the outfit covers at rest (a ray along the vertex normal meets the cloth within
     `reach`) that are no longer covered in a sampled frame AND show: either the cloth lies just behind the skin (poked

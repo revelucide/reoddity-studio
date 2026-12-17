@@ -117,9 +117,10 @@ def cast_verdict(c):
         elif cl['max_frac'] > cl['limit']: fails.append(f"skin through the outfit: {cl['max_frac']:.4f} of covered skin at frame {cl['worst_frame']} (limit {cl['limit']})")
         if cl and cl.get('see_through'): fails.append(f"see-through gap in the outfit at frames {[f for f, _ in cl['see_through']]}")
         if cl and 'see_through' not in cl: fails.append('outfit see-through not measured')
+    notes = [f"{n} stretches {b['max']:.0%} at frame {b['frame']}: check the waist by eye" for n, b in ((w or {}).get('band_stretch') or {}).items() if b['max'] > b['note_above']]   # report only
     for x in c.get('cast', []):
         if x.get('min_clear_m') is None or x['min_clear_m'] < x['limit_m']: fails.append(f"Joe passes {x.get('min_clear_m')} m from {x['id']} (min {x['limit_m']})")
-    return dict(wardrobe=w, cast=c.get('cast', []), fails=fails, PASS=not fails)
+    return dict(wardrobe=w, cast=c.get('cast', []), fails=fails, notes=notes, PASS=not fails)
 def probe(mp4):
     js = json.loads(subprocess.run(['ffprobe', '-v', 'error', '-show_streams', '-show_format', '-of', 'json', mp4], capture_output=True, text=True).stdout)
     v = next(s for s in js['streams'] if s['codec_type'] == 'video'); a = next((s for s in js['streams'] if s['codec_type'] == 'audio'), None)
