@@ -255,34 +255,47 @@ def smax(a, b, k=0.012):
     return (a + b + math.sqrt((a - b) ** 2 + k * k)) / 2
 
 
-def build_trousers(legs, shorts, coll, rig, mat, torso=None, name='Trousers', hem_z=0.115, knee_z=0.46, top_z=0.75,
-                   ease=0.010, R_hem=0.048, taper=0.25):
-    """Trousers = the shorts copy (seat and waist) + one tube per leg made from the leg skin (same weights).
-    Both are placed on one drape surface D(side, angle, height) around the leg bone axis: it starts at the shorts' radius at
-    top_z and falls downward, drawing in by at most `taper` per metre but never closer than `ease` to the skin (and not below
-    R_hem under the knee). The shorts copy sits 4 mm outside D (covering the tube top), the tube on D (+3 mm solidify), so the
-    seam at the shorts' lower edge has a 1 mm lip and no bulge; the hem is one flat ring."""
+def build_trousers(legs, shorts, coll, rig, mat, torso=None, name='Trousers', hem_z=0.102, knee_z=0.46, top_z=0.75,
+                   ease=0.010, taper=0.25):
+    """Trousers as one mesh: the shorts copy (seat and waist) with its lower edge extruded down to the hem (weights from
+    the leg skin). Everything sits 4 mm outside one drape surface D(side, angle, height): from the shorts' radius at top_z it
+    falls, drawing in by at most `taper` per metre and keeping `ease` off the skin; below the knee it hangs plumb from the
+    calf around a vertical axis (5 cm/m, 8 mm ease). The leg skin copy only supplies the skin radii and weights."""
     hips = dup(shorts, f'{name}_hips', coll); hips.data.materials.clear(); hips.data.materials.append(mat)
     tube = dup(legs, f'{name}_legs', coll); tube.data.materials.clear(); tube.data.materials.append(mat)
     feet_idx = [i for i, m in enumerate(legs.data.materials) if m and 'feet' in m.name.lower()]
     bm = bmesh.new(); bm.from_mesh(tube.data); M = tube.matrix_world
-    kill = set(v for v in bm.verts if not (hem_z + 0.012 <= (M @ v.co).z <= 0.675))
+    kill = set(v for v in bm.verts if not (hem_z + 0.003 <= (M @ v.co).z <= 0.675))
     for f in bm.faces:
         if f.material_index in feet_idx: kill.update(f.verts)
     bmesh.ops.delete(bm, geom=list(kill), context='VERTS'); bm.to_mesh(tube.data); bm.free(); tube.data.update()
     for p in tube.data.polygons: p.material_index = 0
-    AX = {sd: leg_axis(rig, sd) for sd in (-1, 1)}
+    # drape axis per leg: the thigh bone down to just above the knee, then a vertical line through the lower leg's mean
+    # skin centre, so the trouser leg hangs plumb from the calf (following the slanted shin bone made it flare)
+    AX = {}
+    for sd in (-1, 1):
+        hip, knee, _ = leg_axis(rig, sd)
+        low = [q for q in world_verts(tube) if (q.x > 0) == (sd > 0) and q.z < knee_z]
+        cx = sum(q.x for q in low) / len(low); cy = sum(q.y for q in low) / len(low)
+        kt = hip.lerp(knee, (hip.z - (knee_z + 0.08)) / (hip.z - knee.z))
+        AX[sd] = [hip, kt, Vector((cx, cy, knee_z - 0.04)), Vector((cx, cy, -1.0))]
     def polar(p):
         sd = 1 if p.x > 0 else -1; c = axis_at(AX[sd], p.z); rv = Vector((p.x - c.x, p.y - c.y, 0)); r = rv.length or 1e-6
         return sd, c, r, rv / r
-    # 1) the shorts hem is a fold: drop its inner layer (faces with another shorts face just outside them)
-    hb0 = bvh_of(hips); bm = bmesh.new(); bm.from_mesh(hips.data); Mh = hips.matrix_world; inner = []
-    for f in bm.faces:
-        c = Mh @ f.calc_center_median()
-        if c.z > 0.70: continue
-        sd, a, r, d = polar(c)
-        if hb0.ray_cast(c + d * 0.0015, d, 0.03)[0] is not None: inner.append(f)
-    bmesh.ops.delete(bm, geom=inner, context='FACES')
+    # 1) the shorts' hem is a fold of several loose layers: cut the copy above all of it (one clean edge per leg), and drop
+    #    any loose piece left entirely below the seat
+    bm = bmesh.new(); bm.from_mesh(hips.data); Mh = hips.matrix_world; CUT = 0.67
+    bmesh.ops.delete(bm, geom=[f for f in bm.faces if min((Mh @ v.co).z for v in f.verts) < CUT], context='FACES')
+    seen = set()
+    for f0 in list(bm.faces):
+        if f0 in seen: continue
+        st = [f0]; isl = []
+        while st:
+            f = st.pop()
+            if f in seen: continue
+            seen.add(f); isl.append(f); st += [g for e in f.edges for g in e.link_faces if g not in seen]
+        if max((Mh @ v.co).z for f in isl for v in f.verts) < 0.75: bmesh.ops.delete(bm, geom=isl, context='FACES')
+    bmesh.ops.delete(bm, geom=[v for v in bm.verts if not v.link_faces], context='VERTS')
     low = [e for e in bm.edges if min((Mh @ v.co).z for v in e.verts) < top_z + 0.05]   # denser below the seat, so its flat
     bmesh.ops.subdivide_edges(bm, edges=low, cuts=2, use_grid_fill=True)                   # faces follow the drape closely
     bm.to_mesh(hips.data); bm.free(); hips.data.update()
@@ -308,46 +321,74 @@ def build_trousers(legs, shorts, coll, rig, mat, torso=None, name='Trousers', he
         h = tree.ray_cast(Vector((c.x, c.y, z)) + d * 0.005, d, 0.3)
         return (Vector((h[0].x - c.x, h[0].y - c.y, 0))).length if h[0] is not None else None
     hb = bvh_of(hips); D = {sd: [[0.0] * NA for _ in range(NZ)] for sd in (-1, 1)}
-    kz = zi(knee_z)
-    for sd in (-1, 1):
-        low = [max(skin[sd][kz][k], skin[sd][zi(0.32)][k]) + 0.006 for k in range(NA)]    # lower leg: one straight tube (knee / calf)
-        for zk in range(NZ - 1, -1, -1):
-            z = z_lo + zk * 0.01
+    for sd in (-1, 1):                                                  # one falling drape, continuous by construction:
+        for zk in range(NZ - 1, -1, -1):                                # above the knee it may draw in by `taper`/m with
+            z = z_lo + zk * 0.01; u = smooth(knee_z - 0.03, knee_z + 0.03, z)   # `ease`; below it (vertical axis) it hangs
+            tp = 0.05 + (taper - 0.05) * u; ez = 0.008 + (ease - 0.008) * u    # straight down, 5 cm/m, 8 mm off the skin
             for k in range(NA):
-                floor_ = skin[sd][zk][k] + ease
+                floor_ = skin[sd][zk][k] + ez
                 if zk == NZ - 1: D[sd][zk][k] = max((ray_r(hb, sd, z, k) or floor_) - 0.004, floor_)
-                elif zk > kz: D[sd][zk][k] = max(D[sd][zk + 1][k] - taper * 0.01, floor_, low[k])
-                else: D[sd][zk][k] = max(low[k] - 0.05 * (knee_z - z), skin[sd][zk][k] + 0.005, R_hem)   # slight taper to the hem
+                else: D[sd][zk][k] = max(D[sd][zk + 1][k] - tp * 0.01, floor_)
         for _ in range(3):                                              # soften: 1-2-1 blur over angle and height
             D[sd] = [[(D[sd][zk][k - 1] + 2 * D[sd][zk][k] + D[sd][zk][(k + 1) % NA]) / 4 for k in range(NA)] for zk in range(NZ)]
             D[sd] = [[(D[sd][max(0, zk - 1)][k] + 2 * D[sd][zk][k] + D[sd][min(NZ - 1, zk + 1)][k]) / 4 for k in range(NA)] for zk in range(NZ)]
+    OFF = 0.004                                                         # cloth sits 4 mm outside the drape surface
     def drape(sd, z, d):
         f = (math.atan2(d.y, d.x) + math.pi) / (2 * math.pi) * NA - 0.5; k0 = math.floor(f); fa = f - k0
         g = min(NZ - 1.0, max(0.0, (z - z_lo) / 0.01)); z0 = min(NZ - 2, int(g)); fz = g - z0
         v = lambda zk, k: D[sd][zk][k % NA]
         return (v(z0, k0) * (1 - fa) + v(z0, k0 + 1) * fa) * (1 - fz) + (v(z0 + 1, k0) * (1 - fa) + v(z0 + 1, k0 + 1) * fa) * fz
     # 4) shorts copy: 4 mm outside D below top_z (blending back to its own shape above)
-    newh = {}; HW = world_verts(hips); e0 = {sd: min([q.z for q in HW if (q.x > 0) == (sd > 0)] or [0.6]) for sd in (-1, 1)}
-    for i, p in enumerate(HW):
+    newh = {}
+    for i, p in enumerate(world_verts(hips)):
         if p.z >= top_z + 0.05: continue
         sd, c, r, d = polar(p); w = smooth(top_z + 0.05, top_z, p.z)
-        off = 0.0032 + 0.0008 * smooth(e0[sd], e0[sd] + 0.02, p.z)     # its lower edge lies just on the tube's outer shell
-        newh[i] = Vector((c.x, c.y, p.z)) + d * (r * (1 - w) + (drape(sd, p.z, d) + off) * w)
+        newh[i] = Vector((c.x, c.y, p.z)) + d * (r * (1 - w) + (drape(sd, p.z, d) + OFF) * w)
     set_world(hips, newh)
-    # 5) tube on D (tucked 6 mm further in once it is under the shorts copy, so it never pokes through), flat hem
-    HZ = world_verts(hips); edge = {sd: min([q.z for q in HZ if (q.x > 0) == (sd > 0)] or [0.6]) for sd in (-1, 1)}
-    new = {}
-    for i, p in enumerate(P):
-        sd, c, r, d = polar(p); tuck = 0.006 * smooth(edge[sd] + 0.004, edge[sd] + 0.02, p.z)
-        new[i] = Vector((c.x, c.y, p.z)) + d * max(drape(sd, p.z, d) - tuck, r + 0.003)
-    bm = bmesh.new(); bm.from_mesh(tube.data)
-    bnd = set(v.index for v in bm.verts if v.is_boundary and P[v.index].z < hem_z + 0.05); bm.free()
-    for i in bnd: new[i].z = hem_z
-    set_world(tube, new)
-    sol = tube.modifiers.new('Solidify', 'SOLIDIFY'); sol.thickness = 0.003; sol.offset = 1
-    for o in (tube, hips):
-        for p in o.data.polygons: p.use_smooth = True
-    return [hips, tube]
+    # 5) legs: extrude the shorts copy's lower edge down to the hem in rings on D, so seat and legs are one mesh (no seam
+    #    line), then a 12 mm turn-up inside the hem. Skin weights for the new rings come from the 3 nearest leg-skin vertices.
+    from mathutils.kdtree import KDTree
+    kd = KDTree(len(P))
+    for i, q in enumerate(P): kd.insert(q, i)
+    kd.balance()
+    tg = {g.index: g.name for g in tube.vertex_groups}
+    for n in tg.values():
+        if n not in hips.vertex_groups: hips.vertex_groups.new(name=n)
+    hg = {n: hips.vertex_groups[n].index for n in tg.values()}
+    bm = bmesh.new(); bm.from_mesh(hips.data); Mh = hips.matrix_world; Mi = Mh.inverted(); dl = bm.verts.layers.deform.verify()
+    cur = [e for e in bm.edges if e.is_boundary and all((Mh @ v.co).z < 0.70 for v in e.verts)]
+    src_of = {v: v for e in cur for v in e.verts}                       # ring vertex -> its edge vertex on the shorts copy
+    base = {v: polar(Mh @ v.co) + ((Mh @ v.co).z,) for v in src_of}    # (sd, centre, r, dir, edge z)
+    NR = 30; new_faces = []
+    def ring(edges, place):
+        res = bmesh.ops.extrude_edge_only(bm, edges=edges); g = res['geom']
+        nv = [x for x in g if isinstance(x, bmesh.types.BMVert)]; ns = set(nv)
+        for f in g:
+            if isinstance(f, bmesh.types.BMFace): new_faces.append(f)
+        for v in nv:                                                    # the extruded copy sits on its parent: match by edge
+            par = next(o for e in v.link_edges for o in e.verts if o is not v and o not in ns)
+            src_of[v] = src_of[par]; place(v, base[src_of[v]])
+        return [e for e in g if isinstance(e, bmesh.types.BMEdge) and all(x in ns for x in e.verts)]
+    def weigh(v, wp):
+        acc = {}
+        for q, i, dist in kd.find_n(wp, 3):
+            for ge in tube.data.vertices[i].groups: acc[ge.group] = acc.get(ge.group, 0.0) + ge.weight / 3
+        v[dl].clear()
+        for gi, wv in acc.items(): v[dl][hg[tg[gi]]] = wv
+    for j in range(1, NR + 1):
+        t = j / NR
+        def place(v, b, t=t):
+            sd, _, _, d, ez = b; z = ez + (hem_z - ez) * t; c = axis_at(AX[sd], z)
+            wp = Vector((c.x, c.y, z)) + d * (drape(sd, z, d) + OFF); v.co = Mi @ wp; weigh(v, wp)
+        cur = ring(cur, place)
+    def turn_up(v, b):
+        sd, _, _, d, ez = b; z = hem_z + 0.012; c = axis_at(AX[sd], z)
+        wp = Vector((c.x, c.y, z)) + d * (drape(sd, z, d) + OFF - 0.003); v.co = Mi @ wp; weigh(v, wp)
+    ring(cur, turn_up)
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    bm.to_mesh(hips.data); bm.free(); hips.data.update(); drop_custom_normals(hips.data)
+    bpy.data.objects.remove(tube, do_unlink=True)
+    return [hips]
 
 
 def _chain(rig, side):
