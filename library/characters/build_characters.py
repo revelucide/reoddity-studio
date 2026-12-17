@@ -855,22 +855,17 @@ def main():
     for o in list(bpy.data.objects):
         if o.name in src and o.name != 'Joe_Rig': bpy.data.objects.remove(o)
     rig.data.pose_position = brig.data.pose_position = 'POSE'
-    for im in bpy.data.images:
-        if not im.packed_file and im.users: im.pack()
-    keep_boss = set(o.name for o in bc.objects)
+    # each library file holds only its collection and what it depends on (libraries.write), with its images packed
     os.makedirs(f'{OUT}/MC01_outfit_office', exist_ok=True); os.makedirs(f'{OUT}/CH02_boss', exist_ok=True)
-    for o in list(bc.objects): bc.objects.unlink(o)
-    bpy.data.collections.remove(bc)
-    boss_objs = [bpy.data.objects[n] for n in keep_boss]
-    bpy.data.orphans_purge(do_recursive=True) if False else None
+    for o in list(oc.objects) + list(bc.objects):
+        for slot in getattr(o, 'material_slots', []):
+            m = slot.material
+            if m and m.use_nodes:
+                for n in m.node_tree.nodes:
+                    if n.bl_idname == 'ShaderNodeTexImage' and n.image and not n.image.packed_file: n.image.pack()
     outfit_path = f'{OUT}/MC01_outfit_office/MC01_outfit_office.blend'
-    bpy.ops.wm.save_as_mainfile(filepath=outfit_path, compress=True, copy=True)
-    # boss file: drop Joe_Rig + outfit, link boss objects
-    bc = bpy.data.collections.new('CH02_boss'); bpy.context.scene.collection.children.link(bc)
-    for o in boss_objs: bc.objects.link(o)
-    for o in list(oc.objects): bpy.data.objects.remove(o)
-    bpy.data.collections.remove(oc); bpy.data.objects.remove(rig)
-    bpy.ops.wm.save_as_mainfile(filepath=f'{OUT}/CH02_boss/CH02_boss.blend', compress=True, copy=True)
+    bpy.data.libraries.write(outfit_path, {oc}, path_remap='NONE', fake_user=True, compress=True)
+    bpy.data.libraries.write(f'{OUT}/CH02_boss/CH02_boss.blend', {bc}, path_remap='NONE', fake_user=True, compress=True)
     print('BUILD OK', outfit_path)
 
 

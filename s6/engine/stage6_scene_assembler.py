@@ -265,6 +265,12 @@ def compile_scene(P, env, OUT, timing_path):
     if P['stage6'].get('screen'):                                        # C2: screen graphics on the set's display surface
         import stage6_screen as SCR
         screen_rep = SCR.build_in_scene(P['stage6']['screen'], dst.collections[0], FPS, NF)
+    cast_plan = P['stage6'].get('cast_plan') or {}; worn, extras, cast_rep = [], [], dict(wardrobe=None, cast=[])
+    if cast_plan:                                                        # O9: library outfit on Joe_Rig, extra characters at marks
+        import stage6_cast as CAST
+        if cast_plan.get('wardrobe'): worn, cast_rep['wardrobe'] = CAST.apply_wardrobe(cast_plan['wardrobe'], sc, arm)
+        for C in cast_plan.get('cast', []):
+            nm, xr, r_ = CAST.apply_cast(C, sc, NF, FPS); extras += nm; cast_rep['cast'].append(dict(r_, _rig=xr.name))
     arm.animation_data_create(); order = sorted(arm.pose.bones, key=lambda b: len(b.parent_recursive))
     for pb in arm.pose.bones: pb.rotation_mode = 'QUATERNION'
     act = bpy.data.actions.new(f'S6_{sid}_BODY'); act.use_fake_user = True; arm.animation_data.action = act; J = []; FC = []
@@ -296,9 +302,9 @@ def compile_scene(P, env, OUT, timing_path):
     # locked Warm Studio look: release lighting/compositor code + locked style profile (same calls as the approved look-dev)
     E = env
     envc = next(c for c in bpy.data.collections if c.name == R['collection']); EV = STYLE['environments'][R['style_key']]
-    x0, y0, x1, y1 = E['room']['bounds']; chars = [o.name for o in bpy.data.objects if o.parent and o.parent.name == 'Joe_Rig']
+    x0, y0, x1, y1 = E['room']['bounds']; chars = [o.name for o in bpy.data.objects if o.parent and o.parent.name == 'Joe_Rig'] + worn
     st = copy.deepcopy(STYLE)
-    LP.apply(sc, st, EV['lighting'], (x0, y0, x1, y1), list(envc.all_objects), painterly=True, char_names=chars)
+    LP.apply(sc, st, EV['lighting'], (x0, y0, x1, y1), list(envc.all_objects), painterly=True, char_names=chars + extras)
     for pr in E['props']:
         if not pr.get('library') and _asset_type(P['environment']['name'], pr['asset']) == 'door' and EV.get('exterior_light'):
             X = EV['exterior_light']; ax, ay = pr['anchors']['outside'][:2]; LP._light(sc, f'S51_exterior_{pr["id"]}', 'AREA', X['color'], X['power_w'], loc=(ax, ay, 2.9), size=X['size_m'])
@@ -308,6 +314,9 @@ def compile_scene(P, env, OUT, timing_path):
                 if idb.name.startswith('S51_') and (col is not bpy.data.objects or idb.type == 'LIGHT'): idb.name = R['light_prefix'] + idb.name[4:]
     import stage6_occlusion as OCC                                        # foreground blockers in front of the lens (QC judges it)
     occ = OCC.measure(sc, co, OCC.sample_frames(P['camera']['shots'], FPS, NF), exclude={'Joe_Rig', *chars})
+    if cast_plan:
+        if worn: cast_rep['wardrobe']['clip'] = CAST.clip_measure(('Legs', 'Arms'), worn, NF)
+        for c in cast_rep['cast']: c['min_clear_m'] = CAST.cast_clearance(rig, bpy.data.objects[c.pop('_rig')], NF); c['limit_m'] = CAST.CAST_CLEAR_M
     fp1 = char_fingerprint(); sig = look_signature(sc, R['material_prefix'])
     missing_img = sorted({im.filepath for im in bpy.data.images if im.filepath and not im.packed_file and not os.path.exists(bpy.path.abspath(im.filepath))})
     sc['stage6_scene'] = sid; sc['stage6_plan_sha256'] = DM.sha_obj(P)
