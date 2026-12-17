@@ -7,15 +7,23 @@
 # A change is accepted only if, on every frame of the shot, it keeps the head in frame where it was, keeps readable frames readable,
 # adds no hand/wrist cut frames, no elbow/shoulder cut frames, no held face-cut frames and no face cut on a frame that had none, and keeps
 # a reveal's sign in frame. The cheapest change that clears every frame wins; otherwise the one leaving the fewest
-# overlap frames, if it clears at least MIN_GAIN of them. What remains is reported per shot. Overlap left here fails the caption face gate later
-# reported number per shot; the gate is the caption generator's face_overlap check (owner 2026-12-17: 0 frames). Runs after FRAME.refine, so the limb/face framing gates judge the final cameras.
+# overlap frames, if it clears at least MIN_GAIN of them. What remains is reported per shot; the gate is the caption generator's face
+# overlap check (owner 2026-12-17: 0 frames), judged at CAMERA_VALIDATION. Runs after FRAME.refine, so the limb/face framing gates judge
+# the final cameras.
+# Owner decision 2026-12-17 (after EP001 preview v3): captions must never cover Joe's face, and the fix is framing, never moving the captions.
+# So C7 now runs for every episode with captions (captions.safe_tilt defaults to true), searches a wider range (focal length x0.40..x1.30,
+# tilt up to 1.5 frame units, i.e. down to a medium shot with Joe's face high in frame), and keeps full headroom: the crown of the head
+# (CROWN_UP above the head point) stays in frame on every frame where it was in frame before.
 import math
 import stage6_framing as FRAME
 BAND_UP, BAND_DN = 0.12, 0.14   # m above/below the head point (stage6_caption_generator.face_band)
 LINE_H = 1.15                   # caption line height / font size (stage6_caption_generator.build)
 MARGIN = 0.02                   # normalised clearance above the box top (~10 px at 960)
-MAX_TILT = 0.30                 # normalised frame units (frame half-height = 1.0)
+MAX_TILT = 1.50                 # normalised units of the original frame (frame half-height = 1.0); the lens change applies after the tilt
 STEP = 0.01
+SCALES = [round(0.40 + 0.025 * i, 3) for i in range(37)]   # focal-length factor x0.40 .. x1.30 (FRAME.SCALES is x0.85 .. x1.30)
+CROWN_UP = 0.18                 # m: top of Joe's hair above the head point (MC01 v3: hair top 1.711 m at head 1.531 m)
+CROWN_MARGIN = 0.02             # normalised units below the frame top
 MIN_GAIN = 0.5                  # a partial fix must clear at least half of the shot's overlap frames, else the shot is left as it was
 def caption_box(captions, H=1920):
     """bottom caption box in normalised frame units (y up, frame |y| <= 1), from the episode's caption style."""
@@ -26,6 +34,8 @@ def caption_box(captions, H=1920):
 def band(c, st):
     h = st['head']; a = FRAME._proj(c, (h[0], h[1], h[2] + BAND_UP)); b = FRAME._proj(c, (h[0], h[1], h[2] - BAND_DN))
     return (min(a[1], b[1]), max(a[1], b[1]), (a[2] + b[2]) / 2) if a and b else None
+def crown_in(c, st):
+    h = st['head']; q = FRAME._proj(c, (h[0], h[1], h[2] + CROWN_UP)); return bool(q) and q[1] <= FRAME.Y_EDGE - CROWN_MARGIN and abs(q[0]) <= FRAME.X_EDGE
 def overlaps(c, st, box):
     b = band(c, st); return bool(b) and b[0] < box['top'] + MARGIN and b[1] > box['bottom']
 def _counts(cams, states, frs):
@@ -35,7 +45,7 @@ def _counts(cams, states, frs):
 def _cands():
     """(lens scale, tilt) pairs, cheapest first: tilt alone before any focal-length change (same cost model as FRAME.refine)."""
     ks = [round(STEP * i, 3) for i in range(int(round(MAX_TILT / STEP)) + 1)]
-    return sorted(((sc, k) for sc in FRAME.SCALES for k in ks if (sc, k) != (1.0, 0.0)), key=lambda t: (abs(math.log(t[0])) + 0.6 * t[1], t))
+    return sorted(((sc, k) for sc in SCALES for k in ks if (sc, k) != (1.0, 0.0)), key=lambda t: (abs(math.log(t[0])) + 0.6 * t[1], t))
 CANDS = _cands()
 def apply(cams, states, props, box, readability=None, face_h=None):
     """returns (cams, log). One whole-shot reframe per overlapping character shot; inserts are never touched."""
@@ -48,7 +58,7 @@ def apply(cams, states, props, box, readability=None, face_h=None):
         ov0 = [f for f in frs if overlaps(cams[f], states[f], box)]
         if not ov0: continue
         g0, i0, fh0 = _counts(cams, states, frs); fc0 = {f: FRAME.face_cut(cams[f], states[f]) for f in frs}
-        hin0 = {f: FRAME.head_in(cams[f], states[f]) for f in frs}; rd0 = {f: readable(cams[f]) for f in frs}; best = None; tried = 0
+        hin0 = {f: FRAME.head_in(cams[f], states[f]) for f in frs}; cr0 = {f: crown_in(cams[f], states[f]) for f in frs}; rd0 = {f: readable(cams[f]) for f in frs}; best = None; tried = 0
         for sc, k in CANDS:
             if sc != 1.0 and not cams[frs[0]].get('span'): continue      # focal-length change only where the shot has a span (face_px stays defined)
             new = {f: FRAME._reframe(cams[f], sc, 0.0, -k, face_h or 0.0) for f in frs}
@@ -61,6 +71,7 @@ def apply(cams, states, props, box, readability=None, face_h=None):
             if ov > len(ov0) * (1 - MIN_GAIN) or (best and ov >= best[2]): continue  # cheap test first: must beat the best so far
             tried += 1
             if any(hin0[f] and not FRAME.head_in(new[f], states[f]) for f in frs): continue
+            if any(cr0[f] and not crown_in(new[f], states[f]) for f in frs): continue   # full headroom kept
             if any(rd0[f] and not readable(new[f]) for f in frs): continue
             if any(not fc0[f] and FRAME.face_cut(new[f], states[f]) for f in frs): continue
             if sign and cams[frs[0]].get('preset') in ('reveal', 'env_reveal') and any((lambda q: not q or not FRAME._inside(q))(FRAME._proj(new[f], sign['_world'])) for f in frs): continue
@@ -78,7 +89,7 @@ def apply(cams, states, props, box, readability=None, face_h=None):
                                  + (f', focal length x{sc:.3f}' if sc != 1.0 else '') + ' (camera position unchanged)' + (f'; {ov} frames remain' if ov else '')))
         else:
             log.append(dict(shot=sid, preset=pre, frames=[frs[0], frs[-1]], tilt=0.0, lens_scale=1.0, aim_drop_m=0.0, overlap_frames_before=len(ov0), overlap_frames_after=len(ov0),
-                            note=f'face band in caption box on {len(ov0)} frames; no tilt up to {MAX_TILT} (with focal length x{FRAME.SCALES[0]}-x{FRAME.SCALES[-1]}) keeps head/readability/limb/face framing'))
+                            note=f'face band in caption box on {len(ov0)} frames; no tilt up to {MAX_TILT} (with focal length x{SCALES[0]}-x{SCALES[-1]}) keeps head/headroom/readability/limb/face framing'))
     return cams, log
 def summary(cams, states, box, log):
     n = sum(1 for c, st in zip(cams, states) if c.get('preset') != 'prop_insert' and overlaps(c, st, box))
