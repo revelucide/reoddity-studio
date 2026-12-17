@@ -46,5 +46,5 @@ b5 = copy.deepcopy(cams5); out5, log5 = CS.apply(cams5, s5, [], box)
 dz = [round(o['target'][2] - b['target'][2], 9) for o, b in zip(out5, b5)]
 check('constant tilt per shot', len(set(dz[:8])) == 1 and len(set(dz[8:])) == 1 and len(log5) == 2)
 sm = CS.summary(out5, s5, box, log5)
-check('summary is report-only', sm['gate'].startswith('report only') and sm['overlap_frames_after'] == 0 and sm['shots_tilted'] == 2)
+check('summary names the caption face gate', sm['gate'].startswith('caption face gate: 0 frames') and sm['overlap_frames_after'] == 0 and sm['shots_tilted'] == 2)
 print('ALL PASS' if not fails else f'{fails} FAILED'); sys.exit(1 if fails else 0)
