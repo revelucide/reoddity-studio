@@ -233,6 +233,114 @@
    "type": "prop",
    "version": "1.0.0"
   },
+  "ep_duvet_single": {
+   "anchors": {
+    "look_at": [
+     0,
+     0.55,
+     0.12
+    ]
+   },
+   "approved_by": "Claude, delegated by the owner (O14, 2026-12-17 16:35 UTC: 'verify the approvals yourself go with your recommendations'); owner sees it in EP001 preview v7",
+   "built_by": "library/props/build_props.py",
+   "collection": "ep_duvet_single",
+   "date": "2026-12-18",
+   "dims": [
+    0.8600000000000001,
+    1.1300000000000001,
+    0.3
+   ],
+   "evidence": "build checks: LIB_ materials only, no lights, packed textures; pose sheet v1 (EP001 review/pose_sheet_v1); duvet poke test 0 vertices through",
+   "file": "props/ep_duvet_single/ep_duvet_single.blend",
+   "footprint": [
+    [
+     -0.43000000000000005,
+     -0.03
+    ],
+    [
+     0.43000000000000005,
+     -0.03
+    ],
+    [
+     0.43000000000000005,
+     1.1
+    ],
+    [
+     -0.43000000000000005,
+     1.1
+    ]
+   ],
+   "intent": "Joe's duvet over his legs when he lies in bed ('a decent night's sleep'), pose library JOE_LIE_BED",
+   "material_prefix": "LIB_",
+   "mount": "surface",
+   "objects": [
+    "duvet"
+   ],
+   "sha256": "e1fe895c7cc0afd3b4f6ab8782472f346d242c21589d709094823928f6a62d68",
+   "status": "approved-delegated",
+   "style": "Warm Studio (Stage 5 palette, stage5_painter textures)",
+   "type": "prop",
+   "version": "1.0.0"
+  },
+  "ep_game_controller": {
+   "anchors": {
+    "look_at": [
+     0,
+     0,
+     0
+    ]
+   },
+   "approved_by": "Claude, delegated by the owner (O14, 2026-12-17 16:35 UTC: 'verify the approvals yourself go with your recommendations'); owner sees it in EP001 preview v7",
+   "built_by": "library/props/build_props.py",
+   "collection": "ep_game_controller",
+   "date": "2026-12-18",
+   "dims": [
+    0.21,
+    0.12,
+    0.05
+   ],
+   "evidence": "build checks: LIB_ materials only, no lights, packed textures; pose sheet v1 (EP001 review/pose_sheet_v1); held by the JOE_SIT_SOFA_GAMING pose (stage6_pose_hold)",
+   "file": "props/ep_game_controller/ep_game_controller.blend",
+   "footprint": [
+    [
+     -0.105,
+     -0.035
+    ],
+    [
+     0.105,
+     -0.035
+    ],
+    [
+     0.105,
+     0.085
+    ],
+    [
+     -0.105,
+     0.085
+    ]
+   ],
+   "intent": "Joe's game controller, held under both palms in the sofa gaming pose (pose library JOE_SIT_SOFA_GAMING)",
+   "material_prefix": "LIB_",
+   "mount": "held",
+   "objects": [
+    "pad_body",
+    "pad_btn0",
+    "pad_btn1",
+    "pad_btn2",
+    "pad_btn3",
+    "pad_dpad_h",
+    "pad_dpad_v",
+    "pad_grip+1",
+    "pad_grip-1",
+    "pad_stick+0.030",
+    "pad_stick-0.030"
+   ],
+   "sha256": "289c1aed8b262a66bd8f476e2a258fa86893f85f075814a1851db35be747180c",
+   "status": "approved-delegated",
+   "style": "Warm Studio (Stage 5 palette, stage5_painter textures)",
+   "type": "prop",
+   "version": "1.0.0"
+  },
   "ep_globe": {
    "anchors": {
     "look_at": [

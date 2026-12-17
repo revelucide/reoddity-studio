@@ -1,6 +1,22 @@
 {
  "_format": "same fields as s3b/stage3b_expressions.json (keys, onset, hold, release, lead, gaze, blinks_at, slow_blink, no_blink_hold); merged in memory by stage6_directed, never written into s3b/",
  "expressions": {
+  "LIB_ASLEEP": {
+   "approved_by": "Claude, delegated by the owner (O14, 2026-12-17 16:35 UTC); owner sees it in EP001 preview v7",
+   "date": "2026-12-18",
+   "evidence": "locked limits checked (stage6_directed.check_expression); lids at the measured fold-free cap 0.8 read as closed at shot distance (Cycles check, pose sheet v1); blinks suppressed during the hold (no_blink_hold), so no long blink",
+   "hold": 2.0,
+   "intent": "asleep in bed: lids lowered to the fold-free cap, brows and mouth at rest, no blinks",
+   "keys": {
+    "LID_DROOP_L": 0.8,
+    "LID_DROOP_R": 0.8
+   },
+   "no_blink_hold": true,
+   "onset": 0.2,
+   "release": 0.5,
+   "status": "approved-delegated",
+   "version": "1.0.0"
+  },
   "LIB_CONTENT_SMILE": {
    "approved_by": "Claude, delegated under D-059 (owner reviews it in the EP001 preview v3)",
    "blinks_at": [
