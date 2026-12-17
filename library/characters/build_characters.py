@@ -255,8 +255,8 @@ def smax(a, b, k=0.012):
     return (a + b + math.sqrt((a - b) ** 2 + k * k)) / 2
 
 
-def build_trousers(legs, shorts, coll, rig, mat, torso=None, name='Trousers', hem_z=0.105, knee_z=0.46, top_z=0.75,
-                   ease=0.012, R_hem=0.056, taper=0.12):
+def build_trousers(legs, shorts, coll, rig, mat, torso=None, name='Trousers', hem_z=0.115, knee_z=0.46, top_z=0.75,
+                   ease=0.010, R_hem=0.048, taper=0.25):
     """Trousers = the shorts copy (seat and waist) + one tube per leg made from the leg skin (same weights).
     Both are placed on one drape surface D(side, angle, height) around the leg bone axis: it starts at the shorts' radius at
     top_z and falls downward, drawing in by at most `taper` per metre but never closer than `ease` to the skin (and not below
@@ -308,13 +308,16 @@ def build_trousers(legs, shorts, coll, rig, mat, torso=None, name='Trousers', he
         h = tree.ray_cast(Vector((c.x, c.y, z)) + d * 0.005, d, 0.3)
         return (Vector((h[0].x - c.x, h[0].y - c.y, 0))).length if h[0] is not None else None
     hb = bvh_of(hips); D = {sd: [[0.0] * NA for _ in range(NZ)] for sd in (-1, 1)}
+    kz = zi(knee_z)
     for sd in (-1, 1):
+        low = [max(skin[sd][kz][k], skin[sd][zi(0.32)][k]) + 0.006 for k in range(NA)]    # lower leg: one straight tube (knee / calf)
         for zk in range(NZ - 1, -1, -1):
             z = z_lo + zk * 0.01
             for k in range(NA):
                 floor_ = skin[sd][zk][k] + ease
                 if zk == NZ - 1: D[sd][zk][k] = max((ray_r(hb, sd, z, k) or floor_) - 0.004, floor_)
-                else: D[sd][zk][k] = max(D[sd][zk + 1][k] - taper * 0.01, floor_, R_hem if z < knee_z else 0.0)
+                elif zk > kz: D[sd][zk][k] = max(D[sd][zk + 1][k] - taper * 0.01, floor_, low[k])
+                else: D[sd][zk][k] = max(low[k] - 0.05 * (knee_z - z), skin[sd][zk][k] + 0.005, R_hem)   # slight taper to the hem
         for _ in range(3):                                              # soften: 1-2-1 blur over angle and height
             D[sd] = [[(D[sd][zk][k - 1] + 2 * D[sd][zk][k] + D[sd][zk][(k + 1) % NA]) / 4 for k in range(NA)] for zk in range(NZ)]
             D[sd] = [[(D[sd][max(0, zk - 1)][k] + 2 * D[sd][zk][k] + D[sd][min(NZ - 1, zk + 1)][k]) / 4 for k in range(NA)] for zk in range(NZ)]
@@ -403,7 +406,7 @@ def build_long_sleeves(arms, shirt, coll, rig, mat, name='Sleeves', cuff_back=0.
     new = {}
     for i, p in enumerate(world_verts(sl)):
         s_ = side(p); t, q = _proj(p, ch[s_]); rv = p - q; r = rv.length or 1e-6
-        loose = 0.006 + 0.004 * max(0.0, min(1.0, (t - end.get(s_, 0.1)) / 0.12))
+        loose = 0.004 + 0.003 * max(0.0, min(1.0, (t - end.get(s_, 0.1)) / 0.12))
         new[i] = q + rv / r * (r + loose)
     set_world(sl, new)
     sol = sl.modifiers.new('Solidify', 'SOLIDIFY'); sol.thickness = 0.003; sol.offset = 1
@@ -423,8 +426,8 @@ def _periodic(samples):
     return f
 
 
-def build_dress_collar(shirt, coll, rig, mat, skin, name='Collar', gap_deg=8.0, stand_back=0.028, stand_front=0.020,
-                       flap_drop=0.010, point_len=0.068, point_spread_deg=18.0, cols=44):
+def build_dress_collar(shirt, coll, rig, mat, skin, name='Collar', gap_deg=8.0, stand_back=0.020, stand_front=0.015,
+                       flap_drop=0.004, point_len=0.068, point_spread_deg=18.0, cols=44):
     """Dress-shirt collar on the neckline: a stand hugging the neck (open at the front for the tie knot), a fold, and a flap
     that falls back over the stand and ends in two points on the chest. Returns (object, front) where front gives the
     stand's front-centre (x, y, z_bottom, z_top) for the tie knot."""
@@ -452,8 +455,8 @@ def build_dress_collar(shirt, coll, rig, mat, skin, name='Collar', gap_deg=8.0, 
         side = 1 if math.sin(th - front) > 0 else -1                           # spread the points outward
         th2 = th + side * math.radians(point_spread_deg) * w; o2 = Vector((math.cos(th2), math.sin(th2), 0))
         zl = (zt - hs - flap_drop) * (1 - w) + (zt - point_len) * w
-        rl = max(ray_r([sb], zl, o2) + 0.004, rb + 0.006)
-        zm = (zt + zl) / 2; om = (o + o2).normalized(); rm = max(ray_r([sb], zm, om) + 0.004, (rt + rl) / 2 + 0.002)
+        rl = max(ray_r([sb], zl, o2) + 0.0025, rb + 0.005)
+        zm = (zt + zl) / 2; om = (o + o2).normalized(); rm = max(ray_r([sb], zm, om) + 0.0025, (rt + rl) / 2 + 0.001)
         at = lambda oo, r, z: Vector((c.x, c.y, z)) + oo * r
         rows.append([at(o, rb, zb), at(o, rt, zt), at(o, rt + 0.004, zt + 0.003), at(om, rm, zm), at(o2, rl, zl)])
     R = len(rows[0]); verts = [v for r in rows for v in r]; faces = []
@@ -580,14 +583,14 @@ def build_glasses(coll, rig, mat, face):
         for k, q in enumerate(points): sp.points[k].co = (q.x, q.y, q.z, 1)
         sp.use_cyclic_u = closed
         ob = bpy.data.objects.new(nm, cu); coll.objects.link(ob); objs.append(ob); return ob
-    cz, cy, w, h = 1.582, -0.139, 0.050, 0.033
+    cz, cy, w, h = 1.578, -0.139, 0.050, 0.029     # rim top at 1.5925, under the brows
     for s in (-1, 1):
         cx = s * 0.034; pts = []
         for k in range(24):
             a = 2 * math.pi * k / 24; x = math.cos(a); z = math.sin(a)
             ex = abs(x) ** 0.55 * (1 if x >= 0 else -1); ez = abs(z) ** 0.7 * (1 if z >= 0 else -1)
             pts.append(Vector((cx + ex * w / 2, cy + 0.004 * (ex * s) ** 2, cz + ez * h / 2 - (0.003 if z < 0 else 0))))
-        tube(pts, 0.0018, f'GL_rim{s}', closed=True)
+        tube(pts, 0.0014, f'GL_rim{s}', closed=True)
         # temple: from the rim's outer edge back to above the ear, hugging the head just outside the skin
         tp = []
         for k in range(8):
@@ -706,7 +709,7 @@ def main():
     shirt_s = shirt_c
     tie = mat_plain('LIB_tie_red', srgb('#9E2A22'), 0.45, sheen=0.2)
     char = mat_plain('LIB_trousers_charcoal', srgb('#33363B'), 0.7, bump_scale=0.12, sheen=0.2)
-    gl = mat_plain('LIB_glasses', srgb('#2A1D17'), 0.35)
+    gl = mat_plain('LIB_glasses', srgb('#77726D'), 0.3)   # thin gunmetal frames (a dark rim read as dark brows)
     belt = mat_plain('LIB_belt', srgb('#1C1A19'), 0.4)
     mous = [mat_plain('LIB_mustache_grey', srgb('#7E7A75'), 0.85), mat_plain('LIB_mustache_light', srgb('#B3AFA9'), 0.85)]
     shirt = dup(src['TShirt'], 'Boss_Shirt', bc); shirt.parent = brig; shirt.modifiers['Armature'].object = brig
