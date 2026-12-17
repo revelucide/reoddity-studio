@@ -82,12 +82,12 @@
    "light_prefix": "HK_",
    "material_prefix": "HK_",
    "approval": {
-    "status": "pending-owner-approval",
-    "approved_by": "",
-    "date": "",
+    "status": "approved-locked",
+    "approved_by": "user",
+    "date": "2026-12-17",
     "evidence": "GitHub release ENV_HOME_KIT_v1.0 (asset ENV_HOME_KIT_v1.0.zip, SHA-256 69200bba2cffcc455f9ccd68677ea246005edb02f81790f3f279844f2547d067); releases/ENV_HOME_KIT_v1.0_QA_REPORT.md; candidates/HOME_KIT_RELEASE_AUDIT/HOME_KIT_v1_RELEASE_READINESS.md",
     "release_publication": "authorized by owner 2026-12-08",
-    "registry_promotion": "NOT authorized: owner sets status approved-locked, approved_by, date to register"
+    "registry_promotion": "authorized by owner 2026-12-17 (Regi, project thread message 2026-12-17T01:52:30Z: \"Home Kit promotion (PR #10) authorized\"); owner adds the approved-change label"
    }
   },
   "home_kitchen": {
@@ -112,12 +112,12 @@
    "light_prefix": "HK_",
    "material_prefix": "HK_",
    "approval": {
-    "status": "pending-owner-approval",
-    "approved_by": "",
-    "date": "",
+    "status": "approved-locked",
+    "approved_by": "user",
+    "date": "2026-12-17",
     "evidence": "GitHub release ENV_HOME_KIT_v1.0 (asset ENV_HOME_KIT_v1.0.zip, SHA-256 69200bba2cffcc455f9ccd68677ea246005edb02f81790f3f279844f2547d067); releases/ENV_HOME_KIT_v1.0_QA_REPORT.md; candidates/HOME_KIT_RELEASE_AUDIT/HOME_KIT_v1_RELEASE_READINESS.md",
     "release_publication": "authorized by owner 2026-12-08",
-    "registry_promotion": "NOT authorized: owner sets status approved-locked, approved_by, date to register"
+    "registry_promotion": "authorized by owner 2026-12-17 (Regi, project thread message 2026-12-17T01:52:30Z: \"Home Kit promotion (PR #10) authorized\"); owner adds the approved-change label"
    }
   },
   "home_bedroom": {
@@ -142,12 +142,12 @@
    "light_prefix": "HK_",
    "material_prefix": "HK_",
    "approval": {
-    "status": "pending-owner-approval",
-    "approved_by": "",
-    "date": "",
+    "status": "approved-locked",
+    "approved_by": "user",
+    "date": "2026-12-17",
     "evidence": "GitHub release ENV_HOME_KIT_v1.0 (asset ENV_HOME_KIT_v1.0.zip, SHA-256 69200bba2cffcc455f9ccd68677ea246005edb02f81790f3f279844f2547d067); releases/ENV_HOME_KIT_v1.0_QA_REPORT.md; candidates/HOME_KIT_RELEASE_AUDIT/HOME_KIT_v1_RELEASE_READINESS.md",
     "release_publication": "authorized by owner 2026-12-08",
-    "registry_promotion": "NOT authorized: owner sets status approved-locked, approved_by, date to register"
+    "registry_promotion": "authorized by owner 2026-12-17 (Regi, project thread message 2026-12-17T01:52:30Z: \"Home Kit promotion (PR #10) authorized\"); owner adds the approved-change label"
    }
   },
   "home_office": {
@@ -172,12 +172,12 @@
    "light_prefix": "HK_",
    "material_prefix": "HK_",
    "approval": {
-    "status": "pending-owner-approval",
-    "approved_by": "",
-    "date": "",
+    "status": "approved-locked",
+    "approved_by": "user",
+    "date": "2026-12-17",
     "evidence": "GitHub release ENV_HOME_KIT_v1.0 (asset ENV_HOME_KIT_v1.0.zip, SHA-256 69200bba2cffcc455f9ccd68677ea246005edb02f81790f3f279844f2547d067); releases/ENV_HOME_KIT_v1.0_QA_REPORT.md; candidates/HOME_KIT_RELEASE_AUDIT/HOME_KIT_v1_RELEASE_READINESS.md",
     "release_publication": "authorized by owner 2026-12-08",
-    "registry_promotion": "NOT authorized: owner sets status approved-locked, approved_by, date to register"
+    "registry_promotion": "authorized by owner 2026-12-17 (Regi, project thread message 2026-12-17T01:52:30Z: \"Home Kit promotion (PR #10) authorized\"); owner adds the approved-change label"
    }
   }
  }
