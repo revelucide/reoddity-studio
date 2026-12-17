@@ -64,7 +64,7 @@
      0.18
     ]
    },
-   "approved_by": null,
+   "approved_by": "user (Regi), decision card 'Both' 2026-12-17 13:21 UTC: brand design sheet v1 approved",
    "brand": {
     "surface": "briefcase front",
     "text": "REODDITY"
@@ -77,7 +77,7 @@
     0.13,
     0.375
    ],
-   "evidence": "O10 channel watermark asset; awaiting owner approval on the branded design sheet",
+   "evidence": "O11; brand sheet v1 sha256 f9b1992719ab85bbf396c494a37ec2ae46a7e8046e38feec32958b7f1881594e",
    "file": "props/ep_briefcase_brand/ep_briefcase_brand.blend",
    "footprint": [
     [
@@ -111,7 +111,7 @@
     "latch-0.13"
    ],
    "sha256": "199c21dc34e543c24b034f9c4fcd664eba236d3290e07f9e4ecb6553174315d9",
-   "status": "candidate",
+   "status": "approved",
    "style": "Warm Studio (Stage 5 palette, stage5_painter textures)",
    "type": "prop",
    "version": "1.0.0"
@@ -187,7 +187,7 @@
      0.2
     ]
    },
-   "approved_by": null,
+   "approved_by": "user (Regi), decision card 'Both' 2026-12-17 13:21 UTC: brand design sheet v1 approved",
    "brand": {
     "surface": "cushion front",
     "text": "REODDITY"
@@ -200,7 +200,7 @@
     0.13,
     0.4
    ],
-   "evidence": "O10 channel watermark asset; awaiting owner approval on the branded design sheet",
+   "evidence": "O11; brand sheet v1 sha256 f9b1992719ab85bbf396c494a37ec2ae46a7e8046e38feec32958b7f1881594e",
    "file": "props/ep_cushion_brand/ep_cushion_brand.blend",
    "footprint": [
     [
@@ -228,7 +228,7 @@
     "cushion"
    ],
    "sha256": "264494c3b8cede62751f44940c47fc33e8e27a93e727d3285d5502a7f62299be",
-   "status": "candidate",
+   "status": "approved",
    "style": "Warm Studio (Stage 5 palette, stage5_painter textures)",
    "type": "prop",
    "version": "1.0.0"
@@ -293,7 +293,7 @@
      0.06992000000000001
     ]
    },
-   "approved_by": null,
+   "approved_by": "user (Regi), decision card 'Both' 2026-12-17 13:21 UTC: brand design sheet v1 approved",
    "brand": {
     "surface": "kettlebell front",
     "text": "REODDITY"
@@ -306,7 +306,7 @@
     0.19,
     0.22882000000000002
    ],
-   "evidence": "O10 channel watermark asset; awaiting owner approval on the branded design sheet",
+   "evidence": "O11; brand sheet v1 sha256 f9b1992719ab85bbf396c494a37ec2ae46a7e8046e38feec32958b7f1881594e",
    "file": "props/ep_kettlebell_brand/ep_kettlebell_brand.blend",
    "footprint": [
     [
@@ -335,7 +335,7 @@
     "kb_handle"
    ],
    "sha256": "8a93278a4691d40bbf1757eab6cce9d641f27056d775251c69456646da4b19e1",
-   "status": "candidate",
+   "status": "approved",
    "style": "Warm Studio (Stage 5 palette, stage5_painter textures)",
    "type": "prop",
    "version": "1.0.0"
@@ -348,7 +348,7 @@
      0.0475
     ]
    },
-   "approved_by": null,
+   "approved_by": "user (Regi), decision card 'Both' 2026-12-17 13:21 UTC: brand design sheet v1 approved",
    "brand": {
     "surface": "mug front",
     "text": "REODDITY"
@@ -361,7 +361,7 @@
     0.084,
     0.095
    ],
-   "evidence": "O10 channel watermark asset; awaiting owner approval on the branded design sheet",
+   "evidence": "O11; brand sheet v1 sha256 f9b1992719ab85bbf396c494a37ec2ae46a7e8046e38feec32958b7f1881594e",
    "file": "props/ep_mug_brand/ep_mug_brand.blend",
    "footprint": [
     [
@@ -391,7 +391,7 @@
     "mug_handle"
    ],
    "sha256": "6f6d2c5afa811101bf20e02ef40fe57a9f8a972330debf0336863992f03acc81",
-   "status": "candidate",
+   "status": "approved",
    "style": "Warm Studio (Stage 5 palette, stage5_painter textures)",
    "type": "prop",
    "version": "1.0.0"
@@ -404,7 +404,7 @@
      0.018
     ]
    },
-   "approved_by": null,
+   "approved_by": "user (Regi), decision card 'Both' 2026-12-17 13:21 UTC: brand design sheet v1 approved",
    "brand": {
     "surface": "notebook cover",
     "text": "REODDITY"
@@ -417,7 +417,7 @@
     0.21,
     0.018
    ],
-   "evidence": "O10 channel watermark asset; awaiting owner approval on the branded design sheet",
+   "evidence": "O11; brand sheet v1 sha256 f9b1992719ab85bbf396c494a37ec2ae46a7e8046e38feec32958b7f1881594e",
    "file": "props/ep_notebook_brand/ep_notebook_brand.blend",
    "footprint": [
     [
@@ -447,7 +447,7 @@
     "nb_pages"
    ],
    "sha256": "0fb09c4e21769e957e9d24199b60ace45b5a92001b25814755172aba0a2a4a07",
-   "status": "candidate",
+   "status": "approved",
    "style": "Warm Studio (Stage 5 palette, stage5_painter textures)",
    "type": "prop",
    "version": "1.0.0"

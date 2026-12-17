@@ -80,9 +80,9 @@
   },
   "MC01_tee_gym_brand": {
    "kind": "outfit",
-   "status": "candidate",
-   "approved_by": null,
-   "evidence": "O10 channel watermark (gym-wear version); awaiting owner approval on the branded design sheet",
+   "status": "approved",
+   "approved_by": "user (Regi), decision card 'Both' 2026-12-17 13:21 UTC: brand design sheet v1 approved",
+   "evidence": "O11; brand sheet v1 sha256 f9b1992719ab85bbf396c494a37ec2ae46a7e8046e38feec32958b7f1881594e",
    "file": "MC01_tee_gym_brand/MC01_tee_gym_brand.blend",
    "sha256": "6fdfa7c8fd37e20683a62980bab4b6dc6184c0558a72c35e0ad4593fc6ee3f1d",
    "collection": "OUTFIT_gym_brand",
