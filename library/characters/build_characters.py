@@ -1,4 +1,4 @@
-"""Build the office wardrobe for Joe (polo + trousers + shoes) and the boss character (CH02).
+"""Build the office wardrobe for Joe (white dress shirt + black trousers + belt + shoes) and the boss character (CH02).
 
 Run:  python3 library/characters/build_characters.py   (bpy 5.3, from the repo root)
 
@@ -196,7 +196,7 @@ def build_collar(shirt, coll, rig, mat, skin, stand=0.011, flap=0.040, front_gap
     return col
 
 
-def front_strip(shirt, coll, rig, mat, z0, z1, width, name, lift=0.002, buttons=0, button_mat=None, xoff=0.0):
+def front_strip(shirt, coll, rig, mat, z0, z1, width, name, lift=0.002, buttons=0, button_mat=None, xoff=0.0, thick=None):
     """Thin strip lying on the shirt front from z1 (top) down to z0 (placket, tie blade)."""
     t = bvh_of(shirt); verts, faces, rows = [], [], 12
     def surf(x, z):
@@ -208,7 +208,7 @@ def front_strip(shirt, coll, rig, mat, z0, z1, width, name, lift=0.002, buttons=
             p = surf(x, z); verts.append(p if p else Vector((x, -0.15, z)))
     for r in range(rows): faces.append((2 * r, 2 * r + 1, 2 * r + 3, 2 * r + 2))
     o = add_mesh(name, verts, faces, coll, rig, mat)
-    sol = o.modifiers.new('Solidify', 'SOLIDIFY'); sol.thickness = 0.002; sol.offset = -1
+    sol = o.modifiers.new('Solidify', 'SOLIDIFY'); sol.thickness = thick or min(0.002, lift); sol.offset = -1
     copy_weights_nearest(o, shirt, range(len(verts)))
     out = [o]
     for b in range(buttons):
@@ -407,7 +407,7 @@ def _proj(p, ch):
     return best[1], best[2]
 
 
-def fit_shirt(shirt, arms):
+def fit_shirt(shirt, arms, ease_low=0.030):
     """Dress-shirt fit: pull the tee body in toward the torso skin (Torso material of the Arms mesh only): 7 mm at the
     shoulders and armholes, 10 mm on the upper chest, up to 30 mm lower down. Fades out above z 1.30 so the neckline stays."""
     from mathutils.bvhtree import BVHTree
@@ -419,14 +419,14 @@ def fit_shirt(shirt, arms):
         q, _, _, d = t.find_nearest(p)
         if q is None or (abs(q.x) > 0.19 and q.z < 1.30) or math.hypot(q.x, q.y) > math.hypot(p.x, p.y): continue   # never onto the arm, never outward
         arm = smooth(0.10, 0.17, abs(p.x)) * smooth(1.15, 1.25, p.z); up = smooth(1.05, 1.25, p.z)
-        ease = 0.030 + (0.010 - 0.030) * up; ease = ease + (0.007 - ease) * arm
+        ease = ease_low + (0.010 - ease_low) * up; ease = ease + (0.007 - ease) * arm
         if d <= ease: continue
         k = smooth(1.36, 1.30, p.z)                                      # 1 below 1.30, 0 at the neckline
         new[i] = p.lerp(q + (p - q).normalized() * ease, k)
     set_world(shirt, new)
 
 
-def build_long_sleeves(arms, shirt, coll, rig, mat, name='Sleeves', cuff_back=0.015, overlap=0.03, start_at_shoulder=None):
+def build_long_sleeves(arms, shirt, coll, rig, mat, name='Sleeves', cuff_back=0.015, overlap=0.03, start_at_shoulder=None, loose=(0.004, 0.007)):
     """Long sleeves from the arm skin (same weights): skin between the short sleeve's end and the wrist, pushed out
     perpendicular to the arm bones."""
     sl = dup(arms, name, coll); sl.data.materials.clear(); sl.data.materials.append(mat)
@@ -447,8 +447,8 @@ def build_long_sleeves(arms, shirt, coll, rig, mat, name='Sleeves', cuff_back=0.
     new = {}
     for i, p in enumerate(world_verts(sl)):
         s_ = side(p); t, q = _proj(p, ch[s_]); rv = p - q; r = rv.length or 1e-6
-        loose = 0.004 + 0.003 * max(0.0, min(1.0, (t - end.get(s_, 0.1)) / 0.12))
-        new[i] = q + rv / r * (r + loose)
+        lo = loose[0] + (loose[1] - loose[0]) * max(0.0, min(1.0, (t - end.get(s_, 0.1)) / 0.12))
+        new[i] = q + rv / r * (r + lo)
     set_world(sl, new)
     sol = sl.modifiers.new('Solidify', 'SOLIDIFY'); sol.thickness = 0.003; sol.offset = 1
     return sl
@@ -582,16 +582,24 @@ def boss_field(p):
     d = Vector()
     # jaw / jowls: widen the lower face and neck (z 1.36-1.54), strongest at the jaw line
     jw = smooth(1.36, 1.43, p.z) * (1 - smooth(1.50, 1.56, p.z))
-    d.x += p.x * 0.10 * jw
+    d.x += p.x * 0.15 * jw
+    # a broader, older head (owner 2026-12-17: v7 still read as Joe): wider-set eyes and cheekbones, ears larger and
+    # standing out, hooded upper lids, a fleshier nose that droops a little
+    hw = smooth(1.42, 1.48, p.z) * (1 - smooth(1.64, 1.70, p.z))
+    d.x += p.x * 0.07 * hw
+    ear = smooth(0.078, 0.088, abs(p.x)) * smooth(1.525, 1.54, p.z) * (1 - smooth(1.615, 1.63, p.z)) * smooth(0.03, 0.0, p.y) * smooth(-0.07, -0.05, p.y)
+    d.x += math.copysign(1, p.x) * (abs(p.x) - 0.078) * 0.45 * ear; d.z += (p.z - 1.575) * 0.18 * ear
+    hood = smooth(1.594, 1.598, p.z) * (1 - smooth(1.600, 1.608, p.z)) * smooth(0.012, 0.02, abs(p.x)) * (1 - smooth(0.05, 0.06, abs(p.x))) * smooth(-0.10, -0.115, p.y)
+    d.z += -0.0022 * hood; d.y += -0.0012 * hood
     d.y += max(0.0, p.y + 0.02) * 0.06 * jw                     # a little fuller under the jaw at the back
     d.z += -0.004 * jw * smooth(-0.05, -0.12, p.y)              # chin slightly lower
     # a different face on the same topology: bigger nose, fuller cheeks, double chin, heavier brow (eyes untouched)
     nc = Vector((0.0, -0.140, 1.548)); dn = (p - nc).length
-    if dn < 0.032 and p.y < -0.118: d += (p - nc) * 0.28 * (1 - smooth(0.012, 0.032, dn))
+    if dn < 0.036 and p.y < -0.118: f_ = 1 - smooth(0.012, 0.036, dn); d += (p - nc) * 0.42 * f_; d.z += -0.003 * f_
     ch_w = smooth(1.465, 1.49, p.z) * (1 - smooth(1.545, 1.565, p.z)) * smooth(0.035, 0.06, abs(p.x)) * smooth(-0.04, -0.07, p.y)
     d.x += math.copysign(0.007, p.x) * ch_w; d.y += -0.004 * ch_w
     dc = smooth(1.40, 1.425, p.z) * (1 - smooth(1.455, 1.475, p.z)) * smooth(-0.02, -0.06, p.y) * (1 - smooth(0.03, 0.07, abs(p.x)))
-    d.y += -0.011 * dc; d.z += -0.004 * dc
+    d.y += -0.016 * dc; d.z += -0.006 * dc
     bw = smooth(1.598, 1.606, p.z) * (1 - smooth(1.625, 1.64, p.z)) * smooth(-0.105, -0.125, p.y)
     d.y += -0.003 * bw; d.z += -0.0015 * bw
     # belly: forward bulge centred at z 1.0, plus some width
@@ -702,6 +710,40 @@ def eyes_brown(px, w, h):
     px[..., 0] = np.where(m, lum * 1.25, r); px[..., 1] = np.where(m, lum * 0.82, g); px[..., 2] = np.where(m, lum * 0.50, b); return px
 
 
+WAIST_Z = 0.958           # top of the shorts / trousers waistband (rest pose, world z)
+
+
+def tuck_and_belt(shirt, trousers, coll, rig, mat, buckle_mat, name, h=0.032):
+    """Tucked-in shirt: the shirt ends inside a belt band (h tall, top at WAIST_Z) that sits 3 mm outside both the
+    trousers and the shirt; a flat buckle on the front. Weights from the trousers."""
+    z1 = WAIST_Z + 0.002; z0 = z1 - h
+    bm = bmesh.new(); bm.from_mesh(shirt.data); M = shirt.matrix_world
+    bmesh.ops.delete(bm, geom=[f for f in bm.faces if max((M @ v.co).z for v in f.verts) < z0 + 0.010], context='FACES')
+    bmesh.ops.delete(bm, geom=[v for v in bm.verts if not v.link_faces], context='VERTS')
+    bm.to_mesh(shirt.data); bm.free(); shirt.data.update()
+    trees = [bvh_of(trousers), bvh_of(shirt)]; c = Vector((0, 0.01, 0)); N = 72; verts = []
+    for z in (z0, z1):
+        for k in range(N):
+            th = 2 * math.pi * k / N; o = Vector((math.cos(th), math.sin(th), 0)); r = 0.0
+            for t in trees:
+                hh = t.ray_cast(Vector((c.x, c.y, z)) + o * 0.4, -o, 0.4)
+                if hh[0] is not None: r = max(r, (Vector((hh[0].x - c.x, hh[0].y - c.y, 0))).length)
+            verts.append(Vector((c.x, c.y, z)) + o * ((r or 0.15) + 0.005))
+    faces = [(k, (k + 1) % N, N + (k + 1) % N, N + k) for k in range(N)]
+    belt = add_mesh(name, verts, faces, coll, rig, mat)
+    sol = belt.modifiers.new('Solidify', 'SOLIDIFY'); sol.thickness = 0.004; sol.offset = 0
+    copy_weights_nearest(belt, trousers, range(len(verts)))
+    fy = min(v.y for v in verts) - 0.005; zc = (z0 + z1) / 2; bw, bh = 0.022, h + 0.004
+    bv = [Vector((x, fy, z)) for z in (zc - bh / 2, zc + bh / 2) for x in (-bw / 2, bw / 2)]
+    bo = add_mesh(f'{name}_Buckle', bv, [(0, 1, 3, 2)], coll, rig, buckle_mat)
+    s2 = bo.modifiers.new('Solidify', 'SOLIDIFY'); s2.thickness = 0.003; s2.offset = 0
+    copy_weights_nearest(bo, trousers, range(len(bv)))
+    for o in (belt, bo):
+        for p in o.data.polygons: p.use_smooth = True
+    return [belt, bo]
+
+
+
 # ---------------------------------------------------------------- main
 def main():
     bpy.ops.wm.open_mainfile(filepath=SRC)
@@ -713,16 +755,25 @@ def main():
 
     # ---------- Joe's office outfit
     oc = bpy.data.collections.new('OUTFIT_office'); bpy.context.scene.collection.children.link(oc)
-    navy = mat_plain('LIB_polo_navy', srgb('#2B3A52'), 0.85, bump_scale=0.25, sheen=0.3)
-    navy_sl = navy
-    grey = mat_plain('LIB_trousers_grey', srgb('#575C64'), 0.78, bump_scale=0.15, sheen=0.2)
-    btn = mat_plain('LIB_button', srgb('#E8E2D6'), 0.4)
-    polo = dup(src['TShirt'], 'OUT_Polo', oc); polo.data.materials.clear(); polo.data.materials.append(navy); polo.data.materials.append(navy_sl)
-    outfit = [polo, build_collar(polo, oc, rig, navy, [src['Face'], src['Arms']], name='OUT_PoloCollar')]
-    outfit += front_strip(polo, oc, rig, navy, NECK_TOP - 0.13, NECK_TOP - 0.012, 0.028, 'OUT_PoloPlacket', buttons=2, button_mat=btn)
-    outfit += build_trousers(src['Legs'], src['Shorts'], oc, rig, grey, torso=src['Arms'], name='OUT_Trousers')
-    shoe_img = {'Shoes_BC.png': image_copy(bpy.data.images['Shoes_BC.png'], 'LIB_shoes_brown_BC', px_tint((0.55, 0.36, 0.22)))}
-    shoes = dup(src['Shoes'], 'OUT_Shoes', oc); shoes.data.materials[0] = mat_tinted(src['Shoes'].data.materials[0], 'LIB_shoes_brown', shoe_img)
+    # owner reference 2026-12-17: white long-sleeve dress shirt, point collar, open top button, no tie, tucked into black
+    # trousers with a black belt
+    white = mat_plain('LIB_shirt_white', srgb('#EEEEEC'), 0.62, bump_scale=0.06, sheen=0.1)
+    black = mat_plain('LIB_trousers_black', srgb('#1E1F22'), 0.72, bump_scale=0.12, sheen=0.2)
+    btn = mat_plain('LIB_button_white', srgb('#F4F2EC'), 0.35)
+    beltm = mat_plain('LIB_belt_black', srgb('#141313'), 0.35)
+    buckle = mat_plain('LIB_buckle', srgb('#9A9894'), 0.25)
+    shirt_j = dup(src['TShirt'], 'OUT_Shirt', oc); shirt_j.data.materials.clear(); shirt_j.data.materials.append(white); shirt_j.data.materials.append(white)
+    fit_shirt(shirt_j, src['Arms'], ease_low=0.012); bpy.context.view_layer.update()
+    col_j, front_j = build_dress_collar(shirt_j, oc, rig, white, [src['Face'], src['Arms']], name='OUT_Collar', gap_deg=13.0, stand_back=0.016, stand_front=0.011, point_len=0.050, point_spread_deg=12.0)
+    outfit = [shirt_j, col_j]
+    outfit.append(build_long_sleeves(src['Arms'], shirt_j, oc, rig, white, name='OUT_Sleeves', start_at_shoulder=0.035, overlap=0.0, loose=(0.003, 0.005)))
+    bm = bmesh.new(); bm.from_mesh(shirt_j.data)                        # the tee's short sleeves go, long sleeves replace them
+    bmesh.ops.delete(bm, geom=[f for f in bm.faces if f.material_index == 1], context='FACES'); bm.to_mesh(shirt_j.data); bm.free()
+    outfit += front_strip(shirt_j, oc, rig, white, WAIST_Z - 0.026, front_j[2] - 0.004, 0.024, 'OUT_Placket', lift=0.0009, buttons=5, button_mat=btn)
+    tr_j = build_trousers(src['Legs'], src['Shorts'], oc, rig, black, torso=src['Arms'], name='OUT_Trousers')
+    outfit += tr_j + tuck_and_belt(shirt_j, tr_j[0], oc, rig, beltm, buckle, 'OUT_Belt')
+    shoe_img = {'Shoes_BC.png': image_copy(bpy.data.images['Shoes_BC.png'], 'LIB_shoes_black_BC', px_tint((0.20, 0.18, 0.17)))}
+    shoes = dup(src['Shoes'], 'OUT_Shoes', oc); shoes.data.materials[0] = mat_tinted(src['Shoes'].data.materials[0], 'LIB_shoes_black', shoe_img)
     outfit.append(shoes)
 
     # ---------- the boss (CH02): full copy of the base body on his own rig
