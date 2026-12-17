@@ -19,17 +19,17 @@
    "role": "absurd beat"
   },
   {
-   "phrase": 11,
+   "phrase": 17,
    "word": "Monday.",
    "role": "turn"
   },
   {
-   "phrase": 14,
+   "phrase": 20,
    "word": "salary,",
    "role": "punchline"
   },
   {
-   "phrase": 21,
+   "phrase": 27,
    "word": "meeting.",
    "role": "final punchline"
   }
@@ -570,46 +570,210 @@
      {
       "id": "S20",
       "start": 0.0,
-      "end": 1.9,
+      "end": 2.6333,
       "preset": "env_establishing",
       "why": "wide: He finally has time for the gym,",
       "viewpoint": "gym_corner_SE"
-     },
+     }
+    ],
+    "body": [],
+    "face": [
+     {
+      "expr": "EXP_01_NEUTRAL",
+      "t": 0.0,
+      "why": "S20"
+     }
+    ],
+    "gaze": []
+   }
+  },
+  {
+   "id": "SC4",
+   "environment": "home_living",
+   "transition_in": "location_change",
+   "marks": {
+    "hl_spot": [
+     0.9,
+     -0.6
+    ],
+    "hl_away": [
+     -1.27,
+     -0.6
+    ]
+   },
+   "start": {
+    "mark": "hl_spot",
+    "heading": 10
+   },
+   "legs": [
+    {
+     "name": "later",
+     "via": [],
+     "stop": "hl_away",
+     "speed": 1.0,
+     "mark_tolerance": 0.3,
+     "t_start": 8.0
+    }
+   ],
+   "viewpoints": {
+    "hl_est": [
+     1.6,
+     -4.2,
+     2.0
+    ],
+    "hl_follow": [
+     0.0,
+     -3.4,
+     1.5
+    ]
+   },
+   "establishing_viewpoint": "hl_est",
+   "follow_viewpoint": "hl_follow",
+   "directed": {
+    "shots": [
      {
       "id": "S21",
-      "start": 1.9,
-      "end": 3.6333,
-      "preset": "prop_insert",
+      "start": 0.0,
+      "end": 1.2667,
+      "preset": "medium_full",
       "why": "insert: his hobbies,",
-      "prop": "dumbbell_rack",
-      "anchor": "look_at",
-      "from": [
-       1.9,
-       2.3,
-       1.3
-      ],
-      "framing_m": 1.1
-     },
+      "az": 20
+     }
+    ],
+    "body": [],
+    "face": [
+     {
+      "expr": "LIB_CONTENT_SMILE",
+      "t": 0.0,
+      "why": "S21"
+     }
+    ],
+    "gaze": []
+   }
+  },
+  {
+   "id": "SC5",
+   "environment": "home_bedroom",
+   "transition_in": "location_change",
+   "marks": {
+    "hb_bedside": [
+     -1.2,
+     0.85
+    ],
+    "hb_away": [
+     -1.27,
+     -1.5
+    ]
+   },
+   "start": {
+    "mark": "hb_bedside",
+    "heading": -5
+   },
+   "legs": [
+    {
+     "name": "later",
+     "via": [],
+     "stop": "hb_away",
+     "speed": 1.0,
+     "mark_tolerance": 0.3,
+     "t_start": 8.0
+    }
+   ],
+   "viewpoints": {
+    "hb_est": [
+     1.6,
+     -4.2,
+     2.0
+    ],
+    "hb_follow": [
+     -0.2,
+     -3.4,
+     1.5
+    ]
+   },
+   "establishing_viewpoint": "hb_est",
+   "follow_viewpoint": "hb_follow",
+   "directed": {
+    "shots": [
      {
       "id": "S22",
-      "start": 3.6333,
-      "end": 5.4,
+      "start": 0.0,
+      "end": 1.5,
       "preset": "medium_full",
       "why": "medium: and a decent night's sleep.",
-      "az": 0
-     },
+      "az": -25
+     }
+    ],
+    "body": [],
+    "face": [
+     {
+      "expr": "RELIEF",
+      "t": 0.0,
+      "why": "S22"
+     }
+    ],
+    "gaze": []
+   }
+  },
+  {
+   "id": "SC6",
+   "environment": "gym",
+   "transition_in": "location_change",
+   "start": {
+    "mark": "sign_mark",
+    "heading": 40
+   },
+   "legs": [
+    {
+     "name": "later",
+     "via": [],
+     "stop": [
+      -1.5,
+      1.6
+     ],
+     "speed": 1.0,
+     "mark_tolerance": 0.3,
+     "t_start": 10.0
+    }
+   ],
+   "viewpoints": {
+    "gym_corner_SE": [
+     3.5,
+     -4.6,
+     2.5
+    ],
+    "gym_mid_E": [
+     3.4,
+     0.8,
+     1.9
+    ],
+    "gym_near_sign": [
+     2.8,
+     -3.6,
+     1.7
+    ]
+   },
+   "establishing_viewpoint": "gym_corner_SE",
+   "follow_viewpoint": "gym_mid_E",
+   "door_point": [
+    -1.5,
+    4.0,
+    1.0
+   ],
+   "directed": {
+    "shots": [
      {
       "id": "S23",
-      "start": 5.4,
-      "end": 7.9,
+      "start": 0.0,
+      "end": 2.5,
       "preset": "medium_full",
       "why": "waist-up: For once, life is actually",
       "az": 0
      },
      {
       "id": "S24",
-      "start": 7.9,
-      "end": 8.8333,
+      "start": 2.5,
+      "end": 3.4333,
       "preset": "medium_close_up",
       "why": "reaction: good.",
       "az": 0
@@ -618,23 +782,18 @@
     "body": [
      {
       "preset": "COMEDY_RECOVERY",
-      "t": 5.4
+      "t": 0.0
      }
     ],
     "face": [
      {
-      "expr": "EXP_01_NEUTRAL",
-      "t": 0.0,
-      "why": "S20"
-     },
-     {
       "expr": "RELIEF",
-      "t": 3.6333,
-      "why": "S22"
+      "t": 0.0,
+      "why": "S23"
      },
      {
       "expr": "LIB_CONTENT_SMILE",
-      "peak_at": 7.903,
+      "peak_at": 2.503,
       "word": "good. 43.07",
       "why": "S24 anchor"
      }
@@ -643,7 +802,7 @@
    }
   },
   {
-   "id": "SC4",
+   "id": "SC7",
    "environment": "office",
    "transition_in": "time_jump",
    "start": {
@@ -936,7 +1095,7 @@
    }
   },
   {
-   "id": "SC5",
+   "id": "SC8",
    "environment": "office",
    "transition_in": "time_jump",
    "marks": {
@@ -1160,7 +1319,7 @@
    }
   },
   {
-   "id": "SC6",
+   "id": "SC9",
    "environment": "office",
    "transition_in": "time_jump",
    "start": {

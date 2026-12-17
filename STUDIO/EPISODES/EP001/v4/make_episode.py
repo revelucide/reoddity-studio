@@ -2,8 +2,11 @@
 import json, copy, sys
 sys.path.insert(0, '/home/claude/g1/v4'); from base_episode import EP
 USE_PROPS = '--props' in sys.argv; USE_LIB = '--lib' in sys.argv
+RETIME = {'S20': (1055, 1133), 'S21': (1134, 1171), 'S22': (1172, 1216)}
 SL = json.load(open('/home/claude/g1/shotlist.json'))['shots']
-SCF = [0, 763, 1055, 1320, 1864, 2287, 2806]                     # validated preview-v2 scene cuts (scene_windows)
+for _s in SL:                                                    # H1/H2 scene split: the runner cuts at the word boundaries (scene_windows)
+    if _s['id'] in RETIME: _s['f0'], _s['f1'] = RETIME[_s['id']]
+SCF = [0, 763, 1055, 1134, 1172, 1217, 1320, 1864, 2287, 2806]   # preview v4 scene cuts (scene_windows; gym split for Home Kit H1/H2)
 OFFICE_VP = {"office_NW_high": [-2.6, 2.2, 2.1], "office_S_west_high": [-0.8, -2.3, 2.0], "office_S_mid": [0.4, -2.25, 1.6], "office_E_mid": [2.7, 0.3, 1.65]}
 # group-A realisation of every shot whose storyboard needs a held item (graphics Q6, Home Kit PR #10) or a prop not yet in the library
 A = {
@@ -12,10 +15,10 @@ A = {
  'S08': dict(preset='prop_insert', prop='window_N1', anchor='look_at'),
  'S12': dict(preset='prop_insert', prop='bookshelf', anchor='look_at'),
  'S18': dict(preset='prop_insert', prop='window_N1', anchor='look_at', **{'from': [0.2, 1.2, 1.15]}, framing_m=1.0),
- 'S21': dict(preset='prop_insert', prop='dumbbell_rack', anchor='look_at', **{'from': [1.9, 2.3, 1.3]}, framing_m=1.1),   # frontal, 1.6 m (default side angle had the rack side within 1 m)
+ 'S21': dict(preset='medium_full', body='IDLE_RELAXED', expr='LIB_CONTENT_SMILE', az=20),   # H1: Joe in the Home Kit living room (owner 2026-12-17)
  'S23': dict(preset='medium_full'),                                # slow_push_in reached his face while he walks (held face cut)
  'S44': dict(preset='medium_close_up'),                            # quick_reaction_zoom lost his head while he walks in
- 'S22': dict(preset='medium_full'),
+ 'S22': dict(preset='medium_full', body='IDLE_RELAXED', az=-25),   # H2: Joe beside the bed, Home Kit bedroom (owner 2026-12-17)
  'S27': dict(preset='prop_insert', prop='desk', anchor='look_at'),
  'S32': dict(preset='waist_up', body='DISBELIEF_HANDS_OUT', expr='EXP_05_DISBELIEF'),   # medium_full left DISBELIEF unreadable
  'S38': dict(preset='prop_insert', prop='poster', anchor='look_at'),
@@ -64,9 +67,10 @@ for k, sc in enumerate(ep['scenes']):
         if pr == 'env_establishing':
             vp = o.get('viewpoint') or next((v for v in OFFICE_VP if v in (s['prop_or_graphic'] or '')), None) or ('gym_corner_SE' if sc['environment'] == 'gym' else 'office_NW_high')
             sh['viewpoint'] = vp
+        elif 'az' in o: sh['az'] = o['az']
         elif s['cam_azimuth_deg'] is not None and pr not in ('reveal',): sh['az'] = s['cam_azimuth_deg']
-        if sc['id'] == 'SC5' and pr in CLOSE and sh.get('az', 0) < 30: log.append(f'{s["id"]}: {pr} az {sh.get("az", 0)} -> 35 (camera clear of the desk edge)'); sh['az'] = 35
-        if sc['id'] in ('SC1', 'SC5') and pr in WIDE_DESK and sh.get('az', 0) < 45: log.append(f'{s["id"]}: {pr} az {sh.get("az", 0)} -> 50 (open floor side, off the desk)'); sh['az'] = 50
+        if sc['id'] == 'SC8' and pr in CLOSE and sh.get('az', 0) < 30: log.append(f'{s["id"]}: {pr} az {sh.get("az", 0)} -> 35 (camera clear of the desk edge)'); sh['az'] = 35
+        if sc['id'] in ('SC1', 'SC8') and pr in WIDE_DESK and sh.get('az', 0) < 45: log.append(f'{s["id"]}: {pr} az {sh.get("az", 0)} -> 50 (open floor side, off the desk)'); sh['az'] = 50
         shots.append(sh)
         b = o['body'] if 'body' in o else s['body']
         b = (b or '').split(' ')[0] or None

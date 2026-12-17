@@ -1,0 +1,39 @@
+# EP001 "What If Every Day Lasted 48 Hours?" — owner's script, words verbatim as supplied 2026-12-16. Scene markers and *anchors* added by Claude (draft, pending owner approval).
+# Format (Stage 4.1 transcript): one phrase per line, *emphasis* = mandatory anchor. Scene markers "## SCENE <id> <environment> <transition>".
+## SCENE SC1 office open
+What if every day suddenly lasted forty eight hours instead of twenty four?
+Sounds amazing, right?
+Twice as much time to do whatever you want.
+You see, if Earth rotated slowly enough, our days and nights would become twice as long.
+The Sun would stay up longer.
+Nights would feel endless.
+And your body clock? Completely *screwed.*
+## SCENE SC2 office time_jump
+But Joe was absolutely loving it.
+He finishes his eight-hour shift, looks outside, and it's still broad *daylight.*
+## SCENE SC3 gym location_change
+He finally has time
+for the gym,
+## SCENE SC4 home_living location_change
+his
+hobbies, and
+## SCENE SC5 home_bedroom location_change
+a decent
+night's sleep.
+## SCENE SC6 gym location_change
+For once,
+life is actually *good.*
+## SCENE SC7 office time_jump
+Until *Monday.*
+His boss sends a company-wide announcement.
+"Great news, everyone! Since days are now twice as long, we're introducing *sixteen* hour shifts!"
+Same *salary,* of course.
+Joe just stares at the screen.
+## SCENE SC8 office time_jump
+But here's the best part.
+The company calls it a work-life *balance* initiative.
+And just when Joe thinks things can't possibly get worse, another notification appears.
+## SCENE SC9 office time_jump
+"Mandatory team-building meeting. *Eight* hours. Attendance required."
+Turns out Earth didn't give Joe more free time.
+It just gave his boss more places to schedule a fucking *meeting.*
