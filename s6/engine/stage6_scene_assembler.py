@@ -261,6 +261,10 @@ def compile_scene(P, env, OUT, timing_path):
     if P['stage6'].get('placed_props'):                                  # C3: asset-library props join the environment collection (lit like it)
         import stage6_library as LIBP
         placed_rep = LIBP.append_into_scene(P['stage6']['placed_props'], dst.collections[0])
+    screen_rep = []
+    if P['stage6'].get('screen'):                                        # C2: screen graphics on the set's display surface
+        import stage6_screen as SCR
+        screen_rep = SCR.build_in_scene(P['stage6']['screen'], dst.collections[0], FPS, NF)
     arm.animation_data_create(); order = sorted(arm.pose.bones, key=lambda b: len(b.parent_recursive))
     for pb in arm.pose.bones: pb.rotation_mode = 'QUATERNION'
     act = bpy.data.actions.new(f'S6_{sid}_BODY'); act.use_fake_user = True; arm.animation_data.action = act; J = []; FC = []
@@ -314,7 +318,7 @@ def compile_scene(P, env, OUT, timing_path):
     content_key = DM.sha_obj(dict(plan=vol, tracks=DM.sha_obj(tracks), staged=DM.sha(P['environment']['blend']), character=fp1, look=sig))   # render cache identity
     rep = dict(scene=sid, blend=blend, frames=NF, content_key=content_key, shots=len(P['camera']['shots']), inserts=P['camera'].get('inserts_log', []), env_camera_fixes=P['camera']['environment_log'], framing_fixes=P['camera']['framing_log'], hand_framing=FRAME.summary(cams[:NF], states6),
                readability=P['camera']['readability'], character_fingerprint=dict(candidate=fp0, compiled=fp1, unchanged=fp0 == fp1), missing_images=missing_img, look_signature=sig,
-               occlusion=occ, caption_safe=csafe, placed_props=placed_rep)
+               occlusion=occ, caption_safe=csafe, placed_props=placed_rep, screen=screen_rep)
     json.dump(rep, open(f'{OUT}/{sid}_compile.json', 'w'), indent=1, default=list); return rep
 def staged_look_signature(staged_blend, env_name=None):
     import bpy
