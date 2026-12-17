@@ -6,6 +6,12 @@ RETIME = {'S20': (1055, 1133), 'S21': (1134, 1171), 'S22': (1172, 1216)}
 SL = json.load(open('/home/claude/g1/shotlist.json'))['shots']
 for _s in SL:                                                    # H1/H2 scene split: the runner cuts at the word boundaries (scene_windows)
     if _s['id'] in RETIME: _s['f0'], _s['f1'] = RETIME[_s['id']]
+# O8 comedy pass: "salary," lands on a deadpan hold to camera, "of course." on the SAME SALARY screen, then Joe stares (held beat)
+_S = {x['id']: x for x in SL}; _S['S33']['f1'] = 1745
+_b = dict(_S['S33'], id='S33b', f0=1746, f1=1790, preset='prop_insert', shot_type='insert', words='of course.', body=None, expression=None,
+          anchor_word_start_s=None, punchline=None, prop_or_graphic='ep_scr_same_salary')
+_S['S34'].update(f0=1791, f1=1863, words='Joe just stares at the screen.')
+SL = [x for x in SL if x['id'] != 'S35']; SL.insert(SL.index(_S['S34']), _b)
 SCF = [0, 763, 1055, 1134, 1172, 1217, 1320, 1864, 2287, 2806]   # preview v4 scene cuts (scene_windows; gym split for Home Kit H1/H2)
 OFFICE_VP = {"office_NW_high": [-2.6, 2.2, 2.1], "office_S_west_high": [-0.8, -2.3, 2.0], "office_S_mid": [0.4, -2.25, 1.6], "office_E_mid": [2.7, 0.3, 1.65]}
 # group-A realisation of every shot whose storyboard needs a held item (graphics Q6, Home Kit PR #10) or a prop not yet in the library
@@ -18,7 +24,7 @@ A = {
  'S18': dict(preset='prop_insert', prop='window_N1', anchor='look_at', **{'from': [0.2, 1.2, 1.15]}, framing_m=1.0),
  'S21': dict(preset='medium_full', body='IDLE_RELAXED', expr='LIB_CONTENT_SMILE', az=20),   # H1: Joe in the Home Kit living room (owner 2026-12-17)
  'S23': dict(preset='medium_full'),                                # slow_push_in reached his face while he walks (held face cut)
- 'S44': dict(preset='medium_close_up'),                            # quick_reaction_zoom lost his head while he walks in
+ 'S44': dict(preset='medium_close_up', body='COMEDY_DOUBLE_TAKE'),   # quick_reaction_zoom lost his head while he walks in; O8: double take on "Eight" (SURPRISE_RECOIL's weight shift is rejected on a walking base)
  'S22': dict(preset='medium_full', body='IDLE_RELAXED', az=-25),   # H2: Joe beside the bed, Home Kit bedroom (owner 2026-12-17)
  'S27': dict(preset='prop_insert', prop='desk', anchor='look_at'),
  'S32': dict(preset='waist_up', body='DISBELIEF_HANDS_OUT', expr='EXP_05_DISBELIEF'),   # medium_full left DISBELIEF unreadable
@@ -26,13 +32,20 @@ A = {
  'S42': dict(preset='quick_reaction_zoom', body='SURPRISE_SMALL', expr='EXP_08_SHOCKED'),
  'S43': dict(preset='env_establishing', viewpoint='office_NW_high'),
  'S48': dict(preset='prop_insert', prop='chair', anchor='look_at', **{'from': [2.35, 1.85, 1.2]}, framing_m=1.0),
+ # O8 comedy pass (delegated): stronger reactions on the punch words, deadpan holds to camera, gym played big
+ 'S20': dict(preset='full_body_wide', expr='LIB_DELIGHTED'),
+ 'S24': dict(preset='medium_close_up', body='IDLE_RELAXED', expr='LIB_DELIGHTED'),
+ 'S31': dict(preset='medium_close_up', body='SURPRISE_SMALL', expr='EXP_08_SHOCKED'),   # he is walking: SURPRISE_RECOIL's weight shift is rejected there
+ 'S33': dict(preset='static_deadpan_hold', az=0, body='COMEDY_HOLD', expr='EXP_02_DEADPAN'),
+ 'S34': dict(preset='static_deadpan_hold', az=0, body='IDLE_NEUTRAL', expr='EXP_02_DEADPAN'),
 }
 SCREEN_FROM = dict(preset='prop_insert', prop='screen', anchor='read_center', **{'from': [1.9, 2.3, 1.55]}, framing_m=0.9)   # NE of the desk, 1.86 m: Joe out of frame, no blocker within 1 m
-SCREENS = {'S27': 'ep_scr_announcement', 'S29': 'ep_scr_great_news', 'S32': 'ep_scr_16h_shifts', 'S42': 'ep_scr_notification', 'S43': 'ep_scr_meeting'}   # C2 (Q6 approved)
+SCREENS = {'S33b': 'ep_scr_same_salary', 'S27': 'ep_scr_announcement', 'S29': 'ep_scr_great_news', 'S32': 'ep_scr_16h_shifts', 'S42': 'ep_scr_notification', 'S43': 'ep_scr_meeting'}   # C2 (Q6 approved)
 CALM = {'S13', 'S26', 'S31'}   # snap zoom / tight deadpan hold under a caption: medium close-up so the face clears the caption box (owner 2026-12-17)
 PROPS_ON = {   # library props placed with C3 (PLACED below); camera points chosen inside the room, clear of Joe's marks and the desk volume
+ 'S02': dict(preset='prop_insert', prop='ep_wall_clock_tl', anchor='look_at', **{'from': [-0.6, 1.0, 1.75]}, framing_m=0.8),   # O8: time-lapse that barely moves
  'S07': dict(preset='prop_insert', prop='ep_globe', anchor='look_at', **{'from': [-0.45, -0.05, 1.25]}, framing_m=0.6),   # >1 m from globe/desk/monitor (occlusion gate)
- 'S12': dict(preset='prop_insert', prop='ep_wall_clock', anchor='look_at', **{'from': [-0.6, 1.0, 1.75]}, framing_m=0.8),
+ 'S12': dict(preset='prop_insert', prop='ep_wall_clock_tl', anchor='look_at', **{'from': [-0.6, 1.0, 1.75]}, framing_m=0.8),   # SC1 carries the time-lapse clock (O8)
  'S38': dict(preset='prop_insert', prop='ep_poster_wlb', anchor='look_at', **{'from': [-1.6, 0.7, 1.6]}, framing_m=1.3),
  'S48': dict(preset='prop_insert', prop='ep_calendar', anchor='read_center', **{'from': [1.8, 0.3, 1.6]}, framing_m=1.0),
 }
@@ -50,6 +63,8 @@ for k, sc in enumerate(ep['scenes']):
     f0s, f1s = SCF[k], SCF[k + 1]; dur = (f1s - f0s) / 30
     if sc['environment'] == 'office': sc['viewpoints'] = dict(OFFICE_VP, **sc['viewpoints'])
     if USE_PROPS and sc['environment'] == 'office': sc['placed_props'] = copy.deepcopy(PLACED)
+    if USE_PROPS and sc['id'] == 'SC1': sc['placed_props'] = [dict(p, id='ep_wall_clock_tl') if p['id'] == 'ep_wall_clock' else p for p in sc['placed_props']]
+    if USE_PROPS and sc['environment'] == 'office' and sc['id'] in ('SC7', 'SC8', 'SC9'): sc['placed_props'].append(dict(id='ep_briefcase', pos=[1.9, 1.5, 0.0], rot=90))   # O7
     shots, body, face, gaze, scr = [], [], [], [], []
     for s in [x for x in SL if f0s <= x['f0'] < f1s]:
         o = A.get(s['id'], {})

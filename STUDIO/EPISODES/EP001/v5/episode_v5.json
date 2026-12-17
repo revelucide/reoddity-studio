@@ -105,7 +105,7 @@
      "at": 1.0
     },
     {
-     "id": "ep_wall_clock",
+     "id": "ep_wall_clock_tl",
      "wall": "N",
      "at": -1.0
     },
@@ -135,14 +135,14 @@
       "end": 3.3667,
       "preset": "prop_insert",
       "why": "insert: suddenly lasted forty eight",
-      "prop": "desk",
+      "prop": "ep_wall_clock_tl",
       "anchor": "look_at",
       "from": [
-       2.5,
-       0.0,
-       1.45
+       -0.6,
+       1.0,
+       1.75
       ],
-      "framing_m": 1.1
+      "framing_m": 0.8
      },
      {
       "id": "S03",
@@ -229,7 +229,7 @@
       "end": 24.4667,
       "preset": "prop_insert",
       "why": "insert: And your body clock? Completely",
-      "prop": "ep_wall_clock",
+      "prop": "ep_wall_clock_tl",
       "anchor": "look_at",
       "from": [
        -0.6,
@@ -571,15 +571,14 @@
       "id": "S20",
       "start": 0.0,
       "end": 2.6333,
-      "preset": "env_establishing",
-      "why": "wide: He finally has time for the gym,",
-      "viewpoint": "gym_corner_SE"
+      "preset": "full_body_wide",
+      "why": "wide: He finally has time for the gym,"
      }
     ],
     "body": [],
     "face": [
      {
-      "expr": "EXP_01_NEUTRAL",
+      "expr": "LIB_DELIGHTED",
       "t": 0.0,
       "why": "S20"
      }
@@ -792,7 +791,7 @@
       "why": "S23"
      },
      {
-      "expr": "LIB_CONTENT_SMILE",
+      "expr": "LIB_DELIGHTED",
       "peak_at": 2.503,
       "word": "good. 43.07",
       "why": "S24 anchor"
@@ -878,6 +877,15 @@
       0.72,
       0.76
      ]
+    },
+    {
+     "id": "ep_briefcase",
+     "pos": [
+      1.9,
+      1.5,
+      0.0
+     ],
+     "rot": 90
     }
    ],
    "directed": {
@@ -970,25 +978,33 @@
      {
       "id": "S33",
       "start": 13.2667,
-      "end": 14.7333,
-      "preset": "medium_close_up",
+      "end": 14.2,
+      "preset": "static_deadpan_hold",
       "why": "close-up: salary, of course.",
       "az": 0
      },
      {
-      "id": "S34",
-      "start": 14.7333,
-      "end": 16.9333,
-      "preset": "medium_close_up",
-      "why": "POV: Joe just stares",
-      "az": 0
+      "id": "S33b",
+      "start": 14.2,
+      "end": 15.7,
+      "preset": "prop_insert",
+      "why": "insert: of course.",
+      "prop": "screen",
+      "anchor": "read_center",
+      "from": [
+       1.9,
+       2.3,
+       1.55
+      ],
+      "framing_m": 0.9
      },
      {
-      "id": "S35",
-      "start": 16.9333,
+      "id": "S34",
+      "start": 15.7,
       "end": 18.1333,
-      "preset": "reveal",
-      "why": "over-the-shoulder: at the screen."
+      "preset": "static_deadpan_hold",
+      "why": "POV: Joe just stares at the screen.",
+      "az": 0
      }
     ],
     "body": [
@@ -1047,14 +1063,20 @@
       "why": "S32 insert: face off screen"
      },
      {
-      "expr": "EXP_06_ANNOYED",
+      "expr": "EXP_02_DEADPAN",
       "peak_at": 13.3,
       "word": "salary, 57.30",
       "why": "S33 anchor"
      },
      {
+      "expr": "EXP_01_NEUTRAL",
+      "t": 14.2,
+      "onset_s": 0.3,
+      "why": "S33b insert: face off screen"
+     },
+     {
       "expr": "EXP_02_DEADPAN",
-      "t": 14.7333,
+      "t": 15.7,
       "why": "S34"
      }
     ],
@@ -1090,6 +1112,11 @@
       "graphic": "ep_scr_16h_shifts",
       "start": 11.3667,
       "end": 13.2667
+     },
+     {
+      "graphic": "ep_scr_same_salary",
+      "start": 14.2,
+      "end": 15.7
      }
     ]
    }
@@ -1176,6 +1203,15 @@
       0.72,
       0.76
      ]
+    },
+    {
+     "id": "ep_briefcase",
+     "pos": [
+      1.9,
+      1.5,
+      0.0
+     ],
+     "rot": 90
     }
    ],
    "directed": {
@@ -1395,6 +1431,15 @@
       0.72,
       0.76
      ]
+    },
+    {
+     "id": "ep_briefcase",
+     "pos": [
+      1.9,
+      1.5,
+      0.0
+     ],
+     "rot": 90
     }
    ],
    "directed": {
@@ -1480,7 +1525,7 @@
     ],
     "body": [
      {
-      "preset": "SURPRISE_SMALL",
+      "preset": "COMEDY_DOUBLE_TAKE",
       "t": 2.807
      },
      {
