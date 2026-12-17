@@ -2,7 +2,7 @@
 # Warm Studio style: flat painted colours from the Stage 5 palette, painted textures via the approved stage5_painter (read only), own
 # material prefix LIB_ (never S51_), no lights, no render-setting changes. Asset convention as Stage 5: Z-up metres, front faces -Y;
 # wall props: back on the wall plane y=0 at their mounting height; surface props: origin at the bottom centre.
-# usage: python3 -I library/props/build_props.py OUTDIR     (bpy 5.3 module; deterministic: same script -> same geometry/textures)
+# usage: [PROPS_ONLY=id,id] python3 -I library/props/build_props.py OUTDIR     (bpy 5.3 module; deterministic: same script -> same geometry/textures)
 import sys, os, json, math, random, hashlib
 OUT = os.path.abspath(sys.argv[-1]); HERE = os.path.dirname(os.path.abspath(__file__)); W = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, f'{W}/s5'); import stage5_painter as PT                     # approved painter, imported read-only
@@ -108,11 +108,37 @@ def p_globe(coll, d):
     obj(coll, 'globe_stem', cube((0.016, 0.016, H - 0.025 - R * 0.95)), am, (0, 0, 0.025 + (H - 0.025 - R * 0.95) / 2))
     return dict(mount='surface', dims=[0.26, 0.26, H + R + 0.02], anchors={'look_at': [0, 0, H]}, footprint=[[-0.08, -0.08], [0.08, -0.08], [0.08, 0.08], [-0.08, 0.08]],
                 intent='desk globe for the slow-rotation science beat (S07); static (no spin channel)')
-PROPS = dict(ep_wall_clock=p_wall_clock, ep_poster_wlb=p_poster_wlb, ep_calendar=p_calendar, ep_globe=p_globe)
+def p_briefcase(coll, d):
+    """Joe's office briefcase, standing on the floor beside the desk (Joe has no finger bones, so it is never carried: D-item)."""
+    W_, D_, H_ = 0.42, 0.11, 0.30; LEATHER, BRASS = '#7a4a2a', '#d9a441'
+    S = 512; img = Image.new('RGBA', (S, S), PT.hexrgb(LEATHER) + (255,)); img = painted(img, LEATHER, 'briefcase'); tex = save(img, d, 'briefcase_leather')
+    body = cube((W_, D_, H_)); bmesh.ops.bevel(body, geom=list(body.edges), offset=0.018, segments=4, affect='EDGES')
+    obj(coll, 'case_body', body, material('LIB_ep_briefcase_leather', LEATHER, tex), (0, 0, H_ / 2))
+    seam = cube((W_ + 0.004, D_ + 0.004, 0.008)); bmesh.ops.bevel(seam, geom=list(seam.edges), offset=0.003, segments=2, affect='EDGES')
+    dm = material('LIB_ep_briefcase_trim', '#3a2416'); obj(coll, 'case_seam', seam, dm, (0, 0, H_ - 0.07))
+    bm_ = material('LIB_ep_briefcase_brass', BRASS)
+    for x in (-0.13, 0.13):
+        obj(coll, f'latch{x:+.2f}', cube((0.035, 0.010, 0.028)), bm_, (x, -D_ / 2 - 0.004, H_ - 0.07))
+        obj(coll, f'handle_mount{x:+.2f}', cube((0.022, 0.026, 0.016)), bm_, (x * 0.62, 0, H_ + 0.006))
+    hb = bmesh.new(); prof = [(math.cos(a) * 0.009, math.sin(a) * 0.009) for a in (i * math.pi / 4 for i in range(8))]
+    span, rise, n = 0.16, 0.055, 14; rings = []
+    for k in range(n + 1):
+        t = k / n; x = -span / 2 + span * t; z = H_ + 0.012 + rise * math.sin(math.pi * t) ** 0.6
+        rings.append([hb.verts.new((x, py, z + px)) for px, py in prof])
+    for a, b in zip(rings, rings[1:]):
+        for i in range(8): hb.faces.new((a[i], a[(i + 1) % 8], b[(i + 1) % 8], b[i]))
+    ho = obj(coll, 'handle', hb, dm)
+    for p_ in ho.data.polygons: p_.use_smooth = True
+    return dict(mount='floor', dims=[W_ + 0.01, D_ + 0.02, H_ + 0.075], anchors={'look_at': [0, 0, H_ * 0.6]},
+                footprint=[[-W_ / 2, -D_ / 2 - 0.01], [W_ / 2, -D_ / 2 - 0.01], [W_ / 2, D_ / 2], [-W_ / 2, D_ / 2]],
+                intent="Joe's briefcase, set down beside the office desk ('Until Monday.')")
+PROPS = dict(ep_wall_clock=p_wall_clock, ep_poster_wlb=p_poster_wlb, ep_calendar=p_calendar, ep_globe=p_globe, ep_briefcase=p_briefcase)
 def sha(p): return hashlib.sha256(open(p, 'rb').read()).hexdigest()
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True); meta = {}
+    only = [x for x in os.environ.get('PROPS_ONLY', '').split(',') if x]   # rebuild only these (other props keep their recorded files)
     for pid, fn in PROPS.items():
+        if only and pid not in only: continue
         bpy.ops.wm.read_factory_settings(use_empty=True); d = f'{OUT}/{pid}'; os.makedirs(f'{d}/tex', exist_ok=True)
         coll = bpy.data.collections.new(pid); bpy.context.scene.collection.children.link(coll); m = fn(coll, f'{d}/tex')
         bad = [x.name for x in bpy.data.materials if not x.name.startswith('LIB_') and x.users]

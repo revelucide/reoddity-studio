@@ -1,6 +1,61 @@
 {
  "note": "Asset library (D-056). Props built in an approved style; usable by Stage 6 placed_props when status is approved or approved-delegated and the sha256 matches.",
  "props": {
+  "ep_briefcase": {
+   "anchors": {
+    "look_at": [
+     0,
+     0,
+     0.18
+    ]
+   },
+   "approved_by": "Claude, delegated by the owner (O7, preview v4 review 2026-12-17); owner sees it in EP001 preview v5",
+   "built_by": "library/props/build_props.py",
+   "collection": "ep_briefcase",
+   "date": "2026-12-17",
+   "dims": [
+    0.43,
+    0.13,
+    0.375
+   ],
+   "evidence": "build checks: LIB_ materials only, no lights, packed textures; floor placement checks in tests/stage6_library; visual check in EP001 preview v5",
+   "file": "props/ep_briefcase/ep_briefcase.blend",
+   "footprint": [
+    [
+     -0.21,
+     -0.065
+    ],
+    [
+     0.21,
+     -0.065
+    ],
+    [
+     0.21,
+     0.055
+    ],
+    [
+     -0.21,
+     0.055
+    ]
+   ],
+   "intent": "Joe's briefcase, set down beside the office desk ('Until Monday.')",
+   "material_prefix": "LIB_",
+   "mount": "floor",
+   "objects": [
+    "case_body",
+    "case_seam",
+    "handle",
+    "handle_mount+0.13",
+    "handle_mount-0.13",
+    "latch+0.13",
+    "latch-0.13"
+   ],
+   "sha256": "59c3fb5fa288446d1a35fcc4f6334d91319d627a26e4f11975a6a3f401dd543c",
+   "status": "approved-delegated",
+   "style": "Warm Studio (Stage 5 palette, stage5_painter textures)",
+   "type": "prop",
+   "version": "1.0.0"
+  },
   "ep_calendar": {
    "anchors": {
     "look_at": [

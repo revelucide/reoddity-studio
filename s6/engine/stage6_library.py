@@ -4,6 +4,7 @@
 # A scene may list   "placed_props": [{"id": "ep_calendar", "wall": "E", "at": 0.7}, {"id": "ep_globe", "on": "desk", "pos": [0.5, 0.72, 0.76]}]
 #  - wall props: wall N/E/S/W of the room bounds, 'at' along the wall (x for N/S, y for E/W), height from the library (mount_z) + z_offset;
 #  - surface props: 'on' names an env floor prop; pos (x, y) must lie inside that prop's footprint, z is the surface height; rot in degrees.
+#  - floor props: pos (x, y) on the room floor, 5 cm clear of the walls, not overlapping any floor-standing prop; rot in degrees.
 # No scale field; assets keep their authored size. The locked environment file is never edited: the props are appended into the compiled
 # scene copy (compile_scene) and their metadata is added to the scene's env copy (env.json), so inserts, directed shots, the occlusion
 # check and the lights (they join the environment collection) all see them. Props may not add lights; their materials use the LIB_ prefix.
@@ -52,6 +53,15 @@ def resolve(scene, env, lib=None):
                     if fw:
                         xs = [q[0 if wall in 'NS' else 1] for q in fw]
                         if min(xs) - 0.05 < at + half and at - half < max(xs) + 0.05: raise PlacementRejected(f'{pid}: overlaps {p["id"]} on the {wall} wall')
+        elif L['mount'] == 'floor':                                      # standing on the room floor (e.g. a bag beside the desk)
+            x, y = (float(v) for v in sp['pos'][:2]); rot = float(sp.get('rot', 0.0)); pos = (x, y, 0.0)
+            fp = [(x + q[0], y + q[1]) for q in (_rot(v, rot) for v in L['footprint'])]
+            if not all(x0 + 0.05 <= q[0] <= x1 - 0.05 and y0 + 0.05 <= q[1] <= y1 - 0.05 for q in fp):
+                raise PlacementRejected(f'{pid}: ({x}, {y}) puts it outside the room or against a wall')
+            for p in env['props']:                                       # no overlap with furniture standing on the floor
+                fw = p.get('footprint_world') or []
+                if fw and p.get('mounted') != 'wall' and (any(_inside(q, fw) for q in fp) or any(_inside(tuple(q), fp) for q in fw)):
+                    raise PlacementRejected(f'{pid}: overlaps {p["id"]}')
         else:
             host = next((p for p in env['props'] if p['id'] == sp.get('on')), None)
             if not host: raise PlacementRejected(f'{pid}: surface prop needs on=<env prop id>')
@@ -63,7 +73,7 @@ def resolve(scene, env, lib=None):
         for k, a in L['anchors'].items():
             rx, ry = _rot(a, rot); anchors[k] = [round(pos[0] + rx, 4), round(pos[1] + ry, 4), round((pos[2] if L['mount'] != 'wall' else pos[2]) + a[2], 4)]
         fpw = [[round(pos[0] + q[0], 4), round(pos[1] + q[1], 4)] for q in (_rot(v, rot) for v in L['footprint'])]
-        rec = dict(id=pid, asset=pid, library=True, type=L.get('type', 'prop'), pos=list(pos), rot_deg=rot, height=L['dims'][2], mounted='wall' if L['mount'] == 'wall' else 'surface', **({'host': sp['on']} if L['mount'] != 'wall' else {}),
+        rec = dict(id=pid, asset=pid, library=True, type=L.get('type', 'prop'), pos=list(pos), rot_deg=rot, height=L['dims'][2], mounted=L['mount'] if L['mount'] in ('wall', 'floor') else 'surface', **({'host': sp['on']} if L['mount'] == 'surface' else {}),
                    anchors=anchors, footprint_world=fpw, **({'text': {'lines': L['text']}} if L.get('text') else {}))
         out.append(dict(id=pid, file=f, sha256=L['sha256'], collection=L['collection'], pos=list(pos), rot_deg=rot, record=rec)); ids.add(pid)
     return out
