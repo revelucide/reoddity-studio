@@ -2,10 +2,13 @@
 # Word highlight timing is used only where the word time is accepted (validated / manual / exact-synthetic fixture). Otherwise the
 # group falls back to phrase-level display with no per-word highlight, and the caption is marked preview-only (final release blocked).
 # Placement: every group stays in the bottom safe area for the whole reel (owner decision 2026-12-16: captions never move to the top).
-# Keeping Joe's face clear of the caption zone is a camera/staging job. The projected face (head..chin) is still checked per frame against
-# the bottom caption box, from the compiled camera + body tracks, and reported (face_overlap_frames_bottom / face_overlap_remaining).
+# Keeping Joe's face clear of the caption zone is a camera/staging job. The projected face (head..chin) is checked per frame against
+# the bottom caption box, from the compiled camera + body tracks (prop inserts excluded).
+# Owner QC decision 2026-12-17: face-under-caption overlap is a FAILING gate at 0 frames (replaces the report-only number). Fix the
+# framing (C7 caption-safe reframing / staging), never the captions.
 import json, math, re
 FPS = 30; SENSOR_H = 36.0
+FACE_OVERLAP_MAX = 0            # owner QC decision 2026-12-17: any frame with the face band inside the caption box fails (inserts excluded)
 def _ass_color(hexrgb, alpha=0): h = hexrgb.lstrip('#'); return f'&H{alpha:02X}{h[4:6]}{h[2:4]}{h[0:2]}'.upper()
 def project(cam, p, W=540, H=960):
     """pinhole projection matching the Blender camera (vertical sensor fit, sensor 36 mm). Returns (x,y) in pixels, y down, or None."""
@@ -63,7 +66,7 @@ def build(ep, T, timeline, scene_tracks, accepted, W, H, out_path):
         t0 = g['words'][0]['start']; nxt = G[gi + 1]['words'][0]['start'] if gi + 1 < len(G) else timeline['duration']
         t1 = min(nxt, g['words'][-1]['end'] + 0.35)
         ok = all(w.get('confidence') in accepted for w in g['words']); L = lines(g['words'], fs, max_px) or [[w['word'] for w in g['words']]]; nl = len(L)
-        # placement: always the bottom safe area; count the frames where the face band falls inside the bottom caption box (reported only)
+        # placement: always the bottom safe area; count the frames where the face band falls inside the bottom caption box (gate: 0 frames)
         box_b = (H - mb - nl * line_h, H - mb); overlap = 0; frames = range(int(t0 * FPS), min(int(t1 * FPS) + 1, timeline['frames']))
         for f in frames:
             sc = next(s for s in scenes if s['frames'][0] <= f <= s['frames'][1]); tr = scene_tracks[sc['id']]; fb = face_band(tr, f - sc['frames'][0], W, H)
@@ -96,7 +99,8 @@ def build(ep, T, timeline, scene_tracks, accepted, W, H, out_path):
         pass
     too_wide = [g['group'] for g in rep if max(g['line_px']) > g['max_px']]
     return dict(groups=len(rep), events=len(ev), all_word_timed=all(g['word_timing'] == 'word' for g in rep), text_matches_narration=words_in == words_cap,
-                markup_errors=bad_markup[:5], lines_too_wide=too_wide, PASS=not bad_markup and not too_wide and words_in == words_cap,
+                markup_errors=bad_markup[:5], lines_too_wide=too_wide, face_gate=dict(max_frames=FACE_OVERLAP_MAX, rule='owner 2026-12-17: captions never cover the face'),
+                PASS=not bad_markup and not too_wide and words_in == words_cap and sum(g['face_overlap_frames_bottom'] for g in rep) <= FACE_OVERLAP_MAX,
                 max_lines=max(g['lines'] for g in rep), moved_to_top=[], placement='bottom (fixed)',
                 face_overlap_groups=[g['group'] for g in rep if g['face_overlap_frames_bottom']],
                 face_overlap_remaining=sum(g['face_overlap_frames_bottom'] for g in rep), detail=rep)

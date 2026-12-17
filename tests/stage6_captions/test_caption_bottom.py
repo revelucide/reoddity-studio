@@ -32,5 +32,6 @@ for name, cam, expect_overlap in (('face clear of the caption zone', CAM_HIGH, F
     check(f'{name}: nothing moved to the top', r['moved_to_top'] == [] and all(g['style'] == 'Bottom' for g in r['detail']))
     check(f'{name}: overlap reported = {expect_overlap}', (r['face_overlap_remaining'] > 0) == expect_overlap and bool(r['face_overlap_groups']) == expect_overlap,
           (r['face_overlap_remaining'], r['face_overlap_groups']))
-    check(f'{name}: caption QC still passes (text, markup, width)', r['PASS'] and r['text_matches_narration'])
+    check(f'{name}: text, markup and width still pass', r['text_matches_narration'] and not r['markup_errors'] and not r['lines_too_wide'])
+    check(f'{name}: face gate (owner 2026-12-17, 0 frames) {"fails" if expect_overlap else "passes"}', r['PASS'] == (not expect_overlap), (r['PASS'], r['face_overlap_remaining']))
 print('ALL PASS' if not fails else f'{fails} FAILED'); sys.exit(1 if fails else 0)

@@ -26,3 +26,5 @@ bench_out/
 
 # asset library props (D-056): small hash-locked library .blend files are versioned in git
 !library/props/*/*.blend
+# C2 screen graphics (owner Q6 2026-12-17): small hash-locked PNGs are versioned in git
+!library/graphics/screens/*.png
