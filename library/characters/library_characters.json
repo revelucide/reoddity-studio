@@ -10,14 +10,15 @@
    "date": "2026-12-17",
    "evidence": "STUDIO/EPISODES/EP001/DECISIONS.md O9; design sheet v9 sha256 bcf91424af0e23297ec9c6229dbf937fa9d677a63f834389ecda2d07246af43e (build at feat/char-boss-polo 97e4c37; this file is the same build saved with only its own data)",
    "file": "MC01_outfit_office/MC01_outfit_office.blend",
-   "sha256": "c5570cd671ad8a0910fe69b295b128d9348e760b51958df95bfce478c1e9e038",
+   "sha256": "521a6653c297e872eb6249bd51915ef1ed1a98ae387273a78f6b94a27852bdd1",
    "collection": "OUTFIT_office",
    "hides": [
     "TShirt",
     "Shorts",
     "Shoes"
    ],
-   "intent": "Joe's office look: white long-sleeve dress shirt (closed collar), black trousers, black belt, black shoes"
+   "intent": "Joe's office look: white long-sleeve dress shirt (closed collar), black trousers, black belt, black shoes",
+   "fit_note": "fit pass for the O9 clipping requirement (no visual change intended): shirt below the chest takes the torso skin weights; trousers get 3-9 mm more room at the knee and 4 mm at the front of the hem. Shown in EP001 preview v5."
   },
   "CH02_boss": {
    "kind": "character",
@@ -26,7 +27,7 @@
    "date": "2026-12-17",
    "evidence": "STUDIO/EPISODES/EP001/DECISIONS.md O9; design sheet v9 sha256 bcf91424af0e23297ec9c6229dbf937fa9d677a63f834389ecda2d07246af43e",
    "file": "CH02_boss/CH02_boss.blend",
-   "sha256": "0a2597e4c3fb0a072bf12e48ea6fffd241ae01bd68a87ea5ec226fd9d433d661",
+   "sha256": "40eebf01991f5a0aa5fc8f93364a58e557546551ce253d7f1eb90055dabcb680",
    "collection": "CH02_boss",
    "rig": "Boss_Rig",
    "faces": [
@@ -74,7 +75,8 @@
     ]
    },
    "limits": "same facial limits as Joe; no lip-sync",
-   "intent": "the boss: office worker, light-blue shirt, red tie, grey hair, moustache, glasses"
+   "intent": "the boss: office worker, light-blue shirt, red tie, grey hair, moustache, glasses",
+   "fit_note": "fit pass for the O9 clipping requirement (no visual change intended): shirt below the chest takes the torso skin weights; trousers get 3-9 mm more room at the knee and 4 mm at the front of the hem. Shown in EP001 preview v5."
   }
  }
 }

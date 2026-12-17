@@ -326,7 +326,8 @@ def build_trousers(legs, shorts, coll, rig, mat, torso=None, name='Trousers', he
             z = z_lo + zk * 0.01; u = smooth(knee_z - 0.03, knee_z + 0.03, z)   # `ease`; below it (vertical axis) it hangs
             tp = 0.05 + (taper - 0.05) * u; ez = 0.008 + (ease - 0.008) * u    # straight down, 5 cm/m, 8 mm off the skin
             for k in range(NA):
-                floor_ = skin[sd][zk][k] + ez
+                fr_ = max(0.0, -math.sin((k + 0.5) / NA * 2 * math.pi - math.pi))      # 1 at the front of the leg
+                floor_ = skin[sd][zk][k] + ez + (0.003 + 0.006 * fr_) * math.exp(-((z - knee_z - 0.01) / 0.05) ** 2) + 0.004 * fr_ * smooth(hem_z + 0.05, hem_z, z)   # room for the knee and ankle to flex
                 if zk == NZ - 1: D[sd][zk][k] = max((ray_r(hb, sd, z, k) or floor_) - 0.004, floor_)
                 else: D[sd][zk][k] = max(D[sd][zk + 1][k] - tp * 0.01, floor_)
         for _ in range(3):                                              # soften: 1-2-1 blur over angle and height
@@ -405,6 +406,27 @@ def _proj(p, ch):
         if best is None or d < best[0]: best = (d, acc + t * L, q)
         acc += L
     return best[1], best[2]
+
+
+def skin_weights(cloth, skin, zmax, mat_key='torso', n=3):
+    """Cloth vertices below zmax take the averaged weights of the n nearest skin vertices (of the skin's mat_key material
+    faces), replacing their own: a pulled-in garment then moves with the body under it instead of with the looser tee."""
+    from mathutils.kdtree import KDTree
+    M = skin.matrix_world; mi = [i for i, m in enumerate(skin.data.materials) if m and mat_key in m.name.lower()]
+    ids = sorted({v for p in skin.data.polygons if p.material_index in mi for v in p.vertices})
+    kd = KDTree(len(ids))
+    for j, i in enumerate(ids): kd.insert(M @ skin.data.vertices[i].co, j)
+    kd.balance()
+    names = {g.index: g.name for g in skin.vertex_groups}
+    for nm in names.values():
+        if nm not in cloth.vertex_groups: cloth.vertex_groups.new(name=nm)
+    for i, p in enumerate(world_verts(cloth)):
+        if p.z >= zmax: continue
+        acc = {}
+        for _, j, _ in kd.find_n(p, n):
+            for g in skin.data.vertices[ids[j]].groups: acc[names[g.group]] = acc.get(names[g.group], 0.0) + g.weight / n
+        for vg in cloth.vertex_groups: vg.remove([i])
+        for nm, w in acc.items(): cloth.vertex_groups[nm].add([i], w, 'REPLACE')
 
 
 def fit_shirt(shirt, arms, ease_low=0.030):
@@ -782,7 +804,7 @@ def main():
     beltm = mat_plain('LIB_belt_black', srgb('#141313'), 0.35)
     buckle = mat_plain('LIB_buckle', srgb('#9A9894'), 0.25)
     shirt_j = dup(src['TShirt'], 'OUT_Shirt', oc); shirt_j.data.materials.clear(); shirt_j.data.materials.append(white); shirt_j.data.materials.append(white)
-    fit_shirt(shirt_j, src['Arms'], ease_low=0.012); snug_neckline(shirt_j, [src['Face'], src['Arms']]); bpy.context.view_layer.update()
+    fit_shirt(shirt_j, src['Arms'], ease_low=0.012); snug_neckline(shirt_j, [src['Face'], src['Arms']]); skin_weights(shirt_j, src['Arms'], 1.30); bpy.context.view_layer.update()
     col_j, front_j = build_dress_collar(shirt_j, oc, rig, white, [src['Face'], src['Arms']], name='OUT_Collar', gap_deg=2.5, stand_back=0.034, stand_front=0.028, point_len=0.050, point_spread_deg=14.0)
     outfit = [shirt_j, col_j]
     outfit.append(build_long_sleeves(src['Arms'], shirt_j, oc, rig, white, name='OUT_Sleeves', start_at_shoulder=0.035, overlap=0.0, loose=(0.003, 0.005)))
