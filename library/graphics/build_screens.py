@@ -24,7 +24,7 @@ def desktop():
     return im, d
 def toast(subject, kicker):
     im, d = desktop()
-    x0, y0, x1, y1 = 110, 150, W - 110, 560
+    x0, y0, x1, y1 = 170, 150, W - 170, 560                           # inside the central 3/4: a tight vertical insert crops the sides
     d.rounded_rectangle([x0 + 10, y0 + 14, x1 + 10, y1 + 14], 36, fill='#2A4744')          # shadow
     d.rounded_rectangle([x0, y0, x1, y1], 36, fill=P['ceiling'])
     d.ellipse([x0 + 50, y0 + 50, x0 + 170, y0 + 170], fill=P['mustard'])                 # bell badge
@@ -37,7 +37,7 @@ def toast(subject, kicker):
     return im
 def mail(headline, color, size=150, sub=None):
     im, d = desktop()
-    x0, y0, x1, y1 = 60, 40, W - 60, H - 96
+    x0, y0, x1, y1 = 150, 40, W - 150, H - 96
     d.rounded_rectangle([x0, y0, x1, y1], 26, fill=P['ceiling'])
     d.rounded_rectangle([x0, y0, x1, y0 + 92], 26, fill=P['teal']); d.rectangle([x0, y0 + 60, x1, y0 + 92], fill=P['teal'])
     d.text((x0 + 40, y0 + 20), 'Inbox', font=F('ExtraBold', 48), fill=P['ceiling'])

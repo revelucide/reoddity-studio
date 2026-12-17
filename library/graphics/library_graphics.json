@@ -39,7 +39,7 @@
  "graphics": {
   "ep_scr_announcement": {
    "file": "screens/ep_scr_announcement.png",
-   "sha256": "3242d09b7210d09ac42c8a42bc67a8fe27221d6f64cbf18778b0bb2fae975cb1",
+   "sha256": "2826180cbb83604f0685ddb71629734c07783d953d76aaa21f79cb957cf7aa7b",
    "kind": "screen",
    "px": [
     1280,
@@ -60,7 +60,7 @@
   },
   "ep_scr_great_news": {
    "file": "screens/ep_scr_great_news.png",
-   "sha256": "f2ef716860e5ed0effb385331fe6fc78dbaf58f11dcb3b187841c6216f399e58",
+   "sha256": "e931128165c70354bbd42772e18f5332595196499da7a4a855227941f282f0e6",
    "kind": "screen",
    "px": [
     1280,
@@ -82,7 +82,7 @@
   },
   "ep_scr_16h_shifts": {
    "file": "screens/ep_scr_16h_shifts.png",
-   "sha256": "c8ae40965c969195ce9897fe524379c49c2db1cc179570e591209da00caa41e3",
+   "sha256": "91872ef59653451d2da50b619d8eead06eae9bb58d017e63e1e467e8e100c323",
    "kind": "screen",
    "px": [
     1280,
@@ -104,7 +104,7 @@
   },
   "ep_scr_notification": {
    "file": "screens/ep_scr_notification.png",
-   "sha256": "91fb97b7b48a570c7b571624e5cbfaaecc3f7f201e538775326887f64360f173",
+   "sha256": "fd80dd1ec80705ef81963f425045821c939ca727c141f0eec1cf76c507fbca75",
    "kind": "screen",
    "px": [
     1280,
@@ -125,7 +125,7 @@
   },
   "ep_scr_meeting": {
    "file": "screens/ep_scr_meeting.png",
-   "sha256": "881baf30c47bac5e61514f0c63ab7df9833d19598d86ca57d19ff0a18ad50adf",
+   "sha256": "15f89b03b8cdabe639060d7bbd8f2c0f66c8fc1da23d773b9c54e3d2be251dd6",
    "kind": "screen",
    "px": [
     1280,
