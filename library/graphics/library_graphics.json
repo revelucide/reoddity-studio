@@ -39,7 +39,7 @@
  "graphics": {
   "ep_scr_announcement": {
    "file": "screens/ep_scr_announcement.png",
-   "sha256": "2826180cbb83604f0685ddb71629734c07783d953d76aaa21f79cb957cf7aa7b",
+   "sha256": "e0129d0d77da5d121f048d6c7b3fa47759eaeb2bd2cbe54a15b87b52ac41a9f9",
    "kind": "screen",
    "px": [
     1280,
@@ -104,7 +104,7 @@
   },
   "ep_scr_notification": {
    "file": "screens/ep_scr_notification.png",
-   "sha256": "fd80dd1ec80705ef81963f425045821c939ca727c141f0eec1cf76c507fbca75",
+   "sha256": "0a0d95ba619c3d82ab4102f2e26505b6b0e2f2cd921a03b5a5f69ef0d3374e26",
    "kind": "screen",
    "px": [
     1280,

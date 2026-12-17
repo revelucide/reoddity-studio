@@ -24,7 +24,7 @@ def desktop():
     return im, d
 def toast(subject, kicker):
     im, d = desktop()
-    x0, y0, x1, y1 = 170, 150, W - 170, 560                           # inside the central 3/4: a tight vertical insert crops the sides
+    x0, y0, x1, y1 = 170, 120, W - 170, 610                           # inside the central 3/4: a tight vertical insert crops the sides
     d.rounded_rectangle([x0 + 10, y0 + 14, x1 + 10, y1 + 14], 36, fill='#2A4744')          # shadow
     d.rounded_rectangle([x0, y0, x1, y1], 36, fill=P['ceiling'])
     d.ellipse([x0 + 50, y0 + 50, x0 + 170, y0 + 170], fill=P['mustard'])                 # bell badge
@@ -33,7 +33,10 @@ def toast(subject, kicker):
     d.rounded_rectangle([cx - 40, cy + 14, cx + 40, cy + 26], 6, fill=P['ink']); d.ellipse([cx - 10, cy + 26, cx + 10, cy + 44], fill=P['ink'])
     d.text((x0 + 210, y0 + 62), kicker, font=F('Bold', 46), fill=P['teal_deep'])
     d.text((x0 + 210, y0 + 122), 'From: Boss', font=F('SemiBold', 38), fill=P['graphite'])
-    f = fit(d, subject, 'ExtraBold', 96, x1 - x0 - 100); d.text((x0 + 50, y0 + 250), subject, font=f, fill=P['ink'])
+    words = subject.split(' '); lines = [subject]
+    if d.textlength(subject, font=F('ExtraBold', 96)) > x1 - x0 - 100 and len(words) > 1: lines = [' '.join(words[:len(words) // 2]), ' '.join(words[len(words) // 2:])]
+    fs = min(fit(d, l, 'ExtraBold', 104, x1 - x0 - 100).size for l in lines); f = F('ExtraBold', fs); y = y0 + 205 if len(lines) > 1 else y0 + 262
+    for l in lines: d.text((x0 + 50, y), l, font=f, fill=P['ink']); y += fs * 1.05
     return im
 def mail(headline, color, size=150, sub=None):
     im, d = desktop()
