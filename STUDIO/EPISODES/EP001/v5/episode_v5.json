@@ -119,6 +119,7 @@
      ]
     }
    ],
+   "wardrobe": "MC01_outfit_office",
    "directed": {
     "shots": [
      {
@@ -412,6 +413,7 @@
      ]
     }
    ],
+   "wardrobe": "MC01_outfit_office",
    "directed": {
     "shots": [
      {
@@ -888,6 +890,18 @@
      "rot": 90
     }
    ],
+   "wardrobe": "MC01_outfit_office",
+   "cast": [
+    {
+     "id": "CH02_boss",
+     "pos": [
+      2.1,
+      -1.7
+     ],
+     "heading": -70,
+     "expression": "fake-cheerful"
+    }
+   ],
    "directed": {
     "shots": [
      {
@@ -912,14 +926,14 @@
       "end": 3.5333,
       "preset": "prop_insert",
       "why": "insert: His boss sends a company-wide",
-      "prop": "screen",
-      "anchor": "read_center",
+      "prop": "CH02_boss",
+      "anchor": "face",
       "from": [
-       1.9,
-       2.3,
-       1.55
+       0.75,
+       -2.05,
+       1.6
       ],
-      "framing_m": 0.9
+      "framing_m": 0.62
      },
      {
       "id": "S28",
@@ -942,7 +956,7 @@
        2.3,
        1.55
       ],
-      "framing_m": 0.9
+      "framing_m": 0.62
      },
      {
       "id": "S30",
@@ -973,7 +987,7 @@
        2.3,
        1.55
       ],
-      "framing_m": 0.9
+      "framing_m": 0.62
      },
      {
       "id": "S33",
@@ -996,7 +1010,7 @@
        2.3,
        1.55
       ],
-      "framing_m": 0.9
+      "framing_m": 0.62
      },
      {
       "id": "S34",
@@ -1098,11 +1112,6 @@
    "screen": {
     "host": "office_monitor",
     "show": [
-     {
-      "graphic": "ep_scr_announcement",
-      "start": 1.6,
-      "end": 3.5333
-     },
      {
       "graphic": "ep_scr_great_news",
       "start": 4.8333,
@@ -1214,6 +1223,7 @@
      "rot": 90
     }
    ],
+   "wardrobe": "MC01_outfit_office",
    "directed": {
     "shots": [
      {
@@ -1284,7 +1294,7 @@
        2.3,
        1.55
       ],
-      "framing_m": 0.9
+      "framing_m": 0.62
      }
     ],
     "body": [
@@ -1442,6 +1452,18 @@
      "rot": 90
     }
    ],
+   "wardrobe": "MC01_outfit_office",
+   "cast": [
+    {
+     "id": "CH02_boss",
+     "pos": [
+      2.1,
+      -1.7
+     ],
+     "heading": -70,
+     "expression": "smug grin"
+    }
+   ],
    "directed": {
     "shots": [
      {
@@ -1457,7 +1479,7 @@
        2.3,
        1.55
       ],
-      "framing_m": 0.9
+      "framing_m": 0.62
      },
      {
       "id": "S44",
@@ -1497,14 +1519,14 @@
       "end": 13.7667,
       "preset": "prop_insert",
       "why": "insert: It just gave his boss more places",
-      "prop": "ep_calendar",
-      "anchor": "read_center",
+      "prop": "CH02_boss",
+      "anchor": "face",
       "from": [
-       1.8,
-       0.3,
+       0.75,
+       -2.05,
        1.6
       ],
-      "framing_m": 1.0
+      "framing_m": 0.62
      },
      {
       "id": "S49",

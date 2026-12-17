@@ -39,8 +39,8 @@ A = {
  'S33': dict(preset='static_deadpan_hold', az=0, body='COMEDY_HOLD', expr='EXP_02_DEADPAN'),
  'S34': dict(preset='static_deadpan_hold', az=0, body='IDLE_NEUTRAL', expr='EXP_02_DEADPAN'),
 }
-SCREEN_FROM = dict(preset='prop_insert', prop='screen', anchor='read_center', **{'from': [1.9, 2.3, 1.55]}, framing_m=0.9)   # NE of the desk, 1.86 m: Joe out of frame, no blocker within 1 m
-SCREENS = {'S33b': 'ep_scr_same_salary', 'S27': 'ep_scr_announcement', 'S29': 'ep_scr_great_news', 'S32': 'ep_scr_16h_shifts', 'S42': 'ep_scr_notification', 'S43': 'ep_scr_meeting'}   # C2 (Q6 approved)
+SCREEN_FROM = dict(preset='prop_insert', prop='screen', anchor='read_center', **{'from': [1.9, 2.3, 1.55]}, framing_m=0.62)   # NE of the desk, 1.86 m: Joe out of frame, no blocker within 1 m
+SCREENS = {'S33b': 'ep_scr_same_salary', 'S29': 'ep_scr_great_news', 'S32': 'ep_scr_16h_shifts', 'S42': 'ep_scr_notification', 'S43': 'ep_scr_meeting'}   # C2 (Q6 approved)
 CALM = {'S13', 'S26', 'S31'}   # snap zoom / tight deadpan hold under a caption: medium close-up so the face clears the caption box (owner 2026-12-17)
 PROPS_ON = {   # library props placed with C3 (PLACED below); camera points chosen inside the room, clear of Joe's marks and the desk volume
  'S02': dict(preset='prop_insert', prop='ep_wall_clock_tl', anchor='look_at', **{'from': [-0.6, 1.0, 1.75]}, framing_m=0.8),   # O8: time-lapse that barely moves
@@ -49,6 +49,14 @@ PROPS_ON = {   # library props placed with C3 (PLACED below); camera points chos
  'S38': dict(preset='prop_insert', prop='ep_poster_wlb', anchor='look_at', **{'from': [-1.6, 0.7, 1.6]}, framing_m=1.3),
  'S48': dict(preset='prop_insert', prop='ep_calendar', anchor='read_center', **{'from': [1.8, 0.3, 1.6]}, framing_m=1.0),
 }
+# O9 (owner approved design sheet v9): Joe wears the office outfit in every office scene; the boss stands in the SE corner by the bookshelf in
+# SC7 (fake-cheerful: "Great news, everyone!") and SC9 (smug grin: the meeting / final joke). Boss inserts replace the S27
+# announcement screen ("His boss sends a company-wide announcement") and the S48 calendar insert ("...gave his boss more places
+# to schedule"), as the owner suggested.
+WARDROBE = 'MC01_outfit_office'
+BOSS = {'SC7': 'fake-cheerful', 'SC9': 'smug grin'}; BOSS_MARK = [2.1, -1.7]; BOSS_HEADING = -70
+BOSS_INS = dict(preset='prop_insert', prop='CH02_boss', anchor='face', **{'from': [0.75, -2.05, 1.6]}, framing_m=0.62)
+BOSS_SHOTS = {'S27', 'S48'}
 PLACED = [dict(id='ep_calendar', wall='E', at=0.7), dict(id='ep_poster_wlb', wall='W', at=1.0), dict(id='ep_wall_clock', wall='N', at=-1.0), dict(id='ep_globe', on='desk', pos=[0.5, 0.72, 0.76])]
 SWAP = {'EXP_09_PANIC': 'LIB_PANIC_SINGLE_BLINK'}                  # approved double blink fuses into a 0.6 s blink under face QC
 WIDE_DESK = {'medium_full', 'full_body_wide', 'three_quarter', 'waist_up'}   # SC1/SC5: Joe faces the desk; these sit the camera in/over it
@@ -65,11 +73,14 @@ for k, sc in enumerate(ep['scenes']):
     if USE_PROPS and sc['environment'] == 'office': sc['placed_props'] = copy.deepcopy(PLACED)
     if USE_PROPS and sc['id'] == 'SC1': sc['placed_props'] = [dict(p, id='ep_wall_clock_tl') if p['id'] == 'ep_wall_clock' else p for p in sc['placed_props']]
     if USE_PROPS and sc['environment'] == 'office' and sc['id'] in ('SC7', 'SC8', 'SC9'): sc['placed_props'].append(dict(id='ep_briefcase', pos=[1.9, 1.5, 0.0], rot=90))   # O7
+    if sc['environment'] == 'office': sc['wardrobe'] = WARDROBE
+    if sc['id'] in BOSS: sc['cast'] = [dict(id='CH02_boss', pos=BOSS_MARK, heading=BOSS_HEADING, expression=BOSS[sc['id']])]
     shots, body, face, gaze, scr = [], [], [], [], []
     for s in [x for x in SL if f0s <= x['f0'] < f1s]:
         o = A.get(s['id'], {})
         if USE_PROPS and s['id'] in PROPS_ON: o = PROPS_ON[s['id']]
         if s['id'] in SCREENS: o = dict(SCREEN_FROM)
+        if s['id'] in BOSS_SHOTS: o = dict(BOSS_INS)
         if s['id'] in CALM: o = dict(o, preset='medium_close_up'); log.append(f"{s['id']}: {s['preset']} -> medium_close_up (face clear of the captions)")
         t0 = (s['f0'] - f0s) / 30; t1 = (s['f1'] + 1 - f0s) / 30
         if o == 'merge': shots[-1]['end'] = round(t1, 4); log.append(f'{s["id"]} merged into the previous shot (group-A fallback)'); continue
