@@ -237,7 +237,7 @@
    "anchors": {
     "look_at": [
      0,
-     0.55,
+     0.66,
      0.12
     ]
    },
@@ -247,10 +247,10 @@
    "date": "2026-12-18",
    "dims": [
     0.8600000000000001,
-    1.1300000000000001,
-    0.3
+    1.35,
+    0.32
    ],
-   "evidence": "build checks: LIB_ materials only, no lights, packed textures; pose sheet v1 (EP001 review/pose_sheet_v1); duvet poke test 0 vertices through",
+   "evidence": "build checks: LIB_ materials only, no lights, packed textures; pose sheet v1 (EP001 review/pose_sheet_v1); duvet poke test 0 vertices through (frames 0/22/44)",
    "file": "props/ep_duvet_single/ep_duvet_single.blend",
    "footprint": [
     [
@@ -263,24 +263,24 @@
     ],
     [
      0.43000000000000005,
-     1.1
+     1.32
     ],
     [
      -0.43000000000000005,
-     1.1
+     1.32
     ]
    ],
-   "intent": "Joe's duvet over his legs when he lies in bed ('a decent night's sleep'), pose library JOE_LIE_BED",
+   "intent": "Joe's duvet from his feet to his chest when he lies in bed ('a decent night's sleep'), pose library JOE_LIE_BED",
    "material_prefix": "LIB_",
    "mount": "surface",
    "objects": [
     "duvet"
    ],
-   "sha256": "e1fe895c7cc0afd3b4f6ab8782472f346d242c21589d709094823928f6a62d68",
+   "sha256": "954362873445914248a05f692e294d096d5d8bb418115bad27c927869b751b2b",
    "status": "approved-delegated",
    "style": "Warm Studio (Stage 5 palette, stage5_painter textures)",
    "type": "prop",
-   "version": "1.0.0"
+   "version": "1.1.0"
   },
   "ep_game_controller": {
    "anchors": {

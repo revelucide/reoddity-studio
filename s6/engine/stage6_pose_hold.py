@@ -154,6 +154,11 @@ def lie_bed(fr, rest, M, spec, t, base=None):
     """base = the frame-0 placement, so the idle's sway rides on one rigid transform."""
     from mathutils import Vector, Matrix
     Mi = M.inverted()
+    if spec.get('straight_arms'):                                        # forearms + hands follow the upper arm: arms rest straight along his sides
+        K = _children(rest)
+        for sd in ('Left', 'Right'):
+            S_, E_, W_ = (_joint(fr, rest, PFX + sd + b) for b in ('Arm', 'ForeArm', 'Hand'))
+            _align(fr, K(PFX + sd + 'ForeArm'), E_, W_ - E_, E_ - S_)
     if base is None:
         hips, head = _joint(fr, rest, PFX + 'Hips'), _joint(fr, rest, PFX + 'Head')
         L = (_joint(fr, rest, PFX + 'LeftUpLeg') - _joint(fr, rest, PFX + 'RightUpLeg')); L.z = 0; L.normalize(); up = Vector((0, 0, 1)); F = L.cross(up).normalized()
