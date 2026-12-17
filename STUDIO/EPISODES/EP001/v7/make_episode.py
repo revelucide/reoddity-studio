@@ -22,7 +22,7 @@ A = {
  'S08': dict(preset='prop_insert', prop='window_N1', anchor='look_at'),
  'S12': dict(preset='prop_insert', prop='bookshelf', anchor='look_at'),
  'S18': dict(preset='prop_insert', prop='window_N1', anchor='look_at', **{'from': [0.2, 1.2, 1.15]}, framing_m=1.0),
- 'S21': dict(preset='medium_full', body='IDLE_RELAXED', expr='LIB_CONTENT_SMILE', az=20),   # H1: Joe in the Home Kit living room (owner 2026-12-17)
+ 'S21': dict(preset='medium_full', body='IDLE_RELAXED', expr='LIB_DELIGHTED', az=20),   # v7b: grin while he plays   # H1: Joe in the Home Kit living room (owner 2026-12-17)
  'S23': dict(preset='medium_full'),                                # slow_push_in reached his face while he walks (held face cut)
  'S44': dict(preset='medium_close_up', body='COMEDY_DOUBLE_TAKE'),   # quick_reaction_zoom lost his head while he walks in; O8: double take on "Eight" (SURPRISE_RECOIL's weight shift is rejected on a walking base)
  'S22': dict(preset='medium_full', body='IDLE_RELAXED', expr='LIB_ASLEEP', az=-25),   # O13: Joe asleep in bed (held pose JOE_LIE_BED)   # H2: Joe beside the bed, Home Kit bedroom (owner 2026-12-17)
