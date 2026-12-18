@@ -138,3 +138,8 @@ Preview v3 itself (path, sha256, QC numbers) is recorded below once rendered.
 | ID | Decision | Basis | Evidence |
 |---|---|---|---|
 | D51 | Preview v8 = v7b + reworked boss CH02 (O15) and office shirt (O16) from PR #41, + sleep exception in SC5 S22 (LIB_ASLEEP 1.1.0 asleep: eyes closed the whole shot, only on hold_pose kind lie; stage6_sleep.py in PR #40) with a medium close-up from the side (JOE_LIE_BED camera_heading 80, el 45). Nothing else changed | O15, O16, O17, O18 | Cloud QC 9/9 PASS, TECHNICAL_QC PASS, worst clip 0.57%; CH02 d94a7b88...7997, outfit 4faf4f40...db1b; config v8/episode_v8.json 322dbeab64300df661d6f9d52b2b04cb685cc8b945155bf80a4218c6a43f7049; render branch preview/EP001-v8 f75a836; before/after stills review/v8_checks/ shown to the owner before rendering |
+
+## Owner approval of the v8 before/after stills (Regi, 2026-12-18 02:13 UTC, thread message "i approve")
+| ID | Decision | Basis |
+|---|---|---|
+| O19 | Before/after stills approved (review/v8_checks/: boss 46.6 s and 88.6 s, shirt 29.9/63.0/80.0 s, bed 39.8 s): reworked boss CH02 d94a7b88...7997 and office outfit 4faf4f40...db1b (PR #41) go into preview v8 (D51). Preview v8 itself still needs the owner's review | Owner message |
