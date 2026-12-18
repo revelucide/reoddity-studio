@@ -298,6 +298,9 @@ def compile_scene(P, env, OUT, timing_path):
         import stage6_caption_safe as CSAFE
         cams, P['camera']['caption_safe_log'] = CSAFE.apply(cams, states6, P['props'], P['stage6']['caption_box'], RU['readability'], CAM.FACE_H)
         csafe = CSAFE.summary(cams[:NF], states6, P['stage6']['caption_box'], P['camera']['caption_safe_log'])
+    lid_w = SLEEP.lid_windows(P, FPS); sleep_rep = None
+    if lid_w:                                                            # O20: sleep-only lid corrective + eye placement keys (compiled scene only)
+        sleep_rep = dict(shapes=SLEEP.add_sleep_shapes(bpy.data.objects['Face'], bpy.data.objects['Eyes']))
     for mn in ('Face', 'Eyes', 'Mouth'):
         key = bpy.data.objects[mn].data.shape_keys; key.animation_data_create(); fa = bpy.data.actions.new(f'S6_{sid}_FACE_' + mn); fa.use_fake_user = True
         key.animation_data.action = fa; names = [kb.name for kb in key.key_blocks[1:]]
@@ -310,6 +313,8 @@ def compile_scene(P, env, OUT, timing_path):
         co.keyframe_insert('location', frame=f); co.keyframe_insert('rotation_euler', frame=f); cd.keyframe_insert('lens', frame=f)
     for fc in (co.animation_data.action.fcurves if hasattr(co.animation_data.action, 'fcurves') else []):
         for kp in fc.keyframe_points: kp.interpolation = 'CONSTANT'          # hard cuts stay hard (no interpolation across a cut)
+    if sleep_frames:                                                     # O20 QC data: eyeball pixels through the lids + lid triangles, every asleep frame
+        sleep_rep = dict(sleep_rep or {}, **SLEEP.measure(sc, co, bpy.data.objects['Face'], bpy.data.objects['Eyes'], sleep_frames))
     # locked Warm Studio look: release lighting/compositor code + locked style profile (same calls as the approved look-dev)
     E = env
     envc = next(c for c in bpy.data.collections if c.name == R['collection']); EV = STYLE['environments'][R['style_key']]
@@ -341,7 +346,7 @@ def compile_scene(P, env, OUT, timing_path):
     content_key = DM.sha_obj(dict(plan=vol, tracks=DM.sha_obj(tracks), staged=DM.sha(P['environment']['blend']), character=fp1, look=sig))   # render cache identity
     rep = dict(scene=sid, blend=blend, frames=NF, content_key=content_key, shots=len(P['camera']['shots']), inserts=P['camera'].get('inserts_log', []), env_camera_fixes=P['camera']['environment_log'], framing_fixes=P['camera']['framing_log'], hand_framing=FRAME.summary(cams[:NF], states6),
                readability=P['camera']['readability'], character_fingerprint=dict(candidate=fp0, compiled=fp1, unchanged=fp0 == fp1), missing_images=missing_img, look_signature=sig,
-               occlusion=occ, caption_safe=csafe, placed_props=placed_rep, screen=screen_rep, cast=cast_rep if cast_plan else None, brand=brand_rep, hold_pose=hold_rep)
+               occlusion=occ, caption_safe=csafe, placed_props=placed_rep, screen=screen_rep, cast=cast_rep if cast_plan else None, brand=brand_rep, hold_pose=hold_rep, sleep_eyes=sleep_rep)
     json.dump(rep, open(f'{OUT}/{sid}_compile.json', 'w'), indent=1, default=list); return rep
 def staged_look_signature(staged_blend, env_name=None):
     import bpy
