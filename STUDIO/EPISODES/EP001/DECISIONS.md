@@ -133,3 +133,8 @@ Preview v3 itself (path, sha256, QC numbers) is recorded below once rendered.
 | O16 | Joe office shirt material/fit fix (owner-approved, design unchanged): bring the white down so folds and shading show, add cloth wrinkle detail, slim sleeve and shoulder volume onto Joe's arms (29.9 s, 63.0 s, 80.0 s); clip and gap checks keep passing. Before/after still pair to the owner | Owner message |
 | O17 | QC exception (owner decision): when a character is asleep the eyes may stay fully closed for the whole shot; exception to the 0.35 s blink limit for sleeping shots only. Use in SC5, and reframe the bed shot closer and from the side so Joe's face, not the duvet, fills the frame | Owner message |
 | O18 | Everything else stays as is. Next preview gets full QC, its hash is recorded, and the run stops for the owner's review | Owner message |
+
+## Preview v8 (O15-O18)
+| ID | Decision | Basis | Evidence |
+|---|---|---|---|
+| D51 | Preview v8 = v7b + reworked boss CH02 (O15) and office shirt (O16) from PR #41, + sleep exception in SC5 S22 (LIB_ASLEEP 1.1.0 asleep: eyes closed the whole shot, only on hold_pose kind lie; stage6_sleep.py in PR #40) with a medium close-up from the side (JOE_LIE_BED camera_heading 80, el 45). Nothing else changed | O15, O16, O17, O18 | Cloud QC 9/9 PASS, TECHNICAL_QC PASS, worst clip 0.57%; CH02 d94a7b88...7997, outfit 4faf4f40...db1b; config v8/episode_v8.json 322dbeab64300df661d6f9d52b2b04cb685cc8b945155bf80a4218c6a43f7049; render branch preview/EP001-v8 f75a836; before/after stills review/v8_checks/ shown to the owner before rendering |
