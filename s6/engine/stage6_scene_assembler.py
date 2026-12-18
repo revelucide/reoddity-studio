@@ -256,6 +256,7 @@ def compile_scene(P, env, OUT, timing_path):
     if hold and hold.get('camera'): cams, P['camera']['hold_camera_log'] = PH.hold_cameras(cams, body['states'], hold, CI, CAM)   # O13: raised camera over a held pose
     cams = apply_inserts(P, cams, body['states'], env); P.pop('_timing_path'); validate6(P)   # (apply_inserts also prunes superseded env-log entries)
     faces, finfo, blinks = C41.face_frames(P); NF = P['frames']
+    import stage6_sleep as SLEEP; sleep_frames = SLEEP.apply(P, faces, finfo, FPS)   # O17: a sleeping Joe keeps his eyes closed
     bpy.ops.wm.open_mainfile(filepath=P['locomotion']['take']['blend']); M_take = [list(r) for r in bpy.data.objects['Joe_Rig'].matrix_world]
     blend = f'{OUT}/{sid}.blend'
     bpy.ops.wm.open_mainfile(filepath=C41.CAND); bpy.ops.wm.save_as_mainfile(filepath=blend, copy=True, relative_remap=True)   # candidate read-only; texture paths remapped
