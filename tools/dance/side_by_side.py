@@ -19,5 +19,5 @@ for i in range(len(D)):
         cv2.rectangle(im, (0, 0), (540, 34), (0, 0, 0), -1); cv2.putText(im, t, (8, 24), 0, 0.62, (255, 255, 255), 1, cv2.LINE_AA)
     cv2.imwrite(f'{tmp}/s{i:04d}.png', np.hstack([a, b]))
 subprocess.run(['ffmpeg', '-y', '-v', 'error', '-framerate', '30000/1001', '-i', f'{tmp}/s%04d.png', '-i', refmp4, '-map', '0:v', '-map', '1:a?',
-                '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '18', '-c:a', 'aac', '-b:a', '128k', '-shortest', out], check=True)
+                '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '18', '-af', 'apad', '-c:a', 'aac', '-b:a', '128k', '-shortest', out], check=True)
 print('wrote', out)
