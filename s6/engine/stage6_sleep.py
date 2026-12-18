@@ -21,9 +21,16 @@ def windows(P, fps=30, names=None):
         raise SleepRejected('asleep expression used while Joe is not lying in a held library pose (O17: sleeping shots only)')
     return out
 
-def apply(P, faces, info, fps=30, names=None):
-    """closes the eyes in place on the Stage 4.1 face frames; returns the closed frame numbers."""
-    closed = []
+def lid_windows(P, fps=30, names=None):
+    """the asleep windows whose expression also asks for the O20 lid corrective."""
+    names = lid_fix_exprs() if names is None else names
+    return windows(P, fps, names) if names else []
+
+def apply(P, faces, info, fps=30, names=None, lid_names=None):
+    """closes the eyes in place on the Stage 4.1 face frames; returns the closed frame numbers. Segments whose expression is
+    marked lid_fix (O20) also key SLEEP_LID_FIX / SLEEP_EYE_SET on the same arc (add_sleep_shapes makes the keys)."""
+    closed = []; lid_names = lid_fix_exprs() if lid_names is None and names is None else (lid_names or set())
+    fixw = set(lid_windows(P, fps, lid_names)) if lid_names else set()
     for f0, f1 in windows(P, fps, names):
         for f in range(f0, f1):
             u = 1.0 if f0 == 0 else min(1.0, (f - f0 + 1) / (RAMP_S * fps)); w = faces[f]
@@ -31,5 +38,116 @@ def apply(P, faces, info, fps=30, names=None):
             for k in ('WIDE_L', 'WIDE_R', 'LID_DROOP_L', 'LID_DROOP_R', 'SQUINT_L', 'SQUINT_R'):
                 if k in w: w[k] *= max(0.0, 1.0 - 3.0 * u)
             w['BLINK_HALF_L'] = w['BLINK_HALF_R'] = half; w['BLINK_L'] = w['BLINK_R'] = full
+            if (f0, f1) in fixw: w[LID_KEY] = w[EYE_KEY] = full
             info[f] = dict(info[f], blink=round(max(info[f].get('blink', 0.0), u), 4), asleep=True); closed.append(f)
     return closed
+
+
+# ---------------------------------------------------------------------------------------------------------------------------
+# Owner O20 (EP001 preview v8 review, 2026-12-18; card "Sleep-only lid corrective" 13:35 UTC).
+# Cause (measured): Joe's approved BLINK_L/BLINK_R morphs move the lids only ~1.5-2.6 mm, so at full closure the lids never meet at
+# the outer corner; a held close-up from the side sees the eyeball through that pocket (701 px at 3x in SC5 v8). Weights on the
+# existing morphs, gaze and eye position alone do not close it. Fix, applied only on asleep frames of an expression marked lid_fix:
+#  * SLEEP_LID_FIX: a corrective shape key added to the Face mesh in the compiled scene only (the approved asset file, its Basis
+#    and its morphs are untouched). From the closed lids (Basis + BLINK), the outer half of each eye's lid band is drawn together
+#    toward the lash line (z_mid) -- full inside +-inner, easing back to unchanged at +-outer -- weighted to the lateral half of the
+#    eye (x_from..x_to), to the front of the eye centre (y) and to the lid skin near the eyeball (r_max): brows never move.
+#  * SLEEP_EYE_SET: each eyeball sits eye_back mm deeper and eye_in mm toward the nose (eye placement, Eyes mesh key).
+# Both keys follow the same arc as the closing blink. QC (stage6_qc.sleep_eyes) fails the scene on any eyeball pixel seen through
+# the lids (rays at 3x the preview resolution, both eye regions, every asleep frame) or any flipped/collapsed lid triangle.
+LID = dict(z_mid=-0.0015, inner=0.0045, outer=0.0075, x_from=0.004, x_ramp=0.002, x_to=0.014, x_fade=0.0025,
+           y_from=-0.0009, y_ramp=0.0015, r_max=0.0145, r_fade=0.002, eye_back=0.001, eye_in=0.001)
+LID_KEY, EYE_KEY = 'SLEEP_LID_FIX', 'SLEEP_EYE_SET'
+RAY_W, RAY_H = 1620, 2880                     # 3x the 540x960 preview, 1.5x the 1080x1920 final
+COLLAPSE_FRAC = 0.05                          # a lid triangle under 5% of its rest area counts as collapsed
+
+def lid_fix_exprs():
+    import stage6_directed as DIR
+    return {n for n, e in DIR.library_expressions().items() if e.get('asleep') and e.get('lid_fix')}
+
+def _eye_centres(eyes):
+    import numpy as np
+    V = np.array([v.co[:] for v in eyes.data.vertices]); return {s: V[(V[:, 0] * s) > 0].mean(0) for s in (1, -1)}
+
+def lid_fix_offsets(face, eyes, L=LID):
+    """per-vertex offsets (rest space) of SLEEP_LID_FIX on top of the closed blink, and the closed-blink offsets."""
+    import numpy as np
+    kb = face.data.shape_keys.key_blocks; base = np.array([v.co[:] for v in kb['Basis'].data]); fix = np.zeros_like(base); blink = np.zeros_like(base)
+    A, B = L['inner'], L['outer']
+    def squash(o):
+        a = np.abs(o); return np.where(a <= A, 0.0, np.where(a < B, np.sign(o) * (a - A) * B / (B - A), o))
+    for s, C in _eye_centres(eyes).items():
+        d = np.array([v.co[:] for v in kb['BLINK_L' if s > 0 else 'BLINK_R'].data]) - base; blink += d
+        r = base + d - C; x = r[:, 0] * s
+        w = (np.clip((L['x_to'] - x) / L['x_fade'], 0, 1) * np.clip((x - L['x_from']) / L['x_ramp'], 0, 1)
+             * np.clip(-(r[:, 1] - L['y_from']) / L['y_ramp'], 0, 1) * np.clip((L['r_max'] - np.linalg.norm(r, axis=1)) / L['r_fade'], 0, 1))
+        fix[:, 2] += (L['z_mid'] + squash(r[:, 2] - L['z_mid']) - r[:, 2]) * w
+    return fix, blink
+
+def add_sleep_shapes(face, eyes, L=LID):
+    """adds the two runtime keys to the compiled scene's Face and Eyes (value 0; apply() keys them). Returns a report."""
+    import numpy as np
+    from mathutils import Vector
+    fix, _ = lid_fix_offsets(face, eyes, L); kb = face.data.shape_keys.key_blocks; k = face.shape_key_add(name=LID_KEY, from_mix=False)
+    moved = np.nonzero(np.linalg.norm(fix, axis=1) > 1e-7)[0]
+    for i in moved: k.data[i].co = kb['Basis'].data[i].co + Vector(fix[i])
+    ek = eyes.shape_key_add(name=EYE_KEY, from_mix=False); eb = eyes.data.shape_keys.key_blocks['Basis']
+    for i, v in enumerate(eb.data):
+        s = 1 if v.co.x > 0 else -1; ek.data[i].co = v.co + Vector((-s * L['eye_in'], L['eye_back'], 0.0))   # rest front is -y: +y is deeper
+    k.value = ek.value = 0.0
+    return dict(lid_verts=int(len(moved)), lid_max_mm=round(float(np.linalg.norm(fix, axis=1).max() * 1000), 2), eye_back_mm=L['eye_back'] * 1000, eye_in_mm=L['eye_in'] * 1000)
+
+def _lid_tris(face):
+    import numpy as np
+    kb = face.data.shape_keys.key_blocks; base = np.array([v.co[:] for v in kb['Basis'].data]); moved = set()
+    for k in ('BLINK_L', 'BLINK_R', LID_KEY):
+        if k in kb: moved |= set(np.nonzero(np.linalg.norm(np.array([v.co[:] for v in kb[k].data]) - base, axis=1) > 1e-5)[0].tolist())
+    face.data.calc_loop_triangles(); T = np.array([t.vertices[:] for t in face.data.loop_triangles])
+    lid = np.array([any(int(v) in moved for v in t) for t in T]); T = T[lid]
+    edges = {}
+    for ti, t in enumerate(T):
+        for a, b in ((t[0], t[1]), (t[1], t[2]), (t[2], t[0])): edges.setdefault((min(a, b), max(a, b)), []).append(ti)
+    adj = [[] for _ in T]
+    for ts in edges.values():
+        for a in ts: adj[a] += [b for b in ts if b != a]
+    return base, T, adj
+
+def lid_triangles(face, cache=None):
+    """flipped (normal against its edge neighbours' area-weighted normal: the lid folds through itself) and collapsed (< COLLAPSE_FRAC
+    of rest area) lid triangles of the Face mesh's current shape-key mix (the armature moves the head rigidly around the eyes)."""
+    import numpy as np
+    base, T, adj = cache or _lid_tris(face); kb = face.data.shape_keys.key_blocks; S = base.copy()
+    for k in kb[1:]:
+        if k.value: S += (np.array([v.co[:] for v in k.data]) - base) * k.value
+    def an(V):
+        c = np.cross(V[T[:, 1]] - V[T[:, 0]], V[T[:, 2]] - V[T[:, 0]]); A = np.linalg.norm(c, axis=1); return A, c / np.maximum(A[:, None], 1e-15)
+    A0, _ = an(base); A1, N1 = an(S)
+    flipped = [i for i in range(len(T)) if adj[i] and N1[i] @ (N1[adj[i]] * A1[adj[i], None]).sum(0) < 0]
+    collapsed = [i for i in range(len(T)) if A1[i] < COLLAPSE_FRAC * A0[i]]
+    return dict(lid_tris=int(len(T)), flipped=len(flipped), collapsed=len(collapsed), min_area_ratio=round(float((A1 / np.maximum(A0, 1e-15)).min()), 3))
+
+def eye_pixels(sc, cam, eyes):
+    """eyeball pixels visible from the camera at RAY_W x RAY_H, per eye (rest x > 0 = Joe's left)."""
+    import bpy
+    from bpy_extras.object_utils import world_to_camera_view as w2c
+    dg = bpy.context.evaluated_depsgraph_get(); E = eyes.evaluated_get(dg); me = E.to_mesh(); M = eyes.matrix_world
+    P = [w2c(sc, cam, M @ v.co) for v in me.vertices]; E.to_mesh_clear()
+    if not P or max(p.z for p in P) <= 0: return dict(L=0, R=0, in_view=False)
+    x0, x1 = max(0.0, min(p.x for p in P)), min(1.0, max(p.x for p in P)); y0, y1 = max(0.0, min(p.y for p in P)), min(1.0, max(p.y for p in P))
+    fr = [cam.matrix_world @ c for c in cam.data.view_frame(scene=sc)]; o = cam.matrix_world.translation; n = dict(L=0, R=0)
+    side = [eyes.data.vertices[pg.vertices[0]].co.x for pg in eyes.data.polygons]
+    for j in range(int(y0 * RAY_H), int(y1 * RAY_H) + 1):
+        for i in range(int(x0 * RAY_W), int(x1 * RAY_W) + 1):
+            p = fr[2] + (fr[1] - fr[2]) * ((i + .5) / RAY_W) + (fr[3] - fr[2]) * ((j + .5) / RAY_H)
+            hit, loc, _, idx, ob, _ = sc.ray_cast(dg, o, (p - o).normalized())
+            if hit and ob.original == eyes: n['L' if side[idx] > 0 else 'R'] += 1   # the hit polygon's rest-pose side
+    return dict(n, in_view=True)
+
+def measure(sc, cam, face, eyes, frames):
+    """O20 QC data for every asleep frame (stage6_qc.sleep_eyes judges it)."""
+    import bpy
+    cache = _lid_tris(face); per = []
+    for f in frames:
+        sc.frame_set(f); px = eye_pixels(sc, cam, eyes); tri = lid_triangles(face, cache)
+        per.append(dict(frame=f, eye_px_L=px['L'], eye_px_R=px['R'], flipped=tri['flipped'], collapsed=tri['collapsed'], min_area_ratio=tri['min_area_ratio']))
+    return dict(frames=len(per), ray_grid=[RAY_W, RAY_H], lid_tris=cache[1].shape[0], per_frame=per)
