@@ -56,7 +56,7 @@ def apply(P, faces, info, fps=30, names=None, lid_names=None):
 # Both keys follow the same arc as the closing blink. QC (stage6_qc.sleep_eyes) fails the scene on any eyeball pixel seen through
 # the lids (rays at 3x the preview resolution, both eye regions, every asleep frame) or any flipped/collapsed lid triangle.
 LID = dict(z_mid=-0.0015, inner=0.0045, outer=0.0075, x_from=0.004, x_ramp=0.002, x_to=0.014, x_fade=0.0025,
-           y_from=-0.0009, y_ramp=0.0015, r_max=0.0145, r_fade=0.002, eye_back=0.001, eye_in=0.001)
+           y_from=-0.0003, y_ramp=0.0012, r_max=0.0145, r_fade=0.002, eye_back=0.001, eye_in=0.001)
 LID_KEY, EYE_KEY = 'SLEEP_LID_FIX', 'SLEEP_EYE_SET'
 RAY_W, RAY_H = 1620, 2880                     # 3x the 540x960 preview, 1.5x the 1080x1920 final
 COLLAPSE_FRAC = 0.05                          # a lid triangle under 5% of its rest area counts as collapsed
@@ -82,7 +82,50 @@ def lid_fix_offsets(face, eyes, L=LID):
         w = (np.clip((L['x_to'] - x) / L['x_fade'], 0, 1) * np.clip((x - L['x_from']) / L['x_ramp'], 0, 1)
              * np.clip(-(r[:, 1] - L['y_from']) / L['y_ramp'], 0, 1) * np.clip((L['r_max'] - np.linalg.norm(r, axis=1)) / L['r_fade'], 0, 1))
         fix[:, 2] += (L['z_mid'] + squash(r[:, 2] - L['z_mid']) - r[:, 2]) * w
-    return fix, blink
+    return _unfold(face, base, blink, fix), blink
+
+def _topology(face):
+    """all triangles of the Face mesh and each one's edge neighbours (whole mesh, so border triangles are judged like any other)."""
+    import numpy as np
+    me = face.data; me.calc_loop_triangles(); T = np.array([t.vertices[:] for t in me.loop_triangles]); edges = {}
+    for ti, t in enumerate(T):
+        for a, b in ((t[0], t[1]), (t[1], t[2]), (t[2], t[0])): edges.setdefault((min(a, b), max(a, b)), []).append(ti)
+    adj = [[] for _ in T]
+    for ts in edges.values():
+        for a in ts: adj[a] += [b for b in ts if b != a]
+    return T, [np.array(a, dtype=int) for a in adj]
+
+def _bad_tris(T, adj, idx, V, A0):
+    import numpy as np
+    c = np.cross(V[T[:, 1]] - V[T[:, 0]], V[T[:, 2]] - V[T[:, 0]]); A = np.linalg.norm(c, axis=1); N = c / np.maximum(A[:, None], 1e-15)
+    flipped = [i for i in idx if len(adj[i]) and N[i] @ (N[adj[i]] * A[adj[i], None]).sum(0) < 0]
+    collapsed = [i for i in idx if A[i] < COLLAPSE_FRAC * A0[i]]
+    return flipped, collapsed, A
+
+def _unfold(face, base, blink, fix, iters=200):
+    """relaxes the corrective where a lid triangle would fold (normal against its neighbours) or collapse: the closed-lid
+    offsets of those triangles' vertices and their neighbours move halfway to their neighbours' mean, until none is left."""
+    import numpy as np
+    nb = [set() for _ in range(len(base))]
+    for e in face.data.edges: a, b = e.vertices; nb[a].add(b); nb[b].add(a)
+    region = set(np.nonzero(np.linalg.norm(blink, axis=1) + np.linalg.norm(fix, axis=1) > 1e-6)[0].tolist()); ring = set(region)
+    for v in region: ring |= nb[v]
+    T, adj = _topology(face); idx = [i for i, t in enumerate(T) if any(int(v) in ring for v in t)]
+    _, _, A0 = _bad_tris(T, adj, [], base, np.ones(len(T))); D = blink + fix
+    fb, cb, _ = _bad_tris(T, adj, idx, base + blink, A0); blink_bad = set(fb) | set(cb)   # folds the approved blink already makes
+    for _ in range(iters):
+        fl, co, _ = _bad_tris(T, adj, idx, base + D, A0)
+        if not fl and not co: break
+        relax, shrink = set(), set()
+        for i in fl + co:
+            for v in T[i]:
+                if i in blink_bad: relax.add(int(v)); relax |= nb[int(v)]      # smooth the blink's own fold out
+                else: shrink.add(int(v))                                       # the corrective made it: back off there
+        D2 = D.copy()
+        for v in relax & ring: D2[v] = 0.5 * D[v] + 0.5 * D[list(nb[v])].mean(0)
+        for v in shrink: D2[v] = blink[v] + 0.5 * (D2[v] - blink[v])
+        D = D2
+    return D - blink
 
 def add_sleep_shapes(face, eyes, L=LID):
     """adds the two runtime keys to the compiled scene's Face and Eyes (value 0; apply() keys them). Returns a report."""
@@ -102,29 +145,19 @@ def _lid_tris(face):
     kb = face.data.shape_keys.key_blocks; base = np.array([v.co[:] for v in kb['Basis'].data]); moved = set()
     for k in ('BLINK_L', 'BLINK_R', LID_KEY):
         if k in kb: moved |= set(np.nonzero(np.linalg.norm(np.array([v.co[:] for v in kb[k].data]) - base, axis=1) > 1e-5)[0].tolist())
-    face.data.calc_loop_triangles(); T = np.array([t.vertices[:] for t in face.data.loop_triangles])
-    lid = np.array([any(int(v) in moved for v in t) for t in T]); T = T[lid]
-    edges = {}
-    for ti, t in enumerate(T):
-        for a, b in ((t[0], t[1]), (t[1], t[2]), (t[2], t[0])): edges.setdefault((min(a, b), max(a, b)), []).append(ti)
-    adj = [[] for _ in T]
-    for ts in edges.values():
-        for a in ts: adj[a] += [b for b in ts if b != a]
-    return base, T, adj
+    T, adj = _topology(face); idx = [i for i, t in enumerate(T) if any(int(v) in moved for v in t)]
+    _, _, A0 = _bad_tris(T, adj, [], base, np.ones(len(T)))
+    return base, T, adj, idx, A0
 
 def lid_triangles(face, cache=None):
     """flipped (normal against its edge neighbours' area-weighted normal: the lid folds through itself) and collapsed (< COLLAPSE_FRAC
     of rest area) lid triangles of the Face mesh's current shape-key mix (the armature moves the head rigidly around the eyes)."""
     import numpy as np
-    base, T, adj = cache or _lid_tris(face); kb = face.data.shape_keys.key_blocks; S = base.copy()
+    base, T, adj, idx, A0 = cache or _lid_tris(face); kb = face.data.shape_keys.key_blocks; S = base.copy()
     for k in kb[1:]:
         if k.value: S += (np.array([v.co[:] for v in k.data]) - base) * k.value
-    def an(V):
-        c = np.cross(V[T[:, 1]] - V[T[:, 0]], V[T[:, 2]] - V[T[:, 0]]); A = np.linalg.norm(c, axis=1); return A, c / np.maximum(A[:, None], 1e-15)
-    A0, _ = an(base); A1, N1 = an(S)
-    flipped = [i for i in range(len(T)) if adj[i] and N1[i] @ (N1[adj[i]] * A1[adj[i], None]).sum(0) < 0]
-    collapsed = [i for i in range(len(T)) if A1[i] < COLLAPSE_FRAC * A0[i]]
-    return dict(lid_tris=int(len(T)), flipped=len(flipped), collapsed=len(collapsed), min_area_ratio=round(float((A1 / np.maximum(A0, 1e-15)).min()), 3))
+    fl, co, A = _bad_tris(T, adj, idx, S, A0)
+    return dict(lid_tris=len(idx), flipped=len(fl), collapsed=len(co), min_area_ratio=round(float(min(A[i] / max(A0[i], 1e-15) for i in idx)), 3))
 
 def eye_pixels(sc, cam, eyes):
     """eyeball pixels visible from the camera at RAY_W x RAY_H, per eye (rest x > 0 = Joe's left)."""
@@ -150,4 +183,4 @@ def measure(sc, cam, face, eyes, frames):
     for f in frames:
         sc.frame_set(f); px = eye_pixels(sc, cam, eyes); tri = lid_triangles(face, cache)
         per.append(dict(frame=f, eye_px_L=px['L'], eye_px_R=px['R'], flipped=tri['flipped'], collapsed=tri['collapsed'], min_area_ratio=tri['min_area_ratio']))
-    return dict(frames=len(per), ray_grid=[RAY_W, RAY_H], lid_tris=cache[1].shape[0], per_frame=per)
+    return dict(frames=len(per), ray_grid=[RAY_W, RAY_H], lid_tris=len(cache[3]), per_frame=per)
