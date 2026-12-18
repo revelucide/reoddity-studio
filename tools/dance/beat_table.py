@@ -31,23 +31,23 @@ rows, md = [], ['| # | Ref frame | Joe frame | Arms offset | Type | Hands (R / L
 for n, k in enumerate(K['keys']):
     f = k['f']
     j = cv2.resize(cv2.imread(f'{JOE}/joe_{f + 1:04d}.png'), (270, 480))
-    pair = np.hstack([label(ref_crop(f), f'ref {f}'), label(j, f'Joe {f + 1} ({k["t"]})')])
+    pair = np.hstack([label(ref_crop(f), f'ref {f}'), label(j, f'Joe {f + 1} ({k.get("built", {}).get("played_as", k["t"])})')])
     rows.append(pair)
-    md.append(f'| {n + 1} | {f} | {f + 1} | 0 | {k["t"]} | {k["R"]} / {k["L"]} | {k.get("note", "")} |')
+    md.append(f'| {n + 1} | {f} | {f + 1} | 0 | {k.get("built", {}).get("played_as", k["t"])} | {k["R"]} / {k["L"]} | {k.get("note", "")} |')
 half = (len(rows) + 1) // 2
 for part, sl in ((1, rows[:half]), (2, rows[half:])):
     grid = [np.hstack(sl[i:i + 4] + [np.zeros_like(sl[0])] * (4 - len(sl[i:i + 4]))) for i in range(0, len(sl), 4)]
     cv2.imwrite(f'{OUT}/beat_stills_{part}.png', np.vstack(grid))
 
-# hand close-ups: reference hand crop (DWPose hand points, subject's own side) | Joe close-up
+# hand close-ups: reference crop around the wrist (body keypoints, subject's own side) | Joe close-up
 MOM = [('fingers up (L hand)', 'L', [0, 4, 9, 14, 19]), ('thumbs up (R hand)', 'R', [28, 32, 36]),
        ('spread, pointing down (R hand)', 'R', [52, 55, 58]), ('raised (R hand)', 'R', [61, 67, 71, 74])]
 hrows = []
 for title, s, frs in MOM:
     cells = []
     for f in frs:
-        im = cv2.imread(f'{REF}/f{f + 1:03d}.png'); pts = kp[f, 91:112] if s == 'L' else kp[f, 112:133]
-        c = pts.mean(0); r = int(max(70, np.ptp(pts, 0).max() * 0.9))
+        im = cv2.imread(f'{REF}/f{f + 1:03d}.png'); wr, el = (9, 7) if s == 'L' else (10, 8)   # body wrist/elbow (checked/annotated)
+        v = kp[f, wr] - kp[f, el]; c = kp[f, wr] + v / (np.linalg.norm(v) + 1e-6) * 35; r = 85     # centre a little past the wrist
         x0, y0 = int(max(0, c[0] - r)), int(max(0, c[1] - r)); rc = im[y0:int(c[1] + r), x0:int(c[0] + r)]
         rc = cv2.resize(rc, (240, 240))
         jc = cv2.resize(cv2.imread(f'{HAND}/hc_{s}/joe_{f + 1:04d}.png'), (240, 240))

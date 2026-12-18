@@ -27,7 +27,7 @@ N = 158; PFX = 'mixamorig:'
 #       hold:n = arrives and holds n frames.  Hands: shape names from the hand library (+ CUP = relaxed, slightly curled).
 #       head = (yaw, pitch_down, roll) deg added to the rule; tilt = extra pelvis tilt deg; drop = extra pelvis drop m.
 KEYS = [
-    dict(f=0, t='flow', R='CUP', L='RELAXED', head=(0, 0, 8), note='R hand on the crotch, L hand out low, head tilted to his right'),
+    dict(f=0, t='flow', R='CUP', L='RELAXED', head=(0, 0, 8), note='R hand rests on the front of the thigh (reference: on the crotch), L hand out low, head tilted to his right'),
     dict(f=4, t='snap', R='CUP', L='OPEN_UP', note='L hand flicks up, fingers up'),
     dict(f=9, t='flow', R='CUP', L='OPEN_UP', drop=0.03, note='knees bend, hand stays up'),
     dict(f=14, t='flow', R='CUP', L='OPEN_UP', note='fingers up, hip pops to his left'),
@@ -48,7 +48,7 @@ KEYS = [
     dict(f=71, t='flow', R='RAISED', L='CUP', note='raised hand highest'),
     dict(f=74, t='flow', R='RAISED', L='CUP'),
     dict(f=77, t='snap', R='THUMBS_UP', L='CUP', head=(0, 0, 0), note='faces front, hand at the shoulder'),
-    dict(f=80, t='flow', R='CUP', L='CUP', note='both hands to the crotch'),
+    dict(f=80, t='flow', R='CUP', L='CUP', note='both hands down to the thighs (reference: crotch)'),
     dict(f=84, t='hold:1', R='CUP', L='CUP'),
     dict(f=88, t='snap', R='CUP', L='POINT', note='L hand points out'),
     dict(f=96, t='flow', R='CUP', L='CUP', drop=0.02, note='both hands low'),

@@ -4,7 +4,9 @@
   "JOE_DANCE_REF_01": {
    "status": "pending owner review",
    "source": "owner-supplied reference clip (5.27 s, 576x1024, 29.97 fps, 158 frames; sha256 05a892783245ff396adcafcb0cce9ec82f8d5f785826958b997683dca1a58636); internal reference only, never in a reel",
-   "frames": 158, "fps": 30, "seconds": 5.267,
+   "frames": 158,
+   "fps": 30,
+   "seconds": 5.267,
    "files": {
     "JOE_DANCE_REF_01/JOE_DANCE_REF_01.motion.json": "d51f9994a4e6cfec76f902cf615259f1fd6c41ea2920a56e00b59733671d2a1c",
     "JOE_DANCE_REF_01/JOE_DANCE_REF_01.blend": "a5cb64c39aa1df4e0ac3465063b8227f7529f25fc1da263f88457ce747fbb467"
@@ -17,6 +19,25 @@
    "face": "none (neutral; no lip-sync)",
    "built_with": "tools/dance (see README.md)",
    "qa": "JOE_DANCE_REF_01/QA_REPORT.md"
+  },
+  "JOE_DANCE_REF_01_v2": {
+   "status": "pending owner review",
+   "supersedes": "JOE_DANCE_REF_01 v1 (rejected by the owner 2026-12-18, O22)",
+   "source": "owner-supplied reference clip (5.27 s, 576x1024, 29.97 fps, 158 frames; sha256 05a892783245ff396adcafcb0cce9ec82f8d5f785826958b997683dca1a58636); internal reference only, never in a reel",
+   "frames": 158,
+   "fps": 30,
+   "seconds": 5.267,
+   "files": {
+    "JOE_DANCE_REF_01_v2/JOE_DANCE_REF_01_v2.motion.json": "c1000c4e7582bcac1124c3ae618d6d4e47380d68ff2665ecf5f2d0918817a0a5",
+    "JOE_DANCE_REF_01_v2/JOE_DANCE_REF_01_v2.blend": "2fd130f80beb1f856c2ab2bec8148fa293a3d58ee4edfcdf67f4db7369d7c966",
+    "JOE_DANCE_REF_01_v2/keys_v2.json": "1ac2a1bb51b66076acb3c76d7d64734252edc87820dadb4a32528489cefe8ff2",
+    "JOE_DANCE_REF_01_v2/QA_REPORT.md": "73028e9ddfba9a72f57c7c7552d070a7f563799fb33521e0900a4e82f4e77219"
+   },
+   "bones": "52 (22 body + 30 finger), root motion on mixamorig:Hips",
+   "rig": "MC_01 v3.1 (hands), pending owner review; fallback MC_01 v3 with relaxed hands",
+   "face": "none (neutral; no lip-sync)",
+   "built_with": "tools/dance/keyframe_dance.py (30 key poses, 8 main snap hits)",
+   "qa": "JOE_DANCE_REF_01_v2/QA_REPORT.md"
   }
  }
 }
