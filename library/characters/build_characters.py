@@ -33,7 +33,7 @@ def dup(o, name, coll):
     coll.objects.link(n); return n
 
 
-def mat_plain(name, color, rough=0.75, normal_img=None, normal_strength=0.6, bump_scale=0.0, sheen=0.0):
+def mat_plain(name, color, rough=0.75, normal_img=None, normal_strength=0.6, bump_scale=0.0, sheen=0.0, wrinkle=0.0):
     m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree; b = nt.nodes['Principled BSDF']
     b.inputs['Base Color'].default_value = color; b.inputs['Roughness'].default_value = rough
     if 'Sheen Weight' in b.inputs: b.inputs['Sheen Weight'].default_value = sheen
@@ -47,6 +47,17 @@ def mat_plain(name, color, rough=0.75, normal_img=None, normal_strength=0.6, bum
         nz = nt.nodes.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 900.0; nz.inputs['Detail'].default_value = 2.0
         bp = nt.nodes.new('ShaderNodeBump'); bp.inputs['Strength'].default_value = bump_scale; bp.inputs['Distance'].default_value = 0.0005
         nt.links.new(nz.outputs['Fac'], bp.inputs['Height']); nt.links.new(bp.outputs['Normal'], b.inputs['Normal'])
+        if wrinkle:                                                      # O16: soft cloth creases over the weave (object-space, so they ride with the body)
+            tc = nt.nodes.new('ShaderNodeTexCoord'); mp = nt.nodes.new('ShaderNodeMapping'); mp.inputs['Scale'].default_value = (1.0, 1.0, 3.2)
+            wz = nt.nodes.new('ShaderNodeTexNoise'); wz.inputs['Scale'].default_value = 8.0; wz.inputs['Detail'].default_value = 4.0; wz.inputs['Distortion'].default_value = 0.6
+            wb = nt.nodes.new('ShaderNodeBump'); wb.inputs['Strength'].default_value = wrinkle; wb.inputs['Distance'].default_value = 0.008
+            nt.links.new(tc.outputs['Object'], mp.inputs['Vector']); nt.links.new(mp.outputs['Vector'], wz.inputs['Vector'])
+            nt.links.new(wz.outputs['Fac'], wb.inputs['Height']); nt.links.new(bp.outputs['Normal'], wb.inputs['Normal']); nt.links.new(wb.outputs['Normal'], b.inputs['Normal'])
+            cr = nt.nodes.new('ShaderNodeMapRange'); cr.inputs['From Min'].default_value = 0.40; cr.inputs['From Max'].default_value = 0.60
+            cr.inputs['To Min'].default_value = 0.74; cr.inputs['To Max'].default_value = 1.0                 # folds read darker in the cloth colour too
+            mx = nt.nodes.new('ShaderNodeMix'); mx.data_type = 'RGBA'; mx.blend_type = 'MULTIPLY'; mx.inputs['Factor'].default_value = 1.0
+            mx.inputs['A'].default_value = color; nt.links.new(wz.outputs['Fac'], cr.inputs['Value'])
+            nt.links.new(cr.outputs['Result'], mx.inputs['B']); nt.links.new(mx.outputs['Result'], b.inputs['Base Color'])
     return m
 
 
@@ -461,7 +472,7 @@ def skin_weights(cloth, skin, zmax, mat_key='torso', n=3):
         for nm, w in acc.items(): cloth.vertex_groups[nm].add([i], w, 'REPLACE')
 
 
-def fit_shirt(shirt, arms, ease_low=0.030):
+def fit_shirt(shirt, arms, ease_low=0.030, shoulder_ease=None):
     """Dress-shirt fit: pull the tee body in toward the torso skin (Torso material of the Arms mesh only): 7 mm at the
     shoulders and armholes, 10 mm on the upper chest, up to 30 mm lower down. Fades out above z 1.30 so the neckline stays."""
     from mathutils.bvhtree import BVHTree
@@ -476,11 +487,13 @@ def fit_shirt(shirt, arms, ease_low=0.030):
         ease = ease_low + (0.010 - ease_low) * up; ease = ease + (0.007 - ease) * arm
         if d <= ease: continue
         k = smooth(1.36, 1.30, p.z)                                      # 1 below 1.30, 0 at the neckline
+        if shoulder_ease is not None and abs(p.x) > 0.10:                # O16: away from the neck the shoulder caps sit on the shoulders too
+            k = max(k, smooth(0.10, 0.13, abs(p.x)) * smooth(1.50, 1.42, p.z)); ease = min(ease, shoulder_ease) if p.z > 1.28 else ease
         new[i] = p.lerp(q + (p - q).normalized() * ease, k)
     set_world(shirt, new)
 
 
-def build_long_sleeves(arms, shirt, coll, rig, mat, name='Sleeves', cuff_back=0.015, overlap=0.03, start_at_shoulder=None, loose=(0.004, 0.007)):
+def build_long_sleeves(arms, shirt, coll, rig, mat, name='Sleeves', cuff_back=0.015, overlap=0.03, start_at_shoulder=None, loose=(0.004, 0.007), thick=0.003):
     """Long sleeves from the arm skin (same weights): skin between the short sleeve's end and the wrist, pushed out
     perpendicular to the arm bones."""
     sl = dup(arms, name, coll); sl.data.materials.clear(); sl.data.materials.append(mat)
@@ -504,7 +517,7 @@ def build_long_sleeves(arms, shirt, coll, rig, mat, name='Sleeves', cuff_back=0.
         lo = loose[0] + (loose[1] - loose[0]) * max(0.0, min(1.0, (t - end.get(s_, 0.1)) / 0.12))
         new[i] = q + rv / r * (r + lo)
     set_world(sl, new)
-    sol = sl.modifiers.new('Solidify', 'SOLIDIFY'); sol.thickness = 0.003; sol.offset = 1
+    sol = sl.modifiers.new('Solidify', 'SOLIDIFY'); sol.thickness = thick; sol.offset = 1
     return sl
 
 
@@ -519,6 +532,21 @@ def _periodic(samples):
             if a0 <= t <= a1: return v0 + (v1 - v0) * (t - a0) / max(1e-9, a1 - a0)
         a0, a1 = A[-1], A[0] + 2 * math.pi; return V[-1] + (V[0] - V[-1]) * (t - a0) / max(1e-9, a1 - a0)
     return f
+
+
+def slim_shoulders(shirt, arms, ease=0.004):
+    """O16: the tee's shoulder caps stood off Joe's shoulders and upper arms (padded look). Pull them onto the skin of the
+    Arms mesh (any material: the shoulder cap lies over the arm top) plus ease; never outward, never at the neckline."""
+    from mathutils.bvhtree import BVHTree
+    M = arms.matrix_world; V = [M @ v.co for v in arms.data.vertices]
+    t = BVHTree.FromPolygons(V, [list(p.vertices) for p in arms.data.polygons]); new = {}
+    for i, p in enumerate(world_verts(shirt)):
+        k = smooth(0.11, 0.15, abs(p.x)) * smooth(1.16, 1.22, p.z) * (1 - smooth(1.47, 1.52, p.z))
+        if k <= 0: continue
+        q, nrm, _, d = t.find_nearest(p)
+        if q is None or d <= ease or (p - q).dot(nrm) < 0: continue
+        new[i] = p.lerp(q + (p - q).normalized() * ease, k)
+    set_world(shirt, new)
 
 
 def snug_neckline(shirt, skin, ease=0.004, depth=0.06):
@@ -599,7 +627,7 @@ def build_tie_knot(shirt, coll, rig, mat, front, w_top=0.034, w_bot=0.020, h=0.0
     copy_weights_nearest(o, shirt, range(len(vs))); return o, zb
 
 
-def build_mustache(face, coll, rig, mats, half_w=0.027, z_root=(1.528, 1.541), length=(0.0085, 0.0125), cols=26, rows=4, seed=11):
+def build_mustache(face, coll, rig, mats, half_w=0.027, z_root=(1.528, 1.541), length=(0.0085, 0.0125), cols=34, rows=5, seed=11, lift=(0.0005, 0.0009, 0.0008), width=(0.0008, 0.0012)):
     """Grey moustache made of ~100 thin tapered hair strands rooted on the upper lip, combed down and out.
     The strands copy the face's shape keys (nearest face vertices), so they ride the lip in smiles and do not let the
     mouth pass through them."""
@@ -615,10 +643,10 @@ def build_mustache(face, coll, rig, mats, half_w=0.027, z_root=(1.528, 1.541), l
             if a > 0.97: continue
             z0 = z_root[0] + (z_root[1] - z_root[0]) * (r + rnd.uniform(0, 1)) / rows - 0.005 * a * a
             L = rnd.uniform(*length) * (1 - 0.35 * a); out = (0.35 + 0.5 * a) * (1 if x > 0 else -1)
-            w0 = rnd.uniform(0.0011, 0.0016); base = len(verts); segs = 3
+            w0 = rnd.uniform(*width); base = len(verts); segs = 3
             for k in range(segs + 1):
                 f = k / segs; zz = z0 - L * f; xx = x + out * L * f * 0.6
-                ctr = on_face(xx, zz, 0.0012 + 0.0016 * r / rows + 0.0012 * f)
+                ctr = on_face(xx, zz, lift[0] + lift[1] * r / rows + lift[2] * f)   # O15: rooted in the skin (was 1.2-4 mm off it: looked pasted on)
                 hw = w0 * (1 - 0.8 * f) / 2
                 verts += [ctr + Vector((-hw, 0, 0)), ctr + Vector((hw, 0, 0))]
             for k in range(segs):
@@ -655,7 +683,10 @@ def boss_field(p):
     d = Vector()
     # jaw / jowls: widen the lower face and neck (z 1.36-1.54), strongest at the jaw line
     jw = smooth(1.36, 1.43, p.z) * (1 - smooth(1.50, 1.56, p.z))
-    d.x += p.x * 0.15 * jw
+    # O15 (owner 2026-12-18): a clear jaw line and chin. The jaw widens, the neck below it only a little, so the jaw no
+    # longer merges into the neck (was one 15% widening over neck and jaw alike)
+    jaw = smooth(1.425, 1.455, p.z) * (1 - smooth(1.50, 1.55, p.z)); neck = smooth(1.30, 1.36, p.z) * (1 - smooth(1.40, 1.43, p.z))
+    d.x += p.x * (0.09 * jaw - 0.04 * neck)
     # a broader, older head (owner 2026-12-17: v7 still read as Joe): wider-set eyes and cheekbones, ears larger and
     # standing out, hooded upper lids, a fleshier nose that droops a little
     hw = smooth(1.42, 1.48, p.z) * (1 - smooth(1.64, 1.70, p.z))
@@ -664,15 +695,19 @@ def boss_field(p):
     d.x += math.copysign(1, p.x) * (abs(p.x) - 0.078) * 0.45 * ear; d.z += (p.z - 1.575) * 0.18 * ear
     hood = smooth(1.594, 1.598, p.z) * (1 - smooth(1.600, 1.608, p.z)) * smooth(0.012, 0.02, abs(p.x)) * (1 - smooth(0.05, 0.06, abs(p.x))) * smooth(-0.10, -0.115, p.y)
     d.z += -0.0022 * hood; d.y += -0.0012 * hood
-    d.y += max(0.0, p.y + 0.02) * 0.06 * jw                     # a little fuller under the jaw at the back
+    d.y += max(0.0, p.y + 0.02) * 0.06 * jaw                    # a little fuller at the back of the jaw (not the neck)
     d.z += -0.004 * jw * smooth(-0.05, -0.12, p.y)              # chin slightly lower
     # a different face on the same topology: bigger nose, fuller cheeks, double chin, heavier brow (eyes untouched)
     nc = Vector((0.0, -0.140, 1.548)); dn = (p - nc).length
     if dn < 0.036 and p.y < -0.118: f_ = 1 - smooth(0.012, 0.036, dn); d += (p - nc) * 0.42 * f_; d.z += -0.003 * f_
     ch_w = smooth(1.465, 1.49, p.z) * (1 - smooth(1.545, 1.565, p.z)) * smooth(0.035, 0.06, abs(p.x)) * smooth(-0.04, -0.07, p.y)
-    d.x += math.copysign(0.007, p.x) * ch_w; d.y += -0.004 * ch_w
+    d.x += math.copysign(0.004, p.x) * ch_w; d.y += -0.003 * ch_w   # O15: cheeks less puffy
     dc = smooth(1.40, 1.425, p.z) * (1 - smooth(1.455, 1.475, p.z)) * smooth(-0.02, -0.06, p.y) * (1 - smooth(0.03, 0.07, abs(p.x)))
-    d.y += -0.016 * dc; d.z += -0.006 * dc
+    d.y += -0.004 * dc; d.z += -0.002 * dc                     # O15: only a hint of a double chin (it filled the jaw line)
+    chin = smooth(1.43, 1.445, p.z) * (1 - smooth(1.465, 1.48, p.z)) * (1 - smooth(0.018, 0.034, abs(p.x))) * smooth(-0.09, -0.115, p.y)
+    d.y += -0.004 * chin                                        # O15: a defined chin point
+    under = smooth(1.40, 1.415, p.z) * (1 - smooth(1.43, 1.445, p.z)) * smooth(-0.03, -0.07, p.y) * (1 - smooth(0.04, 0.07, abs(p.x)))
+    d.y += 0.011 * under; d.z += 0.003 * under                  # O15: under-jaw tucked back and up, so the jaw line casts a shadow
     bw = smooth(1.598, 1.606, p.z) * (1 - smooth(1.625, 1.64, p.z)) * smooth(-0.105, -0.125, p.y)
     d.y += -0.003 * bw; d.z += -0.0015 * bw
     # belly: forward bulge centred at z 1.0, plus some width
@@ -886,16 +921,16 @@ def main():
     oc = bpy.data.collections.new('OUTFIT_office'); bpy.context.scene.collection.children.link(oc)
     # owner reference 2026-12-17: white long-sleeve dress shirt, point collar, open top button, no tie, tucked into black
     # trousers with a black belt
-    white = mat_plain('LIB_shirt_white', srgb('#EEEEEC'), 0.62, bump_scale=0.06, sheen=0.1)
+    white = mat_plain('LIB_shirt_white', srgb('#D2D2CE'), 0.74, bump_scale=0.06, sheen=0.04, wrinkle=1.0)   # O16: white brought down so folds and shading read; crease detail
     black = mat_plain('LIB_trousers_black', srgb('#1E1F22'), 0.72, bump_scale=0.12, sheen=0.2)
     btn = mat_plain('LIB_button_white', srgb('#F4F2EC'), 0.35)
     beltm = mat_plain('LIB_belt_black', srgb('#141313'), 0.35)
     buckle = mat_plain('LIB_buckle', srgb('#9A9894'), 0.25)
     shirt_j = dup(src['TShirt'], 'OUT_Shirt', oc); shirt_j.data.materials.clear(); shirt_j.data.materials.append(white); shirt_j.data.materials.append(white)
-    fit_shirt(shirt_j, src['Arms'], ease_low=0.012); snug_neckline(shirt_j, [src['Face'], src['Arms']]); bpy.context.view_layer.update()
+    fit_shirt(shirt_j, src['Arms'], ease_low=0.012, shoulder_ease=0.005); slim_shoulders(shirt_j, src['Arms']); snug_neckline(shirt_j, [src['Face'], src['Arms']]); bpy.context.view_layer.update()
     col_j, front_j = build_dress_collar(shirt_j, oc, rig, white, [src['Face'], src['Arms']], name='OUT_Collar', gap_deg=2.5, stand_back=0.034, stand_front=0.028, point_len=0.050, point_spread_deg=14.0)
     outfit = [shirt_j, col_j]
-    outfit.append(build_long_sleeves(src['Arms'], shirt_j, oc, rig, white, name='OUT_Sleeves', start_at_shoulder=0.035, overlap=0.0, loose=(0.003, 0.005)))
+    outfit.append(build_long_sleeves(src['Arms'], shirt_j, oc, rig, white, name='OUT_Sleeves', start_at_shoulder=0.035, overlap=0.0, loose=(0.0015, 0.003), thick=0.002))   # O16: slimmer sleeves
     bm = bmesh.new(); bm.from_mesh(shirt_j.data)                        # the tee's short sleeves go, long sleeves replace them
     bmesh.ops.delete(bm, geom=[f for f in bm.faces if f.material_index == 1], context='FACES'); bm.to_mesh(shirt_j.data); bm.free()
     placket = front_strip(shirt_j, oc, rig, white, WAIST_Z - 0.026, front_j[2] - 0.004, 0.024, 'OUT_Placket', lift=0.0009, buttons=5, button_mat=btn)
@@ -910,7 +945,7 @@ def main():
     bc = bpy.data.collections.new('CH02_boss'); bpy.context.scene.collection.children.link(bc)
     brig = rig.copy(); brig.data = rig.data.copy(); brig.name = 'Boss_Rig'; brig.data.name = 'Boss_Rig'; bc.objects.link(brig)
     brig.animation_data_clear()
-    skin_mul = (1.06, 0.97, 0.92)
+    skin_mul = (0.965, 0.965, 0.99)                                       # O15: skin in Joe's range under the same light (was 1.06/0.97/0.92: far too orange)
     imgs = {
         'Face Albedo.png': image_copy(bpy.data.images['Face Albedo.png'], 'CH02_face_BC', lambda p, w, h: px_tint(skin_mul)(face_boss(p, w, h), w, h)),
         'Hair Albedo.png': image_copy(bpy.data.images['Hair Albedo.png'], 'CH02_hair_BC', hair_grey),
@@ -933,7 +968,7 @@ def main():
     char = mat_plain('LIB_trousers_charcoal', srgb('#33363B'), 0.7, bump_scale=0.12, sheen=0.2)
     gl = mat_plain('LIB_glasses', srgb('#77726D'), 0.3)   # thin gunmetal frames (a dark rim read as dark brows)
     belt = mat_plain('LIB_belt', srgb('#1C1A19'), 0.4)
-    mous = [mat_plain('LIB_mustache_grey', srgb('#7E7A75'), 0.85), mat_plain('LIB_mustache_light', srgb('#B3AFA9'), 0.85)]
+    mous = [mat_plain('LIB_mustache_grey', srgb('#625E59'), 0.9), mat_plain('LIB_mustache_light', srgb('#8C8781'), 0.9)]   # O15: darker roots and tips, like his hair in shade
     shirt = dup(src['TShirt'], 'Boss_Shirt', bc); shirt.parent = brig; shirt.modifiers['Armature'].object = brig
     shirt.data.materials.clear(); shirt.data.materials.append(shirt_c); shirt.data.materials.append(shirt_s)
     sleeve_param = None
