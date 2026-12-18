@@ -11,6 +11,16 @@ from mathutils import Matrix, Vector, Quaternion, Euler
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import grab
 
+
+def neutral_face():
+    """Joe's face/eye/mouth morphs are stored at 1.0 in the rig file; Stage 6 keys every one per frame (default 0).
+    Review renders outside the engine set them to 0 = the neutral face."""
+    for o in bpy.data.objects:
+        k = o.data.shape_keys if o.type == 'MESH' else None
+        if k:
+            if k.animation_data: k.animation_data.action = None
+            for kb in k.key_blocks[1:]: kb.value = 0.0
+
 a = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else sys.argv[1:]
 RIG, PAD, PHP, LIB, OUT = a[:5]
 NF = int(a[a.index('--frames') + 1]) if '--frames' in a else 60
@@ -56,7 +66,32 @@ def pose(i):
     for pb in order:
         if pb.name in fr: pb.matrix = Matrix(fr[pb.name]) @ pb.bone.matrix_local
         bpy.context.view_layer.update()
-    padE.matrix_world = Matrix(pads[i]); bpy.context.view_layer.update()
+    global BASIS0
+    if BASIS0 is None: BASIS0 = {n: arm.pose.bones[n].matrix_basis.copy() for n in ARMCHAIN}
+    elif LOCK_ARMS:                                   # holding a pad, the arms keep their frame-0 pose relative to the torso
+        for n in ARMCHAIN: arm.pose.bones[n].matrix_basis = BASIS0[n]
+        bpy.context.view_layer.update()
+    padE.matrix_world = pad_at(i); bpy.context.view_layer.update()
+
+
+LOCK_ARMS = '--free-arms' not in a
+BASIS0 = None
+ARMCHAIN = [f'mixamorig:{sd}{b}' for sd in ('Left', 'Right') for b in ('Shoulder', 'Arm', 'ForeArm', 'Hand')]
+FOLLOW = '--pad-mount' not in a          # default: the pad rides with the hands (held), not with the pose's own mount
+H0 = None
+
+
+def hands_frame():
+    L = arm.matrix_world @ arm.pose.bones['mixamorig:LeftHand'].matrix; R = arm.matrix_world @ arm.pose.bones['mixamorig:RightHand'].matrix
+    q = L.to_quaternion().slerp(R.to_quaternion(), 0.5); M = q.to_matrix().to_4x4(); M.translation = (L.translation + R.translation) / 2
+    return M
+
+
+def pad_at(i):
+    global H0
+    if not FOLLOW: return Matrix(pads[i])
+    if H0 is None: H0 = hands_frame()
+    return hands_frame() @ H0.inverted() @ Matrix(pads[0])
 
 
 pose(0); bvh = grab.prop_bvh(PADS); fingers = {}; solver = {}
@@ -67,7 +102,7 @@ for side in ('Left', 'Right'):
     mx = {f: [flip((85, 0, 0)), flip((105, 0, 0)), flip((80, 0, 0))] for f in F4}; mx['Thumb'] = [flip((15, 0, -30)), flip((45, 0, 0)), flip((60, 0, 0))]
     p, r = grab.close_on(arm, arms, side, bvh, st, mx, fingers=F4 + ('Thumb',), margin=0.002); fingers.update(p); solver.update(r)
 print('SOLVER', json.dumps(solver))
-rep = dict(pose=rep_pose['pose'], spec_overrides=OVR, frames=[], solver=solver, fingers=fingers)
+rep = dict(arms_locked_to_torso=LOCK_ARMS, pad_follows_hands=FOLLOW, pose=rep_pose['pose'], spec_overrides=OVR, frames=[], solver=solver, fingers=fingers)
 # camera: in front of him, a little to the side, chest height, framing torso + hands + controller
 pose(0)
 hips = arm.matrix_world @ arm.pose.bones['mixamorig:Hips'].head; head = arm.matrix_world @ arm.pose.bones['mixamorig:Head'].head
@@ -83,7 +118,7 @@ for i in range(NF):
     pose(i); bv = grab.prop_bvh(PADS)
     con = {sd: grab.contact_report(arms, bv, sd) for sd in ('Left', 'Right')}
     rep['frames'].append(dict(frame=i, contact={sd: {f: v['min_mm'] for f, v in c.items()} for sd, c in con.items()}))
-    if '--no-render' not in a and ('--still' not in a or i == 0): sc.render.filepath = f'{OUT}/frames/f{i:03d}.png'; bpy.ops.render.render(write_still=True)
+    if '--no-render' not in a and ('--still' not in a or i == 0): sc.render.filepath = f'{OUT}/frames/f{i:03d}.png'; neutral_face(); bpy.ops.render.render(write_still=True)
 mins = {sd: {f: min(fr_['contact'][sd][f] for fr_ in rep['frames']) for f in ('Thumb',) + F4} for sd in ('Left', 'Right')}
 maxs = {sd: {f: max(fr_['contact'][sd][f] for fr_ in rep['frames']) for f in ('Thumb',) + F4} for sd in ('Left', 'Right')}
 rep['summary'] = dict(min_mm=mins, max_mm=maxs, camera=dict(loc=list(loc), lens=50))

@@ -9,6 +9,16 @@ import sys, os, pickle, math
 import bpy, numpy as np
 from mathutils import Matrix, Vector
 
+
+def neutral_face():
+    """Joe's face/eye/mouth morphs are stored at 1.0 in the rig file; Stage 6 keys every one per frame (default 0).
+    Review renders outside the engine set them to 0 = the neutral face."""
+    for o in bpy.data.objects:
+        k = o.data.shape_keys if o.type == 'MESH' else None
+        if k:
+            if k.animation_data: k.animation_data.action = None
+            for kb in k.key_blocks[1:]: kb.value = 0.0
+
 a = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else sys.argv[1:]
 RIG, BOD, OUT = a[:3]
 CLIPS = a[a.index('--clips') + 1].split(',') if '--clips' in a else None
@@ -68,7 +78,7 @@ for clip, body in B.items():
             vs.append(co.reshape(-1, 3)); e.to_mesh_clear()
         verts.append(np.concatenate(vs))
         if '--no-render' not in a:
-            sc.render.filepath = f'{od}/f{i:03d}.png'; bpy.ops.render.render(write_still=True)
+            sc.render.filepath = f'{od}/f{i:03d}.png'; neutral_face(); bpy.ops.render.render(write_still=True)
     np.save(f'{od}/verts.npy', np.array(verts))
     print('CLIP', clip, len(body['mats']), 'frames', flush=True)
 print('DONE')

@@ -11,6 +11,16 @@ from mathutils import Matrix, Vector, Quaternion
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import grab
 
+
+def neutral_face():
+    """Joe's face/eye/mouth morphs are stored at 1.0 in the rig file; Stage 6 keys every one per frame (default 0).
+    Review renders outside the engine set them to 0 = the neutral face."""
+    for o in bpy.data.objects:
+        k = o.data.shape_keys if o.type == 'MESH' else None
+        if k:
+            if k.animation_data: k.animation_data.action = None
+            for kb in k.key_blocks[1:]: kb.value = 0.0
+
 a = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else sys.argv[1:]
 RIG, CASE, GRIP, OUT = a[:4]
 F0, F1 = (int(a[a.index('--frames') + 1]), int(a[a.index('--frames') + 2])) if '--frames' in a else (150, 270)
@@ -57,6 +67,7 @@ REST = {b.name: b for b in arm.data.bones}
 
 
 TWIST = None
+C_IN_H0 = None
 
 
 def carry(fr):
@@ -68,12 +79,29 @@ def carry(fr):
     if TWIST:
         T = Matrix.Translation(sh) @ Matrix.Rotation(TWIST, 4, (el - sh).normalized()) @ Matrix.Translation(-sh)
         fr = {n: (T @ m if n in sub else m) for n, m in fr.items()}
-    if not ABD: return fr
-    L = fr['mixamorig:LeftUpLeg'] @ REST['mixamorig:LeftUpLeg'].head_local - fr['mixamorig:RightUpLeg'] @ REST['mixamorig:RightUpLeg'].head_local
-    L.z = 0; L.normalize(); F = L.cross(Vector((0, 0, 1)))
-    ang = math.radians(ABD) * (1 if SIDE == 'Left' else -1)
-    T = Matrix.Translation(sh) @ Matrix.Rotation(ang, 4, F) @ Matrix.Translation(-sh)
-    return {n: (T @ m if n in sub else m) for n, m in fr.items()}
+    if ABD:
+        L = fr['mixamorig:LeftUpLeg'] @ REST['mixamorig:LeftUpLeg'].head_local - fr['mixamorig:RightUpLeg'] @ REST['mixamorig:RightUpLeg'].head_local
+        L.z = 0; L.normalize(); F = L.cross(Vector((0, 0, 1)))
+        ang = math.radians(ABD) * (1 if SIDE == 'Left' else -1)
+        T = Matrix.Translation(sh) @ Matrix.Rotation(ang, 4, F) @ Matrix.Translation(-sh)
+        fr = {n: (T @ m if n in sub else m) for n, m in fr.items()}
+    return level_wrist(fr)
+
+
+WRIST_LEVEL = float(a[a.index('--wrist-level') + 1]) if '--wrist-level' in a else 0.9
+WRIST_MAX = 45.0
+
+
+def level_wrist(fr):
+    """a hand carrying a case keeps its knuckle line near level: bend the wrist (hand + fingers, about the wrist) by
+    WRIST_LEVEL of the handle axis's tilt, capped at WRIST_MAX deg."""
+    if C_IN_H0 is None or not WRIST_LEVEL: return fr
+    hn = f'mixamorig:{SIDE}Hand'; Ha = fr[hn] @ REST[hn].matrix_local; Ra = arm.matrix_world.to_3x3()
+    Xw = (Ra @ (Ha.to_3x3() @ C_IN_H0.to_3x3()).col[0]).normalized(); tgt = Vector((Xw.x, Xw.y, 0)).normalized()
+    q = Xw.rotation_difference(tgt); ax, ang = q.to_axis_angle(); ang = min(ang * WRIST_LEVEL, math.radians(WRIST_MAX))
+    axa = (Ra.inverted() @ ax).normalized(); piv = fr[hn] @ REST[hn].head_local
+    T = Matrix.Translation(piv) @ Matrix.Rotation(ang, 4, axa) @ Matrix.Translation(-piv)
+    return {n: (T @ m if n.startswith(hn) else m) for n, m in fr.items()}
 
 
 ARC_C, ARC_R, TUBE_R = Vector((0, 0, 0.2943)), 0.0727, 0.009          # handle centreline: arc in the case's XZ plane (fitted to the mesh)
@@ -144,6 +172,10 @@ for fr in MATS:
     Hm = arm.matrix_world @ arm.pose.bones[f'mixamorig:{SIDE}Hand'].matrix
     R = Hm @ C_IN_H; pivots.append(np.array(R @ Vector((0, 0, HZ)))); axes.append(np.array(R.to_3x3().col[0].normalized()))
 P = np.array(pivots); A = np.array(axes)
+# gravity levels the case: the handle may rock inside the loose fist, so only LEVEL x the hand's tilt of the handle axis is kept
+LEVEL = float(a[a.index('--level') + 1]) if '--level' in a else 1.0
+tz = np.degrees(np.arcsin(np.clip(A[:, 2], -1, 1))); print('handle axis tilt from the hand, deg: %.1f..%.1f' % (tz.min(), tz.max()))
+A[:, 2] *= LEVEL; A /= np.linalg.norm(A, axis=1, keepdims=True)
 acc = np.gradient(np.gradient(P, dt, axis=0), dt, axis=0)
 th, om, TH = 0.0, 0.0, []
 for rep in range(2):                                   # second pass starts from the first pass's end state (steady swing)
@@ -173,7 +205,7 @@ st = {f: [flip((-5, 0, 0))] * 3 for f in F4}; st['Thumb'] = [flip((-5, 0, 10)), 
 mx = {f: [flip((95, 0, 0)), flip((110, 0, 0)), flip((90, 0, 0))] for f in F4}; mx['Thumb'] = [flip((10, 0, -25)), flip((30, 0, 0)), flip((55, 0, 0))]
 fp, frep = grab.close_on(arm, bpy.data.objects['Arms'], SIDE, hb, st, mx, fingers=F4 + ('Thumb',), margin=0.003)
 G['fingers'] = fp; print('refit fingers at median handle turn %.1f deg' % math.degrees(float(np.median(psi))), json.dumps(frep))
-rep = dict(frames=[], abduct_deg=ABD, carry_twist_deg=best[1], pendulum=dict(length_m=Lp, damping=zeta), grip=G['contact'])
+rep = dict(frames=[], level_keep=LEVEL, wrist_level=WRIST_LEVEL, abduct_deg=ABD, carry_twist_deg=best[1], pendulum=dict(length_m=Lp, damping=zeta), grip=G['contact'])
 legs = [o for o in JOE if o.name in ('Legs', 'Shorts', 'Shoes', 'TShirt')]
 FIDX = {f: grab.follower_verts(bpy.data.objects['Arms'], {f'mixamorig:{SIDE}Hand{f}{i}' for i in (1, 2, 3)}) for f in ('Thumb', 'Index', 'Middle', 'Ring', 'Pinky')}
 os.makedirs(OUT, exist_ok=True)
@@ -209,7 +241,7 @@ for i, fr in enumerate(MATS):
     tgt = Vector(HS[i]) + Vector((0, 0, -0.05)); loc = tgt + Vector(view) * 3.4 + Vector((0, 0, 0.35))
     cam.location = loc; cam.rotation_euler = (tgt - loc).to_track_quat('-Z', 'Y').to_euler()
     if '--no-render' not in a:
-        sc.render.filepath = f'{OUT}/frames/f{i:03d}.png'; bpy.ops.render.render(write_still=True)
+        sc.render.filepath = f'{OUT}/frames/f{i:03d}.png'; neutral_face(); bpy.ops.render.render(write_still=True)
 fr_ = rep['frames']
 rep['summary'] = dict(frames=len(fr_), min_body_clearance_mm=min(f['body_clearance_mm'] for f in fr_),
                       frames_penetrating=sum(f['body_clearance_mm'] < 0 for f in fr_), min_case_bottom_mm=min(f['case_bottom_z_mm'] for f in fr_),
