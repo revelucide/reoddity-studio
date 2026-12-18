@@ -241,14 +241,22 @@ def compile_scene(P, env, OUT, timing_path):
     validate6(P)
     C41.LOCO_BLEND = P['locomotion']['take']['blend']
     with carry_pose_at_heading_0(): body = C41.body_frames(P, f'{OUT}/{sid}_body_v2.pkl')   # v2: cache built with the heading-independent carry pose
-    CI.set_environment(env, P['stage6']['viewpoints']); CI.install()
+    hold, pad, hold_rep = P['stage6'].get('hold_pose'), None, None
+    if hold:                                                             # O13: held library pose (sit/lie) built from his idle; bone matrices only
+        import stage6_pose_hold as PH
+        bpy.ops.wm.open_mainfile(filepath=C41.CAND); rest = {b.name: dict(head=list(b.head_local), tail=list(b.tail_local), parent=b.parent.name if b.parent else None) for b in bpy.data.objects['Joe_Rig'].data.bones}
+        bpy.ops.wm.open_mainfile(filepath=P['locomotion']['take']['blend']); M0 = [list(r) for r in bpy.data.objects['Joe_Rig'].matrix_world]
+        body, pad, hold_rep = PH.apply(body, hold, M0, rest, FPS)
+    CI.set_environment(PH.refine_host(env, hold) if hold else env, P['stage6']['viewpoints']); CI.install()   # O13: Joe on the bed/sofa: camera checks use the host's measured profile
     RU = json.load(open(f'{W}/s41/stage4_planner_rules.json'))
     gw = [(p['t'], p['t'] + C41.P2['presets'][p['preset']]['length']) for p in P['body']['placements']]
     shots, rep = CAM.resolve(P['camera']['shots'], body['states'], P['props'], FPS, P['face']['segments'], RU['readability'], RU['min_shot_s'], gw)
     P['camera']['shots'] = shots; P['camera']['resolved'] = True; P['camera']['readability'] = rep
     cams = CI.solve5(shots, body['states'], P['props'], FPS); P['camera']['environment_log'] = list(CI.LOG)
+    if hold and hold.get('camera'): cams, P['camera']['hold_camera_log'] = PH.hold_cameras(cams, body['states'], hold, CI, CAM)   # O13: raised camera over a held pose
     cams = apply_inserts(P, cams, body['states'], env); P.pop('_timing_path'); validate6(P)   # (apply_inserts also prunes superseded env-log entries)
     faces, finfo, blinks = C41.face_frames(P); NF = P['frames']
+    import stage6_sleep as SLEEP; sleep_frames = SLEEP.apply(P, faces, finfo, FPS)   # O17: a sleeping Joe keeps his eyes closed
     bpy.ops.wm.open_mainfile(filepath=P['locomotion']['take']['blend']); M_take = [list(r) for r in bpy.data.objects['Joe_Rig'].matrix_world]
     blend = f'{OUT}/{sid}.blend'
     bpy.ops.wm.open_mainfile(filepath=C41.CAND); bpy.ops.wm.save_as_mainfile(filepath=blend, copy=True, relative_remap=True)   # candidate read-only; texture paths remapped
@@ -271,6 +279,9 @@ def compile_scene(P, env, OUT, timing_path):
         if cast_plan.get('wardrobe'): worn, cast_rep['wardrobe'] = CAST.apply_wardrobe(cast_plan['wardrobe'], sc, arm)
         for C in cast_plan.get('cast', []):
             nm, xr, r_ = CAST.apply_cast(C, sc, NF, FPS); extras += nm; cast_rep['cast'].append(dict(r_, _rig=xr.name))
+    held = []
+    if pad:                                                              # the pose's held prop follows his palms frame by frame
+        held, hold_rep['prop_report'] = PH.attach_prop(hold, pad, dst.collections[0], NF)
     arm.animation_data_create(); order = sorted(arm.pose.bones, key=lambda b: len(b.parent_recursive))
     for pb in arm.pose.bones: pb.rotation_mode = 'QUATERNION'
     act = bpy.data.actions.new(f'S6_{sid}_BODY'); act.use_fake_user = True; arm.animation_data.action = act; J = []; FC = []
@@ -313,7 +324,7 @@ def compile_scene(P, env, OUT, timing_path):
             for idb in col:
                 if idb.name.startswith('S51_') and (col is not bpy.data.objects or idb.type == 'LIGHT'): idb.name = R['light_prefix'] + idb.name[4:]
     import stage6_occlusion as OCC                                        # foreground blockers in front of the lens (QC judges it)
-    occ = OCC.measure(sc, co, OCC.sample_frames(P['camera']['shots'], FPS, NF), exclude={'Joe_Rig', *chars})
+    occ = OCC.measure(sc, co, OCC.sample_frames(P['camera']['shots'], FPS, NF), exclude={'Joe_Rig', *chars, *held})
     if cast_plan:
         if worn: cast_rep['wardrobe']['clip'] = CAST.wardrobe_clip(cast_rep['wardrobe'], worn, NF)
         if worn: cast_rep['wardrobe']['band_stretch'] = CAST.band_stretch([n for n in worn if n.endswith('_Belt')], NF)   # report only
@@ -330,7 +341,7 @@ def compile_scene(P, env, OUT, timing_path):
     content_key = DM.sha_obj(dict(plan=vol, tracks=DM.sha_obj(tracks), staged=DM.sha(P['environment']['blend']), character=fp1, look=sig))   # render cache identity
     rep = dict(scene=sid, blend=blend, frames=NF, content_key=content_key, shots=len(P['camera']['shots']), inserts=P['camera'].get('inserts_log', []), env_camera_fixes=P['camera']['environment_log'], framing_fixes=P['camera']['framing_log'], hand_framing=FRAME.summary(cams[:NF], states6),
                readability=P['camera']['readability'], character_fingerprint=dict(candidate=fp0, compiled=fp1, unchanged=fp0 == fp1), missing_images=missing_img, look_signature=sig,
-               occlusion=occ, caption_safe=csafe, placed_props=placed_rep, screen=screen_rep, cast=cast_rep if cast_plan else None, brand=brand_rep)
+               occlusion=occ, caption_safe=csafe, placed_props=placed_rep, screen=screen_rep, cast=cast_rep if cast_plan else None, brand=brand_rep, hold_pose=hold_rep)
     json.dump(rep, open(f'{OUT}/{sid}_compile.json', 'w'), indent=1, default=list); return rep
 def staged_look_signature(staged_blend, env_name=None):
     import bpy

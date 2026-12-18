@@ -120,7 +120,7 @@ def s_story(E):
         d = E.p('plan', sc['id']); jdump(L, f'{d}/timing.json'); jdump(B, f'{d}/beats.json'); jdump(P, f'{d}/plan41_pass1.json')
         out.append(dict(scene=sc['id'], window=w, beats=len(B['beats']), roles=[b['story_role'] for b in B['beats']], flags=P['timing_flags']))
     jdump(W, E.p('plan', 'scene_windows.json')); return dict(scenes=out)
-def library_files(): R = os.path.dirname(os.path.dirname(ENGINE)); return [f for f in (f'{R}/library/expressions/library_expressions.json', f'{R}/library/props/library_props.json', f'{R}/library/graphics/library_graphics.json', f'{R}/library/characters/library_characters.json') if os.path.exists(f)]
+def library_files(): R = os.path.dirname(os.path.dirname(ENGINE)); return [f for f in (f'{R}/library/expressions/library_expressions.json', f'{R}/library/props/library_props.json', f'{R}/library/graphics/library_graphics.json', f'{R}/library/characters/library_characters.json', f'{R}/library/poses/library_poses.json') if os.path.exists(f)]
 def k_assembly(E): return DM.key('assembly', engine_version(), E.st['stages']['STORY_PLANNING']['key'], E.st['stages']['ASSET_RESOLUTION']['key'], E.ep['scenes'], files=library_files())
 def s_assembly(E):
     import stage6_episode_planner as EPL, stage6_scene_assembler as SA
@@ -148,6 +148,10 @@ def s_assembly(E):
             try: P['stage6']['cast_plan'] = CAST.resolve(sc, envx)
             except CAST.CastRejected as e: raise StageFail(f'{sc["id"]}: cast/wardrobe rejected: {e}')
             CAST.add_to_env(envx, P['stage6']['cast_plan'])
+        if sc.get('hold_pose'):                                          # O13: held library pose for Joe (sit on the sofa, lie in bed)
+            import stage6_pose_hold as PH
+            try: P['stage6']['hold_pose'] = PH.resolve(sc)
+            except PH.PoseRejected as e: raise StageFail(f'{sc["id"]}: hold pose rejected: {e}')
         if sc.get('directed'):                                           # C1: the storyboard's shots/body/face replace the auto plan; every gate still runs
             import stage6_directed as DIR, stage4_camera_system as CAM, stage4_animation_compiler as C41
             SA.ensure_library()
