@@ -1,0 +1,22 @@
+{
+ "_about": "Motion library (O21, 2026-12-18): body clips on Joe's unchanged MC_01 v3 rig, stored as plain quaternion data (motion.json, canonical) plus an action in a copy of Joe (.blend). Status values follow the studio states; nothing here is approved until the owner says so.",
+ "motions": {
+  "JOE_DANCE_REF_01": {
+   "status": "pending owner review",
+   "source": "owner-supplied reference clip (5.27 s, 576x1024, 29.97 fps, 158 frames; sha256 05a892783245ff396adcafcb0cce9ec82f8d5f785826958b997683dca1a58636); internal reference only, never in a reel",
+   "frames": 158, "fps": 30, "seconds": 5.267,
+   "files": {
+    "JOE_DANCE_REF_01/JOE_DANCE_REF_01.motion.json": "d51f9994a4e6cfec76f902cf615259f1fd6c41ea2920a56e00b59733671d2a1c",
+    "JOE_DANCE_REF_01/JOE_DANCE_REF_01.blend": "a5cb64c39aa1df4e0ac3465063b8227f7529f25fc1da263f88457ce747fbb467"
+   },
+   "exports_outside_git": {
+    "JOE_DANCE_REF_01.glb": "6919616342810d2037a75e407aa162f4257f0d854c0752a0826191c9b28daa41",
+    "JOE_DANCE_REF_01.fbx": "aa8637268987f4016a3752b594f9e5dc22241dea65336044e1a23c352253cfd1"
+   },
+   "bones": "all 22 (full body, root motion on mixamorig:Hips)",
+   "face": "none (neutral; no lip-sync)",
+   "built_with": "tools/dance (see README.md)",
+   "qa": "JOE_DANCE_REF_01/QA_REPORT.md"
+  }
+ }
+}

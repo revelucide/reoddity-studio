@@ -28,3 +28,6 @@ bench_out/
 !library/props/*/*.blend
 # C2 screen graphics (owner Q6 2026-12-17): small hash-locked PNGs are versioned in git
 !library/graphics/screens/*.png
+
+# motion library (O21): small hash-locked clip .blend files are versioned in git
+!library/motions/*/*.blend
