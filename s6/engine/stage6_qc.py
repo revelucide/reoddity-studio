@@ -9,20 +9,22 @@ FPS = 30
 def face_limits(P):
     import stage4_animation_compiler as C
     faces, info, _ = C.face_frames(P); NF = P['frames']
+    import stage6_sleep as SLEEP                                              # O17: sleeping shots may keep the eyes closed (same frames as compiled)
+    sleep = set(SLEEP.apply(P, faces, info, FPS))
     jaw_s = max([w['JAW_OPEN'] for w, i in zip(faces, info) if not i['emphatic']] or [0]); jaw_e = max([w['JAW_OPEN'] for w, i in zip(faces, info) if i['emphatic']] or [0])
     emph, run = [], 0
     for i in info:
         if i['emphatic']: run += 1
         elif run: emph.append(run / FPS); run = 0
     bl, run = [], 0
-    for i in info:
-        if i['blink'] > 0.02: run += 1
+    for f, i in enumerate(info):
+        if i['blink'] > 0.02 and f not in sleep: run += 1
         elif run: bl.append(run / FPS); run = 0
     gz = [i['gaze'] for i in info]
     over = max(sum(1 for s in P['face']['segments'] if s['t'] <= f / FPS <= s['t'] + s['onset_s'] + s['hold'] + (s.get('release_s') or 0)) for f in range(NF))
     r = dict(jaw_sustain_max=round(jaw_s, 3), jaw_emphatic_max=round(jaw_e, 3), emphatic_max_s=round(max(emph or [0]), 3), gaze_yaw=[min(g[0] for g in gz), max(g[0] for g in gz)],
              gaze_pitch=[min(g[1] for g in gz), max(g[1] for g in gz)], blink_max_s=round(max(bl or [0]), 3), max_simultaneous_expressions=over,
-             weights_in_0_1=all(0 <= v <= 1 + 1e-6 for w in faces for v in w.values()), lipsync_keys=0)
+             weights_in_0_1=all(0 <= v <= 1 + 1e-6 for w in faces for v in w.values()), lipsync_keys=0, sleep_closed_s=round(len(sleep) / FPS, 3))
     r['PASS'] = (jaw_s <= 0.4 + 1e-9 and jaw_e <= 0.5 + 1e-9 and r['emphatic_max_s'] <= 0.5 + 1e-9 and r['gaze_yaw'][0] >= -16 and r['gaze_yaw'][1] <= 16
                  and r['gaze_pitch'][0] >= -12 and r['gaze_pitch'][1] <= 10 and r['blink_max_s'] <= 0.35 and over <= 2 and r['weights_in_0_1'])
     return r

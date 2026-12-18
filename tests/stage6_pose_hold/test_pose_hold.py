@@ -38,6 +38,15 @@ lying = dict(arms=arms_side, head=(0, 1.5, 0.72), hips=(0, 0.9, 0.64), hold_pose
 standing = dict(arms=arms_side, head=(0, 1.2, 1.6), hips=(0, 1.2, 0.95))
 check('QC: arms along his sides while lying are not raised', QC.upper_arm_from_down(arms_side, 0, QC.body_down(lying)) < 10)
 check('QC: the same arms on a standing Joe still count as raised (world down unchanged)', QC.upper_arm_from_down(arms_side, 0, QC.body_down(standing)) > 80 and QC.body_down(standing) == [0.0, 0.0, -1.0])
+import stage6_sleep as SLEEP
+Pz = dict(frames=45, duration=1.5, face=dict(segments=[dict(expr='LIB_ASLEEP', t=0.0)]), stage6=dict(hold_pose=dict(kind='lie')))
+fz = [dict(LID_DROOP_L=0.3, LID_DROOP_R=0.3, BLINK_L=0.0, BLINK_R=0.0) for _ in range(45)]; iz = [dict(blink=0.0) for _ in range(45)]
+cl = SLEEP.apply(Pz, fz, iz, names={'LIB_ASLEEP'})
+check('O17: asleep closes the eyes for the whole shot while lying', len(cl) == 45 and all(w['BLINK_L'] == 1.0 and w['LID_DROOP_L'] == 0.0 for w in fz) and all(i['asleep'] for i in iz))
+try: SLEEP.windows(dict(Pz, stage6=dict(hold_pose=dict(kind='sit'))), names={'LIB_ASLEEP'}); ok = False
+except SLEEP.SleepRejected: ok = True
+check('O17: asleep is rejected unless Joe lies in a held pose', ok)
+check('O17: no asleep segment, no closed frames', SLEEP.apply(dict(Pz, face=dict(segments=[dict(expr='EXP_01_NEUTRAL', t=0.0)]), stage6={}), fz, iz, names={'LIB_ASLEEP'}) == [])
 lib = json.load(open(PROPS))['props']
 check('held/duvet props are registered with LIB_ materials', all(lib[k]['material_prefix'] == 'LIB_' and lib[k]['status'] in ('approved', 'approved-delegated') for k in ('ep_game_controller', 'ep_duvet_single')))
 
