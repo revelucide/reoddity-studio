@@ -143,3 +143,6 @@ Preview v3 itself (path, sha256, QC numbers) is recorded below once rendered.
 | ID | Decision | Basis |
 |---|---|---|
 | O19 | Before/after stills approved (review/v8_checks/: boss 46.6 s and 88.6 s, shirt 29.9/63.0/80.0 s, bed 39.8 s): reworked boss CH02 d94a7b88...7997 and office outfit 4faf4f40...db1b (PR #41) go into preview v8 (D51). Preview v8 itself still needs the owner's review | Owner message |
+
+## Preview v8 rendered (desktop, 2026-12-18)
+- Preview v8 sha256 75c633781b8fc08c02a9b7063e95fc5f3040640369f1917e4d2ab93fd801c4ae, 2806 frames, 93.5 s; built from preview/EP001-v8 f75a8368 with v8/episode_v8.json 322dbeab...7049; VERIFY PASS. QC all PASS: scenes 9/9, technical, captions 0 face frames, audio -14.0 LUFS / -4.5 dBTP, media (38 GPU-glitched SC1 frames re-rendered, originals kept aside). SC5 sleep_closed 1.5 s, no blink failure. Not approved: waiting for the owner's review.
