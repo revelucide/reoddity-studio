@@ -65,7 +65,7 @@
     1.18,
     0.64
    ],
-   "camera_heading": 70,
+   "camera_heading": 80,
    "evidence": "duvet ray poke test: 0 of ~15.5k Legs/Shoes/Shorts/Arms vertices above the duvet on frames 0/22/44; pose sheet review/pose_sheet_v1",
    "host_profile": [
     {
@@ -86,8 +86,8 @@
    "host_profile_note": "measured from the home_bedroom bed mesh: mattress top 0.52 m (pillows 0.64) for y 0..2.06, headboard 1.1 m for y 2.06..2.18",
    "straight_arms": true,
    "camera": {
-    "el_deg": 32,
-    "toward_hips_m": 0.12
+    "el_deg": 45,
+    "toward_hips_m": 0.0
    },
    "camera_note": "O17: camera beside the bed toward the foot on the open side (clear of the second pillow), raised 32 deg, close on his face (shot preset medium_close_up)",
    "head_tuck_deg": 20
