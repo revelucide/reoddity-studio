@@ -32,6 +32,7 @@ os.makedirs(OUT, exist_ok=True)
 if OFFICE == 'neutral':
     bpy.ops.wm.read_factory_settings(use_empty=True); sc = bpy.context.scene
     sc.render.engine = 'BLENDER_EEVEE' if 'BLENDER_EEVEE' in [e.identifier for e in bpy.types.RenderSettings.bl_rna.properties['engine'].enum_items] else 'BLENDER_EEVEE_NEXT'
+    sc.eevee.taa_render_samples = 16                     # QA renders: 16 samples keep noise far below motion energy
     w = bpy.data.worlds.new('W'); sc.world = w; w.use_nodes = True; w.node_tree.nodes['Background'].inputs[0].default_value = (0.42, 0.40, 0.38, 1)
     bpy.ops.mesh.primitive_plane_add(size=12); fl = bpy.context.object; fl.name = 'floor'
     m = bpy.data.materials.new('floor'); m.use_nodes = True; m.node_tree.nodes['Principled BSDF'].inputs[0].default_value = (0.62, 0.45, 0.32, 1); fl.data.materials.append(m)
