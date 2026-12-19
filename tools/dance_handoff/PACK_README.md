@@ -22,6 +22,7 @@ move for move. This pack has everything needed to animate it and to check the re
 | `tools/import_qa.py` | imports a delivered animation onto a copy of Joe and runs the QA |
 | `tools/qa_render.py`, `sbs_v2.py`, `smoothness.py`, `cameras.json` | used by import_qa.py |
 | `tools/export_joe.py`, `make_rig_spec.py` | how the rig files and RIG_SPEC.md were made (for the studio) |
+| `tools/qa_selftest_v2_SUMMARY.md` | example QA output (self-test on the rejected v2 motion) |
 
 ## What to deliver
 
@@ -69,4 +70,4 @@ Outputs in `qa_out/`:
   finger limit violations and smoothness.
 
 Smoothness = frame-difference energy of the render: roughness (lower is smoother) and direction flips, compared with
-the reference (roughness 0.176, 57 flips, 47 outside the snap hits). Extra flips are expected only on the snap hits.
+the reference (roughness 0.176, 56 flips, 38 outside the snap hits, as measured by tools/smoothness.py). Extra flips are expected only on the snap hits.

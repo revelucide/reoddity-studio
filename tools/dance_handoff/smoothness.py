@@ -5,7 +5,8 @@ snap hit are also counted separately (snap hits are allowed to be sharp).
     python smoothness.py KEYS_V2.json OUT.json NAME=GLOB [NAME=GLOB ...]
 """
 import sys, glob, json
-import numpy as np, cv2
+import numpy as np
+from PIL import Image
 
 KEYS, OUT = sys.argv[1:3]
 snaps = [k['f'] for k in json.load(open(KEYS))['keys'] if k.get('built', {}).get('played_as', k['t']) == 'snap']
@@ -14,7 +15,7 @@ res = {}
 for arg in sys.argv[3:]:
     name, pat = arg.split('=', 1); fs = sorted(glob.glob(pat)); prev = None; E = []
     for f in fs:
-        im = cv2.imread(f, cv2.IMREAD_GRAYSCALE).astype(np.float32) / 255
+        im = np.asarray(Image.open(f).convert('L'), dtype=np.float32) / 255
         if prev is not None: E.append(float(np.abs(im - prev).mean()))
         prev = im
     E = np.array(E); d = np.diff(E); fl = np.where(np.sign(d[1:]) * np.sign(d[:-1]) < 0)[0] + 1   # index into E = transition (t-1 -> t)

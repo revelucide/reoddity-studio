@@ -122,6 +122,7 @@ for f in range(N):
         P[n].rotation_quaternion = Q[f, i]; P[n].keyframe_insert('rotation_quaternion', frame=f + 1, group=n)
     P[HIPS].location = HL[f]; P[HIPS].keyframe_insert('location', frame=f + 1, group=HIPS)
 if hasattr(ad, 'action_slot') and act.slots: ad.action_slot = act.slots[0]
+if os.path.exists(f'{OUT}/JOE_DANCE_REF_01.blend'): os.remove(f'{OUT}/JOE_DANCE_REF_01.blend')   # no .blend1 backups
 bpy.ops.wm.save_as_mainfile(filepath=f'{OUT}/JOE_DANCE_REF_01.blend', copy=True)
 
 # ------------------------------------------------------------------ 3. checks on the baked clip

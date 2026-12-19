@@ -88,6 +88,6 @@ for name, p in hp['poses'].items():
 w('## 7. What the QA checks on return\n')
 w('Feet (lowest shoe point vs the floor, slide of planted feet), hand-to-face distance, finger limit violations, '
   'the side-by-side against the reference (reference camera and chest-height front), Joe-only front and 3/4 renders, '
-  'and smoothness (frame-difference roughness and direction flips vs the reference: 0.176 roughness, 57 flips).\n')
+  'and smoothness (frame-difference roughness and direction flips vs the reference: 0.176 roughness, 56 direction flips, 38 of them outside the snap hits).\n')
 open(out, 'w').write('\n'.join(L))
 print(out, len(L), 'lines')
