@@ -1,7 +1,6 @@
 # Hand skeleton standard (studio-wide)
 
-Status: **candidate, pending owner review** (owner task O22, 2026-12-18). First implementation: Joe, rig version
-**MC_01 v3.1 (hands)**. MC_01 v3 (22 bones) stays the approved rig until the owner approves v3.1.
+Status: Joe's implementation **MC_01 v3.1 (hands)** approved by the owner 2026-12-19 (O23). Owner task O22, 2026-12-18.
 
 ## 1. Skeleton
 
