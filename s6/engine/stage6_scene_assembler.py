@@ -249,6 +249,12 @@ def compile_scene(P, env, OUT, timing_path):
         bpy.ops.wm.open_mainfile(filepath=P['locomotion']['take']['blend']); M0 = [list(r) for r in bpy.data.objects['Joe_Rig'].matrix_world]
         body, pad, hold_rep = PH.apply(body, hold, M0, rest, FPS)
         if hold.get('lock_arms'): body = dict(body, mats=HANDS.lock_arms(body['mats']))   # O23 finger grip: arms keep their frame-0 pose on the torso
+    dance, dtrack, dance_rep = P['stage6'].get('dance'), None, None
+    if dance:                                                            # O29: an approved dance clip fills the scene's last frames (bone matrices only)
+        import stage6_dance as DANCE
+        bpy.ops.wm.open_mainfile(filepath=P['locomotion']['take']['blend']); M0 = [list(r) for r in bpy.data.objects['Joe_Rig'].matrix_world]
+        bpy.ops.wm.open_mainfile(filepath=CHAR)
+        body, dtrack, dance_rep = DANCE.apply(body, dance, bpy.data.objects['Joe_Rig'], P['frames'], math.radians(P['locomotion']['take']['start_heading']), M0)
     CI.set_environment(PH.refine_host(env, hold) if hold else env, P['stage6']['viewpoints']); CI.install()   # O13: Joe on the bed/sofa: camera checks use the host's measured profile
     RU = json.load(open(f'{W}/s41/stage4_planner_rules.json'))
     gw = [(p['t'], p['t'] + C41.P2['presets'][p['preset']]['length']) for p in P['body']['placements']]
@@ -282,7 +288,7 @@ def compile_scene(P, env, OUT, timing_path):
         if cast_plan.get('wardrobe'): worn, cast_rep['wardrobe'] = CAST.apply_wardrobe(cast_plan['wardrobe'], sc, arm)
         for C in cast_plan.get('cast', []):
             nm, xr, r_ = CAST.apply_cast(C, sc, NF, FPS); extras += nm; cast_rep['cast'].append(dict(r_, _rig=xr.name))
-    hands_rep, fingers, grips, case, ftrack = None, {}, [], None, None
+    hands_rep, fingers, grips, case, ftrack = None, {}, [], None, dtrack
     if HP.get('rig'):                                                    # O23: fingers with no data hold the library RELAXED pose (= sculpted rest)
         for sd in ('Left', 'Right'): fingers.update(HANDS.hand_pose(HP['rig']['hand_poses'], HP['rig']['default_hand_pose'], sd))
         hands_rep = dict(rig=HP['rig']['id'], rig_sha256=HP['rig']['sha256'], textures=tex_rep, finger_bones=len(HANDS.finger_bones(arm)), default_hand_pose=HP['rig']['default_hand_pose'])
@@ -309,7 +315,8 @@ def compile_scene(P, env, OUT, timing_path):
     FR_RIG = FRAME.face_rig(arm, bpy.data.objects['Face'], bpy.data.objects['Eyes'])   # face landmarks from the real Face mesh, at rest (read only)
     for f in range(NF):
         fr = body['mats'][f]
-        for b, q in (ftrack[f].items() if ftrack else ()): arm.pose.bones[b].rotation_quaternion = Quaternion(q)   # O7: carrying hand follows the handle
+        if ftrack:                                                       # O7 carrying hand / O29 dance fingers, per frame (None = the scene's default hands)
+            for b, q in (ftrack[f] or fingers).items(): arm.pose.bones[b].rotation_quaternion = Quaternion(q)
         for pb in order:
             if pb.name in fr: pb.matrix = Matrix(fr[pb.name]) @ arm.data.bones[pb.name].matrix_local; pb.scale = (1, 1, 1); bpy.context.view_layer.update()
         for pb in arm.pose.bones: pb.keyframe_insert('rotation_quaternion', frame=f); pb.keyframe_insert('location', frame=f)
@@ -376,7 +383,7 @@ def compile_scene(P, env, OUT, timing_path):
     content_key = DM.sha_obj(dict(plan=vol, tracks=DM.sha_obj(tracks), staged=DM.sha(P['environment']['blend']), character=fp1, look=sig))   # render cache identity
     rep = dict(scene=sid, blend=blend, frames=NF, content_key=content_key, shots=len(P['camera']['shots']), inserts=P['camera'].get('inserts_log', []), env_camera_fixes=P['camera']['environment_log'], framing_fixes=P['camera']['framing_log'], hand_framing=FRAME.summary(cams[:NF], states6),
                readability=P['camera']['readability'], character_fingerprint=dict(candidate=fp0, compiled=fp1, unchanged=fp0 == fp1), missing_images=missing_img, look_signature=sig,
-               occlusion=occ, lens_gate=lens_gate, caption_safe=csafe, placed_props=placed_rep, screen=screen_rep, cast=cast_rep if cast_plan else None, brand=brand_rep, hold_pose=hold_rep, sleep_eyes=sleep_rep, hands=hands_rep)
+               occlusion=occ, lens_gate=lens_gate, caption_safe=csafe, placed_props=placed_rep, screen=screen_rep, cast=cast_rep if cast_plan else None, brand=brand_rep, hold_pose=hold_rep, sleep_eyes=sleep_rep, hands=hands_rep, dance=dance_rep)
     json.dump(rep, open(f'{OUT}/{sid}_compile.json', 'w'), indent=1, default=list); return rep
 def staged_look_signature(staged_blend, env_name=None):
     import bpy
