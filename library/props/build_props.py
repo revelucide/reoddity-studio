@@ -154,6 +154,68 @@ def p_briefcase(coll, d):
     return dict(mount='floor', dims=[W_ + 0.01, D_ + 0.02, H_ + 0.075], anchors={'look_at': [0, 0, H_ * 0.6]},
                 footprint=[[-W_ / 2, -D_ / 2 - 0.01], [W_ / 2, -D_ / 2 - 0.01], [W_ / 2, D_ / 2], [-W_ / 2, D_ / 2]],
                 intent="Joe's briefcase, set down beside the office desk ('Until Monday.')")
+def p_game_controller(coll, d):
+    """Joe's game controller for the 'his hobbies' shot (owner O13 card: video games on the sofa). Held under both palms: Joe has
+    no finger bones, so the pose library places it, never a grip. Local frame: X across (his left = +X), -Y toward the TV, Z up."""
+    BODY, ACC = '#2B2D31', '#4a4f57'
+    bm_ = cube((0.135, 0.062, 0.032)); bmesh.ops.bevel(bm_, geom=list(bm_.edges), offset=0.012, segments=4, affect='EDGES')
+    body = obj(coll, 'pad_body', bm_, material('LIB_ep_controller_body', BODY))
+    for sx in (-1, 1):                                                    # the two grips, angled back and down like a real pad
+        g = cube((0.050, 0.085, 0.036)); bmesh.ops.bevel(g, geom=list(g.edges), offset=0.016, segments=4, affect='EDGES')
+        obj(coll, f'pad_grip{sx:+d}', g, body.data.materials[0], (sx * 0.074, 0.026, -0.008), (math.radians(-12), 0, math.radians(sx * 14)))
+    acc = material('LIB_ep_controller_keys', ACC)
+    for sx in (-0.030, 0.030):                                            # thumbsticks
+        st = cylinder_y(0.012, 0.014, seg=24); bmesh.ops.rotate(st, verts=st.verts, cent=(0, 0, 0), matrix=__import__('mathutils').Matrix.Rotation(math.radians(90), 3, 'X'))
+        obj(coll, f'pad_stick{sx:+.3f}', st, acc, (sx, 0.012, 0.020))
+    for k, (x, y) in enumerate(((0.050, -0.016), (0.062, -0.004), (0.050, 0.008), (0.038, -0.004))):   # face buttons
+        obj(coll, f'pad_btn{k}', cube((0.009, 0.009, 0.007)), acc, (x, y, 0.017))
+    obj(coll, 'pad_dpad_h', cube((0.026, 0.008, 0.006)), acc, (-0.050, -0.004, 0.017)); obj(coll, 'pad_dpad_v', cube((0.008, 0.026, 0.006)), acc, (-0.050, -0.004, 0.017))
+    for o in coll.objects:
+        for p_ in o.data.polygons: p_.use_smooth = True
+    return dict(mount='held', dims=[0.21, 0.12, 0.05], anchors={'look_at': [0, 0, 0]}, footprint=[[-0.105, -0.035], [0.105, -0.035], [0.105, 0.085], [-0.105, 0.085]],
+                intent="Joe's game controller, held under both palms in the sofa gaming pose (pose library JOE_SIT_SOFA_GAMING)")
+
+
+def p_duvet_single(coll, d):
+    """A duvet for one sleeper lying on his back, from his feet to his chest, over his arms (owner O13: 'make Joe actually use
+    the bed'). Built over the pose library's JOE_LIE_BED body: a soft heightfield with leg and feet ridges and a torso dome that
+    covers his arms at his sides, edges dropping over the mattress side. Local frame: Y runs foot (-Y) to head (+Y), origin at the foot end on the mattress top, centred on him."""
+    COL = '#8fb3c9'
+    LEN, WID, NX, NY = 1.32, 0.80, 40, 60
+    def h(x, y):
+        t = y / LEN; base = 0.035
+        legs = sum(0.155 * math.exp(-((x - sx) / 0.095) ** 2) for sx in (-0.11, 0.11)) * (0.75 + 0.25 * t)
+        feet = sum(0.19 * math.exp(-((x - sx) / 0.085) ** 2) * math.exp(-((y - 0.11) / 0.09) ** 2) for sx in (-0.12, 0.12))
+        hips = 0.23 * math.exp(-(x / 0.21) ** 2) * math.exp(-((y - (LEN - 0.20)) / 0.25) ** 2)
+        torso = 0.22 * math.exp(-(x / 0.30) ** 4) / (1 + math.exp(-(y - (LEN - 0.60)) / 0.05))   # over his belly, chest and both arms
+        g = base + max(legs, feet, hips, torso) * 1.0 + 0.04 * math.exp(-(x / 0.25) ** 2)
+        e = min(1.0, (WID / 2 - abs(x)) / 0.08)                          # soft fall at the sides
+        return g * max(0.0, e) ** 0.5
+    bm = bmesh.new(); grid = []
+    for j in range(NY + 1):
+        y = LEN * j / NY; row = []
+        for i in range(NX + 1):
+            x = -WID / 2 + WID * i / NX; row.append(bm.verts.new((x, y, h(x, y))))
+        grid.append(row)
+    for j in range(NY):
+        for i in range(NX): bm.faces.new((grid[j][i], grid[j][i + 1], grid[j + 1][i + 1], grid[j + 1][i]))
+    for row in (grid[0],):                                                # foot-end flap down over the mattress edge
+        low = [bm.verts.new((v.co.x, v.co.y - 0.03, -0.10)) for v in row]
+        for i in range(NX): bm.faces.new((row[i], low[i], low[i + 1], row[i + 1]))
+    for side in (0, NX):                                                  # side flaps
+        col = [grid[j][side] for j in range(NY + 1)]; dx = -0.03 if side == 0 else 0.03
+        low = [bm.verts.new((v.co.x + dx, v.co.y, -0.10)) for v in col]
+        for j in range(NY):
+            f = (col[j], col[j + 1], low[j + 1], low[j]) if side == 0 else (col[j], low[j], low[j + 1], col[j + 1]); bm.faces.new(f)
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    o = obj(coll, 'duvet', bm, material('LIB_ep_duvet', COL))
+    sol = o.modifiers.new('Solidify', 'SOLIDIFY'); sol.thickness = 0.012; sol.offset = 1.0
+    for p_ in o.data.polygons: p_.use_smooth = True
+    return dict(mount='surface', dims=[WID + 0.06, LEN + 0.03, 0.32], anchors={'look_at': [0, LEN * 0.5, 0.12]},
+                footprint=[[-WID / 2 - 0.03, -0.03], [WID / 2 + 0.03, -0.03], [WID / 2 + 0.03, LEN], [-WID / 2 - 0.03, LEN]],
+                intent="Joe's duvet from his feet to his chest when he lies in bed ('a decent night's sleep'), pose library JOE_LIE_BED")
+
+
 # ------------------------------------------------------------------ channel watermark (owner decision O10): REODDITY printed in-world
 BRAND = 'REODDITY'; BRAND_FONT = '/usr/share/fonts/opentype/inter/Inter-ExtraBold.otf'   # the caption font
 def brand_tex(d, name, aspect, px=1024):
@@ -264,7 +326,7 @@ def p_cushion_brand(coll, d):
     return dict(mount='surface', dims=[W_, T_, H_], anchors={'look_at': [0, 0, H_ / 2]}, footprint=[[-W_ / 2, -T_ / 2], [W_ / 2, -T_ / 2], [W_ / 2, T_ / 2], [-W_ / 2, T_ / 2]],
                 intent='deep blue cushion for the home sofa or bed with the channel mark (O10)', brand=dict(surface='cushion front', text=BRAND))
 PROPS = dict(ep_wall_clock=p_wall_clock, ep_wall_clock_tl=p_wall_clock_tl, ep_poster_wlb=p_poster_wlb, ep_calendar=p_calendar, ep_globe=p_globe, ep_briefcase=p_briefcase,
-             ep_briefcase_brand=p_briefcase_brand, ep_mug_brand=p_mug_brand, ep_notebook_brand=p_notebook_brand, ep_kettlebell_brand=p_kettlebell_brand, ep_cushion_brand=p_cushion_brand)
+             ep_briefcase_brand=p_briefcase_brand, ep_mug_brand=p_mug_brand, ep_notebook_brand=p_notebook_brand, ep_kettlebell_brand=p_kettlebell_brand, ep_cushion_brand=p_cushion_brand, ep_game_controller=p_game_controller, ep_duvet_single=p_duvet_single)
 def sha(p): return hashlib.sha256(open(p, 'rb').read()).hexdigest()
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True); meta = {}

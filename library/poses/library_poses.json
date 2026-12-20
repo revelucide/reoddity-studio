@@ -1,0 +1,96 @@
+{
+ "_format": "Reoddity pose library v1: held poses built from Joe's approved standing idle by s6/engine/stage6_pose_hold.py (bone rotations about his own joints + one rigid placement; model, skeleton, weights, materials untouched). Status approved or approved-delegated only can be used.",
+ "schema": {
+  "kind": "sit|lie",
+  "status": "candidate|approved|approved-delegated|superseded"
+ },
+ "poses": {
+  "JOE_SIT_SOFA_GAMING": {
+   "kind": "sit",
+   "version": "1.0.0",
+   "status": "approved-delegated",
+   "approved_by": "Claude, delegated by the owner (O14, 2026-12-17 16:35 UTC: 'verify the approvals yourself go with your recommendations'); owner sees it in EP001 preview v7",
+   "date": "2026-12-18",
+   "intent": "O13 hobbies: Joe seated on the sofa playing video games, both palms on a controller over his lap, head turned to the TV",
+   "env": "home_living",
+   "host": "sofa",
+   "prop": "ep_game_controller",
+   "pos": [
+    -0.45,
+    1.6,
+    0.53
+   ],
+   "heading": -20,
+   "hip_flex_deg": 85,
+   "knee_deg": 85,
+   "recline_deg": 8,
+   "head_yaw_deg": -25,
+   "head_pitch_deg": 10,
+   "pad_fwd_m": 0.22,
+   "pad_up_m": 0.15,
+   "pad_half_m": 0.09,
+   "wrist_back_m": 0.06,
+   "wrist_up_m": 0.0,
+   "hand_fwd": 1.0,
+   "hand_in": 0.3,
+   "hand_down": -0.1,
+   "hand_roll_deg": -25,
+   "palm_frac": 0.7,
+   "pad_lift_m": -0.025,
+   "bob_m": 0.018,
+   "pad_tilt_deg": 20,
+   "camera_heading": -20,
+   "exception": "two-palm controller hold: owner-requested exception to 'no unsupported hand-prop contact' (O13 card 'Video games on the sofa'); open palms resting on top of the controller, grips showing at the sides, no finger grip (Joe has no finger bones)",
+   "evidence": "pose sheet review/pose_sheet_v1; cloud Cycles check renders of SC4",
+   "lean_deg": 14,
+   "lean_s": 1.0
+  },
+  "JOE_LIE_BED": {
+   "kind": "lie",
+   "version": "1.0.0",
+   "status": "approved-delegated",
+   "approved_by": "Claude, delegated by the owner (O14, 2026-12-17 16:35 UTC: 'verify the approvals yourself go with your recommendations'); owner sees it in EP001 preview v7",
+   "date": "2026-12-18",
+   "intent": "O13 sleep: Joe lying on his back in bed, head on the pillow, arms straight along his sides under a duvet up to his chest; idle breathing carries over",
+   "env": "home_bedroom",
+   "host": "bed",
+   "prop": "ep_duvet_single",
+   "head_at": [
+    -0.36,
+    1.78,
+    0.7
+   ],
+   "hips_at": [
+    -0.36,
+    1.18,
+    0.64
+   ],
+   "camera_heading": 80,
+   "evidence": "duvet ray poke test: 0 of ~15.5k Legs/Shoes/Shorts/Arms vertices above the duvet on frames 0/22/44; pose sheet review/pose_sheet_v1",
+   "host_profile": [
+    {
+     "y": [
+      0.0,
+      2.06
+     ],
+     "height": 0.64
+    },
+    {
+     "y": [
+      2.06,
+      2.18
+     ],
+     "height": 1.1
+    }
+   ],
+   "host_profile_note": "measured from the home_bedroom bed mesh: mattress top 0.52 m (pillows 0.64) for y 0..2.06, headboard 1.1 m for y 2.06..2.18",
+   "straight_arms": true,
+   "camera": {
+    "el_deg": 45,
+    "toward_hips_m": 0.0
+   },
+   "camera_note": "O17: camera beside the bed toward the foot on the open side (clear of the second pillow), raised 32 deg, close on his face (shot preset medium_close_up)",
+   "head_tuck_deg": 20
+  }
+ }
+}
