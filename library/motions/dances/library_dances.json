@@ -1,0 +1,20 @@
+{
+ "schema": "reoddity_dance_index/1",
+ "about": "Studio dance library (STUDIO/DOCUMENTATION/DANCE_LIBRARY.md)",
+ "dances": [
+  {
+   "id": "JOE_DANCE_REF_01",
+   "status": "approved",
+   "baseline": true,
+   "frames": 158,
+   "fps": 30,
+   "duration_s": 5.267,
+   "card": "JOE_DANCE_REF_01/card.json",
+   "approval": "owner 2026-12-20 (EP001 O27)"
+  }
+ ],
+ "bone_maps": [
+  "bone_maps/MC01_v3_1.json",
+  "bone_maps/CH02_boss.json"
+ ]
+}
