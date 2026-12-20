@@ -34,6 +34,18 @@
 - **Light:** soft directional light (sun + area keys + cool rim) with AgX colour management. A painterly treatment and depth haze apply to the **environment only**; Joe is never filtered.
 - **Accent saturation:** the approved 0.840 exception applies **only** to the GymDay Stage 5.1 frames. New work is measured against 0.75 (QUALITY_CONTROL).
 
+## Channel watermark (owner decision O10, 2026-12-17)
+Every reel from EP001 on carries the channel name inside the world, never as an overlay.
+- **Mark:** the word `REODDITY`, plain white, bold, uppercase, sans-serif (the caption font). No other words, no logo design, no outline, no shadow, no second colour.
+- **In-world:** a texture or decal on a scene surface, so it takes the scene's light, shading, folds and perspective (a sweater chest, a book cover, a mug).
+- **Quiet:** small, readable when the eye lands on it, never the focus of a shot.
+- **Surfaces:** white only reads on darker or saturated surfaces. Skip pale walls and light props.
+- **Never:** on any character's face or skin, under the caption box, or on the boss-message screen text.
+- **Frequency:** not every shot. Aim for one branded surface visible somewhere in most scenes, and vary the object from scene to scene.
+- **Assets:** every branded texture or prop is an in-style library asset, QC'd with its sha256 recorded. A branded variant of Joe's tee is a new texture variant; the approved original stays untouched. Warm Studio and locked environments are never edited: branded props go in with C3 placed props.
+- **QC:** preview QC reports (report only, not a gate) which shots show the mark and on what, and confirms it never sits under the captions or on a face.
+- **Design approval:** new branded assets go on a design sheet for the owner, like any new asset.
+
 ## Camera and editing
 - **Camera presets:** establishing wide, full-body action, medium, waist-up, medium close-up, facial close-up, over-the-shoulder reveal, prop insert, tracking, slow push-in, quick comedic zoom.
 - **Camera discipline:**

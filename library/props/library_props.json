@@ -56,6 +56,66 @@
    "type": "prop",
    "version": "1.0.0"
   },
+  "ep_briefcase_brand": {
+   "anchors": {
+    "look_at": [
+     0,
+     0,
+     0.18
+    ]
+   },
+   "approved_by": "user (Regi), decision card 'Both' 2026-12-17 13:21 UTC: brand design sheet v1 approved",
+   "brand": {
+    "surface": "briefcase front",
+    "text": "REODDITY"
+   },
+   "built_by": "library/props/build_props.py",
+   "collection": "ep_briefcase_brand",
+   "date": "2026-12-17",
+   "dims": [
+    0.43,
+    0.13,
+    0.375
+   ],
+   "evidence": "O11; brand sheet v1 sha256 f9b1992719ab85bbf396c494a37ec2ae46a7e8046e38feec32958b7f1881594e",
+   "file": "props/ep_briefcase_brand/ep_briefcase_brand.blend",
+   "footprint": [
+    [
+     -0.21,
+     -0.065
+    ],
+    [
+     0.21,
+     -0.065
+    ],
+    [
+     0.21,
+     0.055
+    ],
+    [
+     -0.21,
+     0.055
+    ]
+   ],
+   "intent": "Joe's briefcase with the channel mark (O10), beside the office desk",
+   "material_prefix": "LIB_",
+   "mount": "floor",
+   "objects": [
+    "brand_briefcase",
+    "case_body",
+    "case_seam",
+    "handle",
+    "handle_mount+0.13",
+    "handle_mount-0.13",
+    "latch+0.13",
+    "latch-0.13"
+   ],
+   "sha256": "199c21dc34e543c24b034f9c4fcd664eba236d3290e07f9e4ecb6553174315d9",
+   "status": "approved",
+   "style": "Warm Studio (Stage 5 palette, stage5_painter textures)",
+   "type": "prop",
+   "version": "1.0.0"
+  },
   "ep_calendar": {
    "anchors": {
     "look_at": [
@@ -119,6 +179,60 @@
    "type": "prop",
    "version": "1.0.0"
   },
+  "ep_cushion_brand": {
+   "anchors": {
+    "look_at": [
+     0,
+     0,
+     0.2
+    ]
+   },
+   "approved_by": "user (Regi), decision card 'Both' 2026-12-17 13:21 UTC: brand design sheet v1 approved",
+   "brand": {
+    "surface": "cushion front",
+    "text": "REODDITY"
+   },
+   "built_by": "library/props/build_props.py",
+   "collection": "ep_cushion_brand",
+   "date": "2026-12-17",
+   "dims": [
+    0.42,
+    0.13,
+    0.4
+   ],
+   "evidence": "O11; brand sheet v1 sha256 f9b1992719ab85bbf396c494a37ec2ae46a7e8046e38feec32958b7f1881594e",
+   "file": "props/ep_cushion_brand/ep_cushion_brand.blend",
+   "footprint": [
+    [
+     -0.21,
+     -0.065
+    ],
+    [
+     0.21,
+     -0.065
+    ],
+    [
+     0.21,
+     0.065
+    ],
+    [
+     -0.21,
+     0.065
+    ]
+   ],
+   "intent": "deep blue cushion for the home sofa or bed with the channel mark (O10)",
+   "material_prefix": "LIB_",
+   "mount": "surface",
+   "objects": [
+    "brand_cushion",
+    "cushion"
+   ],
+   "sha256": "264494c3b8cede62751f44940c47fc33e8e27a93e727d3285d5502a7f62299be",
+   "status": "approved",
+   "style": "Warm Studio (Stage 5 palette, stage5_painter textures)",
+   "type": "prop",
+   "version": "1.0.0"
+  },
   "ep_globe": {
    "anchors": {
     "look_at": [
@@ -167,6 +281,173 @@
    ],
    "sha256": "24ce6c4d45e41ee44d77f734e44232c64c81d8e03aad112861595846e1f42769",
    "status": "approved-delegated",
+   "style": "Warm Studio (Stage 5 palette, stage5_painter textures)",
+   "type": "prop",
+   "version": "1.0.0"
+  },
+  "ep_kettlebell_brand": {
+   "anchors": {
+    "look_at": [
+     0,
+     0,
+     0.06992000000000001
+    ]
+   },
+   "approved_by": "user (Regi), decision card 'Both' 2026-12-17 13:21 UTC: brand design sheet v1 approved",
+   "brand": {
+    "surface": "kettlebell front",
+    "text": "REODDITY"
+   },
+   "built_by": "library/props/build_props.py",
+   "collection": "ep_kettlebell_brand",
+   "date": "2026-12-17",
+   "dims": [
+    0.19,
+    0.19,
+    0.22882000000000002
+   ],
+   "evidence": "O11; brand sheet v1 sha256 f9b1992719ab85bbf396c494a37ec2ae46a7e8046e38feec32958b7f1881594e",
+   "file": "props/ep_kettlebell_brand/ep_kettlebell_brand.blend",
+   "footprint": [
+    [
+     -0.095,
+     -0.095
+    ],
+    [
+     0.095,
+     -0.095
+    ],
+    [
+     0.095,
+     0.095
+    ],
+    [
+     -0.095,
+     0.095
+    ]
+   ],
+   "intent": "black gym kettlebell with the channel mark (O10)",
+   "material_prefix": "LIB_",
+   "mount": "floor",
+   "objects": [
+    "brand_kettlebell",
+    "kb_bell",
+    "kb_handle"
+   ],
+   "sha256": "8a93278a4691d40bbf1757eab6cce9d641f27056d775251c69456646da4b19e1",
+   "status": "approved",
+   "style": "Warm Studio (Stage 5 palette, stage5_painter textures)",
+   "type": "prop",
+   "version": "1.0.0"
+  },
+  "ep_mug_brand": {
+   "anchors": {
+    "look_at": [
+     0,
+     0,
+     0.0475
+    ]
+   },
+   "approved_by": "user (Regi), decision card 'Both' 2026-12-17 13:21 UTC: brand design sheet v1 approved",
+   "brand": {
+    "surface": "mug front",
+    "text": "REODDITY"
+   },
+   "built_by": "library/props/build_props.py",
+   "collection": "ep_mug_brand",
+   "date": "2026-12-17",
+   "dims": [
+    0.11900000000000001,
+    0.084,
+    0.095
+   ],
+   "evidence": "O11; brand sheet v1 sha256 f9b1992719ab85bbf396c494a37ec2ae46a7e8046e38feec32958b7f1881594e",
+   "file": "props/ep_mug_brand/ep_mug_brand.blend",
+   "footprint": [
+    [
+     -0.042,
+     -0.042
+    ],
+    [
+     0.07200000000000001,
+     -0.042
+    ],
+    [
+     0.07200000000000001,
+     0.042
+    ],
+    [
+     -0.042,
+     0.042
+    ]
+   ],
+   "intent": "dark desk mug with the channel mark (O10); handle points +X",
+   "material_prefix": "LIB_",
+   "mount": "surface",
+   "objects": [
+    "brand_mug",
+    "mug_body",
+    "mug_coffee",
+    "mug_handle"
+   ],
+   "sha256": "6f6d2c5afa811101bf20e02ef40fe57a9f8a972330debf0336863992f03acc81",
+   "status": "approved",
+   "style": "Warm Studio (Stage 5 palette, stage5_painter textures)",
+   "type": "prop",
+   "version": "1.0.0"
+  },
+  "ep_notebook_brand": {
+   "anchors": {
+    "look_at": [
+     0,
+     0,
+     0.018
+    ]
+   },
+   "approved_by": "user (Regi), decision card 'Both' 2026-12-17 13:21 UTC: brand design sheet v1 approved",
+   "brand": {
+    "surface": "notebook cover",
+    "text": "REODDITY"
+   },
+   "built_by": "library/props/build_props.py",
+   "collection": "ep_notebook_brand",
+   "date": "2026-12-17",
+   "dims": [
+    0.15,
+    0.21,
+    0.018
+   ],
+   "evidence": "O11; brand sheet v1 sha256 f9b1992719ab85bbf396c494a37ec2ae46a7e8046e38feec32958b7f1881594e",
+   "file": "props/ep_notebook_brand/ep_notebook_brand.blend",
+   "footprint": [
+    [
+     -0.075,
+     -0.105
+    ],
+    [
+     0.075,
+     -0.105
+    ],
+    [
+     0.075,
+     0.105
+    ],
+    [
+     -0.075,
+     0.105
+    ]
+   ],
+   "intent": "closed red notebook on the desk with the channel mark (O10)",
+   "material_prefix": "LIB_",
+   "mount": "surface",
+   "objects": [
+    "brand_notebook",
+    "nb_band",
+    "nb_cover",
+    "nb_pages"
+   ],
+   "sha256": "0fb09c4e21769e957e9d24199b60ace45b5a92001b25814755172aba0a2a4a07",
+   "status": "approved",
    "style": "Warm Studio (Stage 5 palette, stage5_painter textures)",
    "type": "prop",
    "version": "1.0.0"
