@@ -1,0 +1,309 @@
+{
+ "schema": "reoddity_dance_card/1",
+ "id": "JOE_DANCE_REF_01",
+ "name": "Joe dance REF 01 (alien reference)",
+ "category": "dances",
+ "status": "approved",
+ "approval": {
+  "by": "owner",
+  "date": "2026-12-20",
+  "record": "EP001 DECISIONS.md O27",
+  "evidence": "review/dance_chatgpt_v3_smooth/ sbs_reference_camera.mp4 + hits sheet"
+ },
+ "baseline": true,
+ "fps": 30,
+ "frames": 158,
+ "duration_s": 5.267,
+ "frame_numbering": "frame 1 = reference frame 0 (0-based reference frames in beats; dance frame = reference frame + 1)",
+ "hits": [
+  5,
+  20,
+  29,
+  37,
+  46,
+  53,
+  62,
+  78,
+  89,
+  102,
+  111,
+  118,
+  128,
+  140,
+  150,
+  154
+ ],
+ "beats": [
+  {
+   "frame": 1,
+   "type": "flow",
+   "note": "R hand at the hip front (crotch), L hand out low, head tilted to his right"
+  },
+  {
+   "frame": 5,
+   "type": "snap",
+   "note": "L hand flicks up, fingers up"
+  },
+  {
+   "frame": 10,
+   "type": "flow",
+   "note": "knees bend, hand stays up"
+  },
+  {
+   "frame": 15,
+   "type": "flow",
+   "note": "fingers up, hip pops to his left"
+  },
+  {
+   "frame": 20,
+   "type": "snap",
+   "note": "fingers up end, then the turn"
+  },
+  {
+   "frame": 23,
+   "type": "flow",
+   "note": "turn starts: L hand at the chest, R hand to the hip"
+  },
+  {
+   "frame": 26,
+   "type": "flow",
+   "note": "turned to his left, both arms out low"
+  },
+  {
+   "frame": 29,
+   "type": "snap",
+   "note": "thumbs-up comes up"
+  },
+  {
+   "frame": 33,
+   "type": "flow",
+   "note": "thumbs-up"
+  },
+  {
+   "frame": 37,
+   "type": "snap",
+   "note": "knees knock in, thumbs-up hit"
+  },
+  {
+   "frame": 41,
+   "type": "flow",
+   "note": "front again, L hand out spread"
+  },
+  {
+   "frame": 46,
+   "type": "snap",
+   "note": "L hand up, fingers up"
+  },
+  {
+   "frame": 50,
+   "type": "flow",
+   "note": ""
+  },
+  {
+   "frame": 53,
+   "type": "snap",
+   "note": "R hand spread, fingers pointing down"
+  },
+  {
+   "frame": 56,
+   "type": "flow",
+   "note": ""
+  },
+  {
+   "frame": 59,
+   "type": "flow",
+   "note": ""
+  },
+  {
+   "frame": 62,
+   "type": "snap",
+   "note": "R hand raised"
+  },
+  {
+   "frame": 68,
+   "type": "flow",
+   "note": ""
+  },
+  {
+   "frame": 72,
+   "type": "flow",
+   "note": "raised hand highest"
+  },
+  {
+   "frame": 75,
+   "type": "flow",
+   "note": ""
+  },
+  {
+   "frame": 78,
+   "type": "snap",
+   "note": "faces front, hand at the shoulder"
+  },
+  {
+   "frame": 81,
+   "type": "flow",
+   "note": "both hands to the hip front (crotch)"
+  },
+  {
+   "frame": 85,
+   "type": "hold",
+   "note": ""
+  },
+  {
+   "frame": 89,
+   "type": "snap",
+   "note": "L hand points out"
+  },
+  {
+   "frame": 97,
+   "type": "flow",
+   "note": "both hands low"
+  },
+  {
+   "frame": 102,
+   "type": "snap",
+   "note": "R hand points out"
+  },
+  {
+   "frame": 107,
+   "type": "flow",
+   "note": ""
+  },
+  {
+   "frame": 111,
+   "type": "snap",
+   "note": "L hand points down"
+  },
+  {
+   "frame": 115,
+   "type": "flow",
+   "note": ""
+  },
+  {
+   "frame": 118,
+   "type": "snap",
+   "note": ""
+  },
+  {
+   "frame": 122,
+   "type": "flow",
+   "note": ""
+  },
+  {
+   "frame": 128,
+   "type": "snap",
+   "note": "L hand points out"
+  },
+  {
+   "frame": 132,
+   "type": "flow",
+   "note": ""
+  },
+  {
+   "frame": 137,
+   "type": "flow",
+   "note": ""
+  },
+  {
+   "frame": 140,
+   "type": "snap",
+   "note": "knees bow, R hand points out"
+  },
+  {
+   "frame": 146,
+   "type": "flow",
+   "note": ""
+  },
+  {
+   "frame": 150,
+   "type": "snap",
+   "note": "L hand points down"
+  },
+  {
+   "frame": 154,
+   "type": "snap",
+   "note": "L hand points out"
+  },
+  {
+   "frame": 158,
+   "type": "flow",
+   "note": ""
+  }
+ ],
+ "hand_moments": [
+  {
+   "name": "fingers up",
+   "hand": "left",
+   "frames": [
+    1,
+    20
+   ]
+  },
+  {
+   "name": "thumbs up",
+   "hand": "right",
+   "frames": [
+    29,
+    37
+   ]
+  },
+  {
+   "name": "spread hand pointing down",
+   "hand": "right",
+   "frames": [
+    53,
+    59
+   ]
+  },
+  {
+   "name": "raised hand",
+   "hand": "right",
+   "frames": [
+    61,
+    77
+   ]
+  }
+ ],
+ "reference": {
+  "sha256": "05a892783245ff396adcafcb0cce9ec82f8d5f785826958b997683dca1a58636",
+  "duration_s": 5.271,
+  "fps": 29.97,
+  "frames": 158,
+  "internal_only": true,
+  "note": "CG alien dance clip supplied by the owner; never shown in a reel; not stored in the repo"
+ },
+ "audio": {
+  "source": "the reference clip's own audio track (same file, sha256 05a89278...a58636)",
+  "use": "owner O29: plays under the dance only in EP001; a muted publishing copy is exported for trend sounds",
+  "stored_in_repo": false
+ },
+ "animation": {
+  "made_by": "ChatGPT (outside animator, frame-by-frame rotoscope of the reference) + studio smoothness/overlap pass, foot lock and head cap (tools/dance_handoff/smooth_motion.py, footlock.py)",
+  "source_rig": "MC_01 v3.1 (hands), underarm fix, rig sha256 d1dd0fcbdf0524ee99a81bbac8da6395126824aea12afc75215cd8a21102f97c"
+ },
+ "qa": {
+  "roughness": {
+   "reference": 0.176,
+   "floor": 0.18,
+   "front": 0.184,
+   "three_quarter": 0.179
+  },
+  "jerk": {
+   "reference": 0.23,
+   "front": 0.234
+  },
+  "feet_slide_mm": 0,
+  "head_back_max_deg": 6.5,
+  "hand_to_face_min_m": 0.458,
+  "finger_limit_violations": 0
+ },
+ "files": {
+  "JOE_DANCE_REF_01.motion.json": "3ab4aeebe43b4b845789b4fc8505ad8e8698baef65a77f6a00e68fe3ae627812",
+  "JOE_DANCE_REF_01.dance.json": "832220783d30e2c6bc829767751698d208b4350ff436e3648dc20bd5c023ee4f",
+  "thumbnail.png": "9a54854170974b4444f01c7fa12487f4f0f42e14425e9672c1d941745dda66fd"
+ },
+ "retargets": {
+  "MC01_v3_1": "native (round trip max 0.14 deg)",
+  "CH02_boss": "retargeted 2026-12-20, fingers relaxed (no finger bones yet)"
+ }
+}
