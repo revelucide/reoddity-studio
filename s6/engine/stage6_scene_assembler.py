@@ -330,6 +330,9 @@ def compile_scene(P, env, OUT, timing_path):
                 if idb.name.startswith('S51_') and (col is not bpy.data.objects or idb.type == 'LIGHT'): idb.name = R['light_prefix'] + idb.name[4:]
     import stage6_occlusion as OCC                                        # foreground blockers in front of the lens (QC judges it)
     occ = OCC.measure(sc, co, OCC.sample_frames(P['camera']['shots'], FPS, NF), exclude={'Joe_Rig', *chars, *held})
+    import stage6_lens_gate as LG                                         # lens floor + foreground set geometry (owner O4, QC judges it)
+    rig = bpy.data.objects['Joe_Rig']; hips = lambda f: rig.matrix_world @ rig.pose.bones['mixamorig:Hips'].head
+    lens_gate = LG.measure(sc, co, LG.sample_frames(P['camera']['shots'], FPS, NF, P['camera'].get('inserts_log', [])), {'Joe_Rig', *chars, *held}, hips)
     if cast_plan:
         if worn: cast_rep['wardrobe']['clip'] = CAST.wardrobe_clip(cast_rep['wardrobe'], worn, NF)
         if worn: cast_rep['wardrobe']['band_stretch'] = CAST.band_stretch([n for n in worn if n.endswith('_Belt')], NF)   # report only
@@ -346,7 +349,7 @@ def compile_scene(P, env, OUT, timing_path):
     content_key = DM.sha_obj(dict(plan=vol, tracks=DM.sha_obj(tracks), staged=DM.sha(P['environment']['blend']), character=fp1, look=sig))   # render cache identity
     rep = dict(scene=sid, blend=blend, frames=NF, content_key=content_key, shots=len(P['camera']['shots']), inserts=P['camera'].get('inserts_log', []), env_camera_fixes=P['camera']['environment_log'], framing_fixes=P['camera']['framing_log'], hand_framing=FRAME.summary(cams[:NF], states6),
                readability=P['camera']['readability'], character_fingerprint=dict(candidate=fp0, compiled=fp1, unchanged=fp0 == fp1), missing_images=missing_img, look_signature=sig,
-               occlusion=occ, caption_safe=csafe, placed_props=placed_rep, screen=screen_rep, cast=cast_rep if cast_plan else None, brand=brand_rep, hold_pose=hold_rep, sleep_eyes=sleep_rep)
+               occlusion=occ, lens_gate=lens_gate, caption_safe=csafe, placed_props=placed_rep, screen=screen_rep, cast=cast_rep if cast_plan else None, brand=brand_rep, hold_pose=hold_rep, sleep_eyes=sleep_rep)
     json.dump(rep, open(f'{OUT}/{sid}_compile.json', 'w'), indent=1, default=list); return rep
 def staged_look_signature(staged_blend, env_name=None):
     import bpy

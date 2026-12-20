@@ -219,7 +219,7 @@ def s_tqc(E):
     if not r['PASS']: raise StageFail(f'technical QC failed: {json.dumps({k: r[k] for k in ("look_matches_locked_release", "env_changes_declared")})}')
     return dict(PASS=True)
 def _tier(E, name): return E.ep['render']['preview' if name == 'A' else 'final']
-def k_preview(E): return DM.key('preview', E.st['stages']['TECHNICAL_QC']['key'], E.ep['render']['preview'], E.ep['captions'], E.ep['audio'], files=[f for f in ENGINE_FILES if any(x in f for x in ('caption', 'audio', 'render'))])
+def k_preview(E): return DM.key('preview', E.st['stages']['TECHNICAL_QC']['key'], E.ep['render']['preview'], E.ep['captions'], E.ep['audio'], [sc.get('looks') for sc in E.ep['scenes']], files=[f for f in ENGINE_FILES if any(x in f for x in ('caption', 'audio', 'render'))])
 def build_media(E, tier_name, accepted_conf, out_mp4, final=False):
     import stage6_render_manager as RM, stage6_caption_generator as CG, stage6_audio_mixer as AM, stage6_qc as QC
     tier = _tier(E, tier_name); tl = jload(E.p('plan', f'MC01_STAGE6_{E.ep["episode_id"]}_Timeline.json')); dirs = {}
@@ -232,9 +232,24 @@ def build_media(E, tier_name, accepted_conf, out_mp4, final=False):
     cap = CG.build(E.ep, T, tl, tracks, accepted_conf, tier['width'], tier['height'], ass); jdump(cap, ass.replace('.ass', '_report.json'))
     audio = E.out('NARRATION_ALIGNMENT')['audio']
     mix = AM.mix(audio, tl['sfx'] if E.ep['audio'].get('sfx', True) else [], tl['duration'], E.p('audio'), E.ep['audio'].get('target_lufs', -14.0), E.ep['audio'].get('music'))
-    RM.assemble(tl, dirs, mix['mix'], ass, out_mp4, tier['width'], tier['height'])
+    RM.assemble(tl, dirs, mix['mix'], ass, out_mp4, tier['width'], tier['height'], grades=look_windows(E.ep, tl))
     med = QC.media_checks(out_mp4, tl, tier['width'], tier['height']); aud = QC.audio_checks(mix['mix'], audio, tl['duration'])
     return dict(mp4=out_mp4, sha256=DM.sha(out_mp4), captions=dict({k: v for k, v in cap.items() if k != 'detail'}), audio=aud, media=med)
+def look_windows(ep, tl, fps=30, snap_s=0.5):
+    """Scene looks (scene-local seconds) -> [(f0, f1, look)] global frames; each edge snaps to the nearest cut (shot start)
+    within snap_s, so a look starts and ends on a cut."""
+    cuts = sorted({int(round(s['start'] * fps)) for s in tl['shots']} | {tl['frames']})
+    def snap(f):
+        c = min(cuts, key=lambda x: abs(x - f)); return c if abs(c - f) <= snap_s * fps else f
+    out = []
+    for sc in ep['scenes']:
+        if not sc.get('looks'): continue
+        f0s = next(x for x in tl['scenes'] if x['id'] == sc['id'])['frames']
+        for lk in sc['looks']:
+            a = snap(f0s[0] + int(round(lk['start'] * fps))); b = snap(f0s[0] + int(round(lk['end'] * fps))) - 1
+            a, b = max(a, f0s[0]), min(b, f0s[1])
+            if b >= a: out.append((a, b, lk['look']))
+    return out
 def contact_sheet(E, tier_name, out_png):
     from PIL import Image, ImageDraw, ImageFont
     tl = jload(E.p('plan', f'MC01_STAGE6_{E.ep["episode_id"]}_Timeline.json')); picks = []
