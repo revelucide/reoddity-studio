@@ -1,0 +1,912 @@
+[
+ {
+  "phrase": 0,
+  "word": "What",
+  "start": 0.055
+ },
+ {
+  "phrase": 0,
+  "word": "if",
+  "start": 0.318
+ },
+ {
+  "phrase": 0,
+  "word": "every",
+  "start": 0.625
+ },
+ {
+  "phrase": 0,
+  "word": "day",
+  "start": 1.065
+ },
+ {
+  "phrase": 0,
+  "word": "suddenly",
+  "start": 1.423
+ },
+ {
+  "phrase": 0,
+  "word": "lasted",
+  "start": 1.97
+ },
+ {
+  "phrase": 0,
+  "word": "forty",
+  "start": 2.51
+ },
+ {
+  "phrase": 0,
+  "word": "eight",
+  "start": 2.975
+ },
+ {
+  "phrase": 0,
+  "word": "hours",
+  "start": 3.362
+ },
+ {
+  "phrase": 0,
+  "word": "instead",
+  "start": 4.003
+ },
+ {
+  "phrase": 0,
+  "word": "of",
+  "start": 4.435
+ },
+ {
+  "phrase": 0,
+  "word": "twenty",
+  "start": 4.605
+ },
+ {
+  "phrase": 0,
+  "word": "four?",
+  "start": 4.855
+ },
+ {
+  "phrase": 1,
+  "word": "Sounds",
+  "start": 5.607
+ },
+ {
+  "phrase": 1,
+  "word": "amazing,",
+  "start": 5.957
+ },
+ {
+  "phrase": 1,
+  "word": "right?",
+  "start": 6.755
+ },
+ {
+  "phrase": 2,
+  "word": "Twice",
+  "start": 7.217
+ },
+ {
+  "phrase": 2,
+  "word": "as",
+  "start": 7.76
+ },
+ {
+  "phrase": 2,
+  "word": "much",
+  "start": 7.88
+ },
+ {
+  "phrase": 2,
+  "word": "time",
+  "start": 8.168
+ },
+ {
+  "phrase": 2,
+  "word": "to",
+  "start": 8.575
+ },
+ {
+  "phrase": 2,
+  "word": "do",
+  "start": 8.578
+ },
+ {
+  "phrase": 2,
+  "word": "whatever",
+  "start": 8.73
+ },
+ {
+  "phrase": 2,
+  "word": "you",
+  "start": 9.71
+ },
+ {
+  "phrase": 2,
+  "word": "want.",
+  "start": 9.88
+ },
+ {
+  "phrase": 3,
+  "word": "You",
+  "start": 10.662
+ },
+ {
+  "phrase": 3,
+  "word": "see,",
+  "start": 10.662
+ },
+ {
+  "phrase": 3,
+  "word": "if",
+  "start": 11.363
+ },
+ {
+  "phrase": 3,
+  "word": "Earth",
+  "start": 11.553
+ },
+ {
+  "phrase": 3,
+  "word": "rotated",
+  "start": 11.935
+ },
+ {
+  "phrase": 3,
+  "word": "slowly",
+  "start": 12.633
+ },
+ {
+  "phrase": 3,
+  "word": "enough,",
+  "start": 13.393
+ },
+ {
+  "phrase": 3,
+  "word": "our",
+  "start": 13.928
+ },
+ {
+  "phrase": 3,
+  "word": "days",
+  "start": 14.18
+ },
+ {
+  "phrase": 3,
+  "word": "and",
+  "start": 14.68
+ },
+ {
+  "phrase": 3,
+  "word": "nights",
+  "start": 14.947
+ },
+ {
+  "phrase": 3,
+  "word": "would",
+  "start": 15.357
+ },
+ {
+  "phrase": 3,
+  "word": "become",
+  "start": 15.54
+ },
+ {
+  "phrase": 3,
+  "word": "twice",
+  "start": 15.998
+ },
+ {
+  "phrase": 3,
+  "word": "as",
+  "start": 16.703
+ },
+ {
+  "phrase": 3,
+  "word": "long.",
+  "start": 16.72
+ },
+ {
+  "phrase": 4,
+  "word": "The",
+  "start": 17.547
+ },
+ {
+  "phrase": 4,
+  "word": "Sun",
+  "start": 17.67
+ },
+ {
+  "phrase": 4,
+  "word": "would",
+  "start": 18.19
+ },
+ {
+  "phrase": 4,
+  "word": "stay",
+  "start": 18.38
+ },
+ {
+  "phrase": 4,
+  "word": "up",
+  "start": 18.633
+ },
+ {
+  "phrase": 4,
+  "word": "longer.",
+  "start": 18.977
+ },
+ {
+  "phrase": 5,
+  "word": "Nights",
+  "start": 19.657
+ },
+ {
+  "phrase": 5,
+  "word": "would",
+  "start": 20.235
+ },
+ {
+  "phrase": 5,
+  "word": "feel",
+  "start": 20.235
+ },
+ {
+  "phrase": 5,
+  "word": "endless.",
+  "start": 20.945
+ },
+ {
+  "phrase": 6,
+  "word": "And",
+  "start": 21.812
+ },
+ {
+  "phrase": 6,
+  "word": "your",
+  "start": 21.828
+ },
+ {
+  "phrase": 6,
+  "word": "body",
+  "start": 22.198
+ },
+ {
+  "phrase": 6,
+  "word": "clock?",
+  "start": 22.545
+ },
+ {
+  "phrase": 6,
+  "word": "Completely",
+  "start": 23.543
+ },
+ {
+  "phrase": 6,
+  "word": "screwed.",
+  "start": 24.485
+ },
+ {
+  "phrase": 7,
+  "word": "But",
+  "start": 25.422
+ },
+ {
+  "phrase": 7,
+  "word": "Joe",
+  "start": 25.703
+ },
+ {
+  "phrase": 7,
+  "word": "was",
+  "start": 26.12
+ },
+ {
+  "phrase": 7,
+  "word": "absolutely",
+  "start": 26.565
+ },
+ {
+  "phrase": 7,
+  "word": "loving",
+  "start": 27.637
+ },
+ {
+  "phrase": 7,
+  "word": "it.",
+  "start": 28.355
+ },
+ {
+  "phrase": 8,
+  "word": "He",
+  "start": 28.733
+ },
+ {
+  "phrase": 8,
+  "word": "finishes",
+  "start": 28.825
+ },
+ {
+  "phrase": 8,
+  "word": "his",
+  "start": 29.582
+ },
+ {
+  "phrase": 8,
+  "word": "eight-hour",
+  "start": 29.825
+ },
+ {
+  "phrase": 8,
+  "word": "shift,",
+  "start": 30.367
+ },
+ {
+  "phrase": 8,
+  "word": "looks",
+  "start": 31.027
+ },
+ {
+  "phrase": 8,
+  "word": "outside,",
+  "start": 31.488
+ },
+ {
+  "phrase": 8,
+  "word": "and",
+  "start": 32.242
+ },
+ {
+  "phrase": 8,
+  "word": "it's",
+  "start": 32.443
+ },
+ {
+  "phrase": 8,
+  "word": "still",
+  "start": 33.013
+ },
+ {
+  "phrase": 8,
+  "word": "broad",
+  "start": 33.435
+ },
+ {
+  "phrase": 8,
+  "word": "daylight.",
+  "start": 34.14
+ },
+ {
+  "phrase": 9,
+  "word": "He",
+  "start": 35.438
+ },
+ {
+  "phrase": 9,
+  "word": "finally",
+  "start": 35.515
+ },
+ {
+  "phrase": 9,
+  "word": "has",
+  "start": 36.14
+ },
+ {
+  "phrase": 9,
+  "word": "time",
+  "start": 36.49
+ },
+ {
+  "phrase": 10,
+  "word": "for",
+  "start": 36.947
+ },
+ {
+  "phrase": 10,
+  "word": "the",
+  "start": 36.968
+ },
+ {
+  "phrase": 10,
+  "word": "gym,",
+  "start": 37.08
+ },
+ {
+  "phrase": 11,
+  "word": "his",
+  "start": 37.858
+ },
+ {
+  "phrase": 12,
+  "word": "hobbies,",
+  "start": 37.938
+ },
+ {
+  "phrase": 13,
+  "word": "and",
+  "start": 44.059
+ },
+ {
+  "phrase": 13,
+  "word": "a",
+  "start": 44.337
+ },
+ {
+  "phrase": 13,
+  "word": "decent",
+  "start": 44.337
+ },
+ {
+  "phrase": 14,
+  "word": "night's",
+  "start": 44.805
+ },
+ {
+  "phrase": 14,
+  "word": "sleep.",
+  "start": 45.347
+ },
+ {
+  "phrase": 15,
+  "word": "For",
+  "start": 45.847
+ },
+ {
+  "phrase": 15,
+  "word": "once,",
+  "start": 45.952
+ },
+ {
+  "phrase": 16,
+  "word": "life",
+  "start": 46.879
+ },
+ {
+  "phrase": 16,
+  "word": "is",
+  "start": 47.317
+ },
+ {
+  "phrase": 16,
+  "word": "actually",
+  "start": 47.61
+ },
+ {
+  "phrase": 16,
+  "word": "good.",
+  "start": 48.339
+ },
+ {
+  "phrase": 17,
+  "word": "Until",
+  "start": 49.244
+ },
+ {
+  "phrase": 17,
+  "word": "Monday.",
+  "start": 49.867
+ },
+ {
+  "phrase": 18,
+  "word": "His",
+  "start": 50.872
+ },
+ {
+  "phrase": 18,
+  "word": "boss",
+  "start": 51.147
+ },
+ {
+  "phrase": 18,
+  "word": "sends",
+  "start": 51.407
+ },
+ {
+  "phrase": 18,
+  "word": "a",
+  "start": 51.757
+ },
+ {
+  "phrase": 18,
+  "word": "company-wide",
+  "start": 51.757
+ },
+ {
+  "phrase": 18,
+  "word": "announcement.",
+  "start": 52.797
+ },
+ {
+  "phrase": 19,
+  "word": "\"Great",
+  "start": 54.1
+ },
+ {
+  "phrase": 19,
+  "word": "news,",
+  "start": 54.547
+ },
+ {
+  "phrase": 19,
+  "word": "everyone!",
+  "start": 54.939
+ },
+ {
+  "phrase": 19,
+  "word": "Since",
+  "start": 55.872
+ },
+ {
+  "phrase": 19,
+  "word": "days",
+  "start": 56.134
+ },
+ {
+  "phrase": 19,
+  "word": "are",
+  "start": 56.667
+ },
+ {
+  "phrase": 19,
+  "word": "now",
+  "start": 56.845
+ },
+ {
+  "phrase": 19,
+  "word": "twice",
+  "start": 57.095
+ },
+ {
+  "phrase": 19,
+  "word": "as",
+  "start": 57.519
+ },
+ {
+  "phrase": 19,
+  "word": "long,",
+  "start": 57.787
+ },
+ {
+  "phrase": 19,
+  "word": "we're",
+  "start": 58.64
+ },
+ {
+  "phrase": 19,
+  "word": "introducing",
+  "start": 58.867
+ },
+ {
+  "phrase": 19,
+  "word": "sixteen",
+  "start": 59.64
+ },
+ {
+  "phrase": 19,
+  "word": "hour",
+  "start": 60.629
+ },
+ {
+  "phrase": 19,
+  "word": "shifts!\"",
+  "start": 61.004
+ },
+ {
+  "phrase": 20,
+  "word": "Same",
+  "start": 62.192
+ },
+ {
+  "phrase": 20,
+  "word": "salary,",
+  "start": 62.564
+ },
+ {
+  "phrase": 20,
+  "word": "of",
+  "start": 63.187
+ },
+ {
+  "phrase": 20,
+  "word": "course.",
+  "start": 63.364
+ },
+ {
+  "phrase": 21,
+  "word": "Joe",
+  "start": 64.822
+ },
+ {
+  "phrase": 21,
+  "word": "just",
+  "start": 65.327
+ },
+ {
+  "phrase": 21,
+  "word": "stares",
+  "start": 65.485
+ },
+ {
+  "phrase": 21,
+  "word": "at",
+  "start": 66.207
+ },
+ {
+  "phrase": 21,
+  "word": "the",
+  "start": 66.297
+ },
+ {
+  "phrase": 21,
+  "word": "screen.",
+  "start": 66.357
+ },
+ {
+  "phrase": 22,
+  "word": "But",
+  "start": 67.692
+ },
+ {
+  "phrase": 22,
+  "word": "here's",
+  "start": 68.012
+ },
+ {
+  "phrase": 22,
+  "word": "the",
+  "start": 68.397
+ },
+ {
+  "phrase": 22,
+  "word": "best",
+  "start": 68.482
+ },
+ {
+  "phrase": 22,
+  "word": "part.",
+  "start": 69.079
+ },
+ {
+  "phrase": 23,
+  "word": "The",
+  "start": 70.437
+ },
+ {
+  "phrase": 23,
+  "word": "company",
+  "start": 70.682
+ },
+ {
+  "phrase": 23,
+  "word": "calls",
+  "start": 71.125
+ },
+ {
+  "phrase": 23,
+  "word": "it",
+  "start": 71.394
+ },
+ {
+  "phrase": 23,
+  "word": "a",
+  "start": 71.73
+ },
+ {
+  "phrase": 23,
+  "word": "work-life",
+  "start": 71.732
+ },
+ {
+  "phrase": 23,
+  "word": "balance",
+  "start": 72.642
+ },
+ {
+  "phrase": 23,
+  "word": "initiative.",
+  "start": 73.332
+ },
+ {
+  "phrase": 24,
+  "word": "And",
+  "start": 74.797
+ },
+ {
+  "phrase": 24,
+  "word": "just",
+  "start": 74.982
+ },
+ {
+  "phrase": 24,
+  "word": "when",
+  "start": 75.282
+ },
+ {
+  "phrase": 24,
+  "word": "Joe",
+  "start": 75.56
+ },
+ {
+  "phrase": 24,
+  "word": "thinks",
+  "start": 75.887
+ },
+ {
+  "phrase": 24,
+  "word": "things",
+  "start": 76.274
+ },
+ {
+  "phrase": 24,
+  "word": "can't",
+  "start": 76.627
+ },
+ {
+  "phrase": 24,
+  "word": "possibly",
+  "start": 76.995
+ },
+ {
+  "phrase": 24,
+  "word": "get",
+  "start": 77.737
+ },
+ {
+  "phrase": 24,
+  "word": "worse,",
+  "start": 77.902
+ },
+ {
+  "phrase": 24,
+  "word": "another",
+  "start": 78.987
+ },
+ {
+  "phrase": 24,
+  "word": "notification",
+  "start": 79.405
+ },
+ {
+  "phrase": 24,
+  "word": "appears.",
+  "start": 80.282
+ },
+ {
+  "phrase": 25,
+  "word": "\"Mandatory",
+  "start": 81.922
+ },
+ {
+  "phrase": 25,
+  "word": "team-building",
+  "start": 82.892
+ },
+ {
+  "phrase": 25,
+  "word": "meeting.",
+  "start": 83.602
+ },
+ {
+  "phrase": 25,
+  "word": "Eight",
+  "start": 84.612
+ },
+ {
+  "phrase": 25,
+  "word": "hours.",
+  "start": 84.967
+ },
+ {
+  "phrase": 25,
+  "word": "Attendance",
+  "start": 85.917
+ },
+ {
+  "phrase": 25,
+  "word": "required.\"",
+  "start": 86.562
+ },
+ {
+  "phrase": 26,
+  "word": "Turns",
+  "start": 88.457
+ },
+ {
+  "phrase": 26,
+  "word": "out",
+  "start": 88.804
+ },
+ {
+  "phrase": 26,
+  "word": "Earth",
+  "start": 89.262
+ },
+ {
+  "phrase": 26,
+  "word": "didn't",
+  "start": 89.692
+ },
+ {
+  "phrase": 26,
+  "word": "give",
+  "start": 90.23
+ },
+ {
+  "phrase": 26,
+  "word": "Joe",
+  "start": 90.552
+ },
+ {
+  "phrase": 26,
+  "word": "more",
+  "start": 90.937
+ },
+ {
+  "phrase": 26,
+  "word": "free",
+  "start": 91.427
+ },
+ {
+  "phrase": 26,
+  "word": "time.",
+  "start": 91.892
+ },
+ {
+  "phrase": 27,
+  "word": "It",
+  "start": 93.467
+ },
+ {
+  "phrase": 27,
+  "word": "just",
+  "start": 93.599
+ },
+ {
+  "phrase": 27,
+  "word": "gave",
+  "start": 93.905
+ },
+ {
+  "phrase": 27,
+  "word": "his",
+  "start": 94.135
+ },
+ {
+  "phrase": 27,
+  "word": "boss",
+  "start": 94.424
+ },
+ {
+  "phrase": 27,
+  "word": "more",
+  "start": 94.867
+ },
+ {
+  "phrase": 27,
+  "word": "places",
+  "start": 95.262
+ },
+ {
+  "phrase": 27,
+  "word": "to",
+  "start": 95.862
+ },
+ {
+  "phrase": 27,
+  "word": "schedule",
+  "start": 95.959
+ },
+ {
+  "phrase": 27,
+  "word": "a",
+  "start": 96.637
+ },
+ {
+  "phrase": 27,
+  "word": "fucking",
+  "start": 96.667
+ },
+ {
+  "phrase": 27,
+  "word": "meeting.",
+  "start": 97.347
+ }
+]

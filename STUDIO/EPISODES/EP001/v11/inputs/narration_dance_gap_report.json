@@ -1,0 +1,29 @@
+{
+ "source": "48_Hour_Day_Full_Narration_v2.mp3",
+ "not_before_s": 38.72,
+ "source_sha256": "703eddbc6fa3587acf2c70b4a1667d1dc47087414f2371c05b0e6b93f72e5c0c",
+ "corrections_sha256": "bb6e7daff12cfb846252ed4d0100da9f2a102ce1ecc0c8cba69a604a3fb81388",
+ "sample_rate": 44100,
+ "channels": 2,
+ "cut_s": 38.766667,
+ "cut_frame": 1163,
+ "cut_rms_dbfs": -25.5,
+ "gap_frames": 158,
+ "gap_s": 5.266667,
+ "fade_ms": 15.0,
+ "words_before": [
+  "hobbies,",
+  "and"
+ ],
+ "resume_s": 44.033333,
+ "next_word_start_s": 44.059,
+ "moved_to_next_phrase": [
+  "and"
+ ],
+ "duration_before_s": 93.518367,
+ "duration_after_s": 98.785034,
+ "words": 182,
+ "out_wav": "narration_dance_gap.wav",
+ "out_wav_sha256": "b6f12f277293f316bbb9bc4c381c0593efb24c72e3151db7e9519f9d41785589",
+ "out_corrections_sha256": "f03c0eae2135328bfa717438ef8060edbac59abb785a6d5a96108ac55f4beb27"
+}
