@@ -181,13 +181,17 @@ def media_checks(mp4, timeline, W_, H_):
     r['PASS'] = (m['width'] == W_ and m['height'] == H_ and m['fps'] == '30/1' and m['vcodec'] == 'h264' and m['acodec'] == 'aac' and m['channels'] == 2
                  and m['frames'] == timeline['frames'] and abs(m['duration'] - timeline['duration']) < 0.1 and not m['decode_errors'] and not black and not flick)
     return r
-def audio_checks(mix_wav, narration, duration):
+def audio_checks(mix_wav, narration, duration, declared_gap=None):
+    """declared_gap (O29, muted publishing copy only): the episode's narration gap (t0, t1) is silent by design and is left out of
+    the longest-silence check; everything else is checked as usual."""
     def pcm(p, ch=1): return np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', p, '-ac', str(ch), '-ar', '16000', '-f', 's16le', '-'], capture_output=True).stdout, np.int16).astype(float) / 32768
     a, n = pcm(mix_wav), pcm(narration); k = min(len(a), len(n)); corr = float(np.corrcoef(a[:k], n[:k])[0, 1])
     r = subprocess.run(['ffmpeg', '-hide_banner', '-i', mix_wav, '-af', 'ebur128=peak=true', '-f', 'null', '-'], capture_output=True, text=True).stderr
     I = float(r.split('Integrated loudness:')[1].split('I:')[1].split('LUFS')[0]); TP = float(r.split('True peak:')[1].split('Peak:')[1].split('dBFS')[0])
     win = int(0.1 * 16000); rms = [float(np.sqrt(np.mean(a[i:i + win] ** 2))) for i in range(0, len(a) - win, win)]; longest = run = 0
-    for x in rms: run = run + 1 if x < 1e-4 else 0; longest = max(longest, run)
-    res = dict(narration_correlation=round(corr, 4), integrated_lufs=I, true_peak_dbtp=TP, duration_s=round(len(a) / 16000, 3), longest_silence_s=round(longest * 0.1, 1))
+    for i, x in enumerate(rms):
+        t = i * 0.1; ingap = declared_gap and declared_gap[0] - 0.05 <= t and t + 0.1 <= declared_gap[1] + 0.05
+        run = run + 1 if x < 1e-4 and not ingap else 0; longest = max(longest, run)
+    res = dict(narration_correlation=round(corr, 4), integrated_lufs=I, true_peak_dbtp=TP, duration_s=round(len(a) / 16000, 3), longest_silence_s=round(longest * 0.1, 1), declared_gap_s=list(declared_gap) if declared_gap else None)
     res['PASS'] = corr > 0.95 and TP <= -1.0 and abs(I - (-14)) <= 1.0 and abs(res['duration_s'] - duration) < 0.1 and res['longest_silence_s'] <= 1.5
     return res

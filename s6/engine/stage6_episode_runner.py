@@ -111,15 +111,26 @@ def s_align(E):
         NA.review(audio, E.p('plan', 'timing.json'), E.p('plan', 'anchor_review.png'), E.p('plan', 'corrections_template.json'))
     return dict(duration=T['duration'], audio=audio, audio_sha256=DM.sha(audio), real=bool(T.get('is_real_narration')), anchors_required=AR['required'], anchors_verified=AR['verified'],
                 unverified=[f"{a['phrase']}:{a['word']}({a['confidence']})" for a in AR['unverified']])
-def k_story(E): return DM.key('story', E.st['stages']['NARRATION_ALIGNMENT']['key'], E.ep['scenes'], code_key())
+def k_story(E): return DM.key('story', E.st['stages']['NARRATION_ALIGNMENT']['key'], E.ep['scenes'], E.ep.get('narration_gap'), code_key())
 def s_story(E):
     import stage6_episode_planner as EPL, stage6_scene_assembler as SA
     T = jload(E.p('plan', 'timing.json')); parsed = EPL.parse_script(E.p(E.ep['inputs']['script'])); W = EPL.scene_windows(T, parsed); out = []
+    W = gap_cuts(E.ep, W)                                                # O29: the scene before a narration gap ends exactly where the gap ends
     for sc, w in zip(E.ep['scenes'], W):
         L = EPL.local_timing(T, w); env = SA.env_json(sc['environment']); B, P = EPL.plan_scene(L, EPL.scene_context(sc, env))
         d = E.p('plan', sc['id']); jdump(L, f'{d}/timing.json'); jdump(B, f'{d}/beats.json'); jdump(P, f'{d}/plan41_pass1.json')
         out.append(dict(scene=sc['id'], window=w, beats=len(B['beats']), roles=[b['story_role'] for b in B['beats']], flags=P['timing_flags']))
     jdump(W, E.p('plan', 'scene_windows.json')); return dict(scenes=out)
+def gap_cuts(ep, W):
+    """episode narration_gap {after_phrase, start_s, frames}: the scene whose last phrase is after_phrase ends (and the next starts) on the
+    gap's last frame, so the inserted beat plays whole in that scene and the narration resumes on the next scene's first frame."""
+    g = ep.get('narration_gap')
+    if not g: return W
+    k = next((i for i, w in enumerate(W) if w['last'] == g['after_phrase']), None)
+    if k is None or k + 1 >= len(W): raise StageFail(f"narration_gap: phrase {g['after_phrase']} does not end a scene that has a next scene")
+    end = round((round(g['start_s'] * 30) + g['frames']) / 30, 4)
+    if not W[k]['t0'] < g['start_s'] < end <= W[k + 1]['t1']: raise StageFail('narration_gap: gap does not sit between the two scenes')
+    W = [dict(w) for w in W]; W[k]['t1'] = W[k + 1]['t0'] = end; return W
 def library_files(): R = os.path.dirname(os.path.dirname(ENGINE)); return [f for f in (f'{R}/library/expressions/library_expressions.json', f'{R}/library/props/library_props.json', f'{R}/library/graphics/library_graphics.json', f'{R}/library/characters/library_characters.json', f'{R}/library/poses/library_poses.json') if os.path.exists(f)]
 def k_assembly(E): return DM.key('assembly', engine_version(), E.st['stages']['STORY_PLANNING']['key'], E.st['stages']['ASSET_RESOLUTION']['key'], E.ep['scenes'], files=library_files())
 def s_assembly(E):
@@ -156,6 +167,10 @@ def s_assembly(E):
             import stage6_hands as HANDS
             try: P['stage6']['hands'] = HANDS.resolve(sc)
             except HANDS.HandsRejected as e: raise StageFail(f'{sc["id"]}: hands rejected: {e}')
+        if sc.get('dance'):                                              # O29: approved dance clip over the scene's last frames
+            import stage6_dance as DANCE
+            try: P['stage6']['dance'] = DANCE.resolve(sc, E.d)
+            except DANCE.DanceRejected as e: raise StageFail(f'{sc["id"]}: dance rejected: {e}')
         if sc.get('directed'):                                           # C1: the storyboard's shots/body/face replace the auto plan; every gate still runs
             import stage6_directed as DIR, stage4_camera_system as CAM, stage4_animation_compiler as C41
             SA.ensure_library()
@@ -185,7 +200,8 @@ def s_compile(E):
     return dict(scenes=out)
 def k_camera(E): return DM.key('camera', engine_version(), E.st['stages']['ANIMATION_COMPILATION']['result'], code_key(), files=[f for f in ENGINE_FILES if 'qc' in f or 'timeline' in f])
 def s_camera(E):
-    import stage6_qc as QC, stage6_timeline_compiler as TL
+    import stage6_qc as QC, stage6_timeline_compiler as TL, stage6_scene_assembler as SA
+    SA.ensure_library()                                                  # library expressions are needed by the face QC also on a resumed run
     reps = {sc['id']: QC.qc_scene(E.p('scenes', sc['id']), sc['id']) for sc in E.ep['scenes']}; jdump(reps, E.p('qc', 'scene_qc.json'))
     bad = {k: [x for x in ('take', 'continuity', 'character', 'face', 'camera') if not (v[x]['PASS'] if x != 'take' else v['take']['status'] == 'PASS')] for k, v in reps.items() if not v['PASS']}
     if bad: raise StageFail(f'scene QC failed: {bad}')
@@ -223,7 +239,7 @@ def s_tqc(E):
     if not r['PASS']: raise StageFail(f'technical QC failed: {json.dumps({k: r[k] for k in ("look_matches_locked_release", "env_changes_declared")})}')
     return dict(PASS=True)
 def _tier(E, name): return E.ep['render']['preview' if name == 'A' else 'final']
-def k_preview(E): return DM.key('preview', E.st['stages']['TECHNICAL_QC']['key'], E.ep['render']['preview'], E.ep['captions'], E.ep['audio'], [sc.get('looks') for sc in E.ep['scenes']], files=[f for f in ENGINE_FILES if any(x in f for x in ('caption', 'audio', 'render'))])
+def k_preview(E): return DM.key('preview', E.st['stages']['TECHNICAL_QC']['key'], E.ep['render']['preview'], E.ep['captions'], E.ep['audio'], E.ep.get('narration_gap'), [sc.get('looks') for sc in E.ep['scenes']], files=[f for f in ENGINE_FILES if any(x in f for x in ('caption', 'audio', 'render'))])
 def build_media(E, tier_name, accepted_conf, out_mp4, final=False):
     import stage6_render_manager as RM, stage6_caption_generator as CG, stage6_audio_mixer as AM, stage6_qc as QC
     tier = _tier(E, tier_name); tl = jload(E.p('plan', f'MC01_STAGE6_{E.ep["episode_id"]}_Timeline.json')); dirs = {}
@@ -235,10 +251,19 @@ def build_media(E, tier_name, accepted_conf, out_mp4, final=False):
     ass = E.p('captions', f'MC01_STAGE6_{E.ep["episode_id"]}_Captions{"" if final else "_preview"}.ass')
     cap = CG.build(E.ep, T, tl, tracks, accepted_conf, tier['width'], tier['height'], ass); jdump(cap, ass.replace('.ass', '_report.json'))
     audio = E.out('NARRATION_ALIGNMENT')['audio']
-    mix = AM.mix(audio, tl['sfx'] if E.ep['audio'].get('sfx', True) else [], tl['duration'], E.p('audio'), E.ep['audio'].get('target_lufs', -14.0), E.ep['audio'].get('music'))
+    g = E.ep.get('narration_gap'); mc, gap = [], None
+    if g:                                                                # O29: music under the gap only, from its first frame to its last
+        t0 = round(g['start_s'] * 30) / 30; gap = (t0, t0 + g['frames'] / 30)
+        if g.get('music'): mc = [dict(file=E.p(g['music']['file']), sha256=g['music']['sha256'], t=t0, duration=g['frames'] / 30, fade_s=g['music'].get('fade_ms', 20) / 1000,
+                                      below_narration_lu=g['music'].get('below_narration_lu', 3.0))]
+    mix = AM.mix(audio, tl['sfx'] if E.ep['audio'].get('sfx', True) else [], tl['duration'], E.p('audio'), E.ep['audio'].get('target_lufs', -14.0), E.ep['audio'].get('music'), music_cues=mc)
     RM.assemble(tl, dirs, mix['mix'], ass, out_mp4, tier['width'], tier['height'], grades=look_windows(E.ep, tl))
     med = QC.media_checks(out_mp4, tl, tier['width'], tier['height']); aud = QC.audio_checks(mix['mix'], audio, tl['duration'])
-    return dict(mp4=out_mp4, sha256=DM.sha(out_mp4), captions=dict({k: v for k, v in cap.items() if k != 'detail'}), audio=aud, media=med)
+    r = dict(mp4=out_mp4, sha256=DM.sha(out_mp4), captions=dict({k: v for k, v in cap.items() if k != 'detail'}), audio=aud, media=med, music=mix['music'])
+    if mix.get('mix_muted'):                                             # O29 publishing copy: same picture, music muted, the gap kept silent
+        mp = out_mp4.replace('.mp4', '_MusicMuted.mp4'); RM.assemble(tl, dirs, mix['mix_muted'], ass, mp, tier['width'], tier['height'], grades=look_windows(E.ep, tl))
+        r['muted'] = dict(mp4=mp, sha256=DM.sha(mp), media=QC.media_checks(mp, tl, tier['width'], tier['height']), audio=QC.audio_checks(mix['mix_muted'], audio, tl['duration'], declared_gap=gap))
+    return r
 def look_windows(ep, tl, fps=30, snap_s=0.5):
     """Scene looks (scene-local seconds) -> [(f0, f1, look)] global frames; each edge snaps to the nearest cut (shot start)
     within snap_s, so a look starts and ends on a cut."""
@@ -272,8 +297,9 @@ def s_preview(E):
     jdump(r, E.p('qc', 'preview_qc.json'))
     if not r['media']['PASS']: raise StageFail(f'preview media QC failed: {json.dumps({k: v for k, v in r["media"].items() if k != "probe"})}')
     if not r['audio']['PASS']: raise StageFail(f'preview audio QC failed: {r["audio"]}')
+    if r.get('muted') and not (r['muted']['media']['PASS'] and r['muted']['audio']['PASS']): raise StageFail(f"muted copy QC failed: {json.dumps({k: r['muted'][k] for k in ('audio',)})}")
     if not r['captions']['PASS']: raise StageFail(f'preview caption QC failed: {json.dumps({k: r["captions"][k] for k in ("markup_errors", "lines_too_wide", "text_matches_narration", "face_overlap_remaining", "face_overlap_groups")})}')
-    return dict(mp4=out, sha256=r['sha256'], captions_word_timed=r['captions']['all_word_timed'], audio=r['audio'], media_pass=r['media']['PASS'])
+    return dict(mp4=out, sha256=r['sha256'], captions_word_timed=r['captions']['all_word_timed'], audio=r['audio'], media_pass=r['media']['PASS'], muted=r.get('muted'))
 def k_review(E): return DM.key('review', E.st['stages']['PREVIEW_RENDER']['key'], files=[E.p('approvals', 'preview_approved.json')])
 def s_review(E):
     if E.ep['approvals'].get('fixture') or not E.ep['approvals']['script_approved'] or not E.ep['approvals']['narration_real']:
