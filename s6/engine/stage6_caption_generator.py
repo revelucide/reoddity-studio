@@ -61,10 +61,13 @@ def build(ep, T, timeline, scene_tracks, accepted, W, H, out_path):
     ts = lambda s: f'{int(s // 3600)}:{int(s % 3600 // 60):02d}:{s % 60:05.2f}'
     side = 40; max_px = W - 2 * side - 2 * ol - 8
     G = groups(T, mw, fs, max_px); ev = []; rep = []; scenes = timeline['scenes']
+    ng = ep.get('narration_gap')                                       # owner O29: no captions during the declared narration gap (the dance)
+    gap = (ng['start_s'], ng['start_s'] + ng['frames'] / FPS) if ng else None
     HL = '{\\1c&H' + _bgr(st['highlight']) + '&}'; PR = '{\\1c&H' + _bgr(st['primary']) + '&}'
     for gi, g in enumerate(G):
         t0 = g['words'][0]['start']; nxt = G[gi + 1]['words'][0]['start'] if gi + 1 < len(G) else timeline['duration']
         t1 = min(nxt, g['words'][-1]['end'] + 0.35)
+        if gap and t0 < gap[0]: t1 = min(t1, gap[0])                   # the last caption before the gap ends where the gap starts
         ok = all(w.get('confidence') in accepted for w in g['words']); L = lines(g['words'], fs, max_px) or [[w['word'] for w in g['words']]]; nl = len(L)
         # placement: always the bottom safe area; count the frames where the face band falls inside the bottom caption box (gate: 0 frames)
         box_b = (H - mb - nl * line_h, H - mb); overlap = 0; frames = range(int(t0 * FPS), min(int(t1 * FPS) + 1, timeline['frames']))
@@ -98,9 +101,11 @@ def build(ep, T, timeline, scene_tracks, accepted, W, H, out_path):
     for e in ev:                                                       # words as displayed (first event of each group) must equal the narration
         pass
     too_wide = [g['group'] for g in rep if max(g['line_px']) > g['max_px']]
+    in_gap = [g['group'] for g in rep if gap and g['t'][0] < round(gap[1], 3) and g['t'][1] > round(gap[0], 3)]
     return dict(groups=len(rep), events=len(ev), all_word_timed=all(g['word_timing'] == 'word' for g in rep), text_matches_narration=words_in == words_cap,
                 markup_errors=bad_markup[:5], lines_too_wide=too_wide, face_gate=dict(max_frames=FACE_OVERLAP_MAX, rule='owner 2026-12-17: captions never cover the face'),
-                PASS=not bad_markup and not too_wide and words_in == words_cap and sum(g['face_overlap_frames_bottom'] for g in rep) <= FACE_OVERLAP_MAX,
+                captions_in_gap=in_gap, narration_gap_s=[round(gap[0], 3), round(gap[1], 3)] if gap else None,
+                PASS=not bad_markup and not too_wide and not in_gap and words_in == words_cap and sum(g['face_overlap_frames_bottom'] for g in rep) <= FACE_OVERLAP_MAX,
                 max_lines=max(g['lines'] for g in rep), moved_to_top=[], placement='bottom (fixed)',
                 face_overlap_groups=[g['group'] for g in rep if g['face_overlap_frames_bottom']],
                 face_overlap_remaining=sum(g['face_overlap_frames_bottom'] for g in rep), detail=rep)

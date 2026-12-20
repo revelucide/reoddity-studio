@@ -47,4 +47,20 @@ with tempfile.TemporaryDirectory() as t:
     check('mix: music cue set below the narration and a muted copy written', m['music'][0]['gain_db'] is not None and os.path.exists(m['mix_muted']))
     q1 = QC.audio_checks(m['mix_muted'], f'{t}/o.wav', 7.0); q2 = QC.audio_checks(m['mix_muted'], f'{t}/o.wav', 7.0, declared_gap=gap)
     check('audio QC: the muted gap fails the silence check unless it is the declared gap', q1['longest_silence_s'] >= 0.9 and q2['longest_silence_s'] <= 0.2, f"{q1['longest_silence_s']} / {q2['longest_silence_s']}")
+# captions: the caption before the gap ends where the gap starts, and nothing is shown inside the gap (owner O29)
+import stage6_caption_generator as CG
+wd = lambda w, a, b: dict(word=w, start=a, end=b, confidence='aligned')
+T = dict(phrases=[dict(words=[wd('his', 1.0, 1.2), wd('hobbies,', 1.25, 1.7)]), dict(words=[wd('and', 3.0, 3.2), wd('sleep.', 3.25, 3.7)])])
+nf = 120; cam = dict(preset='prop_insert'); tracks = dict(SC=dict(cams=[cam] * nf, states=[dict(head=[0, 0, 1.6])] * nf))
+tl = dict(scenes=[dict(id='SC', frames=[0, nf - 1])], frames=nf, duration=nf / 30)
+ep = dict(captions=dict(style=dict(size_px_at_1920=96, outline_px_at_1920=8, margin_bottom_frac=0.2, font='Inter', primary='#FFFFFF', highlight='#FFD84D', outline='#000000')),
+          narration_gap=dict(after_phrase=0, start_s=1.8, frames=36))
+acc = {'aligned'}
+r = CG.build(ep, T, tl, tracks, acc, 540, 960, os.path.join(tempfile.mkdtemp(), 'c.ass'))
+last = [g for g in r['detail'] if g['t'][0] < 1.8][-1]
+check('captions: the caption before the gap ends at the gap start', last['t'][1] == 1.8, last['t'])
+check('captions: none inside the gap, report PASS', r['captions_in_gap'] == [] and r['PASS'], r['narration_gap_s'])
+ep_short = dict(ep, narration_gap=dict(after_phrase=0, start_s=0.9, frames=36))       # words spoken inside the gap: must fail, never be hidden
+r2 = CG.build(ep_short, T, tl, tracks, acc, 540, 960, os.path.join(tempfile.mkdtemp(), 'c.ass'))
+check('captions: a caption inside the gap fails', r2['captions_in_gap'] and not r2['PASS'], r2['captions_in_gap'])
 print('ALL PASS' if not fails else f'FAILED: {fails}'); sys.exit(1 if fails else 0)
