@@ -26,6 +26,8 @@ bench_out/
 
 # asset library props (D-056): small hash-locked library .blend files are versioned in git
 !library/props/*/*.blend
+# character library (owner-approved designs, O9 2026-12-17): outfit + extra characters
+!library/characters/*/*.blend
 # C2 screen graphics (owner Q6 2026-12-17): small hash-locked PNGs are versioned in git
 !library/graphics/screens/*.png
 # MC_01 v3.1 (hands) candidate rig and hand-pose library (owner task O22): small hash-recorded .blend files are versioned

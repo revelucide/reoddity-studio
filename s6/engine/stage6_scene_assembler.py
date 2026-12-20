@@ -265,6 +265,12 @@ def compile_scene(P, env, OUT, timing_path):
     if P['stage6'].get('screen'):                                        # C2: screen graphics on the set's display surface
         import stage6_screen as SCR
         screen_rep = SCR.build_in_scene(P['stage6']['screen'], dst.collections[0], FPS, NF)
+    cast_plan = P['stage6'].get('cast_plan') or {}; worn, extras, cast_rep = [], [], dict(wardrobe=None, cast=[])
+    if cast_plan:                                                        # O9: library outfit on Joe_Rig, extra characters at marks
+        import stage6_cast as CAST
+        if cast_plan.get('wardrobe'): worn, cast_rep['wardrobe'] = CAST.apply_wardrobe(cast_plan['wardrobe'], sc, arm)
+        for C in cast_plan.get('cast', []):
+            nm, xr, r_ = CAST.apply_cast(C, sc, NF, FPS); extras += nm; cast_rep['cast'].append(dict(r_, _rig=xr.name))
     arm.animation_data_create(); order = sorted(arm.pose.bones, key=lambda b: len(b.parent_recursive))
     for pb in arm.pose.bones: pb.rotation_mode = 'QUATERNION'
     act = bpy.data.actions.new(f'S6_{sid}_BODY'); act.use_fake_user = True; arm.animation_data.action = act; J = []; FC = []
@@ -296,9 +302,9 @@ def compile_scene(P, env, OUT, timing_path):
     # locked Warm Studio look: release lighting/compositor code + locked style profile (same calls as the approved look-dev)
     E = env
     envc = next(c for c in bpy.data.collections if c.name == R['collection']); EV = STYLE['environments'][R['style_key']]
-    x0, y0, x1, y1 = E['room']['bounds']; chars = [o.name for o in bpy.data.objects if o.parent and o.parent.name == 'Joe_Rig']
+    x0, y0, x1, y1 = E['room']['bounds']; chars = [o.name for o in bpy.data.objects if o.parent and o.parent.name == 'Joe_Rig'] + worn
     st = copy.deepcopy(STYLE)
-    LP.apply(sc, st, EV['lighting'], (x0, y0, x1, y1), list(envc.all_objects), painterly=True, char_names=chars)
+    LP.apply(sc, st, EV['lighting'], (x0, y0, x1, y1), list(envc.all_objects), painterly=True, char_names=chars + extras)
     for pr in E['props']:
         if not pr.get('library') and _asset_type(P['environment']['name'], pr['asset']) == 'door' and EV.get('exterior_light'):
             X = EV['exterior_light']; ax, ay = pr['anchors']['outside'][:2]; LP._light(sc, f'S51_exterior_{pr["id"]}', 'AREA', X['color'], X['power_w'], loc=(ax, ay, 2.9), size=X['size_m'])
@@ -311,6 +317,12 @@ def compile_scene(P, env, OUT, timing_path):
     import stage6_lens_gate as LG                                         # lens floor + foreground set geometry (owner O4, QC judges it)
     rig = bpy.data.objects['Joe_Rig']; hips = lambda f: rig.matrix_world @ rig.pose.bones['mixamorig:Hips'].head
     lens_gate = LG.measure(sc, co, LG.sample_frames(P['camera']['shots'], FPS, NF, P['camera'].get('inserts_log', [])), {'Joe_Rig', *chars}, hips)
+    if cast_plan:
+        if worn: cast_rep['wardrobe']['clip'] = CAST.wardrobe_clip(cast_rep['wardrobe'], worn, NF)
+        if worn: cast_rep['wardrobe']['band_stretch'] = CAST.band_stretch([n for n in worn if n.endswith('_Belt')], NF)   # report only
+        for c in cast_rep['cast']: c['min_clear_m'] = CAST.cast_clearance(bpy.data.objects['Joe_Rig'], bpy.data.objects[c.pop('_rig')], NF); c['limit_m'] = CAST.CAST_CLEAR_M
+    import stage6_brand as BRANDQ                                         # O10: report only (which shots show the channel mark, never under captions/on a face)
+    brand_rep = BRANDQ.measure(sc, cams, states6, P['camera']['shots'], FPS, NF, P['stage6'].get('caption_box'))
     fp1 = char_fingerprint(); sig = look_signature(sc, R['material_prefix'])
     missing_img = sorted({im.filepath for im in bpy.data.images if im.filepath and not im.packed_file and not os.path.exists(bpy.path.abspath(im.filepath))})
     sc['stage6_scene'] = sid; sc['stage6_plan_sha256'] = DM.sha_obj(P)
@@ -321,7 +333,7 @@ def compile_scene(P, env, OUT, timing_path):
     content_key = DM.sha_obj(dict(plan=vol, tracks=DM.sha_obj(tracks), staged=DM.sha(P['environment']['blend']), character=fp1, look=sig))   # render cache identity
     rep = dict(scene=sid, blend=blend, frames=NF, content_key=content_key, shots=len(P['camera']['shots']), inserts=P['camera'].get('inserts_log', []), env_camera_fixes=P['camera']['environment_log'], framing_fixes=P['camera']['framing_log'], hand_framing=FRAME.summary(cams[:NF], states6),
                readability=P['camera']['readability'], character_fingerprint=dict(candidate=fp0, compiled=fp1, unchanged=fp0 == fp1), missing_images=missing_img, look_signature=sig,
-               occlusion=occ, lens_gate=lens_gate, caption_safe=csafe, placed_props=placed_rep, screen=screen_rep)
+               occlusion=occ, lens_gate=lens_gate, caption_safe=csafe, placed_props=placed_rep, screen=screen_rep, cast=cast_rep if cast_plan else None, brand=brand_rep)
     json.dump(rep, open(f'{OUT}/{sid}_compile.json', 'w'), indent=1, default=list); return rep
 def staged_look_signature(staged_blend, env_name=None):
     import bpy
