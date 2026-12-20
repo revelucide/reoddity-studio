@@ -5,9 +5,9 @@
    "approved_by": "Claude, delegated by the owner (O14, 2026-12-17 16:35 UTC); owner sees it in EP001 preview v7",
    "asleep": true,
    "date": "2026-12-18",
-   "evidence": "O17 (owner 2026-12-18): sleeping shots may keep the eyes closed; closure via the blink morphs by stage6_sleep, only while Joe holds a lying library pose; face QC exempts exactly those frames (sleep_closed_s)",
+   "evidence": "O17 (owner 2026-12-18): sleeping shots may keep the eyes closed; closure via the blink morphs by stage6_sleep, only while Joe holds a lying library pose; face QC exempts exactly those frames (sleep_closed_s); O20 (owner card 'Sleep-only lid corrective' 2026-12-18 13:35 UTC): lid_fix keys SLEEP_LID_FIX/SLEEP_EYE_SET on asleep frames, QC stage6_qc.sleep_eyes",
    "hold": 2.0,
-   "intent": "asleep in bed: eyes fully closed for the whole shot (owner O17 sleep exception, stage6_sleep), brows and mouth at rest",
+   "intent": "asleep in bed: eyes fully closed for the whole shot (owner O17 sleep exception, stage6_sleep), lids meeting along the whole lash line (O20 sleep-only lid corrective), brows and mouth at rest",
    "keys": {
     "LID_DROOP_L": 0.3,
     "LID_DROOP_R": 0.3
@@ -16,7 +16,8 @@
    "onset": 0.2,
    "release": 0.5,
    "status": "approved-delegated",
-   "version": "1.1.0"
+   "version": "1.2.0",
+   "lid_fix": true
   },
   "LIB_CONTENT_SMILE": {
    "approved_by": "Claude, delegated under D-059 (owner reviews it in the EP001 preview v3)",

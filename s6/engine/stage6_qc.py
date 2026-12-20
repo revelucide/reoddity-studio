@@ -113,8 +113,18 @@ def qc_scene(scene_dir, sid):
                                   PASS=not unres and not env_unres and not short and not stray and not mixed and sum(vis) / max(1, len(vis)) >= 0.97 and hf['PASS'] and occ['PASS'] and lg['PASS']))
     r['PASS'] = r['take']['status'] == 'PASS' and r['continuity']['PASS'] and r['character']['PASS'] and fl['PASS'] and r['camera']['PASS'] and r['pose']['PASS']
     cv = cast_verdict(C.get('cast')); r['cast'] = cv; r['PASS'] = r['PASS'] and cv['PASS']           # O9: outfit clipping + extra-character clearance
+    se = sleep_eyes(C.get('sleep_eyes'), fl.get('sleep_closed_s', 0)); r['sleep_eyes'] = se; r['PASS'] = r['PASS'] and se['PASS']   # O20
     import stage6_brand as BRANDQ; r['brand'] = dict(C.get('brand') or {}, line=BRANDQ.line(C.get('brand')), report_only=True)   # O10: never changes PASS
     return r
+def sleep_eyes(c, sleep_closed_s):
+    """O20 (owner, 2026-12-18): on every asleep frame no eyeball pixel may show through either eye's lids (ray grid at 3x the
+    preview resolution) and no lid triangle may be flipped or collapsed. Scenes without a sleeping shot pass with a note."""
+    if not sleep_closed_s: return dict(PASS=True, note='no sleeping shot in this scene')
+    if not c or 'per_frame' not in c: return dict(PASS=False, note='NOT CHECKED (compiled before the O20 sleep-eye check; recompile the scene)')
+    pf = c['per_frame']; bad = [x['frame'] for x in pf if x['eye_px_L'] or x['eye_px_R'] or x['flipped'] or x['collapsed']]
+    return dict(frames=len(pf), ray_grid=c.get('ray_grid'), eye_px_max_L=max(x['eye_px_L'] for x in pf), eye_px_max_R=max(x['eye_px_R'] for x in pf),
+                flipped_max=max(x['flipped'] for x in pf), collapsed_max=max(x['collapsed'] for x in pf), min_area_ratio=min(x['min_area_ratio'] for x in pf),
+                shapes=c.get('shapes'), failing_frames=bad[:20], PASS=not bad and len(pf) > 0)
 def cast_verdict(c):
     """O9 checks: Joe's skin must not come through the library outfit (stage6_cast.CLIP_MAX of the covered skin vertices in
     any sampled frame) and Joe's hips must keep stage6_cast.CAST_CLEAR_M from every extra character's mark."""

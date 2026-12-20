@@ -78,4 +78,21 @@ else:
         else:
             hd = nb['states'][0]['head']; check('lie: head on the pillow mark', (Vector(hd) - Vector(spec['head_at'])).length < 0.07, hd)   # head_tuck lifts the head joint ~5 cm (chin to chest)
             check('lie: lying flat (head and hips within 0.15 m height)', abs(hd[2] - nb['states'][0]['hips'][2]) < 0.15)
+
+# O20: sleep-only lid corrective keys only on lid_fix expressions; QC verdict on the measured data
+import stage6_qc as QCZ
+fz2 = [dict() for _ in range(45)]; iz2 = [dict(blink=0.0) for _ in range(45)]
+SLEEP.apply(Pz, fz2, iz2, names={'LIB_ASLEEP'}, lid_names={'LIB_ASLEEP'})
+check('O20: lid corrective keyed on asleep frames', all(w.get(SLEEP.LID_KEY) == 1.0 and w.get(SLEEP.EYE_KEY) == 1.0 for w in fz2))
+fz3 = [dict() for _ in range(45)]; SLEEP.apply(Pz, fz3, [dict(blink=0.0) for _ in range(45)], names={'LIB_ASLEEP'})
+check('O20: no lid corrective without lid_fix', all(SLEEP.LID_KEY not in w for w in fz3))
+okd = dict(ray_grid=[1620, 2880], per_frame=[dict(frame=f, eye_px_L=0, eye_px_R=0, flipped=0, collapsed=0, min_area_ratio=0.3) for f in range(3)])
+check('O20 QC: clean frames pass', QCZ.sleep_eyes(okd, 0.1)['PASS'])
+bad = dict(okd, per_frame=okd['per_frame'][:2] + [dict(frame=2, eye_px_L=1, eye_px_R=0, flipped=0, collapsed=0, min_area_ratio=0.3)])
+check('O20 QC: one eye pixel fails', not QCZ.sleep_eyes(bad, 0.1)['PASS'])
+bad2 = dict(okd, per_frame=okd['per_frame'][:2] + [dict(frame=2, eye_px_L=0, eye_px_R=0, flipped=1, collapsed=0, min_area_ratio=0.3)])
+check('O20 QC: one folded lid triangle fails', not QCZ.sleep_eyes(bad2, 0.1)['PASS'])
+check('O20 QC: sleeping scene without data fails', not QCZ.sleep_eyes(None, 0.1)['PASS'])
+check('O20 QC: no sleeping shot passes', QCZ.sleep_eyes(None, 0)['PASS'])
+
 print('ALL PASS' if not fails else f'FAILED: {fails}'); sys.exit(1 if fails else 0)
