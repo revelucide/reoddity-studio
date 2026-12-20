@@ -6,11 +6,11 @@
    "kind": "outfit",
    "for": "MC01",
    "status": "approved",
-   "approved_by": "user (Regi), thread message 'ok' 2026-12-17 15:17 UTC approving the belt fix (decision card 'Approve the fixed office outfit'); design approved 'i approve this' 2026-12-17 09:00 UTC (O9)",
-   "date": "2026-12-17",
+   "approved_by": "user (Regi), thread message 'ok' 2026-12-17 15:17 UTC approving the belt fix (decision card 'Approve the fixed office outfit'); design approved 'i approve this' 2026-12-17 09:00 UTC (O9); change authorized by the owner in the v7b review 2026-12-18 01:28 UTC (O16); look shown as before/after stills before preview v8",
+   "date": "2026-12-18",
    "evidence": "STUDIO/EPISODES/EP001/DECISIONS.md O9; design sheet v9 sha256 bcf91424af0e23297ec9c6229dbf937fa9d677a63f834389ecda2d07246af43e (build at feat/char-boss-polo 97e4c37; this file is the same build saved with only its own data)",
    "file": "MC01_outfit_office/MC01_outfit_office.blend",
-   "sha256": "bf6a0dc265f0c62ceb8cb4e94a6c5612f7ca56f7c2a69f52a4854926c9fe56b8",
+   "sha256": "4faf4f402b14a2f354cb9714a01aca3c0152c63a559479bbc4bfc5f30ad2db1b",
    "collection": "OUTFIT_office",
    "hides": [
     "TShirt",
@@ -19,17 +19,17 @@
    ],
    "intent": "Joe's office look: white long-sleeve dress shirt (closed collar), black trousers, black belt, black shoes",
    "fit_note": "fit pass for the O9 clipping requirement (no visual change intended): trousers get 3-9 mm more room at the knee and 4 mm at the front of the hem; shirt tail tucked 9 cm inside the trousers so no gap opens when the arms rise. Shown in EP001 preview v5.",
-   "previous_sha256": "41e95a11f0ef03084d5d348dd7220f5724c6a04aa5031322cae10032a36df070",
-   "change": "2026-12-17 belt fix after owner report (belt tore while walking): belt, trousers top and tucked shirt share one smooth, mostly-pelvis waist binding; shirt tail 3.6 cm, 8 mm in. Shape, colours, materials unchanged. Before/after: EP001 review v6_checks/belt_fix_before_after.png"
+   "previous_sha256": "bf6a0dc265f0c62ceb8cb4e94a6c5612f7ca56f7c2a69f52a4854926c9fe56b8",
+   "change": "2026-12-18 O16 owner-approved material/fit fix (design unchanged): white brought down to #D2D2CE with roughness 0.74 so folds and shading read, crease bump + fold shading, shoulder caps and sleeves sit 3-5 mm off the arm skin. Before/after stills: STUDIO/EPISODES/EP001 review v8_checks (shirt_29.9s/63.0s/80.0s). Cloud QC 9/9 PASS (clip max 0.57%)."
   },
   "CH02_boss": {
    "kind": "character",
    "status": "approved",
-   "approved_by": "user (Regi), thread message 'i approve this' 2026-12-17 09:00 UTC",
-   "date": "2026-12-17",
+   "approved_by": "user (Regi), thread message 'i approve this' 2026-12-17 09:00 UTC; change authorized by the owner in the v7b review 2026-12-18 01:28 UTC (O15); look shown as before/after stills before preview v8",
+   "date": "2026-12-18",
    "evidence": "STUDIO/EPISODES/EP001/DECISIONS.md O9; design sheet v9 sha256 bcf91424af0e23297ec9c6229dbf937fa9d677a63f834389ecda2d07246af43e",
    "file": "CH02_boss/CH02_boss.blend",
-   "sha256": "7f4ad94239d9a89191d7ac6910b0299d1295da99f423cc64262492a856997e15",
+   "sha256": "d94a7b886b1b6e6d718b811ec12c206727da28409bbb1d75a13103abb1ba7997",
    "collection": "CH02_boss",
    "rig": "Boss_Rig",
    "faces": [
@@ -78,7 +78,9 @@
    },
    "limits": "same facial limits as Joe; no lip-sync",
    "intent": "the boss: office worker, light-blue shirt, red tie, grey hair, moustache, glasses",
-   "fit_note": "fit pass for the O9 clipping requirement (no visual change intended): trousers get 3-9 mm more room at the knee and 4 mm at the front of the hem; shirt tail tucked 9 cm inside the trousers so no gap opens when the arms rise. Shown in EP001 preview v5."
+   "fit_note": "fit pass for the O9 clipping requirement (no visual change intended): trousers get 3-9 mm more room at the knee and 4 mm at the front of the hem; shirt tail tucked 9 cm inside the trousers so no gap opens when the arms rise. Shown in EP001 preview v5.",
+   "previous_sha256": "7f4ad94239d9a89191d7ac6910b0299d1295da99f423cc64262492a856997e15",
+   "change": "2026-12-18 O15 owner-approved rework of CH02: clear jaw and chin, slimmer natural neck, skin multiplier cooled to Joe's range under office light, moustache denser and darker so it sits in the skin. Before/after stills: review v8_checks (boss_46.6s/88.6s). Cloud QC 9/9 PASS."
   },
   "MC01_tee_gym_brand": {
    "kind": "outfit",
