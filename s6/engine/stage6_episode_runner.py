@@ -6,7 +6,7 @@
 # * Blender work runs in one subprocess per scene/stage (isolated bpy state); renders are resumable per frame (stage6_render_manager)
 # usage: python3 -I stage6_episode_runner.py run EPISODE_DIR [--until STAGE]
 #        python3 -I stage6_episode_runner.py status EPISODE_DIR
-import os, sys, json, time, traceback, subprocess, shutil, copy
+import os, sys, json, math, time, traceback, subprocess, shutil, copy
 ENGINE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, ENGINE)
 import stage6_dependency_manager as DM, stage6_environments as ENVS
 def env_manifests(E): return sorted({os.path.realpath(ENVS.get(e)['manifest']) for e in E.env_names()})          # Warm Studio-only episodes: [DM.ENV_MANIFEST], as before
@@ -116,6 +116,7 @@ def s_story(E):
     import stage6_episode_planner as EPL, stage6_scene_assembler as SA
     T = jload(E.p('plan', 'timing.json')); parsed = EPL.parse_script(E.p(E.ep['inputs']['script'])); W = EPL.scene_windows(T, parsed); out = []
     W = gap_cuts(E.ep, W)                                                # O29: the scene before a narration gap ends exactly where the gap ends
+    W = caption_cuts(E.ep, W, T)                                         # O32: opt-in, the previous scene keeps its last caption
     for sc, w in zip(E.ep['scenes'], W):
         L = EPL.local_timing(T, w); env = SA.env_json(sc['environment']); B, P = EPL.plan_scene(L, EPL.scene_context(sc, env))
         d = E.p('plan', sc['id']); jdump(L, f'{d}/timing.json'); jdump(B, f'{d}/beats.json'); jdump(P, f'{d}/plan41_pass1.json')
@@ -131,6 +132,18 @@ def gap_cuts(ep, W):
     end = round((round(g['start_s'] * 30) + g['frames']) / 30, 4)
     if not W[k]['t0'] < g['start_s'] < end <= W[k + 1]['t1']: raise StageFail('narration_gap: gap does not sit between the two scenes')
     W = [dict(w) for w in W]; W[k]['t1'] = W[k + 1]['t0'] = end; return W
+def caption_cuts(ep, W, T):
+    """scenes with cut_after_caption: the cut into the scene moves (later only) to the first frame after the previous phrase's caption
+    ends -- min(this scene's first word start, the previous phrase's last word end + 0.35 s), the caption generator's hold rule."""
+    W = [dict(w) for w in W]; byid = {s['id']: s for s in ep['scenes']}
+    for k in range(1, len(W)):
+        if not byid[W[k]['id']].get('cut_after_caption'): continue
+        P = T['phrases']; end = min(P[W[k]['first']]['words'][0]['start'], P[W[k]['first'] - 1]['words'][-1]['end'] + 0.35)
+        c = round(math.ceil(round(end * 30, 6)) / 30, 4)
+        if c > W[k]['t0']:
+            if c >= W[k]['t1'] - 1.0: raise StageFail(f"cut_after_caption: {W[k]['id']} would be shorter than 1 s")
+            W[k]['t0'] = W[k - 1]['t1'] = c
+    return W
 def library_files(): R = os.path.dirname(os.path.dirname(ENGINE)); return [f for f in (f'{R}/library/expressions/library_expressions.json', f'{R}/library/props/library_props.json', f'{R}/library/graphics/library_graphics.json', f'{R}/library/characters/library_characters.json', f'{R}/library/poses/library_poses.json') if os.path.exists(f)]
 def k_assembly(E): return DM.key('assembly', engine_version(), E.st['stages']['STORY_PLANNING']['key'], E.st['stages']['ASSET_RESOLUTION']['key'], E.ep['scenes'], files=library_files())
 def s_assembly(E):

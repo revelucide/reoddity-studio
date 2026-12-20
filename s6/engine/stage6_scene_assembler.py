@@ -330,7 +330,8 @@ def compile_scene(P, env, OUT, timing_path):
         csafe = CSAFE.summary(cams[:NF], states6, P['stage6']['caption_box'], P['camera']['caption_safe_log'])
     lid_w = SLEEP.lid_windows(P, FPS); sleep_rep = None
     if lid_w:                                                            # O20: sleep-only lid corrective + eye placement keys (compiled scene only)
-        sleep_rep = dict(shapes=SLEEP.add_sleep_shapes(bpy.data.objects['Face'], bpy.data.objects['Eyes']))
+        relax = bool(SLEEP.lid_windows(P, FPS, names=SLEEP.lid_relax_exprs()))   # O32: smooth closed lids for lid_relax expressions
+        sleep_rep = dict(shapes=SLEEP.add_sleep_shapes(bpy.data.objects['Face'], bpy.data.objects['Eyes'], relax=relax))
     for mn in ('Face', 'Eyes', 'Mouth'):
         key = bpy.data.objects[mn].data.shape_keys; key.animation_data_create(); fa = bpy.data.actions.new(f'S6_{sid}_FACE_' + mn); fa.use_fake_user = True
         key.animation_data.action = fa; names = [kb.name for kb in key.key_blocks[1:]]

@@ -56,7 +56,11 @@ def apply(P, faces, info, fps=30, names=None, lid_names=None):
 # Both keys follow the same arc as the closing blink. QC (stage6_qc.sleep_eyes) fails the scene on any eyeball pixel seen through
 # the lids (rays at 3x the preview resolution, both eye regions, every asleep frame) or any flipped/collapsed lid triangle.
 LID = dict(z_mid=-0.0015, inner=0.0045, outer=0.0075, x_from=0.004, x_ramp=0.002, x_to=0.014, x_fade=0.0025,
-           y_from=-0.0003, y_ramp=0.0012, r_max=0.0145, r_fade=0.002, eye_back=0.001, eye_in=0.001)
+           y_from=-0.0003, y_ramp=0.0012, r_max=0.0145, r_fade=0.002, eye_back=0.001, eye_in=0.001,
+           relax_iters=30, relax_r=0.016, relax_fade=0.003, relax_seam=0.002)
+# O32 (owner review of preview v11, 2026-12-20): the closed lids read as creased/in pain. Expressions marked lid_relax also smooth
+# the closed lid skin (Laplacian on the closed positions, relax_iters passes, inside relax_r of each eye centre and in front of it)
+# while every vertex within relax_seam of the lash line stays put, so the lids stay shut (QC sleep_eyes still requires 0 eye px).
 LID_KEY, EYE_KEY = 'SLEEP_LID_FIX', 'SLEEP_EYE_SET'
 RAY_W, RAY_H = 1620, 2880                     # 3x the 540x960 preview, 1.5x the 1080x1920 final
 COLLAPSE_FRAC = 0.05                          # a lid triangle under 5% of its rest area counts as collapsed
@@ -65,11 +69,29 @@ def lid_fix_exprs():
     import stage6_directed as DIR
     return {n for n, e in DIR.library_expressions().items() if e.get('asleep') and e.get('lid_fix')}
 
+def lid_relax_exprs():
+    import stage6_directed as DIR
+    return {n for n, e in DIR.library_expressions().items() if e.get('asleep') and e.get('lid_fix') and e.get('lid_relax')}
+
 def _eye_centres(eyes):
     import numpy as np
     V = np.array([v.co[:] for v in eyes.data.vertices]); return {s: V[(V[:, 0] * s) > 0].mean(0) for s in (1, -1)}
 
-def lid_fix_offsets(face, eyes, L=LID):
+def _relax(face, eyes, P, L):
+    import numpy as np
+    nb = [[] for _ in range(len(P))]
+    for e in face.data.edges: a, b = e.vertices; nb[a].append(b); nb[b].append(a)
+    base = np.array([v.co[:] for v in face.data.shape_keys.key_blocks['Basis'].data]); w = np.zeros(len(P)); seam = np.zeros(len(P), bool)
+    for s, C in _eye_centres(eyes).items():
+        r = np.linalg.norm(base - C, axis=1); front = np.clip(-(base - C)[:, 1] / 0.002, 0, 1)
+        w = np.maximum(w, np.clip((L['relax_r'] - r) / L['relax_fade'], 0, 1) * front)
+        q = P - C; seam |= (np.abs(q[:, 2] - L['z_mid']) < L['relax_seam']) & (np.linalg.norm(q, axis=1) < 0.02)
+    w[seam] = 0; idx = np.nonzero(w > 0)[0]; P = P.copy()
+    for _ in range(L['relax_iters']):
+        M = np.array([P[nb[i]].mean(0) for i in idx]); P[idx] += 0.5 * w[idx, None] * (M - P[idx])
+    return P
+
+def lid_fix_offsets(face, eyes, L=LID, relax=False):
     """per-vertex offsets (rest space) of SLEEP_LID_FIX on top of the closed blink, and the closed-blink offsets."""
     import numpy as np
     kb = face.data.shape_keys.key_blocks; base = np.array([v.co[:] for v in kb['Basis'].data]); fix = np.zeros_like(base); blink = np.zeros_like(base)
@@ -82,6 +104,7 @@ def lid_fix_offsets(face, eyes, L=LID):
         w = (np.clip((L['x_to'] - x) / L['x_fade'], 0, 1) * np.clip((x - L['x_from']) / L['x_ramp'], 0, 1)
              * np.clip(-(r[:, 1] - L['y_from']) / L['y_ramp'], 0, 1) * np.clip((L['r_max'] - np.linalg.norm(r, axis=1)) / L['r_fade'], 0, 1))
         fix[:, 2] += (L['z_mid'] + squash(r[:, 2] - L['z_mid']) - r[:, 2]) * w
+    if relax: fix = _relax(face, eyes, base + blink + fix, L) - base - blink
     return _unfold(face, base, blink, fix), blink
 
 def _topology(face):
@@ -127,18 +150,18 @@ def _unfold(face, base, blink, fix, iters=200):
         D = D2
     return D - blink
 
-def add_sleep_shapes(face, eyes, L=LID):
+def add_sleep_shapes(face, eyes, L=LID, relax=False):
     """adds the two runtime keys to the compiled scene's Face and Eyes (value 0; apply() keys them). Returns a report."""
     import numpy as np
     from mathutils import Vector
-    fix, _ = lid_fix_offsets(face, eyes, L); kb = face.data.shape_keys.key_blocks; k = face.shape_key_add(name=LID_KEY, from_mix=False)
+    fix, _ = lid_fix_offsets(face, eyes, L, relax); kb = face.data.shape_keys.key_blocks; k = face.shape_key_add(name=LID_KEY, from_mix=False)
     moved = np.nonzero(np.linalg.norm(fix, axis=1) > 1e-7)[0]
     for i in moved: k.data[i].co = kb['Basis'].data[i].co + Vector(fix[i])
     ek = eyes.shape_key_add(name=EYE_KEY, from_mix=False); eb = eyes.data.shape_keys.key_blocks['Basis']
     for i, v in enumerate(eb.data):
         s = 1 if v.co.x > 0 else -1; ek.data[i].co = v.co + Vector((-s * L['eye_in'], L['eye_back'], 0.0))   # rest front is -y: +y is deeper
     k.value = ek.value = 0.0
-    return dict(lid_verts=int(len(moved)), lid_max_mm=round(float(np.linalg.norm(fix, axis=1).max() * 1000), 2), eye_back_mm=L['eye_back'] * 1000, eye_in_mm=L['eye_in'] * 1000)
+    return dict(lid_relax=bool(relax), lid_verts=int(len(moved)), lid_max_mm=round(float(np.linalg.norm(fix, axis=1).max() * 1000), 2), eye_back_mm=L['eye_back'] * 1000, eye_in_mm=L['eye_in'] * 1000)
 
 def _lid_tris(face):
     import numpy as np
