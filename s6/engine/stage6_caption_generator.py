@@ -67,7 +67,7 @@ def build(ep, T, timeline, scene_tracks, accepted, W, H, out_path):
     for gi, g in enumerate(G):
         t0 = g['words'][0]['start']; nxt = G[gi + 1]['words'][0]['start'] if gi + 1 < len(G) else timeline['duration']
         t1 = min(nxt, g['words'][-1]['end'] + 0.35)
-        if gap and t0 < gap[0]: t1 = min(t1, gap[0])                   # the last caption before the gap ends where the gap starts
+        if gap and t0 < gap[0] and t1 > gap[0] - 0.01: t1 = math.floor(gap[0] * 100) / 100   # ends before the gap's first frame (ASS keeps 1/100 s)
         ok = all(w.get('confidence') in accepted for w in g['words']); L = lines(g['words'], fs, max_px) or [[w['word'] for w in g['words']]]; nl = len(L)
         # placement: always the bottom safe area; count the frames where the face band falls inside the bottom caption box (gate: 0 frames)
         box_b = (H - mb - nl * line_h, H - mb); overlap = 0; frames = range(int(t0 * FPS), min(int(t1 * FPS) + 1, timeline['frames']))
@@ -101,7 +101,7 @@ def build(ep, T, timeline, scene_tracks, accepted, W, H, out_path):
     for e in ev:                                                       # words as displayed (first event of each group) must equal the narration
         pass
     too_wide = [g['group'] for g in rep if max(g['line_px']) > g['max_px']]
-    in_gap = [g['group'] for g in rep if gap and g['t'][0] < round(gap[1], 3) and g['t'][1] > round(gap[0], 3)]
+    in_gap = [g['group'] for g in rep if gap and round(g['t'][0], 2) < gap[1] and round(g['t'][1], 2) > gap[0]]   # times as the ASS file stores them (1/100 s): any overlap, incl. the first gap frame
     return dict(groups=len(rep), events=len(ev), all_word_timed=all(g['word_timing'] == 'word' for g in rep), text_matches_narration=words_in == words_cap,
                 markup_errors=bad_markup[:5], lines_too_wide=too_wide, face_gate=dict(max_frames=FACE_OVERLAP_MAX, rule='owner 2026-12-17: captions never cover the face'),
                 captions_in_gap=in_gap, narration_gap_s=[round(gap[0], 3), round(gap[1], 3)] if gap else None,
