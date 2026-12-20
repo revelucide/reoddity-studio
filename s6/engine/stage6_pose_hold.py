@@ -30,6 +30,11 @@ def resolve(scene, env_name=None, path=LIB_POSES, props_path=LIB_PROPS):
         f = os.path.join(os.path.dirname(os.path.dirname(props_path)), L['file'])
         if not os.path.exists(f) or hashlib.sha256(open(f, 'rb').read()).hexdigest() != L['sha256']: raise PoseRejected(f"{spec['prop']}: file missing or sha256 mismatch")
         spec['prop_file'], spec['prop_sha256'], spec['prop_collection'] = f, L['sha256'], L['collection']
+    if hp.get('grip'):                                                   # O23: finger-grip variant of the pose (MC_01 v3.1 rig), library parameters
+        fg = spec.get('finger_grip')
+        if not fg or fg.get('grip') != hp['grip']: raise PoseRejected(f"{hp['pose']}: no approved finger grip {hp['grip']}")
+        spec.update({k: v for k, v in fg.items() if k not in ('grip', 'note')}); spec['grip'] = hp['grip']
+    spec.pop('finger_grip', None)
     return spec
 
 def hold_cameras(cams, states, spec, CI, CAM):

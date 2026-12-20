@@ -1,0 +1,214 @@
+{
+ "schema": "reoddity_grip/1",
+ "prop": "ep_briefcase",
+ "rig": "MC_01 v3.1 (hands)",
+ "rig_sha256": "d1dd0fcbdf0524ee99a81bbac8da6395126824aea12afc75215cd8a21102f97c",
+ "prop_sha256": "59c3fb5fa288446d1a35fcc4f6334d91319d627a26e4f11975a6a3f401dd543c",
+ "made_by": "python3 -I tools/finger_rig/grip_briefcase_solve.py rigs/MC01_v3_1/MC01_v3_1_Joe_hands.blend library/props/ep_briefcase/ep_briefcase.blend OUT.json (defaults: --shift 0.010 --rot 0)",
+ "side": "Right",
+ "handle_z": 0.367,
+ "handle_r": 0.009,
+ "case_in_hand": [
+  [
+   0.5444116592407227,
+   0.7987469434738159,
+   0.2561606466770172,
+   -0.11941508948802948
+  ],
+  [
+   0.17982657253742218,
+   0.1871466040611267,
+   -0.9657320976257324,
+   0.5138642191886902
+  ],
+  [
+   -0.8193154335021973,
+   0.5718206167221069,
+   -0.04175122082233429,
+   0.045642152428627014
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   1.0
+  ]
+ ],
+ "fingers": {
+  "mixamorig:RightHandIndex1": [
+   0.6755902171134949,
+   0.7372773289680481,
+   0.0,
+   -0.0
+  ],
+  "mixamorig:RightHandIndex2": [
+   0.5735764503479004,
+   0.8191520571708679,
+   0.0,
+   -0.0
+  ],
+  "mixamorig:RightHandIndex3": [
+   0.7071067690849304,
+   0.7071067690849304,
+   0.0,
+   -0.0
+  ],
+  "mixamorig:RightHandMiddle1": [
+   0.9614681601524353,
+   0.2749163806438446,
+   0.0,
+   -0.0
+  ],
+  "mixamorig:RightHandMiddle2": [
+   0.5735764503479004,
+   0.8191520571708679,
+   0.0,
+   -0.0
+  ],
+  "mixamorig:RightHandMiddle3": [
+   0.9954320788383484,
+   0.09547249972820282,
+   0.0,
+   -0.0
+  ],
+  "mixamorig:RightHandRing1": [
+   0.9730972647666931,
+   0.23039473593235016,
+   0.0,
+   -0.0
+  ],
+  "mixamorig:RightHandRing2": [
+   0.7447735071182251,
+   0.6673173308372498,
+   0.0,
+   -0.0
+  ],
+  "mixamorig:RightHandRing3": [
+   0.7071067690849304,
+   0.7071067690849304,
+   0.0,
+   -0.0
+  ],
+  "mixamorig:RightHandPinky1": [
+   0.6755902171134949,
+   0.7372773289680481,
+   0.0,
+   -0.0
+  ],
+  "mixamorig:RightHandPinky2": [
+   0.5735764503479004,
+   0.8191520571708679,
+   0.0,
+   -0.0
+  ],
+  "mixamorig:RightHandPinky3": [
+   0.7071067690849304,
+   0.7071067690849304,
+   0.0,
+   -0.0
+  ],
+  "mixamorig:RightHandThumb1": [
+   0.9955030679702759,
+   0.03190997987985611,
+   0.0028575388714671135,
+   0.08914729952812195
+  ],
+  "mixamorig:RightHandThumb2": [
+   0.9659258127212524,
+   0.258819043636322,
+   0.0,
+   -0.0
+  ],
+  "mixamorig:RightHandThumb3": [
+   0.8870108127593994,
+   0.4617486000061035,
+   0.0,
+   -0.0
+  ]
+ },
+ "solver": {
+  "mixamorig:RightHandIndex1": [
+   1.0,
+   4.04
+  ],
+  "mixamorig:RightHandIndex2": [
+   1.0,
+   4.04
+  ],
+  "mixamorig:RightHandIndex3": [
+   1.0,
+   10.76
+  ],
+  "mixamorig:RightHandMiddle1": [
+   0.369,
+   1.52
+  ],
+  "mixamorig:RightHandMiddle2": [
+   1.0,
+   1.52
+  ],
+  "mixamorig:RightHandMiddle3": [
+   0.168,
+   1.52
+  ],
+  "mixamorig:RightHandRing1": [
+   0.316,
+   1.58
+  ],
+  "mixamorig:RightHandRing2": [
+   0.771,
+   1.55
+  ],
+  "mixamorig:RightHandRing3": [
+   1.0,
+   1.55
+  ],
+  "mixamorig:RightHandPinky1": [
+   1.0,
+   6.74
+  ],
+  "mixamorig:RightHandPinky2": [
+   1.0,
+   6.74
+  ],
+  "mixamorig:RightHandPinky3": [
+   1.0,
+   6.74
+  ],
+  "mixamorig:RightHandThumb1": [
+   0.578,
+   1.51
+  ],
+  "mixamorig:RightHandThumb2": [
+   1.0,
+   2.35
+  ],
+  "mixamorig:RightHandThumb3": [
+   1.0,
+   3.63
+  ]
+ },
+ "contact": {
+  "Thumb": {
+   "min_mm": 1.67,
+   "touching": 11
+  },
+  "Index": {
+   "min_mm": 4.08,
+   "touching": 0
+  },
+  "Middle": {
+   "min_mm": 1.52,
+   "touching": 36
+  },
+  "Ring": {
+   "min_mm": 1.55,
+   "touching": 8
+  },
+  "Pinky": {
+   "min_mm": 6.74,
+   "touching": 0
+  }
+ },
+ "note": "case_in_hand = briefcase root in the hand bone frame with the handle bar across the palm; the case may turn about the bar axis (its local X)"
+}

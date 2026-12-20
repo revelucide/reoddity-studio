@@ -232,7 +232,7 @@ def carry_pose_at_heading_0():
     finally: s2_rig.Rig = base
 def compile_scene(P, env, OUT, timing_path):
     import bpy
-    from mathutils import Matrix, Vector
+    from mathutils import Matrix, Vector, Quaternion
     import stage4_animation_compiler as C41, stage5_camera_integration as CI, stage4_camera_system as CAM
     R = ENVS.get(P['environment']['name']); STYLE = ENVS.style(P['environment']['name'])
     _load('stage5_1_material_library', f'{R["look_code_dir"]}/stage5_1_material_library.py')
@@ -242,11 +242,13 @@ def compile_scene(P, env, OUT, timing_path):
     C41.LOCO_BLEND = P['locomotion']['take']['blend']
     with carry_pose_at_heading_0(): body = C41.body_frames(P, f'{OUT}/{sid}_body_v2.pkl')   # v2: cache built with the heading-independent carry pose
     hold, pad, hold_rep = P['stage6'].get('hold_pose'), None, None
+    import stage6_hands as HANDS; HP = P['stage6'].get('hands') or {}; CHAR = HANDS.rig_file(P, C41.CAND)   # O23: MC_01 v3.1 (hands) when the scene names it
     if hold:                                                             # O13: held library pose (sit/lie) built from his idle; bone matrices only
         import stage6_pose_hold as PH
-        bpy.ops.wm.open_mainfile(filepath=C41.CAND); rest = {b.name: dict(head=list(b.head_local), tail=list(b.tail_local), parent=b.parent.name if b.parent else None) for b in bpy.data.objects['Joe_Rig'].data.bones}
+        bpy.ops.wm.open_mainfile(filepath=CHAR); rest = {b.name: dict(head=list(b.head_local), tail=list(b.tail_local), parent=b.parent.name if b.parent else None) for b in bpy.data.objects['Joe_Rig'].data.bones if b.name in body['mats'][0]}   # body bones only (v3.1 fingers are posed by stage6_hands)
         bpy.ops.wm.open_mainfile(filepath=P['locomotion']['take']['blend']); M0 = [list(r) for r in bpy.data.objects['Joe_Rig'].matrix_world]
         body, pad, hold_rep = PH.apply(body, hold, M0, rest, FPS)
+        if hold.get('lock_arms'): body = dict(body, mats=HANDS.lock_arms(body['mats']))   # O23 finger grip: arms keep their frame-0 pose on the torso
     CI.set_environment(PH.refine_host(env, hold) if hold else env, P['stage6']['viewpoints']); CI.install()   # O13: Joe on the bed/sofa: camera checks use the host's measured profile
     RU = json.load(open(f'{W}/s41/stage4_planner_rules.json'))
     gw = [(p['t'], p['t'] + C41.P2['presets'][p['preset']]['length']) for p in P['body']['placements']]
@@ -259,7 +261,8 @@ def compile_scene(P, env, OUT, timing_path):
     import stage6_sleep as SLEEP; sleep_frames = SLEEP.apply(P, faces, finfo, FPS)   # O17: a sleeping Joe keeps his eyes closed
     bpy.ops.wm.open_mainfile(filepath=P['locomotion']['take']['blend']); M_take = [list(r) for r in bpy.data.objects['Joe_Rig'].matrix_world]
     blend = f'{OUT}/{sid}.blend'
-    bpy.ops.wm.open_mainfile(filepath=C41.CAND); bpy.ops.wm.save_as_mainfile(filepath=blend, copy=True, relative_remap=True)   # candidate read-only; texture paths remapped
+    bpy.ops.wm.open_mainfile(filepath=CHAR); tex_rep = HANDS.relink_textures() if CHAR != C41.CAND else None
+    bpy.ops.wm.save_as_mainfile(filepath=blend, copy=True, relative_remap=True)   # candidate read-only; texture paths remapped
     bpy.ops.wm.open_mainfile(filepath=blend); sc = bpy.context.scene; sc.render.fps = FPS; sc.frame_start, sc.frame_end = 0, NF - 1
     fp0 = char_fingerprint()
     arm = bpy.data.objects['Joe_Rig']; arm.matrix_world = Matrix(M_take)
@@ -279,16 +282,36 @@ def compile_scene(P, env, OUT, timing_path):
         if cast_plan.get('wardrobe'): worn, cast_rep['wardrobe'] = CAST.apply_wardrobe(cast_plan['wardrobe'], sc, arm)
         for C in cast_plan.get('cast', []):
             nm, xr, r_ = CAST.apply_cast(C, sc, NF, FPS); extras += nm; cast_rep['cast'].append(dict(r_, _rig=xr.name))
+    hands_rep, fingers, grips, case, ftrack = None, {}, [], None, None
+    if HP.get('rig'):                                                    # O23: fingers with no data hold the library RELAXED pose (= sculpted rest)
+        for sd in ('Left', 'Right'): fingers.update(HANDS.hand_pose(HP['rig']['hand_poses'], HP['rig']['default_hand_pose'], sd))
+        hands_rep = dict(rig=HP['rig']['id'], rig_sha256=HP['rig']['sha256'], textures=tex_rep, finger_bones=len(HANDS.finger_bones(arm)), default_hand_pose=HP['rig']['default_hand_pose'])
+    if pad and hold.get('pad_follows_hands'): pad = HANDS.pads_follow_hands(arm, body['mats'], pad)   # O23: the pad rides with the hands
     held = []
     if pad:                                                              # the pose's held prop follows his palms frame by frame
         held, hold_rep['prop_report'] = PH.attach_prop(hold, pad, dst.collections[0], NF)
+    if HP.get('carry'):                                                  # O7: carried case (carry layer on the arm + pendulum case)
+        import stage6_pose_hold as PH; C = HP['carry']; mats, case_m, hands_rep['carry'] = HANDS.carry_layer(body['mats'], arm, C, FPS); body = dict(body, mats=mats)
+        cn, hands_rep['carry']['prop_report'] = PH.attach_prop(dict(prop=C['prop'], prop_file=C['prop_file'], prop_sha256=C['prop_sha256'], prop_collection=C['prop_collection']), case_m, dst.collections[0], NF)
+        held = held + cn; case = (bpy.data.objects[f"HOLD_{C['prop']}"], [bpy.data.objects[n] for n in cn])
     arm.animation_data_create(); order = sorted(arm.pose.bones, key=lambda b: len(b.parent_recursive))
     for pb in arm.pose.bones: pb.rotation_mode = 'QUATERNION'
+    if case:                                                             # fingers close on the handle at the scene's median hanging angle
+        ftrack, hands_rep['carry']['solver'] = HANDS.carry_finger_track(sc, arm, order, body['mats'], fingers, C['side'], HANDS.handle_objects(case[1]), NF)
+        grips.append((C['side'], HANDS.handle_objects(case[1])))
+    if hold and hold.get('grip') and held:                               # O23: both hands close on the pad (frame 0; arms are locked, so it holds)
+        sc.frame_set(0); HANDS.pose_armature(arm, body['mats'][0], order, fingers); pobj = [bpy.data.objects[n] for n in held if bpy.data.objects[n].type == 'MESH']
+        hands_rep['hold_grip'] = dict(grip=hold['grip'], solver={})
+        for sd in ('Left', 'Right'):
+            fp, sv = HANDS.close_fingers(arm, sd, pobj, 'pad', 0.002); fingers.update(fp); hands_rep['hold_grip']['solver'].update(sv); grips.append((sd, pobj))
+    for b, q in fingers.items(): arm.pose.bones[b].rotation_quaternion = Quaternion(q)
     act = bpy.data.actions.new(f'S6_{sid}_BODY'); act.use_fake_user = True; arm.animation_data.action = act; J = []; FC = []
     FR_RIG = FRAME.face_rig(arm, bpy.data.objects['Face'], bpy.data.objects['Eyes'])   # face landmarks from the real Face mesh, at rest (read only)
     for f in range(NF):
         fr = body['mats'][f]
-        for pb in order: pb.matrix = Matrix(fr[pb.name]) @ arm.data.bones[pb.name].matrix_local; pb.scale = (1, 1, 1); bpy.context.view_layer.update()
+        for b, q in (ftrack[f].items() if ftrack else ()): arm.pose.bones[b].rotation_quaternion = Quaternion(q)   # O7: carrying hand follows the handle
+        for pb in order:
+            if pb.name in fr: pb.matrix = Matrix(fr[pb.name]) @ arm.data.bones[pb.name].matrix_local; pb.scale = (1, 1, 1); bpy.context.view_layer.update()
         for pb in arm.pose.bones: pb.keyframe_insert('rotation_quaternion', frame=f); pb.keyframe_insert('location', frame=f)
         J.append(FRAME.arm_points(arm)); FC.append(FRAME.face_points(arm, FR_RIG))   # baked arm joints + face landmarks (what renders) for the framing gates
     states6 = [dict(body['states'][f], arms=J[f], face=FC[f]) for f in range(NF)]
@@ -315,6 +338,10 @@ def compile_scene(P, env, OUT, timing_path):
         for kp in fc.keyframe_points: kp.interpolation = 'CONSTANT'          # hard cuts stay hard (no interpolation across a cut)
     if sleep_frames:                                                     # O20 QC data: eyeball pixels through the lids + lid triangles, every asleep frame
         sleep_rep = dict(sleep_rep or {}, **SLEEP.measure(sc, co, bpy.data.objects['Face'], bpy.data.objects['Eyes'], sleep_frames))
+    if grips:                                                            # O7/O23 QC data: finger contact, case clearance to Joe and the set
+        bodyo = [o for o in bpy.data.objects if o.type == 'MESH' and ((o.parent == arm and o.name not in ('Face', 'Eyes', 'Mouth', 'Hair')) or o.name in worn) and not o.hide_render]
+        envo = [o for o in dst.collections[0].all_objects if o.type == 'MESH' and o.name not in held and not o.hide_render]
+        hands_rep['frames'] = HANDS.measure(sc, arm, NF, grips, case, bodyo, envo)
     # locked Warm Studio look: release lighting/compositor code + locked style profile (same calls as the approved look-dev)
     E = env
     envc = next(c for c in bpy.data.collections if c.name == R['collection']); EV = STYLE['environments'][R['style_key']]
@@ -349,7 +376,7 @@ def compile_scene(P, env, OUT, timing_path):
     content_key = DM.sha_obj(dict(plan=vol, tracks=DM.sha_obj(tracks), staged=DM.sha(P['environment']['blend']), character=fp1, look=sig))   # render cache identity
     rep = dict(scene=sid, blend=blend, frames=NF, content_key=content_key, shots=len(P['camera']['shots']), inserts=P['camera'].get('inserts_log', []), env_camera_fixes=P['camera']['environment_log'], framing_fixes=P['camera']['framing_log'], hand_framing=FRAME.summary(cams[:NF], states6),
                readability=P['camera']['readability'], character_fingerprint=dict(candidate=fp0, compiled=fp1, unchanged=fp0 == fp1), missing_images=missing_img, look_signature=sig,
-               occlusion=occ, lens_gate=lens_gate, caption_safe=csafe, placed_props=placed_rep, screen=screen_rep, cast=cast_rep if cast_plan else None, brand=brand_rep, hold_pose=hold_rep, sleep_eyes=sleep_rep)
+               occlusion=occ, lens_gate=lens_gate, caption_safe=csafe, placed_props=placed_rep, screen=screen_rep, cast=cast_rep if cast_plan else None, brand=brand_rep, hold_pose=hold_rep, sleep_eyes=sleep_rep, hands=hands_rep)
     json.dump(rep, open(f'{OUT}/{sid}_compile.json', 'w'), indent=1, default=list); return rep
 def staged_look_signature(staged_blend, env_name=None):
     import bpy

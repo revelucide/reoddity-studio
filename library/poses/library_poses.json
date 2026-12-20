@@ -7,7 +7,7 @@
  "poses": {
   "JOE_SIT_SOFA_GAMING": {
    "kind": "sit",
-   "version": "1.0.0",
+   "version": "1.1.0",
    "status": "approved-delegated",
    "approved_by": "Claude, delegated by the owner (O14, 2026-12-17 16:35 UTC: 'verify the approvals yourself go with your recommendations'); owner sees it in EP001 preview v7",
    "date": "2026-12-18",
@@ -43,7 +43,15 @@
    "exception": "two-palm controller hold: owner-requested exception to 'no unsupported hand-prop contact' (O13 card 'Video games on the sofa'); open palms resting on top of the controller, grips showing at the sides, no finger grip (Joe has no finger bones)",
    "evidence": "pose sheet review/pose_sheet_v1; cloud Cycles check renders of SC4",
    "lean_deg": 14,
-   "lean_s": 1.0
+   "lean_s": 1.0,
+   "finger_grip": {
+    "grip": "CONTROLLER_GRIP",
+    "pad_tilt_deg": 50,
+    "pad_lift_m": -0.04,
+    "lock_arms": true,
+    "pad_follows_hands": true,
+    "note": "MC_01 v3.1 (hands) only: the pad is tilted 50 deg and lowered 4 cm so the thumbs sit on top; arms keep their frame-0 pose relative to the torso and the pad rides with the hands; both hands close on the pad with the contact solver (stage6_hands). O22 controller grip test, rig approved by the owner O23 (2026-12-19), owner asked for the grip in EP001"
+   }
   },
   "JOE_LIE_BED": {
    "kind": "lie",
