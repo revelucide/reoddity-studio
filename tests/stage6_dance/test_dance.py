@@ -77,4 +77,6 @@ check('caption cut: off by default', RUN.caption_cuts(dict(scenes=[dict(id='A'),
 sc_bad = dict(dance=dict(motion='JOE_DANCE_REF_01', file='inputs/JOE_DANCE_REF_01.motion.json', sha256='3ab4aeebe43b4b845789b4fc8505ad8e8698baef65a77f6a00e68fe3ae627812', lead_in='spin'), character_rig='MC01_v3_1')
 if os.path.exists(f'{R}/s6/episodes/EP001/inputs/JOE_DANCE_REF_01.motion.json'):
     check('dance: unknown lead_in rejected', 'lead_in' in (rej(sc_bad) or ''))
+g2 = RUN.gap_cuts(dict(narration_gap=dict(after_phrase=12, start_s=38.766667, frames=158, cut_in_at_gap=True)), W)
+check('gap: cut_in_at_gap moves the cut into the gap scene to the gap start, the scene before takes its phrases', g2[0]['t1'] == g2[1]['t0'] == 38.7667 and g2[1]['t1'] == 44.0333, g2)
 print('ALL PASS' if not fails else f'FAILED: {fails}'); sys.exit(1 if fails else 0)

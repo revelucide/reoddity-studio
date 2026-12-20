@@ -131,7 +131,12 @@ def gap_cuts(ep, W):
     if k is None or k + 1 >= len(W): raise StageFail(f"narration_gap: phrase {g['after_phrase']} does not end a scene that has a next scene")
     end = round((round(g['start_s'] * 30) + g['frames']) / 30, 4)
     if not W[k]['t0'] < g['start_s'] < end <= W[k + 1]['t1']: raise StageFail('narration_gap: gap does not sit between the two scenes')
-    W = [dict(w) for w in W]; W[k]['t1'] = W[k + 1]['t0'] = end; return W
+    W = [dict(w) for w in W]; W[k]['t1'] = W[k + 1]['t0'] = end
+    if g.get('cut_in_at_gap'):                                         # O33: cut into the gap scene on the gap's first frame (no wait before the beat)
+        c = round(round(g['start_s'] * 30) / 30, 4)
+        if not W[k - 1]['t0'] < c < W[k]['t1']: raise StageFail('narration_gap.cut_in_at_gap: cut outside the scenes')
+        W[k - 1]['t1'] = W[k]['t0'] = c
+    return W
 def caption_cuts(ep, W, T):
     """scenes with cut_after_caption: the cut into the scene moves (later only) to the first frame after the previous phrase's caption
     ends -- min(this scene's first word start, the previous phrase's last word end + 0.35 s), the caption generator's hold rule."""
