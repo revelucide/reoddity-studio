@@ -56,7 +56,21 @@ def run_scene(scene_blend, out_dir, tier, nframes, log, timeout_s=None, content_
     st = status(scene_blend, out_dir, tier, nframes, content_key)
     if st['missing']: raise RuntimeError(f'{st["missing"]} frames missing after render')
     return st
-def assemble(timeline, frame_dirs, audio, ass, out_mp4, w, h, fontsdir='/usr/share/fonts/opentype/inter', crf=18):
+LOOKS = {   # owner O13: colour looks over a frame range, applied before the burned captions
+    'night': "curves=all='0/0 0.5/0.30 1/0.80',colorchannelmixer=rr=0.70:gg=0.82:bb=1.08,eq=saturation=0.8,colorbalance=bs=0.08:bm=0.06,vignette=angle=PI/3.5",
+}
+
+
+def look_filters(grades):
+    """[(f0, f1, look)] global frames, inclusive -> ffmpeg filters, each enabled only on its frames."""
+    out = []
+    for f0, f1, look in grades:
+        en = f":enable='between(n,{int(f0)},{int(f1)})'"
+        out += [f + en for f in LOOKS[look].split(',')]
+    return out
+
+
+def assemble(timeline, frame_dirs, audio, ass, out_mp4, w, h, fontsdir='/usr/share/fonts/opentype/inter', crf=18, grades=()):
     """global frame sequence (symlinks to the cached scene frames) -> H.264 + burned captions + AAC stereo."""
     seq = os.path.join(os.path.dirname(out_mp4), '_seq'); os.makedirs(seq, exist_ok=True)
     for f in os.listdir(seq): os.remove(f'{seq}/{f}')
@@ -65,7 +79,7 @@ def assemble(timeline, frame_dirs, audio, ass, out_mp4, w, h, fontsdir='/usr/sha
             src = f"{frame_dirs[s['id']]}/f{g - s['frames'][0]:04d}.png"
             if not os.path.exists(src): raise FileNotFoundError(src)
             os.symlink(os.path.abspath(src), f'{seq}/f{g:05d}.png')
-    vf = f"subtitles={ass}:fontsdir={fontsdir}" if ass else 'null'
+    vf = ','.join(look_filters(grades) + ([f"subtitles={ass}:fontsdir={fontsdir}"] if ass else [])) or 'null'
     cmd = ['ffmpeg', '-y', '-loglevel', 'error', '-framerate', '30', '-i', f'{seq}/f%05d.png', '-i', audio, '-map', '0:v', '-map', '1:a', '-vf', vf,
            '-c:v', 'libx264', '-preset', 'medium', '-crf', str(crf), '-pix_fmt', 'yuv420p', '-profile:v', 'high', '-r', '30', '-frames:v', str(timeline['frames']),
            '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-ac', '2', '-af', 'apad', '-shortest', '-movflags', '+faststart', out_mp4]

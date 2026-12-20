@@ -88,6 +88,8 @@ def qc_scene(scene_dir, sid):
     fl = face_limits(P)
     import stage6_occlusion as OCC
     occ = OCC.verdict(C['occlusion']) if 'occlusion' in C else dict(PASS=False, note='NOT CHECKED (compiled before the occlusion check; recompile the scene)')
+    import stage6_lens_gate as LG
+    lg = LG.verdict(C['lens_gate']) if 'lens_gate' in C else dict(PASS=False, note='NOT CHECKED (compiled before the lens gate; recompile the scene)')
     hf = FRAME.summary(cams, st)                                                   # owner rule: no hand cut by the frame edge (held cuts fail)
     # every frame's camera must belong to the shot that owns that frame (no stray frame from a replaced/neighbouring camera)
     owner = lambda f: next((s['id'] for s in shots if int(round(s['start'] * FPS)) <= f < int(round(s['end'] * FPS))), shots[-1]['id'])
@@ -100,8 +102,8 @@ def qc_scene(scene_dir, sid):
              character=dict(fingerprint_unchanged=C['character_fingerprint']['unchanged'], missing_images=C.get('missing_images', ['(not checked)']),
                             PASS=C['character_fingerprint']['unchanged'] and C.get('missing_images', ['x']) == []),
              face=fl, pose=rest_pose_arms(cams, st), camera=dict(shots=len(shots), readability_unresolved=unres, environment_unresolved=env_unres, head_in_frame_frac=round(sum(vis) / max(1, len(vis)), 4),
-                                  inserts=C['inserts'], short_shots=short, stray_frames=stray[:20], mixed_preset_shots=mixed, hand_framing=hf, occlusion=occ,
-                                  PASS=not unres and not env_unres and not short and not stray and not mixed and sum(vis) / max(1, len(vis)) >= 0.97 and hf['PASS'] and occ['PASS']))
+                                  inserts=C['inserts'], short_shots=short, stray_frames=stray[:20], mixed_preset_shots=mixed, hand_framing=hf, occlusion=occ, lens_gate=lg,
+                                  PASS=not unres and not env_unres and not short and not stray and not mixed and sum(vis) / max(1, len(vis)) >= 0.97 and hf['PASS'] and occ['PASS'] and lg['PASS']))
     r['PASS'] = r['take']['status'] == 'PASS' and r['continuity']['PASS'] and r['character']['PASS'] and fl['PASS'] and r['camera']['PASS'] and r['pose']['PASS']
     cv = cast_verdict(C.get('cast')); r['cast'] = cv; r['PASS'] = r['PASS'] and cv['PASS']           # O9: outfit clipping + extra-character clearance
     return r

@@ -15,6 +15,7 @@
 # tilt up to 1.5 frame units, i.e. down to a medium shot with Joe's face high in frame), and keeps full headroom: the crown of the head
 # (CROWN_UP above the head point) stays in frame on every frame where it was in frame before.
 import math
+import stage6_lens_gate as LG
 import stage6_framing as FRAME
 BAND_UP, BAND_DN = 0.12, 0.14   # m above/below the head point (stage6_caption_generator.face_band)
 LINE_H = 1.15                   # caption line height / font size (stage6_caption_generator.build)
@@ -61,6 +62,7 @@ def apply(cams, states, props, box, readability=None, face_h=None):
         hin0 = {f: FRAME.head_in(cams[f], states[f]) for f in frs}; cr0 = {f: crown_in(cams[f], states[f]) for f in frs}; rd0 = {f: readable(cams[f]) for f in frs}; best = None; tried = 0
         for sc, k in CANDS:
             if sc != 1.0 and not cams[frs[0]].get('span'): continue      # focal-length change only where the shot has a span (face_px stays defined)
+            if sc < 1.0 and min(cams[f]['lens'] for f in frs) * sc < LG.LENS_FLOOR_MM: continue   # never wider than the lens floor (owner O4)
             new = {f: FRAME._reframe(cams[f], sc, 0.0, -k, face_h or 0.0) for f in frs}
             if sc == 1.0:                                            # tilt only: span/face_px exactly as before
                 for f in frs:

@@ -1,0 +1,41 @@
+{
+ "metric": "per-pixel max channel |old-new| on 8-bit renders; pct = share of pixels differing by more than 8 levels",
+ "clips": {
+  "BED": {
+   "frames": 30,
+   "max_abs_diff_0_255": 1,
+   "mean_abs_diff": 0.0,
+   "worst_frame_pct_pixels_over_8": 0.0
+  },
+  "GESTURE": {
+   "frames": 54,
+   "max_abs_diff_0_255": 23,
+   "mean_abs_diff": 0.0001,
+   "worst_frame_pct_pixels_over_8": 0.0009
+  },
+  "GESTURE2": {
+   "frames": 45,
+   "max_abs_diff_0_255": 11,
+   "mean_abs_diff": 0.0001,
+   "worst_frame_pct_pixels_over_8": 0.0017
+  },
+  "IDLE": {
+   "frames": 30,
+   "max_abs_diff_0_255": 8,
+   "mean_abs_diff": 0.0001,
+   "worst_frame_pct_pixels_over_8": 0.0
+  },
+  "SOFA": {
+   "frames": 30,
+   "max_abs_diff_0_255": 15,
+   "mean_abs_diff": 0.0001,
+   "worst_frame_pct_pixels_over_8": 0.0004
+  },
+  "WALK": {
+   "frames": 60,
+   "max_abs_diff_0_255": 10,
+   "mean_abs_diff": 0.0,
+   "worst_frame_pct_pixels_over_8": 0.0004
+  }
+ }
+}
