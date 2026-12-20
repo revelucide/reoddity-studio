@@ -381,11 +381,33 @@ def compile_scene(P, env, OUT, timing_path):
     tracks = dict(cams=[{k: c.get(k) for k in ('shot', 'preset', 'span', 'face_px', 'facing_deg', 'lens', 'loc', 'target')} for c in cams[:NF]], states=states6, face=finfo[:NF], blinks=blinks)
     json.dump(P, open(f'{OUT}/{sid}_plan_resolved.json', 'w'), indent=1, sort_keys=True, default=list); json.dump(tracks, open(f'{OUT}/{sid}_tracks.json', 'w'), default=list)
     vol = copy.deepcopy(P); vol['locomotion']['take'].pop('sha256', None); vol['locomotion']['take'].pop('blend', None); vol['environment'].pop('blend', None)
-    content_key = DM.sha_obj(dict(plan=vol, tracks=DM.sha_obj(tracks), staged=DM.sha(P['environment']['blend']), character=fp1, look=sig))   # render cache identity
+    import stage6_directed as DIR
+    content_key = DM.sha_obj(dict(plan=vol, tracks=DM.sha_obj(tracks), staged=DM.sha(P['environment']['blend']), character=fp1, look=sig,
+                                  face=face_signature(), expressions=DM.sha_obj(DIR.library_expressions())))   # render cache identity (face: O32 fix)
     rep = dict(scene=sid, blend=blend, frames=NF, content_key=content_key, shots=len(P['camera']['shots']), inserts=P['camera'].get('inserts_log', []), env_camera_fixes=P['camera']['environment_log'], framing_fixes=P['camera']['framing_log'], hand_framing=FRAME.summary(cams[:NF], states6),
                readability=P['camera']['readability'], character_fingerprint=dict(candidate=fp0, compiled=fp1, unchanged=fp0 == fp1), missing_images=missing_img, look_signature=sig,
                occlusion=occ, lens_gate=lens_gate, caption_safe=csafe, placed_props=placed_rep, screen=screen_rep, cast=cast_rep if cast_plan else None, brand=brand_rep, hold_pose=hold_rep, sleep_eyes=sleep_rep, hands=hands_rep, dance=dance_rep)
     json.dump(rep, open(f'{OUT}/{sid}_compile.json', 'w'), indent=1, default=list); return rep
+def face_signature():
+    """hash of the compiled face: every shape key's geometry on Face/Eyes/Mouth (incl. runtime keys such as SLEEP_LID_FIX) and the
+    keyed face action. Without it a change to an expression's weights or to a corrective reused stale rendered frames (EP001 v12 SC5)."""
+    import bpy, hashlib, numpy as np
+    h = hashlib.sha256()
+    for mn in ('Face', 'Eyes', 'Mouth'):
+        o = bpy.data.objects.get(mn); k = o and o.data.shape_keys
+        if not k: continue
+        for kb in k.key_blocks:
+            a = np.empty(len(kb.data) * 3, dtype=np.float32); kb.data.foreach_get('co', a); h.update(kb.name.encode()); h.update(np.round(a, 6).tobytes())
+        act = k.animation_data and k.animation_data.action
+        if act:
+            for layer in getattr(act, 'layers', []):
+                for strip in layer.strips:
+                    for bag in getattr(strip, 'channelbags', []):
+                        for fc in bag.fcurves:
+                            v = np.empty(len(fc.keyframe_points) * 2, dtype=np.float32); fc.keyframe_points.foreach_get('co', v); h.update(fc.data_path.encode()); h.update(np.round(v, 5).tobytes())
+            for fc in getattr(act, 'fcurves', []) or []:
+                v = np.empty(len(fc.keyframe_points) * 2, dtype=np.float32); fc.keyframe_points.foreach_get('co', v); h.update(fc.data_path.encode()); h.update(np.round(v, 5).tobytes())
+    return h.hexdigest()
 def staged_look_signature(staged_blend, env_name=None):
     import bpy
     bpy.ops.wm.open_mainfile(filepath=staged_blend); return look_signature(bpy.context.scene, ENVS.get(env_name)['material_prefix'] if env_name else 'S51_')
