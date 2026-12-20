@@ -27,6 +27,9 @@
 
   Files: `releases/ENV_WARM_STUDIO_v1.0/qc/` and `qc/audit_history/`.
 
+## Brand visibility (report only, owner decision O10)
+Preview QC lists which shots show the REODDITY mark and on what object, and confirms the mark never sits under the caption box or on a face. It reports; it does not fail a preview.
+
 ## Repair policy
 1. Identify the failing stage, the affected scenes and frames, and the defect class.
 2. Apply one targeted repair, re-run the dependent checks and re-render only what's affected.
