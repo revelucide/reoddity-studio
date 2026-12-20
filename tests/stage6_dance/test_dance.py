@@ -63,4 +63,8 @@ check('captions: none inside the gap, report PASS', r['captions_in_gap'] == [] a
 ep_short = dict(ep, narration_gap=dict(after_phrase=0, start_s=0.9, frames=36))       # words spoken inside the gap: must fail, never be hidden
 r2 = CG.build(ep_short, T, tl, tracks, acc, 540, 960, os.path.join(tempfile.mkdtemp(), 'c.ass'))
 check('captions: a caption inside the gap fails', r2['captions_in_gap'] and not r2['PASS'], r2['captions_in_gap'])
+ep_odd = dict(ep, narration_gap=dict(after_phrase=0, start_s=53 / 30, frames=36))        # gap start not on a 1/100 s step (1.7667 s)
+r3 = CG.build(ep_odd, T, tl, tracks, acc, 540, 960, os.path.join(tempfile.mkdtemp(), 'c.ass'))
+last3 = [g for g in r3['detail'] if g['t'][0] < 53 / 30][-1]
+check('captions: as stored (1/100 s) the caption ends before the first gap frame', round(last3['t'][1], 2) == 1.76 and r3['PASS'], last3['t'])
 print('ALL PASS' if not fails else f'FAILED: {fails}'); sys.exit(1 if fails else 0)
