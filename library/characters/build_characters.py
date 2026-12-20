@@ -47,11 +47,12 @@ def mat_plain(name, color, rough=0.75, normal_img=None, normal_strength=0.6, bum
         nz = nt.nodes.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 900.0; nz.inputs['Detail'].default_value = 2.0
         bp = nt.nodes.new('ShaderNodeBump'); bp.inputs['Strength'].default_value = bump_scale; bp.inputs['Distance'].default_value = 0.0005
         nt.links.new(nz.outputs['Fac'], bp.inputs['Height']); nt.links.new(bp.outputs['Normal'], b.inputs['Normal'])
-        if wrinkle:                                                      # O16: soft cloth creases over the weave (object-space, so they ride with the body)
-            tc = nt.nodes.new('ShaderNodeTexCoord'); mp = nt.nodes.new('ShaderNodeMapping'); mp.inputs['Scale'].default_value = (1.0, 1.0, 3.2)
+        if wrinkle:                                                      # O16: soft cloth creases over the weave, in rest-pose object space so they stay on the cloth
+            tc = nt.nodes.new('ShaderNodeAttribute'); tc.attribute_type = 'GEOMETRY'; tc.attribute_name = 'rest_position'   # objects need add_rest_position_attribute
+            mp = nt.nodes.new('ShaderNodeMapping'); mp.inputs['Scale'].default_value = (1.0, 1.0, 3.2)
             wz = nt.nodes.new('ShaderNodeTexNoise'); wz.inputs['Scale'].default_value = 8.0; wz.inputs['Detail'].default_value = 4.0; wz.inputs['Distortion'].default_value = 0.6
             wb = nt.nodes.new('ShaderNodeBump'); wb.inputs['Strength'].default_value = wrinkle; wb.inputs['Distance'].default_value = 0.008
-            nt.links.new(tc.outputs['Object'], mp.inputs['Vector']); nt.links.new(mp.outputs['Vector'], wz.inputs['Vector'])
+            nt.links.new(tc.outputs['Vector'], mp.inputs['Vector']); nt.links.new(mp.outputs['Vector'], wz.inputs['Vector'])
             nt.links.new(wz.outputs['Fac'], wb.inputs['Height']); nt.links.new(bp.outputs['Normal'], wb.inputs['Normal']); nt.links.new(wb.outputs['Normal'], b.inputs['Normal'])
             cr = nt.nodes.new('ShaderNodeMapRange'); cr.inputs['From Min'].default_value = 0.40; cr.inputs['From Max'].default_value = 0.60
             cr.inputs['To Min'].default_value = 0.74; cr.inputs['To Max'].default_value = 1.0                 # folds read darker in the cloth colour too
@@ -940,6 +941,9 @@ def main():
     shoe_img = {'Shoes_BC.png': image_copy(bpy.data.images['Shoes_BC.png'], 'LIB_shoes_black_BC', px_tint((0.20, 0.18, 0.17)))}
     shoes = dup(src['Shoes'], 'OUT_Shoes', oc); shoes.data.materials[0] = mat_tinted(src['Shoes'].data.materials[0], 'LIB_shoes_black', shoe_img)
     outfit.append(shoes)
+    for o in bpy.data.objects:                                           # crease noise reads rest_position (stays on the cloth while Joe moves)
+        if o.type == 'MESH' and any(mm and mm.node_tree and any(n.type == 'ATTRIBUTE' and n.attribute_name == 'rest_position' for n in mm.node_tree.nodes) for mm in o.data.materials):
+            o.add_rest_position_attribute = True
 
     # ---------- the boss (CH02): full copy of the base body on his own rig
     bc = bpy.data.collections.new('CH02_boss'); bpy.context.scene.collection.children.link(bc)

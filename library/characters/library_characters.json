@@ -6,11 +6,11 @@
    "kind": "outfit",
    "for": "MC01",
    "status": "approved",
-   "approved_by": "user (Regi), thread message 'ok' 2026-12-17 15:17 UTC approving the belt fix (decision card 'Approve the fixed office outfit'); design approved 'i approve this' 2026-12-17 09:00 UTC (O9); change authorized by the owner in the v7b review 2026-12-18 01:28 UTC (O16); look shown as before/after stills before preview v8",
-   "date": "2026-12-18",
+   "approved_by": "user (Regi), thread message 'ok' 2026-12-17 15:17 UTC approving the belt fix (decision card 'Approve the fixed office outfit'); design approved 'i approve this' 2026-12-17 09:00 UTC (O9); change authorized by the owner in the v7b review 2026-12-18 01:28 UTC (O16); look shown as before/after stills before preview v8; crease fix requested by the owner 2026-12-20 23:26 UTC (\"joes work shirt is bugging everytime he walks ... looks like its waving\"); takes effect when the owner merges this change",
+   "date": "2026-12-20",
    "evidence": "STUDIO/EPISODES/EP001/DECISIONS.md O9; design sheet v9 sha256 bcf91424af0e23297ec9c6229dbf937fa9d677a63f834389ecda2d07246af43e (build at feat/char-boss-polo 97e4c37; this file is the same build saved with only its own data)",
    "file": "MC01_outfit_office/MC01_outfit_office.blend",
-   "sha256": "4faf4f402b14a2f354cb9714a01aca3c0152c63a559479bbc4bfc5f30ad2db1b",
+   "sha256": "1e99f77a29f13b10e7dec2453527dfd837c212f5ffe3c0bfe58c66139fcb6f3e",
    "collection": "OUTFIT_office",
    "hides": [
     "TShirt",
@@ -19,8 +19,8 @@
    ],
    "intent": "Joe's office look: white long-sleeve dress shirt (closed collar), black trousers, black belt, black shoes",
    "fit_note": "fit pass for the O9 clipping requirement (no visual change intended): trousers get 3-9 mm more room at the knee and 4 mm at the front of the hem; shirt tail tucked 9 cm inside the trousers so no gap opens when the arms rise. Shown in EP001 preview v5.",
-   "previous_sha256": "bf6a0dc265f0c62ceb8cb4e94a6c5612f7ca56f7c2a69f52a4854926c9fe56b8",
-   "change": "2026-12-18 O16 owner-approved material/fit fix (design unchanged): white brought down to #D2D2CE with roughness 0.74 so folds and shading read, crease bump + fold shading, shoulder caps and sleeves sit 3-5 mm off the arm skin. Before/after stills: STUDIO/EPISODES/EP001 review v8_checks (shirt_29.9s/63.0s/80.0s). Cloud QC 9/9 PASS (clip max 0.57%)."
+   "previous_sha256": "4faf4f402b14a2f354cb9714a01aca3c0152c63a559479bbc4bfc5f30ad2db1b",
+   "change": "2026-12-20 crease fix (owner request, look unchanged): LIB_shirt_white crease noise reads the rest_position attribute instead of TexCoord Object, and the 4 shirt objects store it (add_rest_position_attribute), so creases stay on the cloth instead of sliding as Joe moves. Made by library/characters/patch_shirt_rest.py from 4faf4f40... (only that material and those 4 object flags change). Before that: 2026-12-18 O16 owner-approved material/fit fix (design unchanged): white brought down to #D2D2CE with roughness 0.74 so folds and shading read, crease bump + fold shading, shoulder caps and sleeves sit 3-5 mm off the arm skin. Before/after stills: STUDIO/EPISODES/EP001 review v8_checks (shirt_29.9s/63.0s/80.0s). Cloud QC 9/9 PASS (clip max 0.57%)."
   },
   "CH02_boss": {
    "kind": "character",
