@@ -9,20 +9,22 @@ FPS = 30
 def face_limits(P):
     import stage4_animation_compiler as C
     faces, info, _ = C.face_frames(P); NF = P['frames']
+    import stage6_sleep as SLEEP                                              # O17: sleeping shots may keep the eyes closed (same frames as compiled)
+    sleep = set(SLEEP.apply(P, faces, info, FPS))
     jaw_s = max([w['JAW_OPEN'] for w, i in zip(faces, info) if not i['emphatic']] or [0]); jaw_e = max([w['JAW_OPEN'] for w, i in zip(faces, info) if i['emphatic']] or [0])
     emph, run = [], 0
     for i in info:
         if i['emphatic']: run += 1
         elif run: emph.append(run / FPS); run = 0
     bl, run = [], 0
-    for i in info:
-        if i['blink'] > 0.02: run += 1
+    for f, i in enumerate(info):
+        if i['blink'] > 0.02 and f not in sleep: run += 1
         elif run: bl.append(run / FPS); run = 0
     gz = [i['gaze'] for i in info]
     over = max(sum(1 for s in P['face']['segments'] if s['t'] <= f / FPS <= s['t'] + s['onset_s'] + s['hold'] + (s.get('release_s') or 0)) for f in range(NF))
     r = dict(jaw_sustain_max=round(jaw_s, 3), jaw_emphatic_max=round(jaw_e, 3), emphatic_max_s=round(max(emph or [0]), 3), gaze_yaw=[min(g[0] for g in gz), max(g[0] for g in gz)],
              gaze_pitch=[min(g[1] for g in gz), max(g[1] for g in gz)], blink_max_s=round(max(bl or [0]), 3), max_simultaneous_expressions=over,
-             weights_in_0_1=all(0 <= v <= 1 + 1e-6 for w in faces for v in w.values()), lipsync_keys=0)
+             weights_in_0_1=all(0 <= v <= 1 + 1e-6 for w in faces for v in w.values()), lipsync_keys=0, sleep_closed_s=round(len(sleep) / FPS, 3))
     r['PASS'] = (jaw_s <= 0.4 + 1e-9 and jaw_e <= 0.5 + 1e-9 and r['emphatic_max_s'] <= 0.5 + 1e-9 and r['gaze_yaw'][0] >= -16 and r['gaze_yaw'][1] <= 16
                  and r['gaze_pitch'][0] >= -12 and r['gaze_pitch'][1] <= 10 and r['blink_max_s'] <= 0.35 and over <= 2 and r['weights_in_0_1'])
     return r
@@ -48,18 +50,23 @@ def _arm_visible(c, arm, W=540, H=960):
     """an arm counts as on screen when its shoulder or upper-arm midpoint projects inside the frame (raised arms leave the frame
     elbow-first in waist-up shots while the raised upper arm stays visible)."""
     s, e = arm[:2]; return in_frame(c, s, W, H) or in_frame(c, tuple((s[i] + e[i]) / 2 for i in range(3)), W, H)
-def upper_arm_from_down(arms, side):
-    s, e = arms[side][:2]; return _ang([e[i] - s[i] for i in range(3)], [0.0, 0.0, -1.0])
+def body_down(st):
+    """'down' for the raised-arms check: world down while he stands or walks; in a held library pose (O13: sitting, lying in bed)
+    his own head-to-hips axis, so arms resting along his sides while he lies flat don't count as raised. Same limit, same hold."""
+    if not st.get('hold_pose'): return [0.0, 0.0, -1.0]
+    return [st['hips'][i] - st['head'][i] for i in range(3)]
+def upper_arm_from_down(arms, side, down=(0.0, 0.0, -1.0)):
+    s, e = arms[side][:2]; return _ang([e[i] - s[i] for i in range(3)], list(down))
 def rest_pose_arms(cams, states, tol=REST_TOL_DEG, hold=REST_HOLD_FRAMES, raised=RAISED_BOTH_DEG, W=540, H=960):
     r = _rest_runs(cams, states, tol, hold, W, H)
     runs, a = [], None                                                         # both upper arms raised above `raised` while an arm is visible
     for f, (c, s) in enumerate(zip(cams, states)):
-        hit = bool(s.get('arms')) and c.get('preset') != 'prop_insert' and min(upper_arm_from_down(s['arms'], 0), upper_arm_from_down(s['arms'], 1)) > raised and \
+        hit = bool(s.get('arms')) and c.get('preset') != 'prop_insert' and min(upper_arm_from_down(s['arms'], 0, body_down(s)), upper_arm_from_down(s['arms'], 1, body_down(s))) > raised and \
               any(_arm_visible(c, s['arms'][sd], W, H) for sd in (0, 1))
         if hit and a is None: a = f
         elif not hit and a is not None: runs.append((a, f - 1)); a = None
     if a is not None: runs.append((a, len(states) - 1))
-    rr = [dict(start=x, end=y, n=y - x + 1, t=round(x / FPS, 2), max_deg=round(max(min(upper_arm_from_down(states[f]['arms'], 0), upper_arm_from_down(states[f]['arms'], 1)) for f in range(x, y + 1)), 1)) for x, y in runs]
+    rr = [dict(start=x, end=y, n=y - x + 1, t=round(x / FPS, 2), max_deg=round(max(min(upper_arm_from_down(states[f]['arms'], 0, body_down(states[f])), upper_arm_from_down(states[f]['arms'], 1, body_down(states[f]))) for f in range(x, y + 1)), 1)) for x, y in runs]
     r['raised_both'] = dict(limit_deg=raised, held_runs=[x for x in rr if x['n'] >= hold], short_runs=[x for x in rr if x['n'] < hold])
     r['PASS'] = r['PASS'] and not r['raised_both']['held_runs']
     return r
@@ -106,8 +113,18 @@ def qc_scene(scene_dir, sid):
                                   PASS=not unres and not env_unres and not short and not stray and not mixed and sum(vis) / max(1, len(vis)) >= 0.97 and hf['PASS'] and occ['PASS'] and lg['PASS']))
     r['PASS'] = r['take']['status'] == 'PASS' and r['continuity']['PASS'] and r['character']['PASS'] and fl['PASS'] and r['camera']['PASS'] and r['pose']['PASS']
     cv = cast_verdict(C.get('cast')); r['cast'] = cv; r['PASS'] = r['PASS'] and cv['PASS']           # O9: outfit clipping + extra-character clearance
+    se = sleep_eyes(C.get('sleep_eyes'), fl.get('sleep_closed_s', 0)); r['sleep_eyes'] = se; r['PASS'] = r['PASS'] and se['PASS']   # O20
     import stage6_brand as BRANDQ; r['brand'] = dict(C.get('brand') or {}, line=BRANDQ.line(C.get('brand')), report_only=True)   # O10: never changes PASS
     return r
+def sleep_eyes(c, sleep_closed_s):
+    """O20 (owner, 2026-12-18): on every asleep frame no eyeball pixel may show through either eye's lids (ray grid at 3x the
+    preview resolution) and no lid triangle may be flipped or collapsed. Scenes without a sleeping shot pass with a note."""
+    if not sleep_closed_s: return dict(PASS=True, note='no sleeping shot in this scene')
+    if not c or 'per_frame' not in c: return dict(PASS=False, note='NOT CHECKED (compiled before the O20 sleep-eye check; recompile the scene)')
+    pf = c['per_frame']; bad = [x['frame'] for x in pf if x['eye_px_L'] or x['eye_px_R'] or x['flipped'] or x['collapsed']]
+    return dict(frames=len(pf), ray_grid=c.get('ray_grid'), eye_px_max_L=max(x['eye_px_L'] for x in pf), eye_px_max_R=max(x['eye_px_R'] for x in pf),
+                flipped_max=max(x['flipped'] for x in pf), collapsed_max=max(x['collapsed'] for x in pf), min_area_ratio=min(x['min_area_ratio'] for x in pf),
+                shapes=c.get('shapes'), failing_frames=bad[:20], PASS=not bad and len(pf) > 0)
 def cast_verdict(c):
     """O9 checks: Joe's skin must not come through the library outfit (stage6_cast.CLIP_MAX of the covered skin vertices in
     any sampled frame) and Joe's hips must keep stage6_cast.CAST_CLEAR_M from every extra character's mark."""
