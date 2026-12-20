@@ -152,6 +152,10 @@ def s_assembly(E):
             import stage6_pose_hold as PH
             try: P['stage6']['hold_pose'] = PH.resolve(sc)
             except PH.PoseRejected as e: raise StageFail(f'{sc["id"]}: hold pose rejected: {e}')
+        if sc.get('character_rig') or sc.get('carry') or (sc.get('hold_pose') or {}).get('grip'):   # O23: MC_01 v3.1 hands (rig, carry, finger grips)
+            import stage6_hands as HANDS
+            try: P['stage6']['hands'] = HANDS.resolve(sc)
+            except HANDS.HandsRejected as e: raise StageFail(f'{sc["id"]}: hands rejected: {e}')
         if sc.get('directed'):                                           # C1: the storyboard's shots/body/face replace the auto plan; every gate still runs
             import stage6_directed as DIR, stage4_camera_system as CAM, stage4_animation_compiler as C41
             SA.ensure_library()

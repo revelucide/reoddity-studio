@@ -114,8 +114,32 @@ def qc_scene(scene_dir, sid):
     r['PASS'] = r['take']['status'] == 'PASS' and r['continuity']['PASS'] and r['character']['PASS'] and fl['PASS'] and r['camera']['PASS'] and r['pose']['PASS']
     cv = cast_verdict(C.get('cast')); r['cast'] = cv; r['PASS'] = r['PASS'] and cv['PASS']           # O9: outfit clipping + extra-character clearance
     se = sleep_eyes(C.get('sleep_eyes'), fl.get('sleep_closed_s', 0)); r['sleep_eyes'] = se; r['PASS'] = r['PASS'] and se['PASS']   # O20
+    hv = hands_verdict(C.get('hands'), P); r['hands'] = hv; r['PASS'] = r['PASS'] and hv['PASS']   # O7/O23
     import stage6_brand as BRANDQ; r['brand'] = dict(C.get('brand') or {}, line=BRANDQ.line(C.get('brand')), report_only=True)   # O10: never changes PASS
     return r
+def hands_verdict(c, P):
+    """O7/O23 (MC_01 v3.1 hands): on every sampled frame no finger skin may pass through a gripped prop (min distance >= 0) and at
+    least stage6_hands.GRIP_MIN_DIGITS digits of each gripping hand must touch it (<= TOUCH_MM); a carried case must not pass into Joe
+    (legs, outfit, arms) or the set, and must stay above the floor. Scenes without a grip pass with a note."""
+    import stage6_hands as HANDS
+    h = P.get('stage6', {}).get('hands') or {}
+    if not (h.get('carry') or h.get('hold_grip')): return dict(PASS=True, note='no hand grip in this scene', rig=(h.get('rig') or {}).get('id'))
+    if not c or not c.get('frames'): return dict(PASS=False, note='NOT CHECKED (compiled before the hand-grip check; recompile the scene)')
+    fails = []; fr = c['frames']; sides = [k for k in ('Left', 'Right') if k in fr[0]]
+    for sd in sides:
+        thru = [x['frame'] for x in fr if min(x[sd]['min_mm'].values()) < 0]
+        loose = [x['frame'] for x in fr if len(x[sd]['touching']) < HANDS.GRIP_MIN_DIGITS]
+        if thru: fails.append(f'{sd} fingers pass through the prop at frames {thru[:10]}')
+        if loose: fails.append(f'{sd} grip open (< {HANDS.GRIP_MIN_DIGITS} digits within {HANDS.TOUCH_MM} mm) at frames {loose[:10]}')
+    cr = {}
+    if h.get('carry'):
+        cr = dict(min_body_clearance_mm=min(x['body_clearance_mm'] for x in fr), max_set_overlap=max(x.get('set_overlap', 0) for x in fr),
+                  min_case_bottom_mm=min(x['case_bottom_mm'] for x in fr), swing_deg=(c.get('carry') or {}).get('swing_deg'), twist_deg=(c.get('carry') or {}).get('carry_twist_deg'))
+        if cr['min_body_clearance_mm'] < 0: fails.append(f"case passes into Joe ({cr['min_body_clearance_mm']} mm)")
+        if cr['max_set_overlap'] > 0: fails.append('case passes into the set at frames ' + str([x['frame'] for x in fr if x.get('set_overlap')][:10]))
+        if cr['min_case_bottom_mm'] <= 0: fails.append(f"case below the floor ({cr['min_case_bottom_mm']} mm)")
+    return dict(rig=c.get('rig'), frames=len(fr), finger_min_mm={sd: {d: min(x[sd]['min_mm'][d] for x in fr) for d in fr[0][sd]['min_mm']} for sd in sides},
+                carry=cr or None, fails=fails, PASS=not fails)
 def sleep_eyes(c, sleep_closed_s):
     """O20 (owner, 2026-12-18): on every asleep frame no eyeball pixel may show through either eye's lids (ray grid at 3x the
     preview resolution) and no lid triangle may be flipped or collapsed. Scenes without a sleeping shot pass with a note."""
