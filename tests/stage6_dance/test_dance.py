@@ -67,4 +67,14 @@ ep_odd = dict(ep, narration_gap=dict(after_phrase=0, start_s=53 / 30, frames=36)
 r3 = CG.build(ep_odd, T, tl, tracks, acc, 540, 960, os.path.join(tempfile.mkdtemp(), 'c.ass'))
 last3 = [g for g in r3['detail'] if g['t'][0] < 53 / 30][-1]
 check('captions: as stored (1/100 s) the caption ends before the first gap frame', round(last3['t'][1], 2) == 1.76 and r3['PASS'], last3['t'])
+# O32: cut_after_caption moves a scene cut (later only) to the first frame after the previous phrase's caption
+T2 = dict(phrases=[dict(words=[wd('gym,', 1.08, 1.81)]), dict(words=[wd('his', 1.858, 2.01)]), dict(words=[wd('x', 5.0, 5.2)])])
+W2 = [dict(id='A', t0=0.0, t1=1.8, first=0, last=0), dict(id='B', t0=1.8, t1=4.5, first=1, last=1), dict(id='C', t0=4.5, t1=6.0, first=2, last=2)]
+ep2 = dict(scenes=[dict(id='A'), dict(id='B', cut_after_caption=True), dict(id='C')])
+c2 = RUN.caption_cuts(ep2, W2, T2)
+check('caption cut: B starts on the first frame after "gym," caption (1.8667 s), A ends there', c2[1]['t0'] == c2[0]['t1'] == 1.8667 and c2[2] == W2[2], c2[:2])
+check('caption cut: off by default', RUN.caption_cuts(dict(scenes=[dict(id='A'), dict(id='B'), dict(id='C')]), W2, T2) == W2)
+sc_bad = dict(dance=dict(motion='JOE_DANCE_REF_01', file='inputs/JOE_DANCE_REF_01.motion.json', sha256='3ab4aeebe43b4b845789b4fc8505ad8e8698baef65a77f6a00e68fe3ae627812', lead_in='spin'), character_rig='MC01_v3_1')
+if os.path.exists(f'{R}/s6/episodes/EP001/inputs/JOE_DANCE_REF_01.motion.json'):
+    check('dance: unknown lead_in rejected', 'lead_in' in (rej(sc_bad) or ''))
 print('ALL PASS' if not fails else f'FAILED: {fails}'); sys.exit(1 if fails else 0)

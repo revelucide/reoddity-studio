@@ -5,6 +5,8 @@
 #  * Joe keeps his place: the clip is moved (horizontally, in armature space) so its hips start where his idle hips are.
 #  * The idle eases into the clip's first pose over BLEND frames before it starts (joint-space slerp); the clip itself is untouched.
 #  * Fingers follow the clip; before it they hold RELAXED and ease into its first pose with the body.
+#  * lead_in "hold" (owner O32, preview v11 review: nothing may move while the last caption before the dance is up): no blend; from the
+#    scene's first frame (a cut) Joe already stands in the clip's first pose and holds it still until the clip starts.
 import os, json, hashlib
 BLEND = 12                                              # frames of idle -> first dance pose before the dance starts
 
@@ -19,7 +21,8 @@ def resolve(scene, epdir):
     if M.get('schema') != 'reoddity_motion/1' or M.get('id') != d['motion'] or M.get('fps') != 30: raise DanceRejected(f"{d['motion']}: not a 30 fps reoddity_motion/1 clip of that id")
     if scene.get('character_rig') != 'MC01_v3_1' or 'MC_01 v3.1' not in M.get('skeleton', ''): raise DanceRejected(f"{d['motion']}: needs the MC_01 v3.1 rig (character_rig) it was made for")
     if scene.get('hold_pose') or scene.get('carry'): raise DanceRejected(f"{d['motion']}: a dance can't share the scene with a held pose or a carry")
-    return dict(motion=d['motion'], file=f, sha256=d['sha256'], frames=M['frames'], approval=d.get('approval'))
+    if d.get('lead_in', 'blend') not in ('blend', 'hold'): raise DanceRejected(f"{d['motion']}: lead_in must be blend or hold")
+    return dict(motion=d['motion'], file=f, sha256=d['sha256'], frames=M['frames'], approval=d.get('approval'), lead_in=d.get('lead_in', 'blend'))
 
 
 def apply(body, spec, arm, NF, heading_rad, M_take):
@@ -50,11 +53,13 @@ def apply(body, spec, arm, NF, heading_rad, M_take):
     dm = []
     for f in range(n): set_basis(D['rotation'][f], D['hips_location'][f]); dm.append(mats_now())
     hips = lambda fr: fr['mixamorig:Hips'] @ arm.data.bones['mixamorig:Hips'].head_local
-    i0 = max(0, d0 - BLEND); off = hips({k: Matrix(v) for k, v in body['mats'][i0].items()}) - hips(dm[0]); off.z = 0
+    hold = spec.get('lead_in') == 'hold'
+    i0 = 0 if hold else max(0, d0 - BLEND); off = hips({k: Matrix(v) for k, v in body['mats'][i0].items()}) - hips(dm[0]); off.z = 0
     T = Matrix.Translation(off); dm = [{b: T @ m for b, m in fr.items()} for fr in dm]
     mats = [dict(fr) for fr in body['mats']]
     for f in range(n): mats[d0 + f] = {b: [list(r) for r in m] for b, m in dm[f].items()}
-    set_mats(dm[0]); b1 = basis_now(); blend = list(range(i0, d0))
+    set_mats(dm[0]); b1 = basis_now(); blend = [] if hold else list(range(i0, d0)); held = list(range(d0)) if hold else []
+    for f in held: mats[f] = {b: [list(r) for r in m] for b, m in dm[0].items()}
     for k, f in enumerate(blend):                                     # idle -> first dance pose, joint space, smoothstep
         u = (k + 1) / (len(blend) + 1); u = u * u * (3 - 2 * u)
         set_mats({b: Matrix(m) for b, m in body['mats'][f].items()}); b0 = basis_now()
@@ -63,15 +68,16 @@ def apply(body, spec, arm, NF, heading_rad, M_take):
         bpy.context.view_layer.update(); mats[f] = {b: [list(r) for r in m] for b, m in mats_now().items()}
     rest = {b.name: dict(head=list(b.head_local), tail=list(b.tail_local), parent=b.parent.name if b.parent else None) for b in arm.data.bones if b.name in body['mats'][0]}
     M = Matrix(M_take); states = list(body['states'])
-    for f in blend + list(range(d0, NF)):
+    for f in held + blend + list(range(d0, NF)):
         fr = {b: Matrix(m) for b, m in mats[f].items()}
         states[f] = dict(body['states'][f], **PH.states_of(fr, rest, M, heading_rad)); states[f]['dance'] = spec['motion'] if f >= d0 else None
     fq0 = {b: q for b, q in zip(bones, D['rotation'][0]) if b in fingers}; ftrack = []
     for f in range(NF):
         if f >= d0: ftrack.append({b: q for b, q in zip(bones, D['rotation'][f - d0]) if b in fingers})
+        elif f in held: ftrack.append(dict(fq0))
         elif f in blend:
             u = (blend.index(f) + 1) / (len(blend) + 1); u = u * u * (3 - 2 * u)
             ftrack.append({b: list(Quaternion((1, 0, 0, 0)).slerp(Quaternion(q), u)) for b, q in fq0.items()})
         else: ftrack.append(None)
-    rep = dict(motion=spec['motion'], sha256=spec['sha256'], frames=n, scene_frames=[d0, NF - 1], blend_frames=len(blend), offset_m=[round(off.x, 3), round(off.y, 3)])
+    rep = dict(motion=spec['motion'], sha256=spec['sha256'], frames=n, scene_frames=[d0, NF - 1], lead_in=spec.get('lead_in', 'blend'), blend_frames=len(blend), held_frames=len(held), offset_m=[round(off.x, 3), round(off.y, 3)])
     return dict(body, mats=mats, states=states, key=f"{body.get('key')}+{spec['motion']}"), ftrack, rep
