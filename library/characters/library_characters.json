@@ -102,6 +102,25 @@
     "text": "REODDITY"
    },
    "note": "Joe's own T-shirt mesh and weights unchanged, recoloured deep charcoal (#2B2D31) with REODDITY printed on the chest; his approved tee is not modified"
+  },
+  "MC01_outfit_office_v2": {
+   "kind": "outfit",
+   "for": "MC01",
+   "status": "candidate",
+   "approved_by": null,
+   "date": "2026-12-21",
+   "evidence": "owner request 2026-12-20 23:45 UTC with a front/side/back reference (\"lets change joes office outfit entirely, replace it with this, for a much cleaner look\"); design sheet review/v15_outfit/office_outfit_v2_sheet.png",
+   "file": "MC01_outfit_office_v2/MC01_outfit_office_v2.blend",
+   "sha256": "99244e69dee238c960638dda366229bbe88e61467a43c58f26dac42d26380e1d",
+   "collection": "OUTFIT_office_v2",
+   "hides": [
+    "TShirt",
+    "Shorts",
+    "Shoes"
+   ],
+   "intent": "Joe's office look v2: pale grey-green dress shirt, sleeves rolled below the elbow, slim black tie, taupe straight trousers with a pressed crease, dark brown belt, black shoes",
+   "build": "library/characters/build_office_v2.py (v1 and Joe base untouched); cloth detail reads rest_position so it stays on the cloth",
+   "supersedes": "MC01_outfit_office (kept, not changed)"
   }
  }
 }
