@@ -52,7 +52,7 @@ def blocking(scene, P41, L, out_dir):
     st = dict(environment=scene['environment'], performance_plan=pp, timing=tp, start_mark=scene['start']['mark'], start_heading=scene['start']['heading'],
               legs=[dict(l, via=l.get('via', [])) for l in scene['legs']])
     if scene.get('stimulus'): st['stimulus'] = scene['stimulus']
-    min_take = max(17.7, round(L['duration'] + 0.05, 2))               # raised only when the scene outlasts the approved take (extra = standing settle)
+    min_take = max(17.7, round(L['duration'] + scene.get('take_preroll_s', 0.0) + 0.05, 2))   # raised only when the scene outlasts the approved take (extra = standing settle); O36 pre-roll counts
     G.LIMITS['min_take_s'] = min_take                                    # runtime parameter only; the approved file is unchanged
     pc, notes = SB.plan_blocking({'stories': {sid: st}}, sid, env); pc['_min_take_s'] = min_take
     bj = f'{out_dir}/{sid}_blocking.json'
@@ -75,10 +75,11 @@ def scene_plan(scene, P41, B, env, L, staged_blend):
     import stage5_camera_integration as CI
     dur = round(L['duration'], 3); NF = int(round(dur * FPS))
     if B['status'] != 'PASS': raise ValueError(f'{scene["id"]}: blocking take failed {B.get("fails")}')
-    if B['frames'] < NF: raise ValueError(f'{scene["id"]}: take has {B["frames"]} frames, scene needs {NF}')
+    PF = int(round(scene.get('take_preroll_s', 0.0) * FPS))            # O36 (owner exception): the scene opens PF frames into its take (hidden standing start)
+    if B['frames'] < NF + PF: raise ValueError(f'{scene["id"]}: take has {B["frames"]} frames, scene needs {NF} + pre-roll {PF}')
     P = copy.deepcopy(P41); P['schema'] = 'stage5_scene_plan/1'; P['engine_version'] = '4.1+stage5+stage6'; P['duration'] = dur; P['frames'] = NF
     P['locomotion'] = dict(action='Loco_IK', take=dict(blend=B['blend'], sha256=DM.sha(B['blend']), status=B['status'], frames=B['frames'], start=B['config']['start'],
-                           start_heading=B['config']['start_heading']), timeline=[dict(clip='S5_TAKE', out=[0, NF], mode='play', loco=[0, NF])])
+                           start_heading=B['config']['start_heading']), timeline=[dict(clip='S5_TAKE', out=[0, NF], mode='play', loco=[PF, PF + NF])])
     last = P['face']['segments'][-1]; last['hold'] = round(max(0.0, dur - last['t'] - last['onset_s']), 3)
     P['props'] = []
     if scene.get('stimulus'):
@@ -107,6 +108,7 @@ def scene_plan(scene, P41, B, env, L, staged_blend):
     P['blocking'] = dict(legs=B['legs_timing'], notes=B['notes'], stimulus=B.get('stimulus'))
     P['stage6'] = dict(scene=scene['id'], transition_in=scene['transition_in'], episode_offset_s=L['episode_offset_s'], phrases=L['scene_phrases'],
                        inserts=[dict(i, local_phrase=i['phrase'] - L['scene_phrases'][0]) for i in scene.get('inserts', [])], viewpoints=scene['viewpoints'])
+    if PF: P['stage6']['take_preroll_frames'] = PF
     return P
 _SCHEMA5 = None
 def schema6():
@@ -124,12 +126,19 @@ def ensure_library():
     """approved asset-library expressions (D-056) merged into the in-memory Stage 3B tables (files untouched); idempotent."""
     import stage4_animation_compiler as C41, stage5_scene_compiler as SC5, stage6_directed as DIR
     return DIR.install_expressions(DIR.library_expressions(), [C41, SC5])
+MAX_PREROLL_F = 180                                                 # 6 s
 def validate6(P):
     import jsonschema, stage5_scene_compiler as SC5
     ensure_library()
     jsonschema.validate(P, schema6())
     orig = _SCHEMA5; SC5.schema5 = schema6                        # Stage 5 semantic checks, with the Stage 6 schema (runtime only)
-    try: SC5.validate5(P)
+    PF = P.get('stage6', {}).get('take_preroll_frames', 0); tl = P['locomotion']['timeline']
+    if PF:                                                         # O36 (owner exception 2026-12-21): a scene may open PF frames into its continuous take,
+        if not (0 < PF <= MAX_PREROLL_F) or len(tl) != 1 or tl[0]['mode'] != 'play' or tl[0]['out'] != [0, P['frames']] or tl[0]['loco'] != [PF, PF + P['frames']]:
+            raise ValueError(f'take pre-roll must be one 1:1 play segment starting at take frame {PF} (<= {MAX_PREROLL_F})')   # hiding only its approved standing start
+        P5 = copy.deepcopy(P); P5['locomotion']['timeline'][0]['loco'] = [0, P['frames']]   # every other Stage 5 check unchanged
+    else: P5 = P
+    try: SC5.validate5(P5)
     finally: SC5.schema5 = orig
     return True
 # ------------------------------------------------------------------ prop inserts (runtime camera extension, approved files unchanged)
