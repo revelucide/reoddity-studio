@@ -569,7 +569,7 @@ def snug_neckline(shirt, skin, ease=0.004, depth=0.06):
 
 
 def build_dress_collar(shirt, coll, rig, mat, skin, name='Collar', gap_deg=8.0, stand_back=0.020, stand_front=0.015,
-                       flap_drop=0.004, point_len=0.068, point_spread_deg=18.0, cols=44, hug=0.004):
+                       flap_drop=0.004, point_len=0.068, point_spread_deg=18.0, cols=44, hug=0.004, neck_ease=0.004):
     """Dress-shirt collar on the neckline: a stand hugging the neck (open at the front for the tie knot), a fold, and a flap
     that falls back over the stand and ends in two points on the chest. Returns (object, front) where front gives the
     stand's front-centre (x, y, z_bottom, z_top) for the tie knot."""
@@ -593,7 +593,7 @@ def build_dress_collar(shirt, coll, rig, mat, skin, name='Collar', gap_deg=8.0, 
         w = smooth(g + math.radians(55), g, phi)                               # 1 at the collar points
         o = Vector((math.cos(th), math.sin(th), 0))
         zb = zn(th) - 0.004; zt = zb + hs
-        rb = max(ray_r(sk, zb + 0.004, o) + 0.004, rn(th) - 0.003); rt = max(ray_r(sk, zt, o) + 0.005, rb - hug)
+        rb = max(ray_r(sk, zb + 0.004, o) + neck_ease, rn(th) - 0.003); rt = max(ray_r(sk, zt, o) + neck_ease + 0.001, rb - hug)
         side = 1 if math.sin(th - front) > 0 else -1                           # spread the points outward
         th2 = th + side * math.radians(point_spread_deg) * w; o2 = Vector((math.cos(th2), math.sin(th2), 0))
         zl = (zt - hs - flap_drop) * (1 - w) + (zt - point_len) * w
@@ -608,7 +608,7 @@ def build_dress_collar(shirt, coll, rig, mat, skin, name='Collar', gap_deg=8.0, 
     sub = col.modifiers.new('Subsurf', 'SUBSURF'); sub.levels = sub.render_levels = 1; sub.boundary_smooth = 'PRESERVE_CORNERS'
     sol = col.modifiers.new('Solidify', 'SOLIDIFY'); sol.thickness = 0.0025; sol.offset = 0
     copy_weights_nearest(col, shirt, range(len(verts)))
-    zf = zn(front); rf = max(ray_r(sk, zf + 0.004, Vector((0, -1, 0))) + 0.004, rn(front) - 0.003)
+    zf = zn(front); rf = max(ray_r(sk, zf + 0.004, Vector((0, -1, 0))) + neck_ease, rn(front) - 0.003)
     return col, (c.x, c.y - rf, zf - 0.004, zf - 0.004 + stand_front)
 
 
