@@ -90,9 +90,9 @@ def main():
     belt_m = cloth('LIB_belt_brown_v2', BELT, 0.38, weave=0.02, sheen=0.0)
     buckle = BC.mat_plain('LIB_buckle_v2', BC.srgb(BUCKLE), 0.25)
     shirt = BC.dup(src['TShirt'], 'OUT2_Shirt', oc); shirt.data.materials.clear(); shirt.data.materials.append(shirt_m); shirt.data.materials.append(shirt_m)
-    BC.fit_shirt(shirt, src['Arms'], ease_low=0.012, shoulder_ease=0.005); BC.slim_shoulders(shirt, src['Arms']); BC.snug_neckline(shirt, [src['Face'], src['Arms']]); bpy.context.view_layer.update()
-    collar, front = BC.build_dress_collar(shirt, oc, rig, shirt_m, [src['Face'], src['Arms']], name='OUT2_Collar', gap_deg=6.0, stand_back=0.034, stand_front=0.028, point_len=0.050, point_spread_deg=14.0)
-    knot, knot_zb = BC.build_tie_knot(shirt, oc, rig, tie_m, front, w_top=0.030, w_bot=0.018, h=0.030, depth=0.013); knot.name = 'OUT2_TieKnot'
+    BC.fit_shirt(shirt, src['Arms'], ease_low=0.012, shoulder_ease=0.005); BC.slim_shoulders(shirt, src['Arms']); BC.snug_neckline(shirt, [src['Face'], src['Arms']], ease=0.0015, depth=0.035); bpy.context.view_layer.update()   # owner 2026-12-21: collar much tighter on the neck
+    collar, front = BC.build_dress_collar(shirt, oc, rig, shirt_m, [src['Face'], src['Arms']], name='OUT2_Collar', gap_deg=4.0, stand_back=0.048, stand_front=0.040, point_len=0.056, point_spread_deg=12.0, hug=0.012, neck_ease=0.0015)
+    knot, knot_zb = BC.build_tie_knot(shirt, oc, rig, tie_m, front, w_top=0.032, w_bot=0.020, h=0.040, depth=0.014); knot.name = 'OUT2_TieKnot'
     outfit = [shirt, collar, knot]
     outfit.append(rolled_sleeves(src['Arms'], shirt, oc, rig, shirt_m, 'OUT2_Sleeves'))
     bm = bmesh.new(); bm.from_mesh(shirt.data)                          # the tee's short sleeves go, rolled sleeves replace them
@@ -100,7 +100,7 @@ def main():
     placket = BC.front_strip(shirt, oc, rig, shirt_m, BC.WAIST_Z - 0.026, front[2] - 0.004, 0.024, 'OUT2_Placket', lift=0.0009, buttons=0)
     outfit += placket
     # slim tie blade over the placket, from under the knot to just above the belt (lifted clear of the buttons)
-    outfit += BC.front_strip(shirt, oc, rig, tie_m, BC.WAIST_Z + 0.012, knot_zb + 0.006, lambda t: 0.020 + 0.030 * t ** 1.3, 'OUT2_Tie', lift=0.0045)
+    outfit += BC.front_strip(shirt, oc, rig, tie_m, BC.WAIST_Z + 0.012, knot_zb - 0.002, lambda t: 0.020 + 0.030 * t ** 1.3, 'OUT2_Tie', lift=0.0045)
     tr = BC.build_trousers(src['Legs'], src['Shorts'], oc, rig, tr_m, torso=src['Arms'], name='OUT2_Trousers')
     outfit += tr + BC.tuck_and_belt(shirt, tr[0], oc, rig, belt_m, buckle, 'OUT2_Belt', front_parts=[o for o in placket if o.type == 'MESH'])
     shoe_img = {'Shoes_BC.png': BC.image_copy(bpy.data.images['Shoes_BC.png'], 'LIB2_shoes_black_BC', BC.px_tint((0.14, 0.13, 0.13)))}

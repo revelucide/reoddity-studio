@@ -111,7 +111,7 @@
    "date": "2026-12-21",
    "evidence": "owner request 2026-12-20 23:45 UTC with a front/side/back reference (\"lets change joes office outfit entirely, replace it with this, for a much cleaner look\"); design sheet review/v15_outfit/office_outfit_v2_sheet.png",
    "file": "MC01_outfit_office_v2/MC01_outfit_office_v2.blend",
-   "sha256": "99244e69dee238c960638dda366229bbe88e61467a43c58f26dac42d26380e1d",
+   "sha256": "581bf3a5e0ac432647d3e4f6e8e16611393f0022931f4bc1d78be4c34fbd350d",
    "collection": "OUTFIT_office_v2",
    "hides": [
     "TShirt",
