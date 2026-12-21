@@ -1,0 +1,1733 @@
+{
+ "schema": "stage6_episode/1",
+ "episode_id": "EP001",
+ "title": "What If Every Day Lasted 48 Hours? (Joe cut, on-screen boss messages)",
+ "inputs": {
+  "script": "inputs/script_dance_gap.txt",
+  "narration": "inputs/narration_dance_gap.wav",
+  "corrections": "inputs/corrections_dance_gap.json"
+ },
+ "approvals": {
+  "script_approved": true,
+  "narration_real": true,
+  "narration_source": "owner_tts"
+ },
+ "punchlines": [
+  {
+   "phrase": 6,
+   "word": "screwed.",
+   "role": "absurd beat"
+  },
+  {
+   "phrase": 17,
+   "word": "Monday.",
+   "role": "turn"
+  },
+  {
+   "phrase": 20,
+   "word": "salary,",
+   "role": "punchline"
+  },
+  {
+   "phrase": 27,
+   "word": "meeting.",
+   "role": "final punchline"
+  }
+ ],
+ "scenes": [
+  {
+   "id": "SC1",
+   "environment": "office",
+   "transition_in": "open",
+   "marks": {
+    "sc1_start": [
+     1.6,
+     -2.1
+    ],
+    "sc1_stop": [
+     1.9,
+     0.05
+    ]
+   },
+   "start": {
+    "mark": "sc1_start",
+    "heading": 172
+   },
+   "legs": [
+    {
+     "name": "to_desk_side",
+     "via": [],
+     "stop": "sc1_stop",
+     "speed": 1.0,
+     "mark_tolerance": 0.3,
+     "final_facing": 250,
+     "t_start": 1.0
+    }
+   ],
+   "viewpoints": {
+    "office_NW_high": [
+     -2.6,
+     2.2,
+     2.1
+    ],
+    "office_S_west_high": [
+     -0.8,
+     -2.3,
+     2.0
+    ],
+    "office_S_mid": [
+     0.4,
+     -2.25,
+     1.6
+    ],
+    "office_E_mid": [
+     2.7,
+     0.3,
+     1.65
+    ],
+    "office_SE_high": [
+     2.6,
+     -2.2,
+     2.2
+    ]
+   },
+   "establishing_viewpoint": "office_NW_high",
+   "follow_viewpoint": "office_S_mid",
+   "placed_props": [
+    {
+     "id": "ep_calendar",
+     "wall": "E",
+     "at": 0.7
+    },
+    {
+     "id": "ep_poster_wlb",
+     "wall": "W",
+     "at": 1.0
+    },
+    {
+     "id": "ep_wall_clock_tl",
+     "wall": "N",
+     "at": -1.0
+    },
+    {
+     "id": "ep_globe",
+     "on": "desk",
+     "pos": [
+      0.5,
+      0.72,
+      0.76
+     ]
+    }
+   ],
+   "wardrobe": "MC01_outfit_office_v2",
+   "looks": [
+    {
+     "look": "night",
+     "start": 19.6667,
+     "end": 21.8
+    }
+   ],
+   "directed": {
+    "shots": [
+     {
+      "id": "S01",
+      "start": 0.0,
+      "end": 1.4333,
+      "preset": "env_establishing",
+      "why": "wide: What if every day",
+      "viewpoint": "office_NW_high"
+     },
+     {
+      "id": "S02",
+      "start": 1.4333,
+      "end": 3.3667,
+      "preset": "prop_insert",
+      "why": "insert: suddenly lasted forty eight",
+      "prop": "ep_wall_clock_tl",
+      "anchor": "look_at",
+      "from": [
+       -0.6,
+       1.0,
+       1.75
+      ],
+      "framing_m": 0.8
+     },
+     {
+      "id": "S03",
+      "start": 3.3667,
+      "end": 5.6,
+      "preset": "medium_close_up",
+      "why": "close-up: hours instead of twenty four?",
+      "az": 0
+     },
+     {
+      "id": "S04",
+      "start": 5.6,
+      "end": 7.2333,
+      "preset": "three_quarter",
+      "why": "waist-up: Sounds amazing, right?",
+      "az": 50
+     },
+     {
+      "id": "S05",
+      "start": 7.2333,
+      "end": 8.7333,
+      "preset": "medium_full",
+      "why": "medium: Twice as much time",
+      "az": 50
+     },
+     {
+      "id": "S06",
+      "start": 8.7333,
+      "end": 10.6333,
+      "preset": "slow_push_in",
+      "why": "waist-up: to do whatever you want.",
+      "az": 0
+     },
+     {
+      "id": "S07",
+      "start": 10.6333,
+      "end": 13.4,
+      "preset": "prop_insert",
+      "why": "insert: You see, if Earth rotated slowly enough,",
+      "prop": "ep_globe",
+      "anchor": "look_at",
+      "from": [
+       -0.45,
+       -0.05,
+       1.25
+      ],
+      "framing_m": 0.6
+     },
+     {
+      "id": "S08",
+      "start": 13.4,
+      "end": 15.5333,
+      "preset": "prop_insert",
+      "why": "insert: our days and nights",
+      "prop": "window_N1",
+      "anchor": "look_at"
+     },
+     {
+      "id": "S09",
+      "start": 15.5333,
+      "end": 17.5333,
+      "preset": "medium_close_up",
+      "why": "close-up: would become twice as long.",
+      "az": 0
+     },
+     {
+      "id": "S10",
+      "start": 17.5333,
+      "end": 19.6667,
+      "preset": "reveal",
+      "why": "over-the-shoulder: The Sun would stay up longer."
+     },
+     {
+      "id": "S11",
+      "start": 19.6667,
+      "end": 21.8,
+      "preset": "static_deadpan_hold",
+      "why": "close-up: Nights would feel endless.",
+      "az": 0
+     },
+     {
+      "id": "S12",
+      "start": 21.8,
+      "end": 24.4667,
+      "preset": "prop_insert",
+      "why": "insert: And your body clock? Completely",
+      "prop": "ep_wall_clock_tl",
+      "anchor": "look_at",
+      "from": [
+       -0.6,
+       1.0,
+       1.75
+      ],
+      "framing_m": 0.8
+     },
+     {
+      "id": "S13",
+      "start": 24.4667,
+      "end": 25.4333,
+      "preset": "medium_close_up",
+      "why": "reaction: screwed.",
+      "az": 0
+     }
+    ],
+    "body": [
+     {
+      "preset": "CONFUSED_SMALL",
+      "t": 3.367
+     },
+     {
+      "preset": "TALK_EXPLAIN_TWO_HAND",
+      "t": 7.233
+     }
+    ],
+    "face": [
+     {
+      "expr": "EXP_01_NEUTRAL",
+      "t": 0.0,
+      "why": "S01"
+     },
+     {
+      "expr": "EXP_04_CONFUSED",
+      "t": 3.3667,
+      "why": "S03"
+     },
+     {
+      "expr": "EXP_03_SARCASTIC_SMIRK",
+      "t": 5.6,
+      "why": "S04"
+     },
+     {
+      "expr": "LIB_DELIGHTED",
+      "t": 7.2333,
+      "why": "S05"
+     },
+     {
+      "expr": "EXP_03_SARCASTIC_SMIRK",
+      "t": 8.7333,
+      "why": "S06"
+     },
+     {
+      "expr": "EXP_01_NEUTRAL",
+      "t": 10.6333,
+      "onset_s": 0.3,
+      "why": "S07 insert: face off screen"
+     },
+     {
+      "expr": "EXP_05_DISBELIEF",
+      "t": 15.5333,
+      "why": "S09"
+     },
+     {
+      "expr": "EXP_01_NEUTRAL",
+      "t": 17.5333,
+      "why": "S10"
+     },
+     {
+      "expr": "EXP_02_DEADPAN",
+      "t": 19.6667,
+      "why": "S11"
+     },
+     {
+      "expr": "EXP_01_NEUTRAL",
+      "t": 21.8,
+      "onset_s": 0.3,
+      "why": "S12 insert: face off screen"
+     },
+     {
+      "expr": "LIB_PANIC_SINGLE_BLINK",
+      "peak_at": 24.48,
+      "word": "screwed. 24.48",
+      "why": "S13 anchor"
+     }
+    ],
+    "gaze": [
+     {
+      "t": 17.633,
+      "yaw": 0,
+      "pitch": 8,
+      "dur": 0.35
+     },
+     {
+      "t": 19.367,
+      "yaw": 0,
+      "pitch": 0,
+      "dur": 0.3
+     }
+    ]
+   },
+   "character_rig": "MC01_v3_1"
+  },
+  {
+   "id": "SC2",
+   "environment": "office",
+   "transition_in": "time_jump",
+   "start": {
+    "mark": "outside_door",
+    "heading": 90
+   },
+   "legs": [
+    {
+     "name": "back_to_desk",
+     "via": [
+      [
+       -1.6,
+       -1.2
+      ]
+     ],
+     "stop": "desk_front",
+     "speed": 1.1,
+     "mark_tolerance": 0.3,
+     "settle_by": "first_still_beat",
+     "settle_margin_s": 0.3
+    }
+   ],
+   "viewpoints": {
+    "office_NW_high": [
+     -2.6,
+     2.2,
+     2.1
+    ],
+    "office_S_west_high": [
+     -0.8,
+     -2.3,
+     2.0
+    ],
+    "office_S_mid": [
+     0.4,
+     -2.25,
+     1.6
+    ],
+    "office_E_mid": [
+     2.7,
+     0.3,
+     1.65
+    ],
+    "office_SE_high": [
+     2.6,
+     -2.2,
+     2.2
+    ]
+   },
+   "establishing_viewpoint": "office_SE_high",
+   "follow_viewpoint": "office_E_mid",
+   "placed_props": [
+    {
+     "id": "ep_calendar",
+     "wall": "E",
+     "at": 0.7
+    },
+    {
+     "id": "ep_poster_wlb",
+     "wall": "W",
+     "at": 1.0
+    },
+    {
+     "id": "ep_wall_clock",
+     "wall": "N",
+     "at": -1.0
+    },
+    {
+     "id": "ep_globe",
+     "on": "desk",
+     "pos": [
+      0.5,
+      0.72,
+      0.76
+     ]
+    }
+   ],
+   "wardrobe": "MC01_outfit_office_v2",
+   "directed": {
+    "shots": [
+     {
+      "id": "S14",
+      "start": 0.0,
+      "end": 1.1333,
+      "preset": "full_body_wide",
+      "why": "wide: But Joe was",
+      "az": 0
+     },
+     {
+      "id": "S15",
+      "start": 1.1333,
+      "end": 3.3,
+      "preset": "medium_full",
+      "why": "medium: absolutely loving it.",
+      "az": 30
+     },
+     {
+      "id": "S16",
+      "start": 3.3,
+      "end": 5.6,
+      "preset": "medium_full",
+      "why": "medium: He finishes his eight-hour shift,",
+      "az": 20
+     },
+     {
+      "id": "S17",
+      "start": 5.6,
+      "end": 6.8,
+      "preset": "side_profile",
+      "why": "medium: looks outside,",
+      "az": 90
+     },
+     {
+      "id": "S18",
+      "start": 6.8,
+      "end": 8.7,
+      "preset": "prop_insert",
+      "why": "insert: and it's still broad",
+      "prop": "window_N1",
+      "anchor": "look_at",
+      "from": [
+       0.2,
+       1.2,
+       1.15
+      ],
+      "framing_m": 1.0
+     },
+     {
+      "id": "S19",
+      "start": 8.7,
+      "end": 9.7333,
+      "preset": "medium_close_up",
+      "why": "reaction: daylight.",
+      "az": 0
+     }
+    ],
+    "body": [
+     {
+      "preset": "TALK_EXPLAIN_TWO_HAND",
+      "t": 1.133
+     }
+    ],
+    "face": [
+     {
+      "expr": "EXP_01_NEUTRAL",
+      "t": 0.0,
+      "why": "S14"
+     },
+     {
+      "expr": "LIB_DELIGHTED",
+      "t": 1.1333,
+      "why": "S15"
+     },
+     {
+      "expr": "RELIEF",
+      "t": 3.3,
+      "why": "S16"
+     },
+     {
+      "expr": "EXP_01_NEUTRAL",
+      "t": 5.6,
+      "why": "S17"
+     },
+     {
+      "expr": "LIB_DELIGHTED",
+      "peak_at": 8.707,
+      "word": "daylight. 34.14",
+      "why": "S19 anchor"
+     }
+    ],
+    "gaze": [
+     {
+      "t": 5.7,
+      "yaw": 0,
+      "pitch": 8,
+      "dur": 0.35
+     },
+     {
+      "t": 6.5,
+      "yaw": 0,
+      "pitch": 0,
+      "dur": 0.3
+     }
+    ]
+   },
+   "character_rig": "MC01_v3_1"
+  },
+  {
+   "id": "SC3",
+   "environment": "gym",
+   "transition_in": "location_change",
+   "start": {
+    "mark": "outside_start",
+    "heading": 0
+   },
+   "legs": [
+    {
+     "name": "entry",
+     "via": [
+      "inside_door"
+     ],
+     "stop": "sign_mark",
+     "speed": 1.1,
+     "mark_tolerance": 0.3,
+     "settle_by": "first_still_beat",
+     "settle_margin_s": 0.3
+    }
+   ],
+   "viewpoints": {
+    "gym_corner_SE": [
+     3.5,
+     -4.6,
+     2.5
+    ],
+    "gym_mid_E": [
+     3.4,
+     0.8,
+     1.9
+    ],
+    "gym_near_sign": [
+     2.8,
+     -3.6,
+     1.7
+    ]
+   },
+   "establishing_viewpoint": "gym_corner_SE",
+   "follow_viewpoint": "gym_mid_E",
+   "door_point": [
+    -1.5,
+    4.0,
+    1.0
+   ],
+   "wardrobe": "MC01_tee_gym_brand",
+   "directed": {
+    "shots": [
+     {
+      "id": "S20",
+      "start": 0.0,
+      "end": 2.7,
+      "preset": "full_body_wide",
+      "why": "wide: He finally has time for the gym,"
+     }
+    ],
+    "body": [],
+    "face": [
+     {
+      "expr": "LIB_DELIGHTED",
+      "t": 0.0,
+      "why": "S20"
+     }
+    ],
+    "gaze": []
+   },
+   "character_rig": "MC01_v3_1"
+  },
+  {
+   "id": "SC4",
+   "environment": "home_living",
+   "transition_in": "location_change",
+   "marks": {
+    "hl_spot": [
+     0.9,
+     -0.6
+    ],
+    "hl_away": [
+     -1.27,
+     -0.6
+    ],
+    "dance_spot": [
+     -0.65,
+     -0.35
+    ]
+   },
+   "start": {
+    "mark": [
+     -1.9,
+     1.5
+    ],
+    "heading": 0
+   },
+   "legs": [
+    {
+     "name": "walk_in",
+     "via": [],
+     "stop": "dance_spot",
+     "speed": 0.9,
+     "mark_tolerance": 0.3,
+     "t_start": 1.0
+    }
+   ],
+   "viewpoints": {
+    "hl_est": [
+     1.6,
+     -4.2,
+     2.0
+    ],
+    "hl_follow": [
+     0.0,
+     -3.4,
+     1.5
+    ]
+   },
+   "establishing_viewpoint": "hl_est",
+   "follow_viewpoint": "hl_follow",
+   "placed_props": [
+    {
+     "id": "ep_cushion_brand",
+     "on": "sofa",
+     "pos": [
+      0.3,
+      1.72,
+      0.44
+     ],
+     "rot": 0
+    }
+   ],
+   "directed": {
+    "shots": [
+     {
+      "id": "S21",
+      "start": 0.0,
+      "end": 6.1667,
+      "preset": "full_body_wide",
+      "az": -34,
+      "why": "full body, front: he walks into the living room (sofa, window, cushion) and dances"
+     }
+    ],
+    "body": [],
+    "face": [
+     {
+      "expr": "EXP_01_NEUTRAL",
+      "t": 0.0,
+      "why": "S21 full body: face too small to read an expression (readability gate)"
+     }
+    ],
+    "gaze": []
+   },
+   "character_rig": "MC01_v3_1",
+   "dance": {
+    "motion": "JOE_DANCE_REF_01",
+    "file": "inputs/JOE_DANCE_REF_01.motion.json",
+    "sha256": "3ab4aeebe43b4b845789b4fc8505ad8e8698baef65a77f6a00e68fe3ae627812",
+    "approval": "owner O27 2026-12-20",
+    "lead_in": "blend"
+   },
+   "cut_after_caption": true,
+   "take_preroll_s": 5.1
+  },
+  {
+   "id": "SC5",
+   "environment": "home_bedroom",
+   "transition_in": "location_change",
+   "marks": {
+    "hb_bedside": [
+     -1.2,
+     0.85
+    ],
+    "hb_away": [
+     -1.27,
+     -1.5
+    ]
+   },
+   "start": {
+    "mark": "hb_bedside",
+    "heading": -5
+   },
+   "legs": [
+    {
+     "name": "later",
+     "via": [],
+     "stop": "hb_away",
+     "speed": 1.0,
+     "mark_tolerance": 0.3,
+     "t_start": 8.0
+    }
+   ],
+   "viewpoints": {
+    "hb_est": [
+     1.6,
+     -4.2,
+     2.0
+    ],
+    "hb_follow": [
+     -0.2,
+     -3.4,
+     1.5
+    ]
+   },
+   "establishing_viewpoint": "hb_est",
+   "follow_viewpoint": "hb_follow",
+   "hold_pose": {
+    "pose": "JOE_LIE_BED"
+   },
+   "placed_props": [
+    {
+     "id": "ep_duvet_single",
+     "on": "bed",
+     "pos": [
+      -0.36,
+      0.15,
+      0.57
+     ],
+     "rot": 0
+    }
+   ],
+   "directed": {
+    "shots": [
+     {
+      "id": "S22",
+      "start": 0.0,
+      "end": 1.7667,
+      "preset": "medium_close_up",
+      "why": "medium: and a decent night's sleep.",
+      "az": -25
+     }
+    ],
+    "body": [],
+    "face": [
+     {
+      "expr": "LIB_ASLEEP",
+      "t": 0.0,
+      "why": "S22"
+     }
+    ],
+    "gaze": []
+   },
+   "character_rig": "MC01_v3_1"
+  },
+  {
+   "id": "SC6",
+   "environment": "gym",
+   "transition_in": "location_change",
+   "start": {
+    "mark": "sign_mark",
+    "heading": 40
+   },
+   "legs": [
+    {
+     "name": "later",
+     "via": [],
+     "stop": [
+      -1.5,
+      1.6
+     ],
+     "speed": 1.0,
+     "mark_tolerance": 0.3,
+     "t_start": 10.0
+    }
+   ],
+   "viewpoints": {
+    "gym_corner_SE": [
+     3.5,
+     -4.6,
+     2.5
+    ],
+    "gym_mid_E": [
+     3.4,
+     0.8,
+     1.9
+    ],
+    "gym_near_sign": [
+     2.8,
+     -3.6,
+     1.7
+    ]
+   },
+   "establishing_viewpoint": "gym_corner_SE",
+   "follow_viewpoint": "gym_mid_E",
+   "door_point": [
+    -1.5,
+    4.0,
+    1.0
+   ],
+   "wardrobe": "MC01_tee_gym_brand",
+   "directed": {
+    "shots": [
+     {
+      "id": "S23",
+      "start": 0.0,
+      "end": 2.5,
+      "preset": "medium_full",
+      "why": "waist-up: For once, life is actually",
+      "az": 0
+     },
+     {
+      "id": "S24",
+      "start": 2.5,
+      "end": 3.4667,
+      "preset": "medium_close_up",
+      "why": "reaction: good.",
+      "az": 0
+     }
+    ],
+    "body": [
+     {
+      "preset": "COMEDY_RECOVERY",
+      "t": 0.0
+     }
+    ],
+    "face": [
+     {
+      "expr": "RELIEF",
+      "t": 0.0,
+      "why": "S23"
+     },
+     {
+      "expr": "LIB_DELIGHTED",
+      "peak_at": 2.503,
+      "word": "good. 43.07",
+      "why": "S24 anchor"
+     }
+    ],
+    "gaze": []
+   },
+   "character_rig": "MC01_v3_1"
+  },
+  {
+   "id": "SC7",
+   "environment": "office",
+   "transition_in": "time_jump",
+   "start": {
+    "mark": "outside_door",
+    "heading": 90
+   },
+   "legs": [
+    {
+     "name": "back_to_desk",
+     "via": [
+      [
+       -1.6,
+       -1.2
+      ]
+     ],
+     "stop": "desk_front",
+     "speed": 1.1,
+     "mark_tolerance": 0.3,
+     "settle_by": "first_still_beat",
+     "settle_margin_s": 0.3
+    }
+   ],
+   "viewpoints": {
+    "office_NW_high": [
+     -2.6,
+     2.2,
+     2.1
+    ],
+    "office_S_west_high": [
+     -0.8,
+     -2.3,
+     2.0
+    ],
+    "office_S_mid": [
+     0.4,
+     -2.25,
+     1.6
+    ],
+    "office_E_mid": [
+     2.7,
+     0.3,
+     1.65
+    ],
+    "office_SE_high": [
+     2.6,
+     -2.2,
+     2.2
+    ]
+   },
+   "establishing_viewpoint": "office_SE_high",
+   "follow_viewpoint": "office_E_mid",
+   "placed_props": [
+    {
+     "id": "ep_calendar",
+     "wall": "E",
+     "at": 0.7
+    },
+    {
+     "id": "ep_poster_wlb",
+     "wall": "W",
+     "at": 1.0
+    },
+    {
+     "id": "ep_wall_clock",
+     "wall": "N",
+     "at": -1.0
+    },
+    {
+     "id": "ep_globe",
+     "on": "desk",
+     "pos": [
+      0.5,
+      0.72,
+      0.76
+     ]
+    }
+   ],
+   "wardrobe": "MC01_outfit_office_v2",
+   "cast": [
+    {
+     "id": "CH02_boss",
+     "pos": [
+      2.1,
+      -1.7
+     ],
+     "heading": -70,
+     "expression": "fake-cheerful"
+    }
+   ],
+   "directed": {
+    "shots": [
+     {
+      "id": "S25",
+      "start": 0.0,
+      "end": 0.6,
+      "preset": "full_body_wide",
+      "why": "wide: Until",
+      "az": 0
+     },
+     {
+      "id": "S26",
+      "start": 0.6,
+      "end": 1.6,
+      "preset": "medium_close_up",
+      "why": "close-up: Monday.",
+      "az": 0
+     },
+     {
+      "id": "S27",
+      "start": 1.6,
+      "end": 3.5333,
+      "preset": "prop_insert",
+      "why": "insert: His boss sends a company-wide",
+      "prop": "CH02_boss",
+      "anchor": "face",
+      "from": [
+       0.75,
+       -2.05,
+       1.6
+      ],
+      "framing_m": 0.62
+     },
+     {
+      "id": "S28",
+      "start": 3.5333,
+      "end": 4.8333,
+      "preset": "medium_close_up",
+      "why": "POV: announcement.",
+      "az": 0
+     },
+     {
+      "id": "S29",
+      "start": 4.8333,
+      "end": 7.5667,
+      "preset": "prop_insert",
+      "why": "insert: \"Great news, everyone! Since days are",
+      "prop": "screen",
+      "anchor": "read_center",
+      "from": [
+       1.9,
+       2.3,
+       1.55
+      ],
+      "framing_m": 0.62
+     },
+     {
+      "id": "S30",
+      "start": 7.5667,
+      "end": 10.3667,
+      "preset": "waist_up",
+      "why": "waist-up: now twice as long, we're introducing",
+      "az": 0
+     },
+     {
+      "id": "S31",
+      "start": 10.3667,
+      "end": 11.3667,
+      "preset": "medium_close_up",
+      "why": "reaction: sixteen",
+      "az": 0
+     },
+     {
+      "id": "S32",
+      "start": 11.3667,
+      "end": 13.2667,
+      "preset": "prop_insert",
+      "why": "insert: hour shifts!\" Same",
+      "prop": "screen",
+      "anchor": "read_center",
+      "from": [
+       1.9,
+       2.3,
+       1.55
+      ],
+      "framing_m": 0.62
+     },
+     {
+      "id": "S33",
+      "start": 13.2667,
+      "end": 14.2,
+      "preset": "static_deadpan_hold",
+      "why": "close-up: salary, of course.",
+      "az": 0
+     },
+     {
+      "id": "S33b",
+      "start": 14.2,
+      "end": 15.7,
+      "preset": "prop_insert",
+      "why": "insert: of course.",
+      "prop": "screen",
+      "anchor": "read_center",
+      "from": [
+       1.9,
+       2.3,
+       1.55
+      ],
+      "framing_m": 0.62
+     },
+     {
+      "id": "S34",
+      "start": 15.7,
+      "end": 18.1333,
+      "preset": "static_deadpan_hold",
+      "why": "POV: Joe just stares at the screen.",
+      "az": 0
+     }
+    ],
+    "body": [
+     {
+      "preset": "COMEDY_HOLD",
+      "t": 0.3
+     },
+     {
+      "preset": "SURPRISE_SMALL",
+      "t": 10.07
+     },
+     {
+      "preset": "COMEDY_HOLD",
+      "t": 13.0
+     }
+    ],
+    "face": [
+     {
+      "expr": "LIB_DREAD",
+      "peak_at": 0.6,
+      "word": "Monday. 44.60",
+      "why": "S26 anchor"
+     },
+     {
+      "expr": "EXP_01_NEUTRAL",
+      "t": 1.6,
+      "onset_s": 0.3,
+      "why": "S27 insert: face off screen"
+     },
+     {
+      "expr": "EXP_04_CONFUSED",
+      "t": 3.5333,
+      "why": "S28"
+     },
+     {
+      "expr": "EXP_01_NEUTRAL",
+      "t": 4.8333,
+      "onset_s": 0.3,
+      "why": "S29 insert: face off screen"
+     },
+     {
+      "expr": "EXP_04_CONFUSED",
+      "t": 7.5667,
+      "why": "S30"
+     },
+     {
+      "expr": "EXP_08_SHOCKED",
+      "peak_at": 10.37,
+      "word": "sixteen 54.37",
+      "why": "S31 anchor"
+     },
+     {
+      "expr": "EXP_01_NEUTRAL",
+      "t": 11.3667,
+      "onset_s": 0.3,
+      "why": "S32 insert: face off screen"
+     },
+     {
+      "expr": "EXP_02_DEADPAN",
+      "peak_at": 13.3,
+      "word": "salary, 57.30",
+      "why": "S33 anchor"
+     },
+     {
+      "expr": "EXP_01_NEUTRAL",
+      "t": 14.2,
+      "onset_s": 0.3,
+      "why": "S33b insert: face off screen"
+     },
+     {
+      "expr": "EXP_02_DEADPAN",
+      "t": 15.7,
+      "why": "S34"
+     }
+    ],
+    "gaze": [
+     {
+      "t": 3.633,
+      "yaw": 0,
+      "pitch": -10,
+      "dur": 0.35
+     },
+     {
+      "t": 4.533,
+      "yaw": 0,
+      "pitch": 0,
+      "dur": 0.3
+     }
+    ]
+   },
+   "screen": {
+    "host": "office_monitor",
+    "show": [
+     {
+      "graphic": "ep_scr_great_news",
+      "start": 4.8333,
+      "end": 7.5667
+     },
+     {
+      "graphic": "ep_scr_16h_shifts",
+      "start": 11.3667,
+      "end": 13.2667
+     },
+     {
+      "graphic": "ep_scr_same_salary",
+      "start": 14.2,
+      "end": 15.7
+     }
+    ]
+   },
+   "character_rig": "MC01_v3_1",
+   "carry": {
+    "prop": "ep_briefcase"
+   }
+  },
+  {
+   "id": "SC8",
+   "environment": "office",
+   "transition_in": "time_jump",
+   "marks": {
+    "sc1_start": [
+     1.6,
+     -2.1
+    ],
+    "sc1_stop": [
+     1.9,
+     0.05
+    ]
+   },
+   "start": {
+    "mark": "sc1_start",
+    "heading": 172
+   },
+   "legs": [
+    {
+     "name": "to_desk_side",
+     "via": [],
+     "stop": "sc1_stop",
+     "speed": 1.0,
+     "mark_tolerance": 0.3,
+     "final_facing": 250,
+     "t_start": 1.0
+    }
+   ],
+   "viewpoints": {
+    "office_NW_high": [
+     -2.6,
+     2.2,
+     2.1
+    ],
+    "office_S_west_high": [
+     -0.8,
+     -2.3,
+     2.0
+    ],
+    "office_S_mid": [
+     0.4,
+     -2.25,
+     1.6
+    ],
+    "office_E_mid": [
+     2.7,
+     0.3,
+     1.65
+    ],
+    "office_SE_high": [
+     2.6,
+     -2.2,
+     2.2
+    ]
+   },
+   "establishing_viewpoint": "office_S_west_high",
+   "follow_viewpoint": "office_S_mid",
+   "placed_props": [
+    {
+     "id": "ep_calendar",
+     "wall": "E",
+     "at": 0.7
+    },
+    {
+     "id": "ep_poster_wlb",
+     "wall": "W",
+     "at": 1.0
+    },
+    {
+     "id": "ep_wall_clock",
+     "wall": "N",
+     "at": -1.0
+    },
+    {
+     "id": "ep_globe",
+     "on": "desk",
+     "pos": [
+      0.5,
+      0.72,
+      0.76
+     ]
+    },
+    {
+     "id": "ep_briefcase",
+     "pos": [
+      1.9,
+      1.5,
+      0.0
+     ],
+     "rot": 90
+    }
+   ],
+   "wardrobe": "MC01_outfit_office_v2",
+   "directed": {
+    "shots": [
+     {
+      "id": "S36",
+      "start": 0.0,
+      "end": 1.6667,
+      "preset": "full_body_wide",
+      "why": "wide: But here's the best",
+      "az": 50
+     },
+     {
+      "id": "S37",
+      "start": 1.6667,
+      "end": 3.0667,
+      "preset": "waist_up",
+      "why": "waist-up: part.",
+      "az": 50
+     },
+     {
+      "id": "S38",
+      "start": 3.0667,
+      "end": 5.2333,
+      "preset": "prop_insert",
+      "why": "insert: The company calls it a work-life",
+      "prop": "ep_poster_wlb",
+      "anchor": "look_at",
+      "from": [
+       -1.6,
+       0.7,
+       1.6
+      ],
+      "framing_m": 1.3
+     },
+     {
+      "id": "S39",
+      "start": 5.2333,
+      "end": 7.4,
+      "preset": "medium_close_up",
+      "why": "close-up: balance initiative.",
+      "az": 35
+     },
+     {
+      "id": "S40",
+      "start": 7.4,
+      "end": 10.3333,
+      "preset": "medium_full",
+      "why": "medium: And just when Joe thinks things can't possibly get",
+      "az": 50
+     },
+     {
+      "id": "S41",
+      "start": 10.3333,
+      "end": 12.0,
+      "preset": "medium_close_up",
+      "why": "close-up: worse, another",
+      "az": 35
+     },
+     {
+      "id": "S42",
+      "start": 12.0,
+      "end": 14.1,
+      "preset": "prop_insert",
+      "why": "insert: notification appears.",
+      "prop": "screen",
+      "anchor": "read_center",
+      "from": [
+       1.9,
+       2.3,
+       1.55
+      ],
+      "framing_m": 0.62
+     }
+    ],
+    "body": [
+     {
+      "preset": "COMEDY_ANTICIPATION",
+      "t": 1.667
+     },
+     {
+      "preset": "SARC_SHRUG_SMALL",
+      "t": 4.947
+     },
+     {
+      "preset": "COMEDY_RECOVERY",
+      "t": 7.4
+     }
+    ],
+    "face": [
+     {
+      "expr": "EXP_01_NEUTRAL",
+      "t": 0.0,
+      "why": "S36"
+     },
+     {
+      "expr": "EXP_06_ANNOYED",
+      "t": 1.6667,
+      "why": "S37"
+     },
+     {
+      "expr": "EXP_01_NEUTRAL",
+      "t": 3.0667,
+      "onset_s": 0.3,
+      "why": "S38 insert: face off screen"
+     },
+     {
+      "expr": "EXP_03_SARCASTIC_SMIRK",
+      "peak_at": 5.247,
+      "word": "balance 67.38",
+      "why": "S39 anchor"
+     },
+     {
+      "expr": "RELIEF",
+      "t": 7.4,
+      "why": "S40"
+     },
+     {
+      "expr": "EXP_10_AWKWARD",
+      "t": 10.3333,
+      "why": "S41"
+     },
+     {
+      "expr": "EXP_01_NEUTRAL",
+      "t": 12.0,
+      "onset_s": 0.3,
+      "why": "S42 insert: face off screen"
+     }
+    ],
+    "gaze": []
+   },
+   "screen": {
+    "host": "office_monitor",
+    "show": [
+     {
+      "graphic": "ep_scr_notification",
+      "start": 12.0,
+      "end": 14.1
+     }
+    ]
+   },
+   "character_rig": "MC01_v3_1"
+  },
+  {
+   "id": "SC9",
+   "environment": "office",
+   "transition_in": "time_jump",
+   "start": {
+    "mark": "outside_door",
+    "heading": 90
+   },
+   "legs": [
+    {
+     "name": "back_to_desk",
+     "via": [
+      [
+       -1.6,
+       -1.2
+      ]
+     ],
+     "stop": "desk_front",
+     "speed": 1.1,
+     "mark_tolerance": 0.3,
+     "settle_by": "first_still_beat",
+     "settle_margin_s": 0.3
+    }
+   ],
+   "viewpoints": {
+    "office_NW_high": [
+     -2.6,
+     2.2,
+     2.1
+    ],
+    "office_S_west_high": [
+     -0.8,
+     -2.3,
+     2.0
+    ],
+    "office_S_mid": [
+     0.4,
+     -2.25,
+     1.6
+    ],
+    "office_E_mid": [
+     2.7,
+     0.3,
+     1.65
+    ],
+    "office_SE_high": [
+     2.6,
+     -2.2,
+     2.2
+    ]
+   },
+   "establishing_viewpoint": "office_SE_high",
+   "follow_viewpoint": "office_E_mid",
+   "placed_props": [
+    {
+     "id": "ep_calendar",
+     "wall": "E",
+     "at": 0.7
+    },
+    {
+     "id": "ep_poster_wlb",
+     "wall": "W",
+     "at": 1.0
+    },
+    {
+     "id": "ep_wall_clock",
+     "wall": "N",
+     "at": -1.0
+    },
+    {
+     "id": "ep_globe",
+     "on": "desk",
+     "pos": [
+      0.5,
+      0.72,
+      0.76
+     ]
+    },
+    {
+     "id": "ep_briefcase",
+     "pos": [
+      1.9,
+      1.5,
+      0.0
+     ],
+     "rot": 90
+    }
+   ],
+   "wardrobe": "MC01_outfit_office_v2",
+   "cast": [
+    {
+     "id": "CH02_boss",
+     "pos": [
+      2.1,
+      -1.7
+     ],
+     "heading": -70,
+     "expression": "smug grin"
+    }
+   ],
+   "directed": {
+    "shots": [
+     {
+      "id": "S43",
+      "start": 0.0,
+      "end": 3.1,
+      "preset": "prop_insert",
+      "why": "insert: \"Mandatory team-building meeting.",
+      "prop": "screen",
+      "anchor": "read_center",
+      "from": [
+       1.9,
+       2.3,
+       1.55
+      ],
+      "framing_m": 0.62
+     },
+     {
+      "id": "S44",
+      "start": 3.1,
+      "end": 4.4333,
+      "preset": "medium_close_up",
+      "why": "reaction: Eight hours.",
+      "az": 0
+     },
+     {
+      "id": "S45",
+      "start": 4.4333,
+      "end": 6.5,
+      "preset": "medium_full",
+      "why": "medium: Attendance required.\"",
+      "az": 40
+     },
+     {
+      "id": "S46",
+      "start": 6.5,
+      "end": 9.0333,
+      "preset": "env_establishing",
+      "why": "wide: Turns out Earth didn't give",
+      "viewpoint": "office_NW_high"
+     },
+     {
+      "id": "S47",
+      "start": 9.0333,
+      "end": 10.8667,
+      "preset": "waist_up",
+      "why": "waist-up: Joe more free time.",
+      "az": 0
+     },
+     {
+      "id": "S48",
+      "start": 10.8667,
+      "end": 13.7667,
+      "preset": "prop_insert",
+      "why": "insert: It just gave his boss more places",
+      "prop": "CH02_boss",
+      "anchor": "face",
+      "from": [
+       0.75,
+       -2.05,
+       1.6
+      ],
+      "framing_m": 0.62
+     },
+     {
+      "id": "S49",
+      "start": 13.7667,
+      "end": 15.8333,
+      "preset": "slow_push_in",
+      "why": "close-up: to schedule a fucking",
+      "az": 0
+     },
+     {
+      "id": "S50",
+      "start": 15.8333,
+      "end": 17.3,
+      "preset": "static_deadpan_hold",
+      "why": "close-up: meeting.",
+      "az": 0
+     }
+    ],
+    "body": [
+     {
+      "preset": "COMEDY_DOUBLE_TAKE",
+      "t": 2.807
+     },
+     {
+      "preset": "FRUSTRATED_SIGH",
+      "t": 9.033
+     }
+    ],
+    "face": [
+     {
+      "expr": "EXP_01_NEUTRAL",
+      "t": 0.0,
+      "onset_s": 0.3,
+      "why": "S43 insert: face off screen"
+     },
+     {
+      "expr": "LIB_PANIC_SINGLE_BLINK",
+      "peak_at": 3.107,
+      "word": "Eight 79.34",
+      "why": "S44 anchor"
+     },
+     {
+      "expr": "EXP_06_ANNOYED",
+      "t": 4.4333,
+      "why": "S45"
+     },
+     {
+      "expr": "EXP_01_NEUTRAL",
+      "t": 6.5,
+      "why": "S46"
+     },
+     {
+      "expr": "EXP_06_ANNOYED",
+      "t": 9.0333,
+      "why": "S47"
+     },
+     {
+      "expr": "EXP_01_NEUTRAL",
+      "t": 10.8667,
+      "onset_s": 0.3,
+      "why": "S48 insert: face off screen"
+     },
+     {
+      "expr": "EXP_02_DEADPAN",
+      "t": 13.7667,
+      "why": "S49"
+     },
+     {
+      "expr": "EXP_02_DEADPAN",
+      "peak_at": 15.847,
+      "word": "meeting. 92.08 (final punchline)",
+      "why": "S50 anchor"
+     }
+    ],
+    "gaze": []
+   },
+   "screen": {
+    "host": "office_monitor",
+    "show": [
+     {
+      "graphic": "ep_scr_meeting",
+      "start": 0.0,
+      "end": 3.1
+     }
+    ]
+   },
+   "character_rig": "MC01_v3_1"
+  }
+ ],
+ "render": {
+  "preview": {
+   "width": 540,
+   "height": 960,
+   "engine": "BLENDER_EEVEE",
+   "samples": 6,
+   "compositor": true
+  },
+  "final": {
+   "width": 1080,
+   "height": 1920,
+   "engine": "BLENDER_EEVEE",
+   "samples": 6,
+   "compositor": true,
+   "painterly_scale_with_resolution": true
+  }
+ },
+ "captions": {
+  "style": {
+   "font": "Inter",
+   "weight": "ExtraBold",
+   "size_px_at_1920": 92,
+   "primary": "#FFFFFF",
+   "highlight": "#FFD84D",
+   "outline": "#000000",
+   "outline_px_at_1920": 8,
+   "margin_bottom_frac": 0.2
+  },
+  "max_words": 4,
+  "max_chars_per_line": 18,
+  "safe_tilt": true
+ },
+ "audio": {
+  "music": false,
+  "sfx": false,
+  "target_lufs": -14.0
+ },
+ "_notes": [
+  "preview v4: owner decisions O1-O3 2026-12-17; preview v3: scenes keep the validated preview-v2 stagings and cuts (f 0/763/1055/1320/1864/2287); the Gate 1 storyboard is applied with the C1 directed shot list. Decisions: STUDIO/EPISODES/EP001/DECISIONS.md",
+  "v10: O23 hands (MC_01 v3.1 on all scenes, SC7 briefcase carry, SC4 controller grip)",
+  "v11: O29 dance in SC4 after \"his hobbies,\" with music under it; narration gap 158 frames; controller grip dropped (no sofa shot)",
+  "v12: O32 gym line stays in the gym, dance in front of the sofa, still lead-in, relaxed sleeping face",
+  "v13: O33 cut to the living room on the dance's first frame; SC3 second shot at the GYM sign",
+  "v14: SC3 S20b replaced by a from-behind shot into the gym (owner v13 review)",
+  "v15: office outfit v2 (O35); living-room walk-in for his hobbies, with take pre-roll (O36)"
+ ],
+ "narration_gap": {
+  "after_phrase": 12,
+  "start_s": 38.766667,
+  "frames": 158,
+  "report": "inputs/narration_dance_gap_report.json",
+  "music": {
+   "file": "inputs/dance_music_JOE_DANCE_REF_01.wav",
+   "sha256": "2f2bfcd691b851789cd6cbec9fb83bd6073b31459cb31721c4e646f5d9ceb011",
+   "source_sha256": "05a892783245ff396adcafcb0cce9ec82f8d5f785826958b997683dca1a58636",
+   "fade_ms": 20,
+   "below_narration_lu": 3.0
+  },
+  "cut_in_at_gap": false
+ }
+}
