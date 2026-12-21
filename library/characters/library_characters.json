@@ -106,8 +106,8 @@
   "MC01_outfit_office_v2": {
    "kind": "outfit",
    "for": "MC01",
-   "status": "candidate",
-   "approved_by": null,
+   "status": "approved",
+   "approved_by": "user (Regi), thread message 'i approve this' 2026-12-21 00:37 UTC, right after the tightened-collar sheet (review/v15_outfit/office_outfit_v2_sheet_b.png, collar_before_after.png); design requested 2026-12-20 23:45 UTC with a reference turnaround",
    "date": "2026-12-21",
    "evidence": "owner request 2026-12-20 23:45 UTC with a front/side/back reference (\"lets change joes office outfit entirely, replace it with this, for a much cleaner look\"); design sheet review/v15_outfit/office_outfit_v2_sheet.png",
    "file": "MC01_outfit_office_v2/MC01_outfit_office_v2.blend",
