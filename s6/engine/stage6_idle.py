@@ -3,6 +3,7 @@
 #  * Gestures, looks, breathing, spine, hips, legs and foot-lock are untouched: the idle only replaces the arm pose that the approved
 #    Stage 2 walk layer blends its gestures FROM (loco_q), so every gesture eases out of the idle and back into it as before.
 #  * While he walks or turns, the take's own arm swing plays; the idle eases in/out over EASE frames on either side of a step.
+#  * An arm that carries a prop (stage6_hands carry) keeps the take's pose: the carry and its grip were solved on it.
 #  * Short pauses (< GAP frames) between two steps or two gestures play exactly as without the idle.
 #  * Default for numbered episodes from library_idles.json `default.from_episode` on. A scene can name an approved idle, or turn it off
 #    with "idle": "off". Held poses (sofa, bed) have their own arms and never use it. EP001 and fixtures keep their stance.
@@ -70,6 +71,11 @@ def rest_runs(w, gap=GAP):
     return out
 
 
+def carry_side(plan):
+    """the side whose arm carries a prop in this scene, or None."""
+    return (((plan.get('stage6') or {}).get('hands') or {}).get('carry') or {}).get('side')
+
+
 def fingers(spec):
     """the idle's finger rotations (frame 0; the clip holds them still) for rigs that have fingers."""
     M = json.load(open(spec['file'])); return {b: q for b, q in zip(M['bones'], M['rotation'][0]) if re.search(r'Hand(Thumb|Index|Middle|Ring|Pinky)\d$', b)}
@@ -94,7 +100,7 @@ def arm_layer(spec, plan):
         sp = [max((b - a).length for a, b in zip(pts[max(0, f - 1)], pts[min(len(pts) - 1, f + 1)])) * 30 / max(1, min(len(pts) - 1, f + 1) - max(0, f - 1)) for f in range(len(pts))]
         S = C41.S; clip = S.build_clip(C41.P2, C41.SEEDS['body'], plan['duration'], [(p['preset'], p['t']) for p in plan['body']['placements']], plan['body']['s1'], base='WALK')
         g = [S.side_weight(clip['env'], f / plan['fps']) for f in range(len(pts))]; sw = stand_weights(sp)
-        return {sd: [a * b for a, b in zip(sw, rest_runs([x.get(sd, 0.0) for x in g]))] for sd in ('Left', 'Right')}
+        return {sd: [0.0] * len(sw) if sd == carry_side(plan) else [a * b for a, b in zip(sw, rest_runs([x.get(sd, 0.0) for x in g]))] for sd in ('Left', 'Right')}
 
     def apply_arms(arm, carry_q, axes, arms, weight=None, loco_q=None):
         if st['w'] is None: st['w'] = weights(arm)
