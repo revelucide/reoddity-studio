@@ -34,4 +34,6 @@ check('verdict fails unmeasured clipping', not Q.cast_verdict(dict(wardrobe=dict
 check('verdict fails Joe too close to the boss', not Q.cast_verdict(dict(cast=[dict(id='b', min_clear_m=0.5, limit_m=C.CAST_CLEAR_M)]))['PASS'])
 check('belt stretch over the note level is a note, not a fail', (lambda v: v['PASS'] and v['notes'])(Q.cast_verdict(dict(wardrobe=dict(id='x', clip=ok_clip, band_stretch={'OUT_Belt': dict(max=1.13, frame=152, note_above=C.BAND_STRETCH_NOTE)})))))
 check('belt stretch under the note level adds no note', not Q.cast_verdict(dict(wardrobe=dict(id='x', clip=ok_clip, band_stretch={'OUT_Belt': dict(max=0.09, frame=118, note_above=C.BAND_STRETCH_NOTE)})))['notes'])
+v2 = C.resolve(dict(cast=[dict(id='CH02_boss_v2', pos=[2.1, -1.7], heading=-70, expression='fake-cheerful')]), copy.deepcopy(ENV))['cast'][0]
+check('boss v2 resolves, with his brows among the faces that take the expression', 'Boss_Brows' in v2['faces'] and v2['rig'] == 'Boss_Rig')
 print('ALL PASS' if not fails else f'{fails} FAILED'); sys.exit(1 if fails else 0)
