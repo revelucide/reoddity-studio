@@ -249,7 +249,8 @@ def compile_scene(P, env, OUT, timing_path):
     os.makedirs(OUT, exist_ok=True); sid = P['stage6']['scene']; P['_timing_path'] = timing_path; ensure_library()
     validate6(P)
     C41.LOCO_BLEND = P['locomotion']['take']['blend']
-    with carry_pose_at_heading_0(): body = C41.body_frames(P, f'{OUT}/{sid}_body_v2.pkl')   # v2: cache built with the heading-independent carry pose
+    import stage6_idle as IDLE; idle = P['stage6'].get('idle')                    # owner 2026-12-23: the library idle carries his arms while he stands
+    with carry_pose_at_heading_0(), IDLE.arm_layer(idle, P): body = C41.body_frames(P, f'{OUT}/{sid}_body_v2{IDLE.cache_tag(idle)}.pkl')   # v2: cache built with the heading-independent carry pose
     hold, pad, hold_rep = P['stage6'].get('hold_pose'), None, None
     import stage6_hands as HANDS; HP = P['stage6'].get('hands') or {}; CHAR = HANDS.rig_file(P, C41.CAND)   # O23: MC_01 v3.1 (hands) when the scene names it
     if hold:                                                             # O13: held library pose (sit/lie) built from his idle; bone matrices only
@@ -300,6 +301,7 @@ def compile_scene(P, env, OUT, timing_path):
     hands_rep, fingers, grips, case, ftrack = None, {}, [], None, dtrack
     if HP.get('rig'):                                                    # O23: fingers with no data hold the library RELAXED pose (= sculpted rest)
         for sd in ('Left', 'Right'): fingers.update(HANDS.hand_pose(HP['rig']['hand_poses'], HP['rig']['default_hand_pose'], sd))
+        if idle and not (dance or HP.get('carry')): fingers.update(IDLE.fingers(idle))   # soft idle fingers (a dance or carry drives its own)
         hands_rep = dict(rig=HP['rig']['id'], rig_sha256=HP['rig']['sha256'], textures=tex_rep, finger_bones=len(HANDS.finger_bones(arm)), default_hand_pose=HP['rig']['default_hand_pose'])
     if pad and hold.get('pad_follows_hands'): pad = HANDS.pads_follow_hands(arm, body['mats'], pad)   # O23: the pad rides with the hands
     held = []

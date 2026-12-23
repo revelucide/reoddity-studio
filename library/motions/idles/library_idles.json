@@ -1,0 +1,17 @@
+{
+ "schema": "reoddity_idle_index/1",
+ "about": "Joe's standing idles for Stage 6 (s6/engine/stage6_idle.py). The approved Stage 1 idle clips (stage1_approved/) are separate and unchanged.",
+ "default": {"idle": "JOE_IDLE_RELAXED_V2", "from_episode": 2, "decision": "owner 2026-12-23: default in new episodes; EP001 stays as uploaded"},
+ "idles": {
+  "JOE_IDLE_RELAXED_V2": {
+   "status": "approved",
+   "approved_by": "owner, 2026-12-23 16:18 UTC (project chat), as Joe's default idle in new episodes",
+   "file": "motions/idles/JOE_IDLE_RELAXED_V2/JOE_IDLE_RELAXED_V2.motion.json",
+   "sha256": "75026c209cd0087b3a9ee5dab1937914768d5326f065f25265d88f92fba234ec",
+   "source_clip_sha256": "51b3d6aae7092e5d4b9d2447fff0470f513e624f49699737cacb200f5a366291",
+   "frames": 240, "fps": 30, "loop": true,
+   "rig": "MC_01 v3.1 (hands); arm rotations also fit MC_01 v3 (same body bones)",
+   "intent": "Arms hang loosely at his sides with soft fingers; breathing and sway carried over from the approved IDLE_RELAXED clip"
+  }
+ }
+}
