@@ -8,8 +8,9 @@
 
 - EP001 and the benchmark fixture keep the stance they were made with.
 - In a scene: `"idle": "off"` keeps the walking take's arms; `"idle": "<id>"` picks an approved idle.
-- It changes only the arms, hands and fingers while he stands. Walking, gestures, looks, legs and foot-lock are untouched, and held poses (sofa, bed) never use it.
-- Not covered: walking, and small gestures that barely lift the arms, still use the approved Stage 2 carry pose (hands in front of the thighs).
+- It changes only the arms, hands and fingers. Looks, spine, legs, timing and foot-lock are untouched, and held poses (sofa, bed) never use it. An arm that carries a prop keeps its approved pose.
+- `default.arms` is `relaxed` (owner 2026-12-23): he also walks with the approved arm swing on top of the idle, and small gestures start from it. The higher a gesture lifts the arm, the more it keeps its approved pose. `"idle_arms": "standing"` in a scene limits the idle to standing.
+- The hands hang lower and wider than before, so a tight walk-in shot can fail the camera check. In the EP001 gym walk-in, `medium_full` fixed it.
 - The approved Stage 1 idles in `stage1_approved/` are unchanged.
 - `build_idle_motion.py` made the motion file from the approved clip `JOE_IDLE_RELAXED_V2.blend`.
 - Test: `python3 tests/stage6_idle/test_idle.py`
