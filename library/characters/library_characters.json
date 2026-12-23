@@ -162,6 +162,67 @@
    "supersedes": "MC01_outfit_office_v2_1 (kept, not changed)",
    "note": "Same design rebuilt as real garments: folded point collar that sits on the neck, one-piece shirt with set-in sleeves and rolled cuffs, straight pleated trousers, belt with loops and buckle, derby shoes. Cloth simulated once in the build and baked; no simulation in an episode. Use from EP002 on; EP001 stays as uploaded."
   },
+  "CH02_boss_v2": {
+   "kind": "character",
+   "status": "approved",
+   "approved_by": "user (Regi), decision card answer 'Approve the new look' 2026-12-23 18:22 UTC (card 'Approve the boss's new look for future episodes?'), after the before/after stills and the expressions sheet",
+   "date": "2026-12-23",
+   "evidence": "owner request 2026-12-23 17:35 UTC (\"now lets improve joes boss overall in quality, make the boss head balding with a little bit of hair beside, improve his facial structure and optimize his outfit\"); project files characters/boss/v2_candidate/ before/after stills and expressions sheet",
+   "file": "CH02_boss_v2/CH02_boss_v2.blend",
+   "sha256": "c29d992d29e9dd59797463196e72f59b1f45ebe43c88cca05ba6080bb4f40127",
+   "collection": "CH02_boss_v2",
+   "rig": "Boss_Rig",
+   "faces": [
+    "Boss_Face",
+    "Boss_Eyes",
+    "Boss_Mouth",
+    "Boss_Mustache",
+    "Boss_Brows"
+   ],
+   "expressions": {
+    "neutral": {},
+    "smug grin": {
+     "SMILE_L": 1.0,
+     "SMILE_R": 0.35,
+     "SQUINT_L": 0.85,
+     "SQUINT_R": 0.7,
+     "LID_DROOP_L": 0.45,
+     "LID_DROOP_R": 0.45,
+     "BROW_DOWN_R": 0.8,
+     "BROW_UP_L": 1.0,
+     "MOUTH_SHIFT_L": 1.0,
+     "SNEER_L": 0.5,
+     "LIP_PRESS": 0.4
+    },
+    "fake-cheerful": {
+     "SMILE_L": 1.0,
+     "SMILE_R": 1.0,
+     "BROW_UP_L": 1.0,
+     "BROW_UP_R": 1.0,
+     "BROW_INNER_UP_L": 0.5,
+     "BROW_INNER_UP_R": 0.5,
+     "WIDE_L": 0.5,
+     "WIDE_R": 0.5,
+     "LIPS_PART": 0.6,
+     "JAW_OPEN": 0.25
+    }
+   },
+   "head_attitude": {
+    "smug grin": [
+     7.0,
+     5.0
+    ],
+    "fake-cheerful": [
+     0.0,
+     -5.0
+    ]
+   },
+   "limits": "same facial limits as Joe; no lip-sync",
+   "intent": "the boss, same man: bald with short grey hair at the sides and back, grey brows and moustache, metal glasses, light blue dress shirt with buttoned cuffs and a pen in the pocket, dark red striped tie, belt with a brass buckle, pleated charcoal trousers, black shoes",
+   "build": "library/characters/build_boss_v2.py + boss_v2_outfit.py (CH02_boss and Joe base untouched; the cloth simulation makes a rebuild differ, so never replace the blend by a rebuild)",
+   "supersedes": "CH02_boss (kept as fallback, not changed)",
+   "note": "Use for new episodes; EP001 stays as uploaded. Standing pose (arms down) is stored on the rig."
+   },
   "REO_NPC_01": {
    "kind": "character",
    "status": "approved",
