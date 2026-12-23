@@ -1,7 +1,8 @@
 {
  "schema": "reoddity_idle_index/1",
  "about": "Joe's standing idles for Stage 6 (s6/engine/stage6_idle.py). The approved Stage 1 idle clips (stage1_approved/) are separate and unchanged.",
- "default": {"idle": "JOE_IDLE_RELAXED_V2", "from_episode": 2, "decision": "owner 2026-12-23: default in new episodes; EP001 stays as uploaded"},
+ "default": {"idle": "JOE_IDLE_RELAXED_V2", "from_episode": 2, "arms": "relaxed", "decision": "owner 2026-12-23: default in new episodes; EP001 stays as uploaded",
+  "arms_decision": "owner 2026-12-23 17:39 UTC: relaxed walk and small gestures from EP002 on"},
  "idles": {
   "JOE_IDLE_RELAXED_V2": {
    "status": "approved",
