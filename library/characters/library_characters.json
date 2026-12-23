@@ -161,6 +161,992 @@
    "build": "library/characters/build_office_v3.py (v1, v2, v2.1 and Joe base untouched)",
    "supersedes": "MC01_outfit_office_v2_1 (kept, not changed)",
    "note": "Same design rebuilt as real garments: folded point collar that sits on the neck, one-piece shirt with set-in sleeves and rolled cuffs, straight pleated trousers, belt with loops and buckle, derby shoes. Cloth simulated once in the build and baked; no simulation in an episode. Use from EP002 on; EP001 stays as uploaded."
+  },
+  "REO_NPC_01": {
+   "kind": "character",
+   "status": "approved",
+   "version": "1.1.0",
+   "approved_by": "user (Regi), chat message 2026-12-23 17:29 UTC (2026-12-24 01:29 SGT)",
+   "approval_quote": "now lets create a handoff zip to the projects that approve all of them as approved characters to on the asset library",
+   "date": "2026-12-24",
+   "file": "REO_NPC_01/REO_NPC_01.blend",
+   "sha256": "afdf740f043027db296acbcba84fb5aefce722a6f44601436d04e98d3bcdad29",
+   "bytes": 2603198,
+   "collection": "REO_NPC_01",
+   "role": "casual man",
+   "intent": "Man, brown cap, short beard, teal denim shirt, black jeans",
+   "tags": [
+    "street",
+    "casual"
+   ],
+   "height_m": 1.799,
+   "triangles": 5030,
+   "materials": [
+    "LIB_REO_NPC_01",
+    "LIB_REO_NPC_01_face"
+   ],
+   "pose": "A-pose rest, stored in relaxed idle pose",
+   "source": "REO_NPC_PACK v4 (20-npc-characters-pack-lowpoly.zip, sha256 cd78682d82ac8da5bedb1b89b8e026b674e0f33a1fdf204cc39bd534ac9fe54f)",
+   "rights": "unverified",
+   "rig": "REO_NPC_01_Rig",
+   "bones": 52,
+   "faces": [],
+   "expressions": {
+    "neutral": {}
+   },
+   "head_attitude": {
+    "neutral": [
+     -14.28,
+     -0.0
+    ]
+   },
+   "actions": [
+    "REO_NPC_01_Idle_loop",
+    "REO_NPC_01_Walk_loop_inplace"
+   ],
+   "walk_loop_speed_mps": 1.083,
+   "limits": "no face, blink, jaw or gaze controls; no lip-sync; keep to background or medium shots",
+   "known_issues": [],
+   "previous_sha256": "c35203b23cfe04c3e3403187987279b36f260103db36c791aa4753e52f2a37bb",
+   "change": "1.1.0: 52-bone rig, idle and walk clips added at the owner's request (\"rig the other 17 so we can integrate this seamlessly\", chat 2026-12-23 17:46 UTC). Design unchanged."
+  },
+  "REO_NPC_02": {
+   "kind": "character",
+   "status": "approved",
+   "version": "1.1.0",
+   "approved_by": "user (Regi), chat message 2026-12-23 17:29 UTC (2026-12-24 01:29 SGT)",
+   "approval_quote": "now lets create a handoff zip to the projects that approve all of them as approved characters to on the asset library",
+   "date": "2026-12-24",
+   "file": "REO_NPC_02/REO_NPC_02.blend",
+   "sha256": "527d35ed12affe12239c77909e393f4bcf970d0c3dcc2b37dd4b8b0d3fd5b969",
+   "bytes": 3763871,
+   "collection": "REO_NPC_02",
+   "role": "hoodie guy",
+   "intent": "Man, yellow hoodie with the hood up, black trousers",
+   "tags": [
+    "street",
+    "casual",
+    "young"
+   ],
+   "height_m": 1.815,
+   "triangles": 6434,
+   "materials": [
+    "LIB_REO_NPC_02",
+    "LIB_REO_NPC_02_face"
+   ],
+   "pose": "A-pose rest, stored in relaxed idle pose",
+   "source": "REO_NPC_PACK v4 (20-npc-characters-pack-lowpoly.zip, sha256 cd78682d82ac8da5bedb1b89b8e026b674e0f33a1fdf204cc39bd534ac9fe54f)",
+   "rights": "unverified",
+   "rig": "REO_NPC_02_Rig",
+   "bones": 52,
+   "faces": [],
+   "expressions": {
+    "neutral": {}
+   },
+   "head_attitude": {
+    "neutral": [
+     -17.18,
+     -0.0
+    ]
+   },
+   "actions": [
+    "REO_NPC_02_Idle_loop",
+    "REO_NPC_02_Walk_loop_inplace"
+   ],
+   "walk_loop_speed_mps": 1.048,
+   "limits": "no face, blink, jaw or gaze controls; no lip-sync; keep to background or medium shots",
+   "known_issues": [],
+   "previous_sha256": "b47ba9e72248ddca09bd38989dbd0d743533948c7c9e817278d3fdacd3e06435",
+   "change": "1.1.0: 52-bone rig, idle and walk clips added at the owner's request (\"rig the other 17 so we can integrate this seamlessly\", chat 2026-12-23 17:46 UTC). Design unchanged."
+  },
+  "REO_NPC_03": {
+   "kind": "character",
+   "status": "approved",
+   "version": "1.1.0",
+   "approved_by": "user (Regi), chat message 2026-12-23 17:29 UTC (2026-12-24 01:29 SGT)",
+   "approval_quote": "now lets create a handoff zip to the projects that approve all of them as approved characters to on the asset library",
+   "date": "2026-12-24",
+   "file": "REO_NPC_03/REO_NPC_03.blend",
+   "sha256": "6d41c2ff6f8c8a46e05c92c5d84f9fcf08bec6ff3f5e1152d04d8441796406a1",
+   "bytes": 4985027,
+   "collection": "REO_NPC_03",
+   "role": "older outdoorsman",
+   "intent": "Older man, grey beard, tan utility vest over a rust shirt, brown trousers",
+   "tags": [
+    "older",
+    "outdoor",
+    "neighbour"
+   ],
+   "height_m": 1.796,
+   "triangles": 7040,
+   "materials": [
+    "LIB_REO_NPC_03",
+    "LIB_REO_NPC_03_face"
+   ],
+   "pose": "A-pose rest, stored in relaxed idle pose",
+   "source": "REO_NPC_PACK v4 (20-npc-characters-pack-lowpoly.zip, sha256 cd78682d82ac8da5bedb1b89b8e026b674e0f33a1fdf204cc39bd534ac9fe54f)",
+   "rights": "unverified",
+   "rig": "REO_NPC_03_Rig",
+   "bones": 52,
+   "faces": [],
+   "expressions": {
+    "neutral": {}
+   },
+   "head_attitude": {
+    "neutral": [
+     -16.33,
+     -0.0
+    ]
+   },
+   "actions": [
+    "REO_NPC_03_Idle_loop",
+    "REO_NPC_03_Walk_loop_inplace"
+   ],
+   "walk_loop_speed_mps": 1.055,
+   "limits": "no face, blink, jaw or gaze controls; no lip-sync; keep to background or medium shots",
+   "known_issues": [],
+   "previous_sha256": "250809be39e945b6351551d228cf693c42db3e37423d45293ae5fef48acae4e9",
+   "change": "1.1.0: 52-bone rig, idle and walk clips added at the owner's request (\"rig the other 17 so we can integrate this seamlessly\", chat 2026-12-23 17:46 UTC). Design unchanged."
+  },
+  "REO_NPC_04": {
+   "kind": "character",
+   "status": "approved",
+   "version": "1.1.0",
+   "approved_by": "user (Regi), chat message 2026-12-23 17:29 UTC (2026-12-24 01:29 SGT)",
+   "approval_quote": "now lets create a handoff zip to the projects that approve all of them as approved characters to on the asset library",
+   "date": "2026-12-24",
+   "file": "REO_NPC_04/REO_NPC_04.blend",
+   "sha256": "8b9c351b2dd95383eba52d3f49f09c076be9cb72d346e534a8b0b62750a905fe",
+   "bytes": 2928986,
+   "collection": "REO_NPC_04",
+   "role": "leather jacket man",
+   "intent": "Man, short dark hair, brown leather jacket with fur collar and tie, grey trousers",
+   "tags": [
+    "pilot",
+    "detective",
+    "smart"
+   ],
+   "height_m": 1.821,
+   "triangles": 6898,
+   "materials": [
+    "LIB_REO_NPC_04",
+    "LIB_REO_NPC_04_face"
+   ],
+   "pose": "A-pose rest, stored in relaxed idle pose",
+   "source": "REO_NPC_PACK v4 (20-npc-characters-pack-lowpoly.zip, sha256 cd78682d82ac8da5bedb1b89b8e026b674e0f33a1fdf204cc39bd534ac9fe54f)",
+   "rights": "unverified",
+   "rig": "REO_NPC_04_Rig",
+   "bones": 52,
+   "faces": [],
+   "expressions": {
+    "neutral": {}
+   },
+   "head_attitude": {
+    "neutral": [
+     -20.73,
+     -0.0
+    ]
+   },
+   "actions": [
+    "REO_NPC_04_Idle_loop",
+    "REO_NPC_04_Walk_loop_inplace"
+   ],
+   "walk_loop_speed_mps": 1.062,
+   "limits": "no face, blink, jaw or gaze controls; no lip-sync; keep to background or medium shots",
+   "known_issues": [],
+   "previous_sha256": "76b3d10eb3ce8c4676462065f54da0215c1668b3e14fca5cb6b37e36e19a9b4b",
+   "change": "1.1.0: 52-bone rig, idle and walk clips added at the owner's request (\"rig the other 17 so we can integrate this seamlessly\", chat 2026-12-23 17:46 UTC). Design unchanged."
+  },
+  "REO_NPC_05": {
+   "kind": "character",
+   "status": "approved",
+   "version": "1.1.0",
+   "approved_by": "user (Regi), chat message 2026-12-23 17:29 UTC (2026-12-24 01:29 SGT)",
+   "approval_quote": "now lets create a handoff zip to the projects that approve all of them as approved characters to on the asset library",
+   "date": "2026-12-24",
+   "file": "REO_NPC_05/REO_NPC_05.blend",
+   "sha256": "c63df9b22c58a02c5810f9e0a3ebca5d5e850cc70c144561fa27054258cf9efb",
+   "bytes": 1953653,
+   "collection": "REO_NPC_05",
+   "role": "elderly gentleman",
+   "intent": "Elderly man, balding, blue blazer, white shirt, dark trousers",
+   "tags": [
+    "elderly",
+    "grandfather",
+    "smart"
+   ],
+   "height_m": 1.751,
+   "triangles": 7312,
+   "materials": [
+    "LIB_REO_NPC_05",
+    "LIB_REO_NPC_05_face"
+   ],
+   "pose": "A-pose rest, stored in relaxed idle pose",
+   "source": "REO_NPC_PACK v4 (20-npc-characters-pack-lowpoly.zip, sha256 cd78682d82ac8da5bedb1b89b8e026b674e0f33a1fdf204cc39bd534ac9fe54f)",
+   "rights": "unverified",
+   "rig": "REO_NPC_05_Rig",
+   "bones": 52,
+   "faces": [],
+   "expressions": {
+    "neutral": {}
+   },
+   "head_attitude": {
+    "neutral": [
+     -16.33,
+     -0.0
+    ]
+   },
+   "actions": [
+    "REO_NPC_05_Idle_loop",
+    "REO_NPC_05_Walk_loop_inplace"
+   ],
+   "walk_loop_speed_mps": 1.048,
+   "limits": "no face, blink, jaw or gaze controls; no lip-sync; keep to background or medium shots",
+   "known_issues": [],
+   "previous_sha256": "bff5f9cdc17c9b41599aa23a7405a8519643f7c83a4c417214572d224d12ddf1",
+   "change": "1.1.0: 52-bone rig, idle and walk clips added at the owner's request (\"rig the other 17 so we can integrate this seamlessly\", chat 2026-12-23 17:46 UTC). Design unchanged."
+  },
+  "REO_NPC_06": {
+   "kind": "character",
+   "status": "approved",
+   "version": "1.1.0",
+   "approved_by": "user (Regi), chat message 2026-12-23 17:29 UTC (2026-12-24 01:29 SGT)",
+   "approval_quote": "now lets create a handoff zip to the projects that approve all of them as approved characters to on the asset library",
+   "date": "2026-12-24",
+   "file": "REO_NPC_06/REO_NPC_06.blend",
+   "sha256": "2e9fb9f958c0c288bb007fffd08bdffe743c50808b4af066a30dfe85518d701c",
+   "bytes": 1876875,
+   "collection": "REO_NPC_06",
+   "role": "cardigan woman",
+   "intent": "Woman, blonde hair up, coral cardigan, grey scarf, cropped jeans",
+   "tags": [
+    "mother",
+    "teacher",
+    "casual"
+   ],
+   "height_m": 1.694,
+   "triangles": 7356,
+   "materials": [
+    "LIB_REO_NPC_06",
+    "LIB_REO_NPC_06_face"
+   ],
+   "pose": "A-pose rest, stored in relaxed idle pose",
+   "source": "REO_NPC_PACK v4 (20-npc-characters-pack-lowpoly.zip, sha256 cd78682d82ac8da5bedb1b89b8e026b674e0f33a1fdf204cc39bd534ac9fe54f)",
+   "rights": "unverified",
+   "rig": "REO_NPC_06_Rig",
+   "bones": 52,
+   "faces": [],
+   "expressions": {
+    "neutral": {}
+   },
+   "head_attitude": {
+    "neutral": [
+     -1.62,
+     -0.0
+    ]
+   },
+   "actions": [
+    "REO_NPC_06_Idle_loop",
+    "REO_NPC_06_Walk_loop_inplace"
+   ],
+   "walk_loop_speed_mps": 1.062,
+   "limits": "no face, blink, jaw or gaze controls; no lip-sync; keep to background or medium shots",
+   "known_issues": [],
+   "previous_sha256": "2f24f3c1878c71ff848c8c5eabeb2a1c36fd2da48d7b6aeb32145236ae2f3f5c",
+   "change": "1.1.0: 52-bone rig, idle and walk clips added at the owner's request (\"rig the other 17 so we can integrate this seamlessly\", chat 2026-12-23 17:46 UTC). Design unchanged. Jeans hidden under the cardigan tucked in by up to 14 mm so they do not show through when she walks."
+  },
+  "REO_NPC_07": {
+   "kind": "character",
+   "status": "approved",
+   "version": "1.1.0",
+   "approved_by": "user (Regi), chat message 2026-12-23 17:29 UTC (2026-12-24 01:29 SGT)",
+   "approval_quote": "now lets create a handoff zip to the projects that approve all of them as approved characters to on the asset library",
+   "date": "2026-12-24",
+   "file": "REO_NPC_07/REO_NPC_07.blend",
+   "sha256": "5fb2cdf8cfc4ebbc3418475d8db4be7bce7a308c0f8b6ad0fd25e44dfc9b4a92",
+   "bytes": 2430660,
+   "collection": "REO_NPC_07",
+   "role": "bob-hair woman, branded tee",
+   "intent": "Woman, brown bob, green REODDITY T-shirt, white trousers",
+   "tags": [
+    "casual",
+    "branded"
+   ],
+   "height_m": 1.717,
+   "triangles": 7173,
+   "materials": [
+    "LIB_REODDITY_print",
+    "LIB_REO_NPC_07",
+    "LIB_REO_NPC_07_face"
+   ],
+   "pose": "A-pose rest, stored in relaxed idle pose",
+   "source": "REO_NPC_PACK v4 (20-npc-characters-pack-lowpoly.zip, sha256 cd78682d82ac8da5bedb1b89b8e026b674e0f33a1fdf204cc39bd534ac9fe54f)",
+   "rights": "unverified",
+   "brand": {
+    "surface": "chest",
+    "text": "REODDITY",
+    "object": "REO_NPC_07_print"
+   },
+   "rig": "REO_NPC_07_Rig",
+   "bones": 52,
+   "faces": [],
+   "expressions": {
+    "neutral": {}
+   },
+   "head_attitude": {
+    "neutral": [
+     -16.87,
+     -0.0
+    ]
+   },
+   "actions": [
+    "REO_NPC_07_Idle_loop",
+    "REO_NPC_07_Walk_loop_inplace"
+   ],
+   "walk_loop_speed_mps": 1.028,
+   "limits": "no face, blink, jaw or gaze controls; no lip-sync; keep to background or medium shots",
+   "known_issues": [],
+   "previous_sha256": "9925e9bfb2f000aa87ca3ebc8b5fca35ca791d72170fc58fa0b55344c88908d3",
+   "change": "1.1.0: 52-bone rig, idle and walk clips added at the owner's request (\"rig the other 17 so we can integrate this seamlessly\", chat 2026-12-23 17:46 UTC). Design unchanged."
+  },
+  "REO_NPC_08": {
+   "kind": "character",
+   "status": "approved",
+   "version": "1.1.0",
+   "approved_by": "user (Regi), chat message 2026-12-23 17:29 UTC (2026-12-24 01:29 SGT)",
+   "approval_quote": "now lets create a handoff zip to the projects that approve all of them as approved characters to on the asset library",
+   "date": "2026-12-24",
+   "file": "REO_NPC_08/REO_NPC_08.blend",
+   "sha256": "e02f51439de23664fc6cb0720936fac8b591f0147f3565bbb8335eb518d909b6",
+   "bytes": 3024893,
+   "collection": "REO_NPC_08",
+   "role": "long-hair woman",
+   "intent": "Woman, long ash-blonde hair, mint shirt, light jeans",
+   "tags": [
+    "casual",
+    "office"
+   ],
+   "height_m": 1.706,
+   "triangles": 11693,
+   "materials": [
+    "LIB_REO_NPC_08",
+    "LIB_REO_NPC_08_face"
+   ],
+   "pose": "A-pose rest, stored in relaxed idle pose",
+   "source": "REO_NPC_PACK v4 (20-npc-characters-pack-lowpoly.zip, sha256 cd78682d82ac8da5bedb1b89b8e026b674e0f33a1fdf204cc39bd534ac9fe54f)",
+   "rights": "unverified",
+   "rig": "REO_NPC_08_Rig",
+   "bones": 52,
+   "faces": [],
+   "expressions": {
+    "neutral": {}
+   },
+   "head_attitude": {
+    "neutral": [
+     -10.67,
+     -0.0
+    ]
+   },
+   "actions": [
+    "REO_NPC_08_Idle_loop",
+    "REO_NPC_08_Walk_loop_inplace"
+   ],
+   "walk_loop_speed_mps": 1.035,
+   "limits": "no face, blink, jaw or gaze controls; no lip-sync; keep to background or medium shots",
+   "known_issues": [],
+   "previous_sha256": "c8df82ff8f9d7addd1dc042783cb2eb64817ea69028a45fd387c7fd09167ffc8",
+   "change": "1.1.0: 52-bone rig, idle and walk clips added at the owner's request (\"rig the other 17 so we can integrate this seamlessly\", chat 2026-12-23 17:46 UTC). Design unchanged."
+  },
+  "REO_NPC_09": {
+   "kind": "character",
+   "status": "approved",
+   "version": "1.1.0",
+   "approved_by": "user (Regi), chat message 2026-12-23 17:29 UTC (2026-12-24 01:29 SGT)",
+   "approval_quote": "now lets create a handoff zip to the projects that approve all of them as approved characters to on the asset library",
+   "date": "2026-12-24",
+   "file": "REO_NPC_09/REO_NPC_09.blend",
+   "sha256": "963e78fba81b83b09833d9b98ae9e88a1c3d277cee2251058d57c84001250c87",
+   "bytes": 3337144,
+   "collection": "REO_NPC_09",
+   "role": "flashy suit man",
+   "intent": "Man, goatee, burgundy suit, black shirt, gold chain",
+   "tags": [
+    "flashy",
+    "boss",
+    "nightlife"
+   ],
+   "height_m": 1.801,
+   "triangles": 25946,
+   "materials": [
+    "LIB_REO_NPC_09",
+    "LIB_REO_NPC_09_face"
+   ],
+   "pose": "A-pose rest, stored in relaxed idle pose",
+   "source": "REO_NPC_PACK v4 (20-npc-characters-pack-lowpoly.zip, sha256 cd78682d82ac8da5bedb1b89b8e026b674e0f33a1fdf204cc39bd534ac9fe54f)",
+   "rights": "unverified",
+   "rig": "REO_NPC_09_Rig",
+   "bones": 52,
+   "faces": [],
+   "expressions": {
+    "neutral": {}
+   },
+   "head_attitude": {
+    "neutral": [
+     -21.86,
+     -0.0
+    ]
+   },
+   "actions": [
+    "REO_NPC_09_Idle_loop",
+    "REO_NPC_09_Walk_loop_inplace"
+   ],
+   "walk_loop_speed_mps": 1.035,
+   "limits": "no face, blink, jaw or gaze controls; no lip-sync; keep to background or medium shots",
+   "known_issues": [
+    "JOE_DANCE_REF_01: hand clips the jacket up to 13.9 mm in 3 of 53 sampled frames"
+   ],
+   "previous_sha256": "88bce72459e35277566d62508fac3c838b98eaa10d18b29ead3154d0b3d8fc6c",
+   "change": "1.1.0: 52-bone rig, idle and walk clips added at the owner's request (\"rig the other 17 so we can integrate this seamlessly\", chat 2026-12-23 17:46 UTC). Design unchanged."
+  },
+  "REO_NPC_10": {
+   "kind": "character",
+   "status": "approved",
+   "version": "1.1.0",
+   "approved_by": "user (Regi), chat message 2026-12-23 17:29 UTC (2026-12-24 01:29 SGT)",
+   "approval_quote": "now lets create a handoff zip to the projects that approve all of them as approved characters to on the asset library",
+   "date": "2026-12-24",
+   "file": "REO_NPC_10/REO_NPC_10.blend",
+   "sha256": "cb72dc9a196d6d95f7b007c70984a2d7a4e04af2364692e5dd5df2c30724cb4f",
+   "bytes": 3646417,
+   "collection": "REO_NPC_10",
+   "role": "orange tee man",
+   "intent": "Heavy-set man, messy black hair, orange T-shirt, grey shorts",
+   "tags": [
+    "casual",
+    "comic"
+   ],
+   "height_m": 1.799,
+   "triangles": 24745,
+   "materials": [
+    "LIB_REO_NPC_10",
+    "LIB_REO_NPC_10_face"
+   ],
+   "pose": "A-pose rest, stored in relaxed idle pose",
+   "source": "REO_NPC_PACK v4 (20-npc-characters-pack-lowpoly.zip, sha256 cd78682d82ac8da5bedb1b89b8e026b674e0f33a1fdf204cc39bd534ac9fe54f)",
+   "rights": "unverified",
+   "rig": "REO_NPC_10_Rig",
+   "bones": 52,
+   "faces": [],
+   "expressions": {
+    "neutral": {}
+   },
+   "head_attitude": {
+    "neutral": [
+     -18.12,
+     -0.0
+    ]
+   },
+   "actions": [
+    "REO_NPC_10_Idle_loop",
+    "REO_NPC_10_Walk_loop_inplace"
+   ],
+   "walk_loop_speed_mps": 1.028,
+   "limits": "no face, blink, jaw or gaze controls; no lip-sync; keep to background or medium shots",
+   "known_issues": [
+    "JOE_DANCE_REF_01: hand enters the belly up to 49.5 mm in 27 of 53 sampled frames; do not use the dance until adjusted"
+   ],
+   "previous_sha256": "c8724f34175c0db27d35f7de3c1b0fde352b8b2ac1846b9f6e941216ef228df6",
+   "change": "1.1.0: 52-bone rig, idle and walk clips added at the owner's request (\"rig the other 17 so we can integrate this seamlessly\", chat 2026-12-23 17:46 UTC). Design unchanged."
+  },
+  "REO_NPC_11": {
+   "kind": "character",
+   "status": "approved",
+   "version": "1.1.0",
+   "approved_by": "user (Regi), chat message 2026-12-23 17:29 UTC (2026-12-24 01:29 SGT)",
+   "approval_quote": "now lets create a handoff zip to the projects that approve all of them as approved characters to on the asset library",
+   "date": "2026-12-24",
+   "file": "REO_NPC_11/REO_NPC_11.blend",
+   "sha256": "0b33bf1e44a0e8891cbc6d714f82d9a2b28d38ad0ef0d79adafbd483fc368271",
+   "bytes": 3916941,
+   "collection": "REO_NPC_11",
+   "role": "gym man, branded tank",
+   "intent": "Muscular bald man, grey REODDITY tank top, star-and-stripe trousers",
+   "tags": [
+    "gym",
+    "branded"
+   ],
+   "height_m": 1.796,
+   "triangles": 26479,
+   "materials": [
+    "LIB_REODDITY_print",
+    "LIB_REO_NPC_11",
+    "LIB_REO_NPC_11_face"
+   ],
+   "pose": "A-pose rest, stored in relaxed idle pose",
+   "source": "REO_NPC_PACK v4 (20-npc-characters-pack-lowpoly.zip, sha256 cd78682d82ac8da5bedb1b89b8e026b674e0f33a1fdf204cc39bd534ac9fe54f)",
+   "rights": "unverified",
+   "brand": {
+    "surface": "chest",
+    "text": "REODDITY",
+    "object": "REO_NPC_11_print"
+   },
+   "rig": "REO_NPC_11_Rig",
+   "bones": 52,
+   "faces": [],
+   "expressions": {
+    "neutral": {}
+   },
+   "head_attitude": {
+    "neutral": [
+     -16.33,
+     -0.0
+    ]
+   },
+   "actions": [
+    "REO_NPC_11_Idle_loop",
+    "REO_NPC_11_Walk_loop_inplace"
+   ],
+   "walk_loop_speed_mps": 1.041,
+   "limits": "no face, blink, jaw or gaze controls; no lip-sync; keep to background or medium shots",
+   "known_issues": [],
+   "previous_sha256": "cab878a62a49df093284482b1de365a9a6774e39222ec5da05b55f71c81606f8",
+   "change": "1.1.0: 52-bone rig, idle and walk clips added at the owner's request (\"rig the other 17 so we can integrate this seamlessly\", chat 2026-12-23 17:46 UTC). Design unchanged."
+  },
+  "REO_NPC_12": {
+   "kind": "character",
+   "status": "approved",
+   "version": "1.0.0",
+   "approved_by": "user (Regi), chat message 2026-12-23 17:29 UTC (2026-12-24 01:29 SGT)",
+   "approval_quote": "now lets create a handoff zip to the projects that approve all of them as approved characters to on the asset library",
+   "date": "2026-12-24",
+   "file": "REO_NPC_12/REO_NPC_12.blend",
+   "sha256": "96035f223d630876ee335ac19e64e2861b3f06afcdd999af8f9f2a7f4aa6683f",
+   "bytes": 3584601,
+   "collection": "REO_NPC_12",
+   "role": "red tee man, branded",
+   "intent": "Heavy-set man, short curly black hair, red REODDITY T-shirt, khaki cargo shorts",
+   "tags": [
+    "casual",
+    "friend",
+    "branded"
+   ],
+   "height_m": 1.795,
+   "triangles": 29360,
+   "materials": [
+    "LIB_REODDITY_print",
+    "LIB_REO_NPC_12",
+    "LIB_REO_NPC_12_face"
+   ],
+   "pose": "A-pose rest, stored in relaxed idle pose",
+   "source": "REO_NPC_PACK v4 (20-npc-characters-pack-lowpoly.zip, sha256 cd78682d82ac8da5bedb1b89b8e026b674e0f33a1fdf204cc39bd534ac9fe54f)",
+   "rights": "unverified",
+   "brand": {
+    "surface": "chest",
+    "text": "REODDITY",
+    "object": "REO_NPC_12_print"
+   },
+   "rig": "REO_NPC_12_Rig",
+   "bones": 52,
+   "faces": [],
+   "expressions": {
+    "neutral": {}
+   },
+   "head_attitude": {
+    "neutral": [
+     -15.75,
+     -0.0
+    ]
+   },
+   "actions": [
+    "REO_NPC_12_Idle_loop",
+    "REO_NPC_12_Walk_loop_inplace"
+   ],
+   "walk_loop_speed_mps": 1.041,
+   "limits": "no face, blink, jaw or gaze controls; no lip-sync; keep to background or medium shots",
+   "known_issues": [
+    "JOE_DANCE_REF_01: hand enters the belly up to 47.5 mm in 41 of 53 sampled frames; do not use the dance until adjusted"
+   ]
+  },
+  "REO_NPC_13": {
+   "kind": "character",
+   "status": "approved",
+   "version": "1.1.0",
+   "approved_by": "user (Regi), chat message 2026-12-23 17:29 UTC (2026-12-24 01:29 SGT)",
+   "approval_quote": "now lets create a handoff zip to the projects that approve all of them as approved characters to on the asset library",
+   "date": "2026-12-24",
+   "file": "REO_NPC_13/REO_NPC_13.blend",
+   "sha256": "8c627df4d2b26d0643ddf82fdd86f4d9d6c75ecb2f557488211749b5e3667902",
+   "bytes": 3499614,
+   "collection": "REO_NPC_13",
+   "role": "waistcoat man",
+   "intent": "Man, dark hair and beard, green waistcoat, black shirt and trousers",
+   "tags": [
+    "waiter",
+    "bartender",
+    "smart"
+   ],
+   "height_m": 1.796,
+   "triangles": 25316,
+   "materials": [
+    "LIB_REO_NPC_13",
+    "LIB_REO_NPC_13_face"
+   ],
+   "pose": "A-pose rest, stored in relaxed idle pose",
+   "source": "REO_NPC_PACK v4 (20-npc-characters-pack-lowpoly.zip, sha256 cd78682d82ac8da5bedb1b89b8e026b674e0f33a1fdf204cc39bd534ac9fe54f)",
+   "rights": "unverified",
+   "rig": "REO_NPC_13_Rig",
+   "bones": 52,
+   "faces": [],
+   "expressions": {
+    "neutral": {}
+   },
+   "head_attitude": {
+    "neutral": [
+     -16.33,
+     -0.0
+    ]
+   },
+   "actions": [
+    "REO_NPC_13_Idle_loop",
+    "REO_NPC_13_Walk_loop_inplace"
+   ],
+   "walk_loop_speed_mps": 1.055,
+   "limits": "no face, blink, jaw or gaze controls; no lip-sync; keep to background or medium shots",
+   "known_issues": [],
+   "previous_sha256": "bc7c9de40d279443c7400b3b7488e3697027c0487092f93b9b27a0080d696172",
+   "change": "1.1.0: 52-bone rig, idle and walk clips added at the owner's request (\"rig the other 17 so we can integrate this seamlessly\", chat 2026-12-23 17:46 UTC). Design unchanged."
+  },
+  "REO_NPC_14": {
+   "kind": "character",
+   "status": "approved",
+   "version": "1.1.0",
+   "approved_by": "user (Regi), chat message 2026-12-23 17:29 UTC (2026-12-24 01:29 SGT)",
+   "approval_quote": "now lets create a handoff zip to the projects that approve all of them as approved characters to on the asset library",
+   "date": "2026-12-24",
+   "file": "REO_NPC_14/REO_NPC_14.blend",
+   "sha256": "49b8169c0f8ac82beac4f5a07461749bd3654ea63efb17ddf26a073c44e99c95",
+   "bytes": 4014563,
+   "collection": "REO_NPC_14",
+   "role": "leopard jacket woman",
+   "intent": "Woman, blonde hair, leopard-print jacket, burgundy skirt, black boots",
+   "tags": [
+    "nightlife",
+    "fashion"
+   ],
+   "height_m": 1.796,
+   "triangles": 20774,
+   "materials": [
+    "LIB_REO_NPC_14",
+    "LIB_REO_NPC_14_face"
+   ],
+   "pose": "A-pose rest, stored in relaxed idle pose",
+   "source": "REO_NPC_PACK v4 (20-npc-characters-pack-lowpoly.zip, sha256 cd78682d82ac8da5bedb1b89b8e026b674e0f33a1fdf204cc39bd534ac9fe54f)",
+   "rights": "unverified",
+   "rig": "REO_NPC_14_Rig",
+   "bones": 52,
+   "faces": [],
+   "expressions": {
+    "neutral": {}
+   },
+   "head_attitude": {
+    "neutral": [
+     -12.89,
+     -0.0
+    ]
+   },
+   "actions": [
+    "REO_NPC_14_Idle_loop",
+    "REO_NPC_14_Walk_loop_inplace"
+   ],
+   "walk_loop_speed_mps": 1.103,
+   "limits": "no face, blink, jaw or gaze controls; no lip-sync; keep to background or medium shots",
+   "known_issues": [],
+   "previous_sha256": "14fb4cb894b2ab753ecc1f6c3953900a49f5998082114d5039cee6b34ad97f23",
+   "change": "1.1.0: 52-bone rig, idle and walk clips added at the owner's request (\"rig the other 17 so we can integrate this seamlessly\", chat 2026-12-23 17:46 UTC). Design unchanged."
+  },
+  "REO_NPC_15": {
+   "kind": "character",
+   "status": "approved",
+   "version": "1.1.0",
+   "approved_by": "user (Regi), chat message 2026-12-23 17:29 UTC (2026-12-24 01:29 SGT)",
+   "approval_quote": "now lets create a handoff zip to the projects that approve all of them as approved characters to on the asset library",
+   "date": "2026-12-24",
+   "file": "REO_NPC_15/REO_NPC_15.blend",
+   "sha256": "f73ccd5368156c58fab5b02a1291fdd58cb8768ce21448fa8a8af626629c7e44",
+   "bytes": 3163677,
+   "collection": "REO_NPC_15",
+   "role": "beanie man",
+   "intent": "Man, black beanie, moustache, blue zip hoodie, fingerless gloves, grey cargos",
+   "tags": [
+    "street",
+    "worker"
+   ],
+   "height_m": 1.801,
+   "triangles": 27411,
+   "materials": [
+    "LIB_REO_NPC_15",
+    "LIB_REO_NPC_15_face"
+   ],
+   "pose": "A-pose rest, stored in relaxed idle pose",
+   "source": "REO_NPC_PACK v4 (20-npc-characters-pack-lowpoly.zip, sha256 cd78682d82ac8da5bedb1b89b8e026b674e0f33a1fdf204cc39bd534ac9fe54f)",
+   "rights": "unverified",
+   "rig": "REO_NPC_15_Rig",
+   "bones": 52,
+   "faces": [],
+   "expressions": {
+    "neutral": {}
+   },
+   "head_attitude": {
+    "neutral": [
+     -23.09,
+     -0.0
+    ]
+   },
+   "actions": [
+    "REO_NPC_15_Idle_loop",
+    "REO_NPC_15_Walk_loop_inplace"
+   ],
+   "walk_loop_speed_mps": 1.055,
+   "limits": "no face, blink, jaw or gaze controls; no lip-sync; keep to background or medium shots",
+   "known_issues": [],
+   "previous_sha256": "fa362de7e889073799bf9f681b0a0b4b42d8fd506277efeccca82b3ff93f9a94",
+   "change": "1.1.0: 52-bone rig, idle and walk clips added at the owner's request (\"rig the other 17 so we can integrate this seamlessly\", chat 2026-12-23 17:46 UTC). Design unchanged."
+  },
+  "REO_NPC_16": {
+   "kind": "character",
+   "status": "approved",
+   "version": "1.1.0",
+   "approved_by": "user (Regi), chat message 2026-12-23 17:29 UTC (2026-12-24 01:29 SGT)",
+   "approval_quote": "now lets create a handoff zip to the projects that approve all of them as approved characters to on the asset library",
+   "date": "2026-12-24",
+   "file": "REO_NPC_16/REO_NPC_16.blend",
+   "sha256": "ed5618fdc697b358d6dd7c7621246e49288e35825e0dc74da86e37bb6af961e8",
+   "bytes": 3684534,
+   "collection": "REO_NPC_16",
+   "role": "camo vest man",
+   "intent": "Man, orange cap, full beard, tattooed arms, camouflage vest and trousers",
+   "tags": [
+    "outdoor",
+    "hunter",
+    "rural"
+   ],
+   "height_m": 1.801,
+   "triangles": 25198,
+   "materials": [
+    "LIB_REO_NPC_16",
+    "LIB_REO_NPC_16_face"
+   ],
+   "pose": "A-pose rest, stored in relaxed idle pose",
+   "source": "REO_NPC_PACK v4 (20-npc-characters-pack-lowpoly.zip, sha256 cd78682d82ac8da5bedb1b89b8e026b674e0f33a1fdf204cc39bd534ac9fe54f)",
+   "rights": "unverified",
+   "rig": "REO_NPC_16_Rig",
+   "bones": 52,
+   "faces": [],
+   "expressions": {
+    "neutral": {}
+   },
+   "head_attitude": {
+    "neutral": [
+     -23.09,
+     -0.0
+    ]
+   },
+   "actions": [
+    "REO_NPC_16_Idle_loop",
+    "REO_NPC_16_Walk_loop_inplace"
+   ],
+   "walk_loop_speed_mps": 1.055,
+   "limits": "no face, blink, jaw or gaze controls; no lip-sync; keep to background or medium shots",
+   "known_issues": [],
+   "previous_sha256": "472cfede0bc70d9bcb9b637fcb854a5dc5cd96379e9ea59b863e4bbb268d1183",
+   "change": "1.1.0: 52-bone rig, idle and walk clips added at the owner's request (\"rig the other 17 so we can integrate this seamlessly\", chat 2026-12-23 17:46 UTC). Design unchanged."
+  },
+  "REO_NPC_17": {
+   "kind": "character",
+   "status": "approved",
+   "version": "1.0.0",
+   "approved_by": "user (Regi), chat message 2026-12-23 17:29 UTC (2026-12-24 01:29 SGT)",
+   "approval_quote": "now lets create a handoff zip to the projects that approve all of them as approved characters to on the asset library",
+   "date": "2026-12-24",
+   "file": "REO_NPC_17/REO_NPC_17.blend",
+   "sha256": "59c3d809d240169c1d7dbe9efb9fd110ef1885460c32e4fe559311b530079e7f",
+   "bytes": 3700010,
+   "collection": "REO_NPC_17",
+   "role": "biker woman",
+   "intent": "Woman, braided hair, red studded sleeveless jacket, tattooed arms, ripped jeans, boots",
+   "tags": [
+    "biker",
+    "street"
+   ],
+   "height_m": 1.792,
+   "triangles": 32346,
+   "materials": [
+    "LIB_REO_NPC_17",
+    "LIB_REO_NPC_17_face"
+   ],
+   "pose": "A-pose rest, stored in relaxed idle pose",
+   "source": "REO_NPC_PACK v4 (20-npc-characters-pack-lowpoly.zip, sha256 cd78682d82ac8da5bedb1b89b8e026b674e0f33a1fdf204cc39bd534ac9fe54f)",
+   "rights": "unverified",
+   "rig": "REO_NPC_17_Rig",
+   "bones": 52,
+   "faces": [],
+   "expressions": {
+    "neutral": {}
+   },
+   "head_attitude": {
+    "neutral": [
+     -10.74,
+     -0.0
+    ]
+   },
+   "actions": [
+    "REO_NPC_17_Idle_loop",
+    "REO_NPC_17_Walk_loop_inplace"
+   ],
+   "walk_loop_speed_mps": 1.083,
+   "limits": "no face, blink, jaw or gaze controls; no lip-sync; keep to background or medium shots",
+   "known_issues": []
+  },
+  "REO_NPC_18": {
+   "kind": "character",
+   "status": "approved",
+   "version": "1.0.0",
+   "approved_by": "user (Regi), chat message 2026-12-23 17:29 UTC (2026-12-24 01:29 SGT)",
+   "approval_quote": "now lets create a handoff zip to the projects that approve all of them as approved characters to on the asset library",
+   "date": "2026-12-24",
+   "file": "REO_NPC_18/REO_NPC_18.blend",
+   "sha256": "7f1dda3763f6d90ba999337374a6b936de9cd1fac4f8cc9ca371ec6aba6a2bbe",
+   "bytes": 3086933,
+   "collection": "REO_NPC_18",
+   "role": "police officer, peaked cap",
+   "intent": "Male police officer, peaked cap, tie, long sleeves, duty belt",
+   "tags": [
+    "police"
+   ],
+   "height_m": 1.796,
+   "triangles": 28831,
+   "materials": [
+    "LIB_REO_NPC_18",
+    "LIB_REO_NPC_18_face"
+   ],
+   "pose": "A-pose rest, stored in relaxed idle pose",
+   "source": "REO_NPC_PACK v4 (20-npc-characters-pack-lowpoly.zip, sha256 cd78682d82ac8da5bedb1b89b8e026b674e0f33a1fdf204cc39bd534ac9fe54f)",
+   "rights": "unverified",
+   "rig": "REO_NPC_18_Rig",
+   "bones": 52,
+   "faces": [],
+   "expressions": {
+    "neutral": {}
+   },
+   "head_attitude": {
+    "neutral": [
+     -17.14,
+     -0.0
+    ]
+   },
+   "actions": [
+    "REO_NPC_18_Idle_loop",
+    "REO_NPC_18_Walk_loop_inplace"
+   ],
+   "walk_loop_speed_mps": 1.076,
+   "limits": "no face, blink, jaw or gaze controls; no lip-sync; keep to background or medium shots",
+   "known_issues": [
+    "JOE_DANCE_REF_01: hand clips up to 45.3 mm in 2 of 53 sampled frames"
+   ]
+  },
+  "REO_NPC_19": {
+   "kind": "character",
+   "status": "approved",
+   "version": "1.1.0",
+   "approved_by": "user (Regi), chat message 2026-12-23 17:29 UTC (2026-12-24 01:29 SGT)",
+   "approval_quote": "now lets create a handoff zip to the projects that approve all of them as approved characters to on the asset library",
+   "date": "2026-12-24",
+   "file": "REO_NPC_19/REO_NPC_19.blend",
+   "sha256": "a4f45e9cc9de51af72aa8e1706423a8c4bc83d55f589bfe8c5790902eafd813a",
+   "bytes": 3363695,
+   "collection": "REO_NPC_19",
+   "role": "police officer, bald",
+   "intent": "Male police officer, bald, black beard, short sleeves, duty belt",
+   "tags": [
+    "police"
+   ],
+   "height_m": 1.801,
+   "triangles": 33375,
+   "materials": [
+    "LIB_REO_NPC_19",
+    "LIB_REO_NPC_19_face"
+   ],
+   "pose": "A-pose rest, stored in relaxed idle pose",
+   "source": "REO_NPC_PACK v4 (20-npc-characters-pack-lowpoly.zip, sha256 cd78682d82ac8da5bedb1b89b8e026b674e0f33a1fdf204cc39bd534ac9fe54f)",
+   "rights": "unverified",
+   "rig": "REO_NPC_19_Rig",
+   "bones": 52,
+   "faces": [],
+   "expressions": {
+    "neutral": {}
+   },
+   "head_attitude": {
+    "neutral": [
+     -21.86,
+     -0.0
+    ]
+   },
+   "actions": [
+    "REO_NPC_19_Idle_loop",
+    "REO_NPC_19_Walk_loop_inplace"
+   ],
+   "walk_loop_speed_mps": 1.055,
+   "limits": "no face, blink, jaw or gaze controls; no lip-sync; keep to background or medium shots",
+   "known_issues": [],
+   "previous_sha256": "d7c6ca38d9a9330b5228e5af4c8f378f57ba4f15a770f7f930c7064af05bc882",
+   "change": "1.1.0: 52-bone rig, idle and walk clips added at the owner's request (\"rig the other 17 so we can integrate this seamlessly\", chat 2026-12-23 17:46 UTC). Design unchanged."
+  },
+  "REO_NPC_20": {
+   "kind": "character",
+   "status": "approved",
+   "version": "1.1.0",
+   "approved_by": "user (Regi), chat message 2026-12-23 17:29 UTC (2026-12-24 01:29 SGT)",
+   "approval_quote": "now lets create a handoff zip to the projects that approve all of them as approved characters to on the asset library",
+   "date": "2026-12-24",
+   "file": "REO_NPC_20/REO_NPC_20.blend",
+   "sha256": "72b339f0c87f817aea036856262d7fdc1986e0aec04dafe6b52b4438b0aad554",
+   "bytes": 3229396,
+   "collection": "REO_NPC_20",
+   "role": "police officer, woman",
+   "intent": "Female police officer, dark hair tied back, short sleeves, baton on the belt",
+   "tags": [
+    "police"
+   ],
+   "height_m": 1.7,
+   "triangles": 28300,
+   "materials": [
+    "LIB_REO_NPC_20",
+    "LIB_REO_NPC_20_face"
+   ],
+   "pose": "A-pose rest, stored in relaxed idle pose",
+   "source": "REO_NPC_PACK v4 (20-npc-characters-pack-lowpoly.zip, sha256 cd78682d82ac8da5bedb1b89b8e026b674e0f33a1fdf204cc39bd534ac9fe54f)",
+   "rights": "unverified",
+   "rig": "REO_NPC_20_Rig",
+   "bones": 52,
+   "faces": [],
+   "expressions": {
+    "neutral": {}
+   },
+   "head_attitude": {
+    "neutral": [
+     -19.95,
+     -0.0
+    ]
+   },
+   "actions": [
+    "REO_NPC_20_Idle_loop",
+    "REO_NPC_20_Walk_loop_inplace"
+   ],
+   "walk_loop_speed_mps": 0.994,
+   "limits": "no face, blink, jaw or gaze controls; no lip-sync; keep to background or medium shots",
+   "known_issues": [],
+   "previous_sha256": "a814bb6c3768bb9ebbcae037c2e413ce5fe3e7b064956db1bca9950c11f81b14",
+   "change": "1.1.0: 52-bone rig, idle and walk clips added at the owner's request (\"rig the other 17 so we can integrate this seamlessly\", chat 2026-12-23 17:46 UTC). Design unchanged."
   }
  }
 }
