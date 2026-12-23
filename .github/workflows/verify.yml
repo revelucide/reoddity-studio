@@ -1,5 +1,9 @@
 name: verify-protected-assets
-on: [pull_request, push]
+on:
+  pull_request:
+    # labeled/unlabeled: the approved-change gate must be re-evaluated when the owner adds or removes the label
+    types: [opened, synchronize, reopened, labeled, unlabeled]
+  push:
 permissions: { contents: read }
 jobs:
   lock:
