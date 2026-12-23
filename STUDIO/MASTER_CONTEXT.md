@@ -13,6 +13,7 @@ An original animated short-form studio. It turns a **user-approved script + user
 | Asset | Where | Status |
 |---|---|---|
 | **MC_01 v3 (T2 hem settings)**: Joe's master | `MC01_v3/` (blend, fbx, glb + 20 textures) | Approved master, immutable |
+| **Yuna V4.1**: canonical static character design | [`APPROVED_ASSETS/CHARACTERS/YUNA/`](APPROVED_ASSETS/CHARACTERS/YUNA/CHARACTER_MASTER.md) (records; binaries in project file storage) | Approved 2026-12-23, immutable; no rig yet, not usable in episodes |
 | Accepted locomotion + IK foot-lock | root scripts in `frozen/accepted_loco.sha256` | Accepted, immutable |
 | Animation libraries | Stage 1 (21 clips), Stage 2 (33 clips = 24 presets + 5 combos + 4 walk tests), Stage 3B face (23 clips, 34 shape keys) | Approved by your later briefs (see APPROVAL_RULES) |
 | Production engines | Stage 4, 4.1, 5 (frozen), 5.1 look (inside the release), Stage 6 (development only) | See ENGINE |

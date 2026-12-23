@@ -50,7 +50,9 @@ New environments and new characters have their own gate sequences and release ga
 | Stage 3C lip-sync | skipped/deferred | — | Stage 4 approval; this brief |
 | MC_01 v4 / v4-Face | **not authorised** | — | Stage 1–3 briefs |
 | New environment and new character playbooks | approved as policy | **4 Dec 2026** | owner approval in chat; PR #3 merged |
+| Yuna V4.1 static character model | approved, canonical design; rigging and animation not yet authorised | **23 Dec 2026** | owner approval in chat; Yuna approval log |
 
 Per-asset logs:
 - Joe: `APPROVED_ASSETS/CHARACTERS/MC_01_JOE/APPROVAL_RECORDS/APPROVAL_LOG.md`
+- Yuna: `APPROVED_ASSETS/CHARACTERS/YUNA/APPROVAL_RECORDS/APPROVAL_LOG.md`
 - Warm Studio: `APPROVED_ASSETS/ENVIRONMENTS/ENV_WARM_STUDIO_v1.0/APPROVAL_RECORDS/APPROVAL_LOG.md`
