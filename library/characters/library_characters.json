@@ -145,8 +145,8 @@
   "MC01_outfit_office_v3": {
    "kind": "outfit",
    "for": "MC01",
-   "status": "candidate",
-   "approved_by": null,
+   "status": "approved",
+   "approved_by": "user (Regi), decision card answer 'Approve v3' 2026-12-23 13:11 UTC, after review/office_outfit_v3/ office_stills_v3.png, collar_before_after.png, outfit_before_after.png",
    "date": "2026-12-23",
    "evidence": "owner request 2026-12-23 (\"lets open joes office outfit and have it optimized\", biggest complaint: \"the collar\"); review/office_outfit_v3/ before/after sheets and office stills",
    "file": "MC01_outfit_office_v3/MC01_outfit_office_v3.blend",
@@ -160,7 +160,7 @@
    "intent": "Joe's office look v3 (same design): pale grey-green dress shirt, sleeves rolled below the elbow, slim black tie, taupe straight trousers with a pressed crease, dark brown belt, black shoes",
    "build": "library/characters/build_office_v3.py (v1, v2, v2.1 and Joe base untouched)",
    "supersedes": "MC01_outfit_office_v2_1 (kept, not changed)",
-   "note": "Same design rebuilt as real garments: folded point collar that sits on the neck, one-piece shirt with set-in sleeves and rolled cuffs, straight pleated trousers, belt with loops and buckle, derby shoes. Cloth simulated once in the build and baked; no simulation in an episode. Status -> approved only on the owner's OK."
+   "note": "Same design rebuilt as real garments: folded point collar that sits on the neck, one-piece shirt with set-in sleeves and rolled cuffs, straight pleated trousers, belt with loops and buckle, derby shoes. Cloth simulated once in the build and baked; no simulation in an episode. Use from EP002 on; EP001 stays as uploaded."
   }
  }
 }
