@@ -149,7 +149,7 @@ def caption_cuts(ep, W, T):
             if c >= W[k]['t1'] - 1.0: raise StageFail(f"cut_after_caption: {W[k]['id']} would be shorter than 1 s")
             W[k]['t0'] = W[k - 1]['t1'] = c
     return W
-def library_files(): R = os.path.dirname(os.path.dirname(ENGINE)); return [f for f in (f'{R}/library/expressions/library_expressions.json', f'{R}/library/props/library_props.json', f'{R}/library/graphics/library_graphics.json', f'{R}/library/characters/library_characters.json', f'{R}/library/poses/library_poses.json') if os.path.exists(f)]
+def library_files(): R = os.path.dirname(os.path.dirname(ENGINE)); return [f for f in (f'{R}/library/expressions/library_expressions.json', f'{R}/library/props/library_props.json', f'{R}/library/graphics/library_graphics.json', f'{R}/library/characters/library_characters.json', f'{R}/library/poses/library_poses.json', f'{R}/library/motions/idles/library_idles.json') if os.path.exists(f)]
 def k_assembly(E): return DM.key('assembly', engine_version(), E.st['stages']['STORY_PLANNING']['key'], E.st['stages']['ASSET_RESOLUTION']['key'], E.ep['scenes'], files=library_files())
 def s_assembly(E):
     import stage6_episode_planner as EPL, stage6_scene_assembler as SA
@@ -181,6 +181,10 @@ def s_assembly(E):
             import stage6_pose_hold as PH
             try: P['stage6']['hold_pose'] = PH.resolve(sc)
             except PH.PoseRejected as e: raise StageFail(f'{sc["id"]}: hold pose rejected: {e}')
+        import stage6_idle as IDLE                                       # his default standing idle (new episodes), or the scene's own choice
+        try: idle = IDLE.resolve(sc, E.ep['episode_id'])
+        except IDLE.IdleRejected as e: raise StageFail(f'{sc["id"]}: idle rejected: {e}')
+        if idle: P['stage6']['idle'] = idle
         if sc.get('character_rig') or sc.get('carry') or (sc.get('hold_pose') or {}).get('grip'):   # O23: MC_01 v3.1 hands (rig, carry, finger grips)
             import stage6_hands as HANDS
             try: P['stage6']['hands'] = HANDS.resolve(sc)

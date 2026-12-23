@@ -43,5 +43,8 @@ Files: `MC01_v3_UB_stage1_clips.blend`, `.glb`, `.json` (+ build/QA tooling), fr
 - Fastest motion is the eased backhand flicks (≤ 519°/s, speed jump ≤ 200°/s per frame).
 - Accepted heel lift with weight shifts (3.8 mm).
 
+## Default standing idle · `library/motions/idles/` · approved 2026-12-23
+`JOE_IDLE_RELAXED_V2` (240-frame loop, arms hanging loosely) is Joe's default stance in numbered episodes from EP002. EP001 keeps its own. Stage 6 applies it to the arms, hands and fingers while he stands (`s6/engine/stage6_idle.py`); the Stage 1 idles above are unchanged. Details: `library/motions/idles/README.md`.
+
 ## How engines use them
 Stage 4/4.1 choose clips by story beat (gesture scoring, no repetition, deliberate stillness). Stage 5/6 layer them on the walking take. Clip choice is deterministic (seeded).
