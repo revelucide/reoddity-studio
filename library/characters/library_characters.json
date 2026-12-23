@@ -121,6 +121,26 @@
    "intent": "Joe's office look v2: pale grey-green dress shirt, sleeves rolled below the elbow, slim black tie, taupe straight trousers with a pressed crease, dark brown belt, black shoes",
    "build": "library/characters/build_office_v2.py (v1 and Joe base untouched); cloth detail reads rest_position so it stays on the cloth",
    "supersedes": "MC01_outfit_office (kept, not changed)"
+  },
+  "MC01_outfit_office_v2_1": {
+   "kind": "outfit",
+   "for": "MC01",
+   "status": "candidate",
+   "approved_by": null,
+   "date": "2026-12-21",
+   "evidence": "owner request 2026-12-20 23:45 UTC with a front/side/back reference (\"lets change joes office outfit entirely, replace it with this, for a much cleaner look\"); design sheet review/v15_outfit/office_outfit_v2_sheet.png",
+   "file": "MC01_outfit_office_v2_1/MC01_outfit_office_v2_1.blend",
+   "sha256": "35bb0d5ac9fb3931017bc1ded2477c5e3dea89217a4c5c5afcc3a059c9daaf7e",
+   "collection": "OUTFIT_office_v2_1",
+   "hides": [
+    "TShirt",
+    "Shorts",
+    "Shoes"
+   ],
+   "intent": "Joe's office look v2: pale grey-green dress shirt, sleeves rolled below the elbow, slim black tie, taupe straight trousers with a pressed crease, dark brown belt, black shoes",
+   "build": "library/characters/build_office_v2.py (v1 and Joe base untouched); cloth detail reads rest_position so it stays on the cloth",
+   "supersedes": "MC01_outfit_office_v2 (kept, not changed)",
+   "note": "v2 + shoulder_follow (shirt shoulder tops take the neck skin weights, raised up to 8 mm): no skin through the shoulder beside the collar (preview v15 defect). Collar, tie, sleeves, trousers, belt, shoes identical to v2. Status -> approved only on the owner's OK of review/v16_collar_fix/."
   }
  }
 }
