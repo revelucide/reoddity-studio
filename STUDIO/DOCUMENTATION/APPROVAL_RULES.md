@@ -49,10 +49,12 @@ New environments and new characters have their own gate sequences and release ga
 | Stage 6 engine | authorised for development and testing only; no episode accepted | Nov 2026 | Stage 6 brief; `s6/STAGE6_QA_REPORT.md` |
 | Stage 3C lip-sync | skipped/deferred | — | Stage 4 approval; this brief |
 | MC_01 v4 / v4-Face | **not authorised** | — | Stage 1–3 briefs |
+| REO_NPC_01 to REO_NPC_20 background characters | approved as library characters | 24 Dec 2026 (SGT) | `STUDIO/APPROVED_ASSETS/CHARACTERS/REO_NPC_PACK/APPROVAL_RECORDS/APPROVAL_LOG.md` |
 | New environment and new character playbooks | approved as policy | **4 Dec 2026** | owner approval in chat; PR #3 merged |
 | Yuna V4.1 static character model | approved, canonical design; rigging and animation not yet authorised | **23 Dec 2026** | owner approval in chat; Yuna approval log |
 
 Per-asset logs:
 - Joe: `APPROVED_ASSETS/CHARACTERS/MC_01_JOE/APPROVAL_RECORDS/APPROVAL_LOG.md`
 - Yuna: `APPROVED_ASSETS/CHARACTERS/YUNA/APPROVAL_RECORDS/APPROVAL_LOG.md`
+- Background characters: `APPROVED_ASSETS/CHARACTERS/REO_NPC_PACK/APPROVAL_RECORDS/APPROVAL_LOG.md`
 - Warm Studio: `APPROVED_ASSETS/ENVIRONMENTS/ENV_WARM_STUDIO_v1.0/APPROVAL_RECORDS/APPROVAL_LOG.md`

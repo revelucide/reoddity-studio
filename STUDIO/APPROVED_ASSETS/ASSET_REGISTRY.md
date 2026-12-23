@@ -29,6 +29,7 @@ Status words: **Approved / Released / Frozen / Accepted** (with evidence), **Can
 | ENV-WS-MANIFEST | ENV_WARM_STUDIO_v1.0_manifest.json | Release manifest | 1.0.0 | Released | `releases/ENV_WARM_STUDIO_v1.0_manifest.json` | `14b26531612b6209b3d70ef7988dd2dc6744b3ef706daaa023a7e5096ae765d2` | — | release | Read-only |
 | GYMDAY-5.1-MP4 | MC01_STAGE5_1_GymDay_Refined.mp4 | Approved reference video | 5.1 | Approved final (540×960, 30 fps, 891 f, 29.7 s) | `s51/out/MC01_STAGE5_1_GymDay_Refined.mp4` | `93b98142130d5d31446fc9023ae8045a80c5a38102a3e582c2d1b4b9b9e5175f` | release gym scene | release manifest final_video hash (matches) | Unchanged forever |
 | ENG-S6 | Stage 6 episode engine | Engine | dev (2026-11-30) | Authorised for development/testing; no episode accepted | `s6/engine/` | s6/STAGE6_PRODUCTION_MANIFEST.json (engine file hashes) | Stages 4–5.1, ENV release | Stage 6 brief; STAGE6_QA_REPORT.md | Not production-approved |
+| REO-NPC-PACK | REO_NPC_01 to REO_NPC_20 | Character (background) | 1.1.0 | Approved (all 20 rigged and castable) | `library/characters/REO_NPC_NN/` | per file: `library/characters/library_characters.json` | none | CHARACTERS/REO_NPC_PACK/APPROVAL_RECORDS/APPROVAL_LOG.md | Usage rights unverified; changes = new version |
 
 ## Reference media
 10 curated review and approval visuals (Stage 1/2/3B reels, v3 hem and walk evidence, GymDay final, Warm Studio sheets) with checksums: [`REFERENCE_MEDIA.md`](REFERENCE_MEDIA.md). Working frames and per-clip segments are deliberately not catalogued.

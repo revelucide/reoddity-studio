@@ -15,6 +15,26 @@
  ],
  "bone_maps": [
   "bone_maps/MC01_v3_1.json",
-  "bone_maps/CH02_boss.json"
+  "bone_maps/CH02_boss.json",
+  "bone_maps/REO_NPC_01.json",
+  "bone_maps/REO_NPC_02.json",
+  "bone_maps/REO_NPC_03.json",
+  "bone_maps/REO_NPC_04.json",
+  "bone_maps/REO_NPC_05.json",
+  "bone_maps/REO_NPC_06.json",
+  "bone_maps/REO_NPC_07.json",
+  "bone_maps/REO_NPC_08.json",
+  "bone_maps/REO_NPC_09.json",
+  "bone_maps/REO_NPC_10.json",
+  "bone_maps/REO_NPC_11.json",
+  "bone_maps/REO_NPC_12.json",
+  "bone_maps/REO_NPC_13.json",
+  "bone_maps/REO_NPC_14.json",
+  "bone_maps/REO_NPC_15.json",
+  "bone_maps/REO_NPC_16.json",
+  "bone_maps/REO_NPC_17.json",
+  "bone_maps/REO_NPC_18.json",
+  "bone_maps/REO_NPC_19.json",
+  "bone_maps/REO_NPC_20.json"
  ]
 }
