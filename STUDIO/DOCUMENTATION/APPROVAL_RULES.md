@@ -51,6 +51,7 @@ New environments and new characters have their own gate sequences and release ga
 | MC_01 v4 / v4-Face | **not authorised** | — | Stage 1–3 briefs |
 | REO_NPC_01 to REO_NPC_20 background characters | approved as library characters | 24 Dec 2026 (SGT) | `STUDIO/APPROVED_ASSETS/CHARACTERS/REO_NPC_PACK/APPROVAL_RECORDS/APPROVAL_LOG.md` |
 | New environment and new character playbooks | approved as policy | **4 Dec 2026** | owner approval in chat; PR #3 merged |
+| Camera direction guide (`CAMERA_DIRECTION.md`) | adopted as standing workflow for all current and future animation projects; adds no approval gate | **24 Dec 2026** | owner request in chat |
 | Yuna V4.1 static character model | approved, canonical design; rigging and animation not yet authorised | **23 Dec 2026** | owner approval in chat; Yuna approval log |
 
 Per-asset logs:

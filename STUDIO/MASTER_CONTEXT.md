@@ -4,7 +4,7 @@ Project root (verified 2026-12-02): `/home/claude/work` (cloud workspace). All p
 
 ## What the studio is
 An original animated short-form studio. It turns a **user-approved script + user-supplied narration** into a finished vertical reel (9:16), starring the 3D character **Joe (MC_01)**, with as much automation after approval as quality allows.
-- **Format:** 9:16 vertical, 30 fps. Final target is 1080×1920 H.264 + stereo AAC. Typical length is 40–60 s; anything else needs deliberate approval (EP001 is an approved-in-principle 87.43 s pilot, see its plan).
+- **Format:** 9:16 vertical, 30 fps. Finals render at 720×1280 from EP002 on (owner, 2026-12-21; the earlier target was 1080×1920), H.264 + stereo AAC. Typical length is 40–60 s; anything else needs deliberate approval (EP001 is an approved-in-principle 87.43 s pilot, see its plan).
 - **Goal:** one reel per day. *Not yet achievable:* measured native-final render cost is about 42 s/frame on the cloud CPU (see ENGINE docs).
 - **Content:** relatable comedy, absurd situations, interesting facts, occasional horror. Dark humour, sarcasm, twists, and profanity when the script calls for it.
 - **Narration:** external, off-screen. **No lip-sync** (Stage 3C deferred). Joe reacts with face and body acting; his goofy mouth poses are intentional.
@@ -31,12 +31,14 @@ Joe and Warm Studio are **separate packages**. Never merge them into one replace
 6. **QC is numeric and visual:** every gate compares measured values with written limits. A technically passing video still gets a visual review. Exceptions are narrow, recorded and never generalised (e.g. the 0.840 accent exception).
 7. **Token efficiency never lowers quality:** scripts for deterministic work, caches, checkpoints, no repeated discovery.
 8. **Never auto-publish.**
+9. **Camera direction is storytelling:** every project gets a scene review and a written camera plan before animation, and every camera choice has a stated purpose ([`DOCUMENTATION/CAMERA_DIRECTION.md`](DOCUMENTATION/CAMERA_DIRECTION.md)).
 
 ## Where things are
 | Need | Open |
 |---|---|
 | All decisions, goals, open questions | [`DOCUMENTATION/WORKFLOW_DISCOVERY.md`](DOCUMENTATION/WORKFLOW_DISCOVERY.md) |
 | Look, tone, acting, editing | [`DOCUMENTATION/CREATIVE_DIRECTION.md`](DOCUMENTATION/CREATIVE_DIRECTION.md) |
+| Camera, shot planning, transitions | [`DOCUMENTATION/CAMERA_DIRECTION.md`](DOCUMENTATION/CAMERA_DIRECTION.md) |
 | Step-by-step production | [`DOCUMENTATION/PRODUCTION_PIPELINE.md`](DOCUMENTATION/PRODUCTION_PIPELINE.md) |
 | QC limits and evidence | [`DOCUMENTATION/QUALITY_CONTROL.md`](DOCUMENTATION/QUALITY_CONTROL.md) |
 | Who approves what | [`DOCUMENTATION/APPROVAL_RULES.md`](DOCUMENTATION/APPROVAL_RULES.md) |
