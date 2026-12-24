@@ -47,6 +47,7 @@ Every reel from EP001 on carries the channel name inside the world, never as an 
 - **Design approval:** new branded assets go on a design sheet for the owner, like any new asset.
 
 ## Camera and editing
+The full method is in [CAMERA_DIRECTION.md](CAMERA_DIRECTION.md) (owner, 2026-12-24): scene review, choosing moves, lenses and transitions by purpose, and the camera plan every project needs before animation. The basics:
 - **Camera presets:** establishing wide, full-body action, medium, waist-up, medium close-up, facial close-up, over-the-shoulder reveal, prop insert, tracking, slow push-in, quick comedic zoom.
 - **Camera discipline:**
   - Keep spatial continuity, screen direction and the 180° rule; important gestures stay visible; faces stay readable on mobile; preserve headroom.

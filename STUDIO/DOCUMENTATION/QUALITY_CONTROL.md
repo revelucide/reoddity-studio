@@ -30,6 +30,16 @@
 ## Brand visibility (report only, owner decision O10)
 Preview QC lists which shots show the REODDITY mark and on what object, and confirms the mark never sits under the caption box or on a face. It reports; it does not fail a preview.
 
+## Camera review (visual, owner 2026-12-24)
+Part of the visual review of every preview; it adds no numeric gate and changes no limit. Watch at phone size muted, then with the narration, then frame by frame across the cuts, and check the first and last frame of every shot against `CAMERA_PLAN.md`:
+- With the sound off, a viewer can follow each cause to its consequence.
+- The reveal isn't given away early by framing, reflections or eye direction.
+- Every camera move serves the purpose written in the plan. Nothing drifts just to keep moving.
+- Screen direction, eyelines and prop positions hold across cuts.
+- Each punchline lands on a settled frame with time to read it.
+
+Report what was actually watched and found. Method: [CAMERA_DIRECTION.md](CAMERA_DIRECTION.md).
+
 ## Repair policy
 1. Identify the failing stage, the affected scenes and frames, and the defect class.
 2. Apply one targeted repair, re-run the dependent checks and re-render only what's affected.

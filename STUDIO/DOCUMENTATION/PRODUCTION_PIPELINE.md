@@ -6,7 +6,7 @@
 | 1 | Script approval | approved script (Stage 4.1 transcript format with `## SCENE <id> <environment> <transition>` markers) | **You approve** |
 | 2 | Narration audio inspection | decode check, duration, channels, loudness, music presence | Automatic; issues reported |
 | 3 | Timeline and phrase alignment | `timing.json`; anchor report; review sheet + corrections template for uncertain words | Mandatory punchline anchors must be validated or corrected before the final |
-| 4 | Storyboard approval | shot plan per scene: location, action, emotion, camera intent, timing from the real audio | **You approve** |
+| 4 | Storyboard approval | scene review and camera plan (`CAMERA_PLAN.md`, see [CAMERA_DIRECTION.md](CAMERA_DIRECTION.md)): location, action, emotion, purpose of each camera choice, timing from the real audio. Written only | **You approve** |
 | 5 | Approved asset mapping | each shot mapped to registry assets (Joe, clips, expressions, Warm Studio, props) | Automatic, from `ASSET_REGISTRY.md` |
 | 6 | Missing asset identification | list of anything not in the registry | Reported |
 | 7 | New asset creation and approval | episode-local **candidates** (quarantined) with visual previews | **You approve** each new asset |
@@ -15,7 +15,7 @@
 | 10 | Representative shot review | one frame per shot + transitions + punchlines | **You review** |
 | 11 | Full preview | complete episode at Tier A (540×960) | **You review** |
 | 12 | QC | numeric + visual (QUALITY_CONTROL.md) | Must pass |
-| 13 | Final render approval | native Tier B (1080×1920) and final MP4 | **You approve** release; never auto-published |
+| 13 | Final render approval | native Tier B (720×1280 from EP002, owner 2026-12-21) and final MP4 | **You approve** release; never auto-published |
 
 Approved assets don't need approval again unless they change. New candidates stay separate until you approve them.
 
