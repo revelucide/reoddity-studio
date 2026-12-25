@@ -14,6 +14,7 @@
 *.zip
 *.tar.gz
 releases/ENV_WARM_STUDIO_v1.0/
+releases/ENV_HOME_KIT_v1.0/
 .asset_cache/
 # Episode work and renders stay out of git
 s6/episodes/
@@ -23,6 +24,7 @@ renders/
 __pycache__/
 *.pyc
 bench_out/
+test_out/
 
 # asset library props (D-056): small hash-locked library .blend files are versioned in git
 !library/props/*/*.blend

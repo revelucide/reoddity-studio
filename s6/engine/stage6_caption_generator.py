@@ -49,6 +49,9 @@ def face_band(tracks, f, W, H):
     hd = st['head']; a = project(c, (hd[0], hd[1], hd[2] + 0.12), W, H); b = project(c, (hd[0], hd[1], hd[2] - 0.14), W, H)
     if not a or not b: return None
     return (min(a[1], b[1]), max(a[1], b[1]), (a[0] + b[0]) / 2)
+def ass_time(s):
+    """seconds -> H:MM:SS.cc, rounded once on the whole value (59.999 s is 0:01:00.00, never 0:00:60.00)."""
+    cs = int(round(s * 100)); return f'{cs // 360000}:{cs // 6000 % 60:02d}:{cs // 100 % 60:02d}.{cs % 100:02d}'
 BR = chr(92) + 'N'                                                      # ASS hard line break
 def build(ep, T, timeline, scene_tracks, accepted, W, H, out_path):
     cs = ep['captions']; st = cs['style']; mw, mc = cs.get('max_words', 4), cs.get('max_chars_per_line', 18)
@@ -58,7 +61,7 @@ def build(ep, T, timeline, scene_tracks, accepted, W, H, out_path):
            '[V4+ Styles]', 'Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding',
            f"Style: Bottom,{st['font']} {st.get('weight', 'ExtraBold')},{fs},{_ass_color(st['primary'])},{_ass_color(st['highlight'])},{_ass_color(st['outline'])},&H64000000,-1,0,0,0,100,100,0,0,1,{ol},0,2,40,40,{mb},1",
            '', '[Events]', 'Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text']
-    ts = lambda s: f'{int(s // 3600)}:{int(s % 3600 // 60):02d}:{s % 60:05.2f}'
+    ts = ass_time
     side = 40; max_px = W - 2 * side - 2 * ol - 8
     G = groups(T, mw, fs, max_px); ev = []; rep = []; scenes = timeline['scenes']
     ng = ep.get('narration_gap')                                       # owner O29: no captions during the declared narration gap (the dance)

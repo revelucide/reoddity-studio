@@ -1,0 +1,28 @@
+name: tests
+on:
+  pull_request:
+  push: { branches: [main] }
+permissions: { contents: read }
+concurrency: { group: "tests-${{ github.ref }}", cancel-in-progress: true }
+jobs:
+  tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - name: Put the studio at /home/claude/work (the approved engines use that path)
+        run: |
+          sudo mkdir -p /home/claude && sudo chown "$USER" /home/claude && sudo chmod 755 /home/claude
+          cp -a "$GITHUB_WORKSPACE" /home/claude/work
+      - name: Libraries Blender needs
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq libegl1 libgl1 libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6
+      - name: Install the studio, fetch the approved assets, verify every hash
+        env: { GH_TOKEN: "${{ github.token }}", REODDITY_REPO: "${{ github.repository }}" }
+        run: cd /home/claude/work && bash tools/restore.sh
+      - name: Every automated test, then the test episode through technical QC
+        run: cd /home/claude/work && bash tools/run_tests.sh --regression
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with: { name: test-logs, path: "/home/claude/work/test_out/", retention-days: 7 }

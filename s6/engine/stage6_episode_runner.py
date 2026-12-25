@@ -210,12 +210,28 @@ def s_assembly(E):
 def k_compile(E):
     files = [E.p('plan', s['id'], 'scene_plan.json') for s in E.ep['scenes']] + [E.p('scenes', 'staging', f'ENV_{e}_staged.blend') for e in E.env_names()]
     return DM.key('compile', engine_version(), E.st['stages']['SCENE_ASSEMBLY']['key'], code_key(), DM.sha_obj([DM.sha(f) for f in ENGINE_FILES if 'scene_assembler' in f]), files=files)
+COMPILE_GB = 1.5                                                    # memory kept free per compiling scene
+def compile_jobs(n):
+    """how many scenes to compile side by side: REODDITY_JOBS if set, else what the cores (2 per scene) and the free memory allow."""
+    if os.environ.get('REODDITY_JOBS'): return max(1, min(n, int(os.environ['REODDITY_JOBS'])))
+    try: gb = os.sysconf('SC_AVPHYS_PAGES') * os.sysconf('SC_PAGE_SIZE') / 2 ** 30
+    except (ValueError, OSError): gb = COMPILE_GB
+    return max(1, min(n, (os.cpu_count() or 1) // 2, int(gb // COMPILE_GB)))
 def s_compile(E):
-    out = []
+    from concurrent.futures import ThreadPoolExecutor
+    out, keys, todo = [], {}, []
     for sc in E.ep['scenes']:
-        sk = DM.key('scene', engine_version(), code_key(), files=[E.p('plan', sc['id'], 'scene_plan.json'), E.p('scenes', 'staging', f'ENV_{sc["environment"]}_staged.blend')])
+        sk = keys[sc['id']] = DM.key('scene', engine_version(), code_key(), files=[E.p('plan', sc['id'], 'scene_plan.json'), E.p('scenes', 'staging', f'ENV_{sc["environment"]}_staged.blend')])
         cj = E.p('scenes', sc['id'], f'{sc["id"]}_compile.json'); prev = jload(cj) if os.path.exists(cj) else {}
-        if prev.get('_scene_key') != sk or not os.path.exists(E.p('scenes', sc['id'], f'{sc["id"]}.blend')): E.bpy('_compile', E.d, sc['id'], log=f'compile_{sc["id"]}.log')
+        if prev.get('_scene_key') != sk or not os.path.exists(E.p('scenes', sc['id'], f'{sc["id"]}.blend')): todo.append(sc['id'])
+    def compile_one(sid):                                            # own Blender process, own folder, own log; keyed as soon as it is done, so a
+        E.bpy('_compile', E.d, sid, log=f'compile_{sid}.log')        # failure in another scene never costs this one its result
+        cj = E.p('scenes', sid, f'{sid}_compile.json'); jdump(dict(jload(cj), _scene_key=keys[sid]), cj)
+    if todo:
+        with ThreadPoolExecutor(compile_jobs(len(todo))) as ex: done = [ex.submit(compile_one, sid) for sid in todo]
+        for d in done: d.result()
+    for sc in E.ep['scenes']:
+        sk = keys[sc['id']]; cj = E.p('scenes', sc['id'], f'{sc["id"]}_compile.json')
         rep = jload(cj); rep['_scene_key'] = sk; jdump(rep, cj)
         if not rep['character_fingerprint']['unchanged']: raise StageFail(f'{sc["id"]}: character data changed during compile')
         out.append(dict(scene=sc['id'], frames=rep['frames'], shots=rep['shots'], inserts=rep['inserts'], blend_sha256=DM.sha(rep['blend'])))

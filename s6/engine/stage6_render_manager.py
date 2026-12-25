@@ -70,6 +70,12 @@ def look_filters(grades):
     return out
 
 
+# The PNG frames are sRGB. ffmpeg's default RGB->YUV conversion uses the old BT.601 matrix and leaves the file unlabelled, so phones and
+# YouTube (which assume BT.709 for tall video) decode it with the wrong matrix and shift the colours. Convert with BT.709 and say so.
+TO_BT709 = 'scale=in_range=pc:out_range=tv:out_color_matrix=bt709:flags=bicubic+accurate_rnd+full_chroma_int,format=yuv420p'
+TAG_BT709 = ('-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv')
+
+
 def assemble(timeline, frame_dirs, audio, ass, out_mp4, w, h, fontsdir='/usr/share/fonts/opentype/inter', crf=18, grades=()):
     """global frame sequence (symlinks to the cached scene frames) -> H.264 + burned captions + AAC stereo."""
     seq = os.path.join(os.path.dirname(out_mp4), '_seq'); os.makedirs(seq, exist_ok=True)
@@ -79,9 +85,9 @@ def assemble(timeline, frame_dirs, audio, ass, out_mp4, w, h, fontsdir='/usr/sha
             src = f"{frame_dirs[s['id']]}/f{g - s['frames'][0]:04d}.png"
             if not os.path.exists(src): raise FileNotFoundError(src)
             os.symlink(os.path.abspath(src), f'{seq}/f{g:05d}.png')
-    vf = ','.join(look_filters(grades) + ([f"subtitles={ass}:fontsdir={fontsdir}"] if ass else [])) or 'null'
+    vf = ','.join(look_filters(grades) + ([f"subtitles={ass}:fontsdir={fontsdir}"] if ass else []) + [TO_BT709])
     cmd = ['ffmpeg', '-y', '-loglevel', 'error', '-framerate', '30', '-i', f'{seq}/f%05d.png', '-i', audio, '-map', '0:v', '-map', '1:a', '-vf', vf,
-           '-c:v', 'libx264', '-preset', 'medium', '-crf', str(crf), '-pix_fmt', 'yuv420p', '-profile:v', 'high', '-r', '30', '-frames:v', str(timeline['frames']),
+           '-c:v', 'libx264', '-preset', 'medium', '-crf', str(crf), '-pix_fmt', 'yuv420p', *TAG_BT709, '-profile:v', 'high', '-r', '30', '-frames:v', str(timeline['frames']),
            '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-ac', '2', '-af', 'apad', '-shortest', '-movflags', '+faststart', out_mp4]
     subprocess.run(cmd, check=True); return out_mp4
 if __name__ == '__main__':

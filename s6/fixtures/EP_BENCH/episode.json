@@ -73,10 +73,10 @@
     }
    ],
    "viewpoints": {
-    "office_SE_high": [
-     2.6,
-     -2.2,
-     2.2
+    "office_W_mid": [
+     -1.5,
+     -0.5,
+     1.8
     ],
     "office_S_mid": [
      0.4,
@@ -84,11 +84,12 @@
      1.6
     ]
    },
-   "establishing_viewpoint": "office_SE_high",
+   "establishing_viewpoint": "office_W_mid",
    "follow_viewpoint": "office_S_mid",
    "_repairs": [
     "R1 2026-11-30: take failed stance float (two 75-deg in-place turns to final facing). Start moved south of the stop, heading 172 (walk direction), leaving one 78-deg turn.",
-    "R3 2026-11-30: chair as over-the-shoulder stimulus is unresolvable (desk box 1.2 m between Joe and chair, chair 1.05 m). Fallback: validated simpler shot - look (4.1 reveal framing) then hard cut to the chair insert."
+    "R3 2026-11-30: chair as over-the-shoulder stimulus is unresolvable (desk box 1.2 m between Joe and chair, chair 1.05 m). Fallback: validated simpler shot - look (4.1 reveal framing) then hard cut to the chair insert.",
+    "R5 2026-12-25: the opening camera (office_SE_high) sat behind the bookshelf and failed the occlusion check added 2026-12-16 (PR #18). Moved to office_W_mid, a clear view across the room."
    ]
   },
   {

@@ -1,4 +1,4 @@
-# MC_01 Stage 6 — asset library props placed per scene (C3, capability A of PROP_PLACEMENT_ENGINE_DESIGN.md, library edition).
+# MC_01 Stage 6 — asset library props placed per scene (C3).
 # library/props/library_props.json lists props built in the approved Warm Studio style (library/props/build_props.py). A prop is usable
 # only with status 'approved' or 'approved-delegated' (D-056/D-059) and when its .blend matches the recorded sha256.
 # A scene may list   "placed_props": [{"id": "ep_calendar", "wall": "E", "at": 0.7}, {"id": "ep_globe", "on": "desk", "pos": [0.5, 0.72, 0.76]}]

@@ -13,7 +13,11 @@ PINS="bpy==5.3.0 numpy==2.5.3 pillow==12.3.0 jsonschema==4.26.0 pocketsphinx==5.
 for p in $PINS; do n=${p%%==*}; v=${p##*==}
   if need "$n" "$v"; then echo "[ok] $p"; else echo "[install] $p"; $PY -m pip install --quiet --break-system-packages "$p"; fi
 done
-command -v ffmpeg >/dev/null || { echo "[install] ffmpeg"; (apt-get update -qq && apt-get install -y -qq ffmpeg) >/dev/null; }
-command -v espeak-ng >/dev/null || { echo "[optional] espeak-ng (synthetic test fixtures only)"; (apt-get install -y -qq espeak-ng >/dev/null 2>&1) || echo "  espeak-ng unavailable: real narration still works"; }
+SUDO=""; [ "$(id -u)" = 0 ] || SUDO="sudo"
+APT_READY=""
+apt_get() { [ -n "$APT_READY" ] || { $SUDO apt-get update -qq >/dev/null 2>&1 || true; APT_READY=1; }; $SUDO apt-get install -y -qq "$@" >/dev/null 2>&1; }
+command -v ffmpeg >/dev/null || { echo "[install] ffmpeg"; apt_get ffmpeg; }
+command -v espeak-ng >/dev/null || { echo "[install] espeak-ng (test episodes only)"; apt_get espeak-ng || echo "  espeak-ng unavailable: EP_BENCH can't run, real narration still works"; }
+[ -f /usr/share/fonts/opentype/inter/Inter-ExtraBold.otf ] || { echo "[install] Inter font (captions)"; apt_get fonts-inter; }
 $PY -c "import bpy; assert bpy.app.version_string.startswith('5.3'), bpy.app.version_string; print('[ok] Blender module', bpy.app.version_string)"
 ffmpeg -version | head -1

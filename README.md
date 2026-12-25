@@ -11,5 +11,5 @@ approved binaries as immutable GitHub Release bundles, locked by SHA-256 in `ass
 | `REFERENCE_MEDIA_v1` | Approved reference reels and stills |
 | `ENV_WARM_STUDIO_v1.0` | Released Warm Studio environment (original locked zip) |
 
-**Restore:** clone to `/home/claude/work`, then `bash tools/restore.sh`. **Verify:** `python3 tools/verify.py`.
+**Restore:** clone to `/home/claude/work`, then `bash tools/restore.sh`. **Verify:** `python3 tools/verify.py`. **Test:** `bash tools/run_tests.sh` (add `--regression` to build the test episode too).
 Start with `STUDIO/MASTER_CONTEXT.md`. Claude rules: `CLAUDE.md`.

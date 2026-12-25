@@ -10,7 +10,7 @@ The engines are approved code. Stage 6 imports them and never edits them. Frozen
 | Stage 4.1 | real narration timing (synth/align/force/review, corrections), readability-driven camera, gesture selection | `s41/` | approved · `frozen/stage4_1_approved.sha256` |
 | Stage 5 | walking-path generator, environment builder, spatial blocking, props, camera integration, scene compiler | `s5/` | approved architecture, frozen · `frozen/stage5_approved.sha256` |
 | Stage 5.1 | Warm Studio look-dev (materials, lighting profiles, painterly/haze compositor), resumable EEVEE renderer, visual QA | code locked inside `releases/ENV_WARM_STUDIO_v1.0/code/`; working copies in `s51/` | approved, locked in the release |
-| Stage 6 | multi-scene episode engine (state machine, assembler, timeline, captions, audio, render manager, QC) | `s6/engine/` | **development/testing only**; no episode accepted → [STAGE_6/STAGE6_REFERENCE.md](STAGE_6/STAGE6_REFERENCE.md) |
+| Stage 6 | multi-scene episode engine (state machine, assembler, timeline, captions, audio, render manager, QC) | `s6/engine/` | in production use since EP001; changed by PR with tests → [STAGE_6/STAGE6_REFERENCE.md](STAGE_6/STAGE6_REFERENCE.md) |
 
 ## Key interfaces (where to start)
 - **Narration timing (4.1):** `python3 -I s41/stage4_narration_timing.py {synth|align|force|review} …`. It produces `timing.json` with per-word confidence (`aligned-validated`, `manual`, `exact-synthetic`, uncertain).

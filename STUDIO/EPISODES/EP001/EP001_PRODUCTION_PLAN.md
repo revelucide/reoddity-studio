@@ -88,4 +88,4 @@ approved engine version before EP001 can use it.
 | `RENDERS/` | previews and finals (final MP4s are also saved to `C:\Users\Godwin\Videos\RENDERS` on the GTX 1660 Super desktop, per your 2026-12-15 decision) | empty |
 | `QC/` | QC reports | empty |
 
-**Note:** `s6/proposals/EP001_PROPOSAL.md` ("Wellness Week") was an engine test proposal. It is **not** this EP001 and is superseded by it.
+**Note:** the earlier "Wellness Week" proposal (removed 2026-12-25, still in git history) was an engine test proposal. It is **not** this EP001 and is superseded by it.
