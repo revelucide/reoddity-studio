@@ -26,7 +26,8 @@ The repo must be at `/home/claude/work` (the approved engines use that root). If
 ## Making an episode
 `/new-episode`, `/episode-status`, `/verify-assets`. Engine: `cd s6 && python3 -I engine/stage6_episode_runner.py run episodes/<EPID>`
 (restartable; stops at PREVIEW_REVIEW for the owner). Episode work stays in `s6/episodes/` (not committed).
-Open questions blocking EP001 (Q1 duration gate 35–65 s vs 87.43 s, Q3 SFX over BGM, Q7 render cost): see WORKFLOW_DISCOVERY.
+Narration outside 35–65 s needs the owner's `approvals/duration_exception.json`. Finals render at 720×1280 (owner, 2026-12-21).
+After any engine change run `bash tools/run_tests.sh --regression` (about 4 min). One-off scripts stay outside the repo (e.g. `/tmp`).
 
 ## Git
 Branch per change, PR to `main`. PRs that touch no protected path and no QC threshold are merged by Claude once CI is green and tests + regression evidence are in the PR; protected paths still need the owner's `approved-change` label (CODEOWNERS). CI verifies protected hashes. No force-push, no release deletion.

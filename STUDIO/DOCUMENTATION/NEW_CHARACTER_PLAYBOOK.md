@@ -118,7 +118,7 @@ scripts `rig.py`, `fix_legs.py`, `fix_sleeves.py`, `finalize.py`, `hem_candidate
 
 ## 6. Rigging, skinning and deformation tests
 
-- **[VERIFIED, partial]** The workspace contains scripts dated 2026-11-21 whose comments describe Joe's rigging: `rig.py`
+- **[VERIFIED, partial]** `STUDIO/APPROVED_ASSETS/CHARACTERS/MC_01_JOE/rigging_history/` keeps scripts dated 2026-11-21 whose comments describe Joe's rigging: `rig.py`
   (flatten hierarchy and apply transforms; skeleton with Mixamo names; heat weighting via automatic weights on joined proxy copies,
   transferred to the original meshes and lightly smoothed; skull and jaw locked to Head, throat kept on Neck), `fix_legs.py`
   (knee weight smoothing; shorts follow leg skin), `fix_sleeves.py` (armhole blend) and `finalize.py`.

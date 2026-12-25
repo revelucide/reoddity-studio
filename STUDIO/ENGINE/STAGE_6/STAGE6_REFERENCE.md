@@ -1,45 +1,38 @@
 # Stage 6 — Reference
 
-**Status (2026-11-30):** built and validated on engineering fixtures only. It stopped at the input gate. **No episode has been accepted.** The native final (Gates I/J) has never run.
+**Status (2026-12-25):** in production use. EP001 was made with it; the owner published its 540×960 preview v15. Finals render at 720×1280 from EP002 on.
 
 ## Modules (`s6/engine/`)
 | File | Role |
 |---|---|
-| `stage6_episode_runner.py` | 14-stage restartable state machine, checkpoints, hard PREVIEW_REVIEW gate |
-| `stage6_episode_schema.json` | `episode.json` schema (scenes, marks, legs, inserts, punchlines, render tiers, captions, audio) |
+| `stage6_episode_runner.py` | 14-stage restartable state machine, checkpoints, hard PREVIEW_REVIEW gate. Scenes compile side by side (half the CPU cores, 1.5 GB each; override with `REODDITY_JOBS`) |
+| `stage6_episode_schema.json` | `episode.json` schema |
 | `stage6_episode_planner.py` | script parsing (`## SCENE` markers), 4.1 alignment, anchor policy, scene windows, per-scene 4.1 plans |
-| `stage6_scene_assembler.py` | staging (relinked release copies), Stage 5 blocking, generalised scene plan, prop inserts, compile into the locked look, character fingerprint |
+| `stage6_directed.py` | the storyboard's own shots, body clips, faces and gaze for a scene |
+| `stage6_scene_assembler.py` | staging, Stage 5 blocking, scene plan, compile into the locked look, character fingerprint |
+| `stage6_environments.py` + `stage6_environment_registry.json` | approved rooms by name (registry is protected) |
+| `stage6_library.py`, `stage6_screen.py`, `stage6_brand.py` | library props, screen graphics, REODDITY mark report |
+| `stage6_cast.py` | outfits and other characters in a scene |
+| `stage6_hands.py`, `stage6_pose_hold.py`, `stage6_idle.py`, `stage6_dance.py`, `stage6_sleep.py` | v3.1 finger rig and grips, held poses, default idle, approved dance clip, sleeping eyes |
+| `stage6_framing.py`, `stage6_lens_gate.py`, `stage6_occlusion.py`, `stage6_caption_safe.py` | camera gates: limb and face cuts, wide lenses, foreground blockers, face clear of captions |
 | `stage6_timeline_compiler.py` | episode timeline, cuts, structure-driven SFX cues |
-| `stage6_caption_generator.py` | word-by-word ASS captions, pixel-measured wrapping, face-aware placement, markup QC |
-| `stage6_audio_mixer.py` | original synthesised SFX, two-pass loudness (−14 LUFS, −1.5 dBTP), no music bundled |
-| `stage6_render_manager.py` | per-frame EEVEE renders, content-keyed cache, 100-frame process chunks, machine-wide lock |
+| `stage6_caption_generator.py` | word-by-word captions, fixed bottom box |
+| `stage6_audio_mixer.py` | synthesised SFX, two-pass loudness (−14 LUFS, −1.5 dBTP) |
+| `stage6_render_manager.py` | per-frame EEVEE renders, content-keyed cache, 50-frame process chunks, machine-wide lock, BT.709 assembly |
 | `stage6_qc.py` | scene and episode QC (face limits, continuity, camera, media, audio) |
 | `stage6_dependency_manager.py` | release verification, hashing, stage keys |
 
-## Evidence and docs (`s6/`)
-- `STAGE6_QA_REPORT.md`
-- `STAGE6_LIMITATIONS.md`
-- `STAGE6_RECOVERY_TEST_REPORT.md`
-- `STAGE6_MASTER_HASH_CHECK.json`
-- `STAGE6_PRODUCTION_MANIFEST.json`
-- `MC01_STAGE6_PACKAGE.zip` (SHA-256 `a0f8cc819b505bdb…`, see `asset_inventory.json`)
-- Fixture episodes: `s6/episodes/EP000_FIXTURE` (proposed script, synthetic voice; preview rendered), `EP000_ALT`, `EP000_DETCHECK`.
+## Tests
+`bash tools/run_tests.sh` runs every automated test in seconds. `--regression` also builds the EP_BENCH test episode through technical QC (about 4 min). GitHub runs both on every pull request (`.github/workflows/tests.yml`).
 
 ## Gates the engine enforces
-- **Duration:** narration 35–65 s; script and spec scenes must agree.
+- **Duration:** narration 35–65 s, or an owner-made `approvals/duration_exception.json`; script and spec scenes must agree.
 - **Assets:** all frozen manifests and the ENV release; textures must resolve.
 - **Anchors:** mandatory anchors (punchlines + *emphasis*) must be word-level validated for the final.
-- **Locomotion:** take checks.
-- **Face:** limits.
-- **Camera and continuity:** short shots, stray frames, readability.
+- **Locomotion, face, camera, continuity:** limits in [QUALITY_CONTROL.md](../../DOCUMENTATION/QUALITY_CONTROL.md).
 - **Look:** must equal the locked release.
-- **Captions:** markup and width.
-- **Audio and media:** QC.
+- **Captions, audio and media:** QC.
 - **Preview approval:** must name the exact preview SHA-256.
 
-## Known limitations relevant to EP001
-- The duration gate rejects 87.43 s (Q1).
-- The mixer assumes clean narration (BGM decision, Q3).
-- Steps not yet automated: storyboard approval, new-asset approval, representative-shot review.
-- No hand–prop interaction.
-- Native final about 42 s/frame.
+## Evidence (`s6/`)
+`STAGE6_LIMITATIONS.md` (current limits). `STAGE6_QA_REPORT.md` and `STAGE6_RECOVERY_TEST_REPORT.md` are records of the 2026-11-30 validation and are not updated.

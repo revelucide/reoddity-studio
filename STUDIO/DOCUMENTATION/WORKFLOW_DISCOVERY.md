@@ -14,7 +14,7 @@ Every item gives its source. Nothing here is inferred without saying so.
 | Target: **one reel per day** (long-term; Stage 6 is development and testing only, not unrestricted daily production) | Stage 6 brief |
 | Typical length **40–60 s**; exceptions need deliberate approval | Stage 6 brief; this brief |
 | You approve the script and supply the narration; production is then automated as far as quality allows | Stage 6 brief; this brief |
-| Vertical **9:16**, 30 fps; final 1080×1920 H.264 + stereo AAC | Stage 6 brief |
+| Vertical **9:16**, 30 fps; finals 720×1280 from EP002 on (was 1080×1920), H.264 + stereo AAC | Stage 6 brief; owner 2026-12-21 |
 | First full episode stops at preview for your review before expensive final rendering | Stage 6 brief |
 | Never auto-publish to YouTube, TikTok or Facebook | Stage 6 brief |
 
@@ -54,14 +54,14 @@ Sources: Stage 6 brief; this brief.
 | Q4 | Real-voice alignment with music under the voice may validate fewer words than the 19% benchmark. Accept phrase-level timing for non-punchline moments, plus manual corrections for anchors? | Word captions and punchlines need validated anchors |
 | Q5 | Captions for EP001: word-by-word captions as in Stage 6, or none? | Was not specified for EP001 |
 | Q6 | "Interesting facts" segments (e.g. the planet explanation): what is the approved graphic or explainer-card style? | No approved graphics package exists. `EPISODES/EP001/GRAPHICS/` is empty |
-| Q7 | Native 1080×1920 final costs about 16 h per 45 s on the cloud CPU (about 31 h for 87 s). Accept that, render at a lower tier, or prioritise the GPU path? | Conflicts with the one-reel-per-day target |
+| Q7 | Native 1080×1920 final costs about 16 h per 45 s on the cloud CPU (about 31 h for 87 s). Accept that, render at a lower tier, or prioritise the GPU path? | **Resolved 2026-12-21:** finals are 720×1280 (owner); the desktop GPU renders about 1.3–1.6 s/frame |
 | Q8 | Stage 2 and Stage 3B packages are labelled "candidate" in their own READMEs and frozen-manifest names. Your later briefs list them as approved and protected. Confirm, so the registry can say "approved" without a caveat | Approval evidence is a brief statement, not a record file |
 | Q9 | Which file is the "Joe_rigged.glb" earlier baseline in the history: `out/`, `out2/` or `out3/`? | Three different files share that name |
 | Q10 | Should a copy of `STUDIO/` documentation also live on your PC? | Not verifiable while it is disconnected |
 | Q11 | Stage 3A face candidate (`s3/pkg/candidate/MC01_v3_FACE_CANDIDATE_s3a.blend`): keep as historical or retire? | Stage 3B was built from it |
 | Q12 | Remove the stray `__pycache__/` that Stage 6 created inside the locked release's `code/` folder, and stop the engine writing bytecode there? | The locked folder contains 2 unlisted files (the manifest files are intact) |
 | Q13 | Remove the empty, unlisted file `scenes/x` found inside the locked `ENV_WARM_STUDIO_v1.0` folder? | 0 bytes, not in the manifest or zip; left untouched |
-| Q14 | Preserve Joe's original rigging scripts (`rig.py`, `fix_legs.py`, `fix_sleeves.py`, `finalize.py`) as historical evidence in the repository? | In the workspace only; not frozen; unverified whether they reproduce v1 exactly |
+| Q14 | Preserve Joe's original rigging scripts (`rig.py`, `fix_legs.py`, `fix_sleeves.py`, `finalize.py`) as historical evidence in the repository? | **Kept 2026-12-25** in `CHARACTERS/MC_01_JOE/rigging_history/`; not frozen; unverified whether they reproduce v1 exactly |
 | Q15 | Where was Joe's source model (`joe-realistic-human-3d-model.zip`) obtained, and under what licence? | No source or licence record found |
 | Q16 | ~~Approve the NEW_ENVIRONMENT_PLAYBOOK and NEW_CHARACTER_PLAYBOOK as policy?~~ | **Resolved 2026-12-04: approved by the owner (PR #3)** |
 | Q17 | Joe's approved hand texture `Hands_BC.png` (sha256 prefix bcfbcd4ea4d1ec0d, same file in MC_01 v3 and the v3.1 hands candidate) has a smear on the inner wrist that reads like a small hole in palm-facing close-ups. Fix the texture (a change to an approved asset) or keep palms turned from close cameras? | Found 2026-12-18 (O22). Geometry checked: no open edges at the wrist; a plain material hides it, so it is the colour texture. Invisible at full-body size |

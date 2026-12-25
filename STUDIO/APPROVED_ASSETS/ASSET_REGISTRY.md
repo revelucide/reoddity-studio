@@ -28,7 +28,7 @@ Status words: **Approved / Released / Frozen / Accepted** (with evidence), **Can
 | ENV-WS-1.0-ZIP | ENV_WARM_STUDIO_v1.0.zip | Environment release archive | 1.0.0 | Released, locked | `releases/ENV_WARM_STUDIO_v1.0.zip` | `95fd68eb044002898878922209eeac5b053c9d9083720eb9d62bb74138a30485` | — | computed; matches Stage 5.1 release record | Read-only |
 | ENV-WS-MANIFEST | ENV_WARM_STUDIO_v1.0_manifest.json | Release manifest | 1.0.0 | Released | `releases/ENV_WARM_STUDIO_v1.0_manifest.json` | `14b26531612b6209b3d70ef7988dd2dc6744b3ef706daaa023a7e5096ae765d2` | — | release | Read-only |
 | GYMDAY-5.1-MP4 | MC01_STAGE5_1_GymDay_Refined.mp4 | Approved reference video | 5.1 | Approved final (540×960, 30 fps, 891 f, 29.7 s) | `s51/out/MC01_STAGE5_1_GymDay_Refined.mp4` | `93b98142130d5d31446fc9023ae8045a80c5a38102a3e582c2d1b4b9b9e5175f` | release gym scene | release manifest final_video hash (matches) | Unchanged forever |
-| ENG-S6 | Stage 6 episode engine | Engine | dev (2026-11-30) | Authorised for development/testing; no episode accepted | `s6/engine/` | s6/STAGE6_PRODUCTION_MANIFEST.json (engine file hashes) | Stages 4–5.1, ENV release | Stage 6 brief; STAGE6_QA_REPORT.md | Not production-approved |
+| ENG-S6 | Stage 6 episode engine | Engine | dev (2026-11-30) | In production use: EP001 was made with it (the owner published its preview v15) | `s6/engine/` | git history; `tools/run_tests.sh` | Stages 4–5.1, ENV release | Stage 6 brief; STAGE6_QA_REPORT.md | Changed by PR with tests |
 | REO-NPC-PACK | REO_NPC_01 to REO_NPC_20 | Character (background) | 1.1.0 | Approved (all 20 rigged and castable) | `library/characters/REO_NPC_NN/` | per file: `library/characters/library_characters.json` | none | CHARACTERS/REO_NPC_PACK/APPROVAL_RECORDS/APPROVAL_LOG.md | Usage rights unverified; changes = new version |
 
 ## Reference media
@@ -56,7 +56,7 @@ Candidates are never listed here as approved.
 - **Warm Studio textures:** 41 packaged, 39 referenced (2 superseded Stage 5 posters).
 - **"Joe is not in the environment package"** is true for his master files and textures. The two approved scene `.blend` files in the release embed a Joe *instance* (the GymDay reference).
 - **Stage 2 and 3B approval labels** (Q8).
-- **The 'Wellness Week' EP001 proposal** in `s6/proposals/` is **not** your EP001. It was an engine test fixture, superseded by your EP001 "What If Every Day Lasted 48 Hours?"
+- **The 'Wellness Week' EP001 proposal** (removed from the repository 2026-12-25; still in git history) was **not** your EP001. It was an engine test fixture, superseded by your EP001 "What If Every Day Lasted 48 Hours?"
 - **Locked release contains an unlisted `code/__pycache__/`** (2 `.pyc` files, created by Stage 6 on 2026-11-29). All manifest files are intact. Proposed fix awaits approval (Q12).
 - **Locked release contains an unlisted empty file `scenes/x`** (0 bytes, dated 2026-11-24 21:20). It is not in the manifest or the release zip. Left untouched (Q13).
-- **Joe's rigging scripts** (`rig.py`, `fix_legs.py`, `fix_sleeves.py`, `finalize.py`, 2026-11-21) are in the workspace but in no frozen manifest and not in the repository. Whether they reproduce v1 exactly is unverified (Q14).
+- **Joe's rigging scripts** (`rig.py`, `fix_legs.py`, `fix_sleeves.py`, `finalize.py`, 2026-11-21) are kept in [`CHARACTERS/MC_01_JOE/rigging_history/`](CHARACTERS/MC_01_JOE/rigging_history/) as history, in no frozen manifest. Whether they reproduce v1 exactly is unverified (Q14).

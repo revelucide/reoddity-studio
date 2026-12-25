@@ -52,5 +52,3 @@ Joe and Warm Studio are **separate packages**. Never merge them into one replace
 | Warm Studio | [`APPROVED_ASSETS/ENVIRONMENTS/ENV_WARM_STUDIO_v1.0/`](APPROVED_ASSETS/ENVIRONMENTS/ENV_WARM_STUDIO_v1.0/ENVIRONMENT_MASTER.md) |
 | EP001 | [`EPISODES/EP001/EP001_PRODUCTION_PLAN.md`](EPISODES/EP001/EP001_PRODUCTION_PLAN.md) |
 | Engines and rendering | [`ENGINE/ENGINE_DOCUMENTATION.md`](ENGINE/ENGINE_DOCUMENTATION.md) |
-
-Earlier index: `s6/STUDIO_MASTER_INSTRUCTIONS.md` (Stage 6, 2026-11-30). This file supersedes it as the entry point; that file is left unchanged.

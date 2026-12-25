@@ -34,4 +34,5 @@ for name, cam, expect_overlap in (('face clear of the caption zone', CAM_HIGH, F
           (r['face_overlap_remaining'], r['face_overlap_groups']))
     check(f'{name}: text, markup and width still pass', r['text_matches_narration'] and not r['markup_errors'] and not r['lines_too_wide'])
     check(f'{name}: face gate (owner 2026-12-17, 0 frames) {"fails" if expect_overlap else "passes"}', r['PASS'] == (not expect_overlap), (r['PASS'], r['face_overlap_remaining']))
+check('caption times round once: no 60.00 seconds', [CG.ass_time(x) for x in (0, 59.994, 59.999, 61.5, 3599.996)] == ['0:00:00.00', '0:00:59.99', '0:01:00.00', '0:01:01.50', '1:00:00.00'])
 print('ALL PASS' if not fails else f'{fails} FAILED'); sys.exit(1 if fails else 0)
