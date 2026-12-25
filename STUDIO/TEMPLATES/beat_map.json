@@ -1,0 +1,15 @@
+{
+  "episode": "<EPID>",
+  "duration": 10.0,
+  "timing": "estimated",
+  "questions": [
+    {"id": "Q1", "asks": "Why is Joe hiding flowers?", "opens": 0.5, "answered": 6.0},
+    {"id": "Q2", "asks": "Will Yuna notice him?", "opens": 5.0, "answered": 9.0}
+  ],
+  "looks": [
+    {"id": "L01", "start": 0.0, "end": 3.0, "kind": "close", "line": "<spoken words>", "new": "Joe hides roses behind his back"},
+    {"id": "L02", "start": 3.0, "end": 5.0, "kind": "insert", "line": "<spoken words>", "new": "His shoelace is untied"},
+    {"id": "L03", "start": 5.0, "end": 10.0, "kind": "wide", "line": "<spoken words>", "new": "The roses are for Yuna",
+     "also": [{"at": 7.5, "new": "He trips; she looks the wrong way"}]}
+  ]
+}
