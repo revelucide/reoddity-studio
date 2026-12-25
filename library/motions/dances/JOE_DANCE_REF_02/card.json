@@ -1,0 +1,59 @@
+{
+ "schema": "reoddity_dance_card/1",
+ "id": "JOE_DANCE_REF_02",
+ "name": "Joe dance REF 02",
+ "category": "dances",
+ "status": "approved",
+ "approval": {
+  "by": "owner",
+  "date": "2026-12-25",
+  "record": "EP002 DECISIONS.md, section 'Dance' (2026-12-25 16:01 SGT)",
+  "evidence": "owner delivered the package and wrote: \"i want this to integrate cleanly in the selected part of the reel and i also want to permanently save this on our dance library\""
+ },
+ "baseline": false,
+ "fps": 30,
+ "fps_base": 1.001,
+ "frames": 255,
+ "duration_s": 8.5085,
+ "frame_numbering": "frame 1 = reference frame 0",
+ "reference": {
+  "sha256": "b48c20d0ca9861923afcd35f4f2b2709bf6fe63cccd0bd999cddcca4257ae45b",
+  "duration_s": 8.508,
+  "fps": 29.97,
+  "frames": 255,
+  "internal_only": true,
+  "note": "real dancer; TikTok watermark @chromest4rz; not stored in the repo"
+ },
+ "audio": {
+  "stored_in_repo": false
+ },
+ "animation": {
+  "made_by": "frame-by-frame motion solve from the reference (Claude), independent review in four rounds",
+  "source_rig": "MC_01 v3.1 (hands), rig sha256 d1dd0fcbdf0524ee99a81bbac8da6395126824aea12afc75215cd8a21102f97c"
+ },
+ "qa": {
+  "landmark_error_pct_normalised": 0.95,
+  "landmark_error_pct_direct": 2.3,
+  "wrist_error_pct_normalised": [
+   1.71,
+   1.56
+  ],
+  "timing_events_within_1_frame": "95 of 104",
+  "planted_foot_drift_mm_max": 0.99,
+  "independent_review": "pass as review candidate, 9 minor notes"
+ },
+ "files": {
+  "JOE_DANCE_REF_02.motion.json": "f51db078caee3a2bc1175857240cdd122e181756da9bb3011645ae95a6f4b7a4",
+  "JOE_DANCE_REF_02.dance.json": "f33b23ea56d7e186cc10cce0b2263908c45d502ece013c81bce95aded66c23d5",
+  "thumbnail.png": "73680b02bdfe33283da0adf97e9fb8b8f75d544fde4b5355a3f6140f8b0bd118"
+ },
+ "retargets": {
+  "MC01_v3_1": "native (round trip max 2.4 deg, little-finger base; mean 0.02 deg)",
+  "Yuna": "draft map, tested on a copy",
+  "REO_NPC_01": "retargets without errors, not visually reviewed"
+ },
+ "credit": "Choreography: the dancer in the reference clip (watermark @chromest4rz). Permission or credit to be settled by the owner before publishing.",
+ "used_in": [
+  "EP002, after \"Now he has the entire office to himself.\""
+ ]
+}

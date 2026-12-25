@@ -11,6 +11,17 @@
    "duration_s": 5.267,
    "card": "JOE_DANCE_REF_01/card.json",
    "approval": "owner 2026-12-20 (EP001 O27)"
+  },
+  {
+   "id": "JOE_DANCE_REF_02",
+   "status": "approved",
+   "baseline": false,
+   "frames": 255,
+   "fps": 30,
+   "fps_base": 1.001,
+   "duration_s": 8.5085,
+   "card": "JOE_DANCE_REF_02/card.json",
+   "approval": "owner 2026-12-25 (EP002)"
   }
  ],
  "bone_maps": [
