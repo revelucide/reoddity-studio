@@ -3,6 +3,7 @@
 ## Tone and story
 - **Content:** relatable situations, absurd developments, sarcastic or darkly funny reactions, a clear twist, a payoff. Interesting-fact episodes are in scope; horror occasionally.
 - **The narrator tells, Joe reacts.** The joke lands on Joe's face or body *at* the punchline anchor, never after it.
+- **Keep one question open.** The first 3 seconds make the viewer ask why, and the last answer is the punchline. Method and beat map: [STORY_PACING.md](STORY_PACING.md).
 - **Don't rewrite the approved script.** Don't add story events. Don't shorten or speed up the narration without approval.
 
 ## Character performance (MC_01 Joe)
