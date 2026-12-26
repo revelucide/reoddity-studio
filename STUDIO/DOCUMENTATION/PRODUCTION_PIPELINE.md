@@ -1,5 +1,7 @@
 # Production Pipeline
 
+New episodes use the shot engine: see `SHOT_ENGINE.md` (owner, 2026-12-26). The approval steps below apply to both engines.
+
 ## Approval-gated workflow (this brief)
 | # | Step | Output | Gate |
 |---|---|---|---|
