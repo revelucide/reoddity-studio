@@ -1,0 +1,942 @@
+{
+ "schema": "env_package_assets/1",
+ "package": "ENV_CORNER_STORE_v1.0",
+ "assets": {
+  "floor": {
+   "type": "shell",
+   "version": "1.0.0",
+   "approval_status": "candidate",
+   "object": "SR_floor",
+   "params": {
+    "width": 5.6,
+    "depth": 12.5,
+    "height": 0.1
+   },
+   "collision": {
+    "footprint": [
+     [
+      [
+       -3.1,
+       -5.6
+      ],
+      [
+       2.5,
+       -5.6
+      ],
+      [
+       2.5,
+       6.9
+      ],
+      [
+       -3.1,
+       6.9
+      ]
+     ]
+    ],
+    "height": 0.0,
+    "mounted": "floor"
+   },
+   "anchors": {},
+   "triangles": 12
+  },
+  "wall_N": {
+   "type": "shell",
+   "version": "1.0.0",
+   "approval_status": "candidate",
+   "object": "SR_wall_N",
+   "params": {
+    "width": 5.9,
+    "depth": 0.177,
+    "height": 2.95
+   },
+   "collision": {
+    "footprint": [
+     [
+      [
+       -3.1,
+       6.9
+      ],
+      [
+       2.5,
+       6.9
+      ],
+      [
+       2.5,
+       7.05
+      ],
+      [
+       -3.1,
+       7.05
+      ]
+     ]
+    ],
+    "height": 2.95,
+    "mounted": "floor"
+   },
+   "anchors": {},
+   "triangles": 228
+  },
+  "wall_W": {
+   "type": "shell",
+   "version": "1.0.0",
+   "approval_status": "candidate",
+   "object": "SR_wall_W",
+   "params": {
+    "width": 0.15,
+    "depth": 12.5,
+    "height": 2.95
+   },
+   "collision": {
+    "footprint": [
+     [
+      [
+       -3.25,
+       -5.6
+      ],
+      [
+       -3.1,
+       -5.6
+      ],
+      [
+       -3.1,
+       6.9
+      ],
+      [
+       -3.25,
+       6.9
+      ]
+     ]
+    ],
+    "height": 2.95,
+    "mounted": "floor"
+   },
+   "anchors": {},
+   "triangles": 12
+  },
+  "wall_E": {
+   "type": "shell",
+   "version": "1.0.0",
+   "approval_status": "candidate",
+   "object": "SR_wall_E",
+   "params": {
+    "width": 0.17,
+    "depth": 12.5,
+    "height": 2.95
+   },
+   "collision": {
+    "footprint": [
+     [
+      [
+       2.5,
+       -5.6
+      ],
+      [
+       2.65,
+       -5.6
+      ],
+      [
+       2.65,
+       6.9
+      ],
+      [
+       2.5,
+       6.9
+      ]
+     ]
+    ],
+    "height": 2.95,
+    "mounted": "floor"
+   },
+   "anchors": {},
+   "triangles": 120
+  },
+  "ceiling": {
+   "type": "shell",
+   "version": "1.0.0",
+   "approval_status": "candidate",
+   "object": "SR_ceiling",
+   "params": {
+    "width": 5.9,
+    "depth": 12.8,
+    "height": 0.11
+   },
+   "collision": {
+    "footprint": [
+     [
+      [
+       -3.25,
+       -5.75
+      ],
+      [
+       2.65,
+       -5.75
+      ],
+      [
+       2.65,
+       7.05
+      ],
+      [
+       -3.25,
+       7.05
+      ]
+     ]
+    ],
+    "height": 3.05,
+    "mounted": "ceiling"
+   },
+   "anchors": {},
+   "triangles": 132
+  },
+  "ceiling_lights": {
+   "type": "light",
+   "version": "1.0.0",
+   "approval_status": "candidate",
+   "object": "SR_ceiling_lights",
+   "params": {
+    "width": 4.16,
+    "depth": 11.9,
+    "height": 0.05
+   },
+   "collision": {
+    "footprint": [
+     [
+      [
+       -2.18,
+       -5.15
+      ],
+      [
+       1.98,
+       -5.15
+      ],
+      [
+       1.98,
+       6.75
+      ],
+      [
+       -2.18,
+       6.75
+      ]
+     ]
+    ],
+    "height": 2.945,
+    "mounted": "ceiling"
+   },
+   "anchors": {},
+   "triangles": 1620
+  },
+  "wall_S": {
+   "type": "shell",
+   "version": "1.0.0",
+   "approval_status": "candidate",
+   "object": "SR_wall_S",
+   "params": {
+    "width": 5.6,
+    "depth": 0.16,
+    "height": 2.95
+   },
+   "collision": {
+    "footprint": [
+     [
+      [
+       -3.1,
+       -5.75
+      ],
+      [
+       2.5,
+       -5.75
+      ],
+      [
+       2.5,
+       -5.6
+      ],
+      [
+       -3.1,
+       -5.6
+      ]
+     ]
+    ],
+    "height": 2.95,
+    "mounted": "floor"
+   },
+   "anchors": {},
+   "triangles": 804
+  },
+  "entrance": {
+   "type": "entrance",
+   "version": "1.0.0",
+   "approval_status": "candidate",
+   "object": "SR_entrance",
+   "params": {
+    "width": 1.28,
+    "depth": 0.965,
+    "height": 2.495
+   },
+   "collision": {
+    "footprint": [
+     [
+      [
+       0.9,
+       -5.715
+      ],
+      [
+       2.18,
+       -5.715
+      ],
+      [
+       2.18,
+       -4.75
+      ],
+      [
+       0.9,
+       -4.75
+      ]
+     ]
+    ],
+    "height": 2.49,
+    "mounted": "opening"
+   },
+   "anchors": {
+    "inside": [
+     1.54,
+     -4.8,
+     0.0
+    ],
+    "threshold": [
+     1.54,
+     -5.6,
+     0.0
+    ]
+   },
+   "triangles": 1028
+  },
+  "ext_backdrop_street": {
+   "type": "exterior",
+   "version": "1.0.0",
+   "approval_status": "candidate",
+   "object": "SR_ext_backdrop_street",
+   "params": {
+    "width": 26.0,
+    "depth": 0.0,
+    "height": 11.0
+   },
+   "collision": {
+    "footprint": [
+     [
+      [
+       -13.3,
+       -17.0
+      ],
+      [
+       12.7,
+       -17.0
+      ],
+      [
+       12.7,
+       -17.0
+      ],
+      [
+       -13.3,
+       -17.0
+      ]
+     ]
+    ],
+    "height": 9.7,
+    "mounted": "floor"
+   },
+   "anchors": {},
+   "triangles": 2
+  },
+  "ext_side_pavement": {
+   "type": "exterior",
+   "version": "1.0.0",
+   "approval_status": "candidate",
+   "object": "SR_ext_side_pavement",
+   "params": {
+    "width": 26.0,
+    "depth": 11.7,
+    "height": 0.115
+   },
+   "collision": {
+    "footprint": [
+     [
+      [
+       -13.3,
+       -17.5
+      ],
+      [
+       12.7,
+       -17.5
+      ],
+      [
+       12.7,
+       -5.8
+      ],
+      [
+       -13.3,
+       -5.8
+      ]
+     ]
+    ],
+    "height": -0.01,
+    "mounted": "floor"
+   },
+   "anchors": {},
+   "triangles": 24
+  },
+  "ext_side_car": {
+   "type": "exterior",
+   "version": "1.0.0",
+   "approval_status": "candidate",
+   "object": "SR_ext_side_car",
+   "params": {
+    "width": 1.77,
+    "depth": 4.19,
+    "height": 1.44
+   },
+   "collision": {
+    "footprint": [
+     [
+      [
+       -2.085,
+       -12.59
+      ],
+      [
+       -0.315,
+       -12.59
+      ],
+      [
+       -0.315,
+       -8.4
+      ],
+      [
+       -2.085,
+       -8.4
+      ]
+     ]
+    ],
+    "height": 1.45,
+    "mounted": "floor"
+   },
+   "anchors": {},
+   "triangles": 5040
+  },
+  "shelf_gondola": {
+   "type": "shelf",
+   "version": "1.0.0",
+   "approval_status": "candidate",
+   "object": "SR_shelf_gondola",
+   "params": {
+    "width": 0.546,
+    "depth": 6.45,
+    "height": 1.815
+   },
+   "collision": {
+    "footprint": [
+     [
+      [
+       -1.7,
+       -2.32
+      ],
+      [
+       -1.12,
+       -2.32
+      ],
+      [
+       -1.12,
+       4.12
+      ],
+      [
+       -1.7,
+       4.12
+      ]
+     ]
+    ],
+    "height": 1.815,
+    "mounted": "floor"
+   },
+   "anchors": {
+    "front": [
+     -0.55,
+     0.9,
+     0.0
+    ],
+    "eye_level": [
+     -1.2,
+     0.9,
+     1.3
+    ]
+   },
+   "triangles": 98980
+  },
+  "shelf_endcap": {
+   "type": "shelf",
+   "version": "1.0.0",
+   "approval_status": "candidate",
+   "object": "SR_shelf_endcap",
+   "params": {
+    "width": 0.6,
+    "depth": 0.401,
+    "height": 1.5
+   },
+   "collision": {
+    "footprint": [
+     [
+      [
+       -1.72,
+       -2.78
+      ],
+      [
+       -1.1,
+       -2.78
+      ],
+      [
+       -1.1,
+       -2.34
+      ],
+      [
+       -1.72,
+       -2.34
+      ]
+     ]
+    ],
+    "height": 1.5,
+    "mounted": "floor"
+   },
+   "anchors": {
+    "front": [
+     -1.4,
+     -3.4,
+     0.0
+    ]
+   },
+   "triangles": 11524
+  },
+  "shelf_wall_W": {
+   "type": "shelf",
+   "version": "1.0.0",
+   "approval_status": "candidate",
+   "object": "SR_shelf_wall_W",
+   "params": {
+    "width": 0.4,
+    "depth": 8.6,
+    "height": 2.325
+   },
+   "collision": {
+    "footprint": [
+     [
+      [
+       -3.1,
+       -2.4
+      ],
+      [
+       -2.6,
+       -2.4
+      ],
+      [
+       -2.6,
+       6.3
+      ],
+      [
+       -3.1,
+       6.3
+      ]
+     ]
+    ],
+    "height": 2.325,
+    "mounted": "floor"
+   },
+   "anchors": {},
+   "triangles": 52304
+  },
+  "fridge_wall": {
+   "type": "fridge",
+   "version": "1.0.0",
+   "approval_status": "candidate",
+   "object": "SR_fridge_wall",
+   "params": {
+    "width": 1.078,
+    "depth": 7.66,
+    "height": 2.5
+   },
+   "collision": {
+    "footprint": [
+     [
+      [
+       1.4,
+       -2.68
+      ],
+      [
+       2.5,
+       -2.68
+      ],
+      [
+       2.5,
+       4.98
+      ],
+      [
+       1.4,
+       4.98
+      ]
+     ]
+    ],
+    "height": 2.5,
+    "mounted": "floor"
+   },
+   "anchors": {
+    "front": [
+     0.75,
+     1.15,
+     0.0
+    ],
+    "eye_level": [
+     1.4,
+     1.15,
+     1.4
+    ]
+   },
+   "triangles": 236424
+  },
+  "counter": {
+   "type": "counter",
+   "version": "1.0.0",
+   "approval_status": "candidate",
+   "object": "SR_counter",
+   "params": {
+    "width": 2.7,
+    "depth": 0.8,
+    "height": 1.426
+   },
+   "collision": {
+    "footprint": [
+     [
+      [
+       -1.32,
+       4.88
+      ],
+      [
+       1.42,
+       4.88
+      ],
+      [
+       1.42,
+       5.72
+      ],
+      [
+       -1.32,
+       5.72
+      ]
+     ]
+    ],
+    "height": 1.426,
+    "mounted": "floor"
+   },
+   "anchors": {
+    "front": [
+     0.05,
+     4.25,
+     0.0
+    ],
+    "top": [
+     0.05,
+     5.3,
+     1.0
+    ],
+    "cashier": [
+     0.1,
+     6.1,
+     0.0
+    ]
+   },
+   "triangles": 5298
+  },
+  "shelf_back": {
+   "type": "shelf",
+   "version": "1.0.0",
+   "approval_status": "candidate",
+   "object": "SR_shelf_back",
+   "params": {
+    "width": 2.6,
+    "depth": 0.25,
+    "height": 1.039
+   },
+   "collision": {
+    "footprint": [
+     [
+      [
+       -1.25,
+       6.645
+      ],
+      [
+       1.35,
+       6.645
+      ],
+      [
+       1.35,
+       6.895
+      ],
+      [
+       -1.25,
+       6.895
+      ]
+     ]
+    ],
+    "height": 2.124,
+    "mounted": "wall"
+   },
+   "anchors": {},
+   "triangles": 18140
+  },
+  "menu_boards": {
+   "type": "sign",
+   "version": "1.0.0",
+   "approval_status": "candidate",
+   "object": "SR_menu_boards",
+   "params": {
+    "width": 2.5,
+    "depth": 0.055,
+    "height": 0.54
+   },
+   "collision": {
+    "footprint": [
+     [
+      [
+       -1.21,
+       6.83
+      ],
+      [
+       1.29,
+       6.83
+      ],
+      [
+       1.29,
+       6.885
+      ],
+      [
+       -1.21,
+       6.885
+      ]
+     ]
+    ],
+    "height": 2.57,
+    "mounted": "wall"
+   },
+   "anchors": {
+    "look_at": [
+     0.04,
+     6.85,
+     2.25
+    ]
+   },
+   "triangles": 330
+  },
+  "floor_sign": {
+   "type": "floor_sign",
+   "version": "1.0.0",
+   "approval_status": "candidate",
+   "object": "SR_floor_sign",
+   "params": {
+    "width": 0.3,
+    "depth": 0.426,
+    "height": 0.594
+   },
+   "collision": {
+    "footprint": [
+     [
+      [
+       -0.87,
+       1.392
+      ],
+      [
+       -0.57,
+       1.392
+      ],
+      [
+       -0.57,
+       1.818
+      ],
+      [
+       -0.87,
+       1.818
+      ]
+     ]
+    ],
+    "height": 0.597,
+    "mounted": "floor"
+   },
+   "anchors": {
+    "look_at": [
+     -0.72,
+     1.4,
+     0.36
+    ]
+   },
+   "triangles": 264
+  },
+  "baskets": {
+   "type": "baskets",
+   "version": "1.0.0",
+   "approval_status": "candidate",
+   "object": "SR_baskets",
+   "params": {
+    "width": 0.478,
+    "depth": 0.376,
+    "height": 0.747
+   },
+   "collision": {
+    "footprint": [
+     [
+      [
+       0.841,
+       -3.338
+      ],
+      [
+       1.319,
+       -3.338
+      ],
+      [
+       1.319,
+       -2.962
+      ],
+      [
+       0.841,
+       -2.962
+      ]
+     ]
+    ],
+    "height": 0.747,
+    "mounted": "floor"
+   },
+   "anchors": {
+    "front": [
+     0.6,
+     -0.1,
+     0.0
+    ]
+   },
+   "triangles": 2956
+  },
+  "ice_cream_freezer": {
+   "type": "freezer",
+   "version": "1.0.0",
+   "approval_status": "candidate",
+   "object": "SR_ice_cream_freezer",
+   "params": {
+    "width": 0.778,
+    "depth": 1.37,
+    "height": 0.845
+   },
+   "collision": {
+    "footprint": [
+     [
+      [
+       1.72,
+       -4.5
+      ],
+      [
+       2.5,
+       -4.5
+      ],
+      [
+       2.5,
+       -3.1
+      ],
+      [
+       1.72,
+       -3.1
+      ]
+     ]
+    ],
+    "height": 0.865,
+    "mounted": "floor"
+   },
+   "anchors": {
+    "front": [
+     1.2,
+     -3.8,
+     0.0
+    ]
+   },
+   "triangles": 1980
+  },
+  "magazine_rack": {
+   "type": "rack",
+   "version": "1.0.0",
+   "approval_status": "candidate",
+   "object": "SR_magazine_rack",
+   "params": {
+    "width": 1.3,
+    "depth": 0.195,
+    "height": 1.35
+   },
+   "collision": {
+    "footprint": [
+     [
+      [
+       -2.8,
+       -5.35
+      ],
+      [
+       -1.5,
+       -5.35
+      ],
+      [
+       -1.5,
+       -4.9
+      ],
+      [
+       -2.8,
+       -4.9
+      ]
+     ]
+    ],
+    "height": 1.355,
+    "mounted": "floor"
+   },
+   "anchors": {
+    "front": [
+     -2.1,
+     -4.3,
+     0.0
+    ]
+   },
+   "triangles": 4608
+  },
+  "plant_door": {
+   "type": "plant",
+   "version": "1.0.0",
+   "approval_status": "candidate",
+   "object": "SR_plant_door",
+   "params": {
+    "width": 0.556,
+    "depth": 0.662,
+    "height": 1.125
+   },
+   "collision": {
+    "footprint": [
+     [
+      [
+       0.155,
+       -5.543
+      ],
+      [
+       0.711,
+       -5.543
+      ],
+      [
+       0.711,
+       -4.881
+      ],
+      [
+       0.155,
+       -4.881
+      ]
+     ]
+    ],
+    "height": 1.125,
+    "mounted": "floor"
+   },
+   "anchors": {},
+   "triangles": 856
+  }
+ }
+}

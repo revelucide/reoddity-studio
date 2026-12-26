@@ -1,0 +1,75 @@
+{
+ "release_id": "ENV_CORNER_STORE_v1.0",
+ "version": "1.0.0",
+ "blender": "5.3.0",
+ "stage6": {
+  "environment": "corner_store",
+  "scene": "scenes/CORNER_STORE.blend",
+  "collection": "ENV_corner_store",
+  "env_json": "env/ENV_corner_store.json",
+  "style": "style/corner_store_style_profile.json",
+  "style_key": "corner_store",
+  "asset_registry": "registry/assets.json",
+  "texture_dirs": [
+   "textures"
+  ],
+  "light_prefix": "SR_",
+  "material_prefix": "SR_",
+  "fps": 30
+ },
+ "file_count": 13,
+ "files": {
+  "README.md": {
+   "sha256": "f1ae1f943c7d88f2e488171ea9edaada560298fe56c6073ae4aadf6d9874ab20",
+   "bytes": 732
+  },
+  "code/build_store.py": {
+   "sha256": "587a9f2f900fb4072b6746add5e58230ab3f9a8c57191b9579abfd244289b942",
+   "bytes": 10466
+  },
+  "code/envkit.py": {
+   "sha256": "770efb17f27f7e9bd69cd29575aa304f8a2bb74e801345adf3a85729855a475b",
+   "bytes": 17811
+  },
+  "code/envparts.py": {
+   "sha256": "b9edb3250dd54cd5adbd7630457024c9c2d7109dc383f19f6bf13b91fd880c54",
+   "bytes": 13713
+  },
+  "code/finish.py": {
+   "sha256": "a4e1fec3ea5a886c8bcf430a3ac306d4b41a1ae5ac5e96528b8216f6817105aa",
+   "bytes": 4516
+  },
+  "env/ENV_corner_store.json": {
+   "sha256": "81e6f2cc24c85e1deb201da49bd590f47123ac93c5a7044e171e758951b9444e",
+   "bytes": 12380
+  },
+  "registry/assets.json": {
+   "sha256": "bf7aa5fd6cb1f610cce5993759962a9c4f20824daee4db5df0e5d1c0fcb3049c",
+   "bytes": 13052
+  },
+  "scenes/CORNER_STORE.blend": {
+   "sha256": "a04b52f0b50cf0340573b10a106a3d39494d7569daf2a2d271755c493315e1c8",
+   "bytes": 5132143
+  },
+  "style/corner_store_style_profile.json": {
+   "sha256": "381083446ffc227650172a4922c1aac96b41ec66b85615ac78c7506cde9c0144",
+   "bytes": 8173
+  },
+  "textures/sr_dusk.png": {
+   "sha256": "6126172dbdc24e9e5564af11a3792d4316522cbcd4fd5b0c1b7640cebc5c6837",
+   "bytes": 12603
+  },
+  "textures/sr_menu_burger.png": {
+   "sha256": "c870bd1842e4767ca137c9c670a5db9b7779b242083d7f2d5d2201b0cc179b30",
+   "bytes": 7920
+  },
+  "textures/sr_menu_cup.png": {
+   "sha256": "97f2657fdaa220b24b3f6d094b5a514f7b4643eb8da66d1054d3b94586ee233c",
+   "bytes": 14880
+  },
+  "textures/sr_menu_waves.png": {
+   "sha256": "43447fe344fb787e466014892337118df697b516f9c19ca297f3afeb9a75b592",
+   "bytes": 53365
+  }
+ }
+}
