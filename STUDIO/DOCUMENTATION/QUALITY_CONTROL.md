@@ -27,6 +27,22 @@
 
   Files: `releases/ENV_WARM_STUDIO_v1.0/qc/` and `qc/audit_history/`.
 
+## Anatomy and consistency (owner request 2026-12-26)
+`s6/shot_engine/anatomy.py` reads the posed characters and the scene. Joints are read on every frame, contacts and visibility on every tenth. A finding counts only when the camera sees that part.
+
+| Check | Limit | Level |
+|---|---|---|
+| Wrist bend / twist / total twist from the elbow | 85 / 78 / 115 deg | FAIL |
+| Elbow or knee folded too far; knee bent backwards | 152 / 158 deg; 9 deg | FAIL |
+| Finger bent backwards or sideways, folded too far; thumb | 28, 30, 112 deg; 72 / 62 / 88 deg per joint | FAIL |
+| Head turned or tipped against the chest | 78 / 62 deg | FAIL |
+| Finger or arm bone crosses an object; hand sunk into one | any; 6 mm | FAIL |
+| Hand does not hold what it carries | thumb and three fingers, four fingers, or a pinch must touch | FAIL if the object moves, else LOOK |
+| Caption over a face | 0.06 % of the picture | FAIL |
+| Body part jumps in one frame, foot slides, floats or sinks, skin through clothes, face or hand cut by the frame, object vanishes | see `LIM` in the code | LOOK |
+
+FAIL blocks a shot engine final. LOOK must be looked at. Stage 6 runs the same checks in TECHNICAL_QC on every compiled scene and reports them in `qc/anatomy_<scene>.json` without stopping. The checks do not judge taste, acting or whether a hold looks natural: the close-up review stays required.
+
 ## Brand visibility (report only, owner decision O10)
 Preview QC lists which shots show the REODDITY mark and on what object, and confirms the mark never sits under the caption box or on a face. It reports; it does not fail a preview.
 

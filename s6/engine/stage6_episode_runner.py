@@ -261,6 +261,21 @@ def s_camera(E):
     return dict(scenes={k: dict(face=v['face']['PASS'], continuity=v['continuity']['max_hips_step_m'], head_in_frame=v['camera']['head_in_frame_frac']) for k, v in reps.items()},
                 frames=tl['frames'], cuts=[(c['frm'], c['to'], c['transition']) for c in tl['cuts']], sfx=len(tl['sfx']))
 def k_tqc(E): return DM.key('tqc', E.st['stages']['CAMERA_VALIDATION']['key'], files=env_manifests(E))
+def anatomy_report(E, jobs=2):
+    """Hands, joints, grips, feet, faces and captions on every compiled scene (s6/shot_engine/anatomy.py, owner request 2026-12-26).
+    Reported in qc/anatomy_<scene>.json and technical_qc.json; it does not stop this engine, the final review has to clear what it lists."""
+    from concurrent.futures import ThreadPoolExecutor
+    tool = os.path.join(os.path.dirname(ENGINE), 'shot_engine', 'blend_check.py')
+    def one(sc):
+        o = E.p('qc', f'anatomy_{sc["id"]}.json')
+        with open(E.p('logs', f'anatomy_{sc["id"]}.log'), 'w') as lg: rc = subprocess.run(['python3', '-I', tool, E.p('scenes', sc['id'], f'{sc["id"]}.blend'), o], stdout=lg, stderr=subprocess.STDOUT).returncode
+        if rc: return sc['id'], dict(ran=False, log=f'logs/anatomy_{sc["id"]}.log')
+        L = jload(o)['findings']; return sc['id'], dict(ran=True, fail=[f"{x['kind']}, {x['who']}, frames {x['frames'][0]}-{x['frames'][1]}: {x['text']}" for x in L if x['level'] == 'FAIL'], look=sum(x['level'] == 'LOOK' for x in L))
+    with ThreadPoolExecutor(jobs) as ex: r = dict(ex.map(one, E.ep['scenes']))
+    for k, x in r.items():
+        print(f'  anatomy {k}: ' + ('could not run, see ' + x['log'] if not x['ran'] else f"{len(x['fail'])} FAIL, {x['look']} LOOK"), flush=True)
+        for y in x.get('fail', []): print('     ' + y, flush=True)
+    return r
 def s_tqc(E):
     import stage6_scene_assembler as SA
     v = DM.verify_all(); pk = verify_packages(E); looks = {}
@@ -272,6 +287,7 @@ def s_tqc(E):
     r = dict(assets=dict(frozen=v['frozen'], env_release=v['env_release']['PASS'], **({'env_packages': {k: x['PASS'] for k, x in pk.items()}} if pk else {})), look_matches_locked_release=looks,
              timeline=dict(frames=tl['frames'], scenes=[(s['id'], s['frames']) for s in tl['scenes']], cuts=tl['cuts']),
              env_changes_declared=all(c['transition'] in ('location_change', 'time_jump') for c in tl['cuts'] if c['environment_change']))
+    r['anatomy'] = anatomy_report(E)
     r['PASS'] = v['PASS'] and all(x['PASS'] for x in pk.values()) and all(all(x.values()) for x in looks.values()) and r['env_changes_declared']
     jdump(r, E.p('qc', 'technical_qc.json'))
     if not r['PASS']: raise StageFail(f'technical QC failed: {json.dumps({k: r[k] for k in ("look_matches_locked_release", "env_changes_declared")})}')

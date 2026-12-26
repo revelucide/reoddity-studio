@@ -25,6 +25,8 @@ The repo must be at `/home/claude/work` (the approved engines use that root). If
 - Finished MP4s are also saved to the desktop after owner approval: `C:\Users\Godwin\Videos\RENDERS` (owner decision 2026-12-15; replaces `C:\Users\kingb\Videos\RENDERS`).
 
 ## Making an episode
+New episodes use the shot engine (owner, 2026-12-26): `python3 s6/shot_engine/runner.py ...`, guide `STUDIO/DOCUMENTATION/SHOT_ENGINE.md`. The Stage 6 commands below are for episodes built with it.
+
 `/new-episode`, `/episode-status`, `/verify-assets`. Engine: `cd s6 && python3 -I engine/stage6_episode_runner.py run episodes/<EPID>`
 (restartable; stops at PREVIEW_REVIEW for the owner). Episode work stays in `s6/episodes/` (not committed).
 Narration outside 35–65 s needs the owner's `approvals/duration_exception.json`. Finals render at 720×1280 (owner, 2026-12-21).
