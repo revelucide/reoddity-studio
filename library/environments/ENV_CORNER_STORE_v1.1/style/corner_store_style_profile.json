@@ -1,0 +1,420 @@
+{
+ "schema": "stage5_1_style_profile/1",
+ "name": "Warm Studio / Corner Store",
+ "_intent": "Original studio look: warm cream architecture, muted teal grounding, terracotta trim, charcoal equipment, one mustard focal accent per scene. Calm floors, soft directional light, painterly backgrounds, crisp untouched character.",
+ "palette": {
+  "cream": "#E2D3BE",
+  "cream_shade": "#D6C6AF",
+  "teal": "#5E8C86",
+  "teal_deep": "#3F6762",
+  "sage": "#8FA68E",
+  "terracotta": "#C8643B",
+  "terracotta_soft": "#D98B63",
+  "mustard": "#E9B949",
+  "story_red": "#B3261E",
+  "charcoal": "#30353A",
+  "graphite": "#454B52",
+  "steel": "#B6BCC2",
+  "rubber": "#26292D",
+  "floor_slate": "#463F39",
+  "floor_grout": "#3A3530",
+  "oak": "#B98A5E",
+  "leaf": "#6E9F6B",
+  "ink": "#1E2226",
+  "sky": "#CFDDE6",
+  "ceiling": "#F1EADF"
+ },
+ "hierarchy": {
+  "architecture": [
+   "cream",
+   "teal",
+   "terracotta"
+  ],
+  "secondary_surfaces": [
+   "floor_slate",
+   "oak",
+   "cream_shade"
+  ],
+  "equipment": [
+   "charcoal",
+   "graphite",
+   "steel",
+   "rubber"
+  ],
+  "equipment_accents": [
+   "terracotta",
+   "teal"
+  ],
+  "story_objects": [
+   "mustard",
+   "story_red"
+  ],
+  "character_contrast_zone": "mid-value floors (L 45-55) and cream walls keep the light shirt and khaki shorts separated from the set"
+ },
+ "material_profiles": {
+  "wall_paint": {
+   "color": "cream",
+   "roughness": 0.82,
+   "specular": 0.25,
+   "variation": 0.035,
+   "variation_scale": 1.6,
+   "painterly": true,
+   "lower": "wainscot",
+   "trim": "trim"
+  },
+  "wainscot": {
+   "color": "teal",
+   "roughness": 0.7,
+   "specular": 0.3,
+   "variation": 0.03,
+   "variation_scale": 2.0,
+   "painterly": true
+  },
+  "trim": {
+   "color": "terracotta",
+   "roughness": 0.55,
+   "specular": 0.35,
+   "variation": 0.0
+  },
+  "baseboard": {
+   "color": "charcoal",
+   "roughness": 0.5,
+   "specular": 0.35,
+   "variation": 0.0
+  },
+  "ceiling": {
+   "color": "ceiling",
+   "roughness": 0.9,
+   "specular": 0.15,
+   "variation": 0.02,
+   "variation_scale": 1.0,
+   "emission": 0.9
+  },
+  "floor_rubber": {
+   "color": "floor_slate",
+   "roughness": 0.78,
+   "specular": 0.25,
+   "tile_m": 1.0,
+   "grout": "floor_grout",
+   "grout_width": 0.012,
+   "tile_variation": 0.03,
+   "variation": 0.015,
+   "variation_scale": 3.0
+  },
+  "floor_wood": {
+   "color": "oak",
+   "roughness": 0.55,
+   "specular": 0.35,
+   "plank_m": [
+    1.2,
+    0.18
+   ],
+   "grout": "#8F6A47",
+   "grout_width": 0.006,
+   "tile_variation": 0.06,
+   "variation": 0.03,
+   "variation_scale": 6.0
+  },
+  "equipment_body": {
+   "color": "charcoal",
+   "roughness": 0.45,
+   "specular": 0.4,
+   "variation": 0.01
+  },
+  "equipment_frame": {
+   "color": "graphite",
+   "roughness": 0.4,
+   "specular": 0.45,
+   "variation": 0.0
+  },
+  "metal_satin": {
+   "color": "steel",
+   "roughness": 0.32,
+   "metallic": 0.75,
+   "specular": 0.5
+  },
+  "rubber": {
+   "color": "rubber",
+   "roughness": 0.85,
+   "specular": 0.2
+  },
+  "accent": {
+   "color": "terracotta",
+   "roughness": 0.5,
+   "specular": 0.35
+  },
+  "accent_cool": {
+   "color": "teal",
+   "roughness": 0.5,
+   "specular": 0.35
+  },
+  "upholstery": {
+   "color": "terracotta",
+   "roughness": 0.62,
+   "specular": 0.3,
+   "variation": 0.02,
+   "variation_scale": 12.0
+  },
+  "screen": {
+   "color": "#9FD0E0",
+   "roughness": 0.2,
+   "specular": 0.5,
+   "emission": 0.6
+  },
+  "glass_view": {
+   "image": true,
+   "roughness": 0.25,
+   "specular": 0.4,
+   "emission": 0.35
+  },
+  "graphic": {
+   "image": true,
+   "roughness": 0.6,
+   "specular": 0.3
+  },
+  "story_sign": {
+   "image": true,
+   "roughness": 0.45,
+   "specular": 0.35,
+   "emission": 0.12
+  },
+  "frame_dark": {
+   "color": "ink",
+   "roughness": 0.4,
+   "specular": 0.4
+  },
+  "frame_light": {
+   "color": "#F6F1EA",
+   "roughness": 0.5,
+   "specular": 0.35
+  },
+  "door_leaf": {
+   "color": "teal_deep",
+   "roughness": 0.55,
+   "specular": 0.35,
+   "variation": 0.02,
+   "variation_scale": 2.0
+  },
+  "plant_leaf": {
+   "color": "leaf",
+   "roughness": 0.7,
+   "specular": 0.25,
+   "variation": 0.06,
+   "variation_scale": 4.0
+  },
+  "pot": {
+   "color": "terracotta_soft",
+   "roughness": 0.75,
+   "specular": 0.25
+  },
+  "ball": {
+   "color": "teal",
+   "roughness": 0.4,
+   "specular": 0.4
+  },
+  "light_panel": {
+   "color": "#FFF4E2",
+   "roughness": 0.5,
+   "emission": 1.2
+  },
+  "wood": {
+   "color": "oak",
+   "roughness": 0.55,
+   "specular": 0.35,
+   "variation": 0.04,
+   "variation_scale": 5.0
+  },
+  "fabric_cool": {
+   "color": "teal",
+   "roughness": 0.8,
+   "specular": 0.2
+  },
+  "mirror": {
+   "color": "#AFC0C8",
+   "roughness": 0.22,
+   "metallic": 0.35,
+   "specular": 0.6,
+   "variation": 0.02,
+   "variation_scale": 1.0
+  },
+  "wall_paint_plain": {
+   "color": "cream",
+   "roughness": 0.82,
+   "specular": 0.25,
+   "variation": 0.035,
+   "variation_scale": 1.6
+  }
+ },
+ "geometry": {
+  "bevel": {
+   "equipment": [
+    0.012,
+    2
+   ],
+   "furniture": [
+    0.008,
+    2
+   ],
+   "architecture_trim": [
+    0.004,
+    1
+   ],
+   "frames": [
+    0.006,
+    2
+   ]
+  },
+  "bevel_angle_deg": 35,
+  "wainscot_height": 1.05,
+  "trim_height": 0.045,
+  "crown_height": 0.08,
+  "ceiling": {
+   "mode": "visible",
+   "casts_shadow": false,
+   "panel_grid_m": 3.0
+  }
+ },
+ "lighting_profiles": {
+  "gym_daylight": {
+   "world_color": "#D7DDE3",
+   "world_strength": 0.4,
+   "sun": {
+    "color": "#FFE7C9",
+    "strength": 4.6,
+    "angle_deg": 6,
+    "elevation_deg": 48,
+    "azimuth_deg": 235
+   },
+   "area_keys": {
+    "color": "#FFF2DE",
+    "power_w": 140,
+    "size_m": 2.2,
+    "height": 3.05,
+    "grid_m": 3.0
+   },
+   "rim": {
+    "color": "#CFE3F2",
+    "power_w": 120,
+    "size_m": 2.5
+   },
+   "architecture_casts_shadow": false,
+   "exposure": -0.55,
+   "view_transform": "AgX",
+   "look": "AgX - Medium High Contrast",
+   "gamma": 1.0,
+   "eevee": {
+    "samples": 6,
+    "shadow_rays": 1,
+    "shadow_steps": 6,
+    "fast_gi": true
+   }
+  },
+  "office_warm": {
+   "world_color": "#E3DCD2",
+   "world_strength": 0.45,
+   "sun": {
+    "color": "#FFE2BE",
+    "strength": 4.0,
+    "angle_deg": 6,
+    "elevation_deg": 40,
+    "azimuth_deg": 160
+   },
+   "area_keys": {
+    "color": "#FFEBD2",
+    "power_w": 110,
+    "size_m": 2.0,
+    "height": 2.75,
+    "grid_m": 3.0
+   },
+   "rim": {
+    "color": "#D6E4EF",
+    "power_w": 80,
+    "size_m": 2.0
+   },
+   "architecture_casts_shadow": false,
+   "exposure": -0.6,
+   "view_transform": "AgX",
+   "look": "AgX - Medium High Contrast",
+   "gamma": 1.0,
+   "eevee": {
+    "samples": 6,
+    "shadow_rays": 1,
+    "shadow_steps": 6,
+    "fast_gi": true
+   }
+  },
+  "store_evening": {
+   "world_color": "#E3E0D8",
+   "world_strength": 0.42,
+   "sun": {
+    "color": "#FFE0B8",
+    "strength": 0.6,
+    "angle_deg": 8,
+    "elevation_deg": 30,
+    "azimuth_deg": 175
+   },
+   "area_keys": {
+    "color": "#FFF3E0",
+    "power_w": 150,
+    "size_m": 2.4,
+    "height": 2.8,
+    "grid_m": 4.1
+   },
+   "rim": {
+    "color": "#D6E4EF",
+    "power_w": 45,
+    "size_m": 2.0
+   },
+   "architecture_casts_shadow": false,
+   "exposure": -0.55,
+   "view_transform": "AgX",
+   "look": "AgX - Medium High Contrast",
+   "gamma": 1.0,
+   "eevee": {
+    "samples": 6,
+    "shadow_rays": 1,
+    "shadow_steps": 6,
+    "fast_gi": true
+   }
+  }
+ },
+ "atmosphere": {
+  "painterly_background": {
+   "enabled": true,
+   "filter": "kuwahara",
+   "size": 7,
+   "excludes_character": true
+  },
+  "depth_haze": {
+   "enabled": true,
+   "color": "#E9E1D6",
+   "start_m": 4.0,
+   "depth_m": 14.0,
+   "max": 0.06,
+   "excludes_character": true
+  }
+ },
+ "texture_intensity": {
+  "variation_global_scale": 1.0,
+  "max_variation": 0.06
+ },
+ "composition": {
+  "focal_accent_max_per_frame": 1,
+  "accent_saturation_cap": 0.62,
+  "floor_value_range": [
+   0.4,
+   0.56
+  ]
+ },
+ "environments": {
+  "corner_store": {
+   "lighting": "store_evening",
+   "exterior_light": null
+  }
+ },
+ "_derived_from": {
+  "file": "releases/ENV_WARM_STUDIO_v1.0/style/environment_style_profile.json",
+  "sha256": "c9293f609565c0dc3024234d33737374920bce621f4561b46fafc52774b6b35c"
+ },
+ "_note": "Warm Studio palette, look and painterly filter; lighting profile added for this room."
+}

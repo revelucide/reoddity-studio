@@ -35,3 +35,6 @@ test_out/
 # MC_01 v3.1 (hands) candidate rig and hand-pose library (owner task O22): small hash-recorded .blend files are versioned
 !rigs/*/*.blend
 !library/hand_poses/*/*.blend
+# environment library: small hash-locked sets are versioned in git
+!library/environments/*/scenes/*.blend
+!library/environments/*/textures/*.png
