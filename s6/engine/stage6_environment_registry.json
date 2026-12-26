@@ -202,10 +202,10 @@
    "light_prefix": "SR_",
    "material_prefix": "SR_",
    "approval": {
-    "status": "pending-owner-approval",
-    "approved_by": "",
-    "date": "",
-    "evidence": ""
+    "status": "approved-locked",
+    "approved_by": "user",
+    "date": "2026-12-26",
+    "evidence": "project thread decision card, 2026-12-26 18:15 SGT: \"Chose \"Approve all three\" on the decision card \"Approve the refined corner store, city street and train carriage for the library?\"\"; STUDIO/APPROVED_ASSETS/ENVIRONMENTS/ENV_CORNER_STORE_v1.1/APPROVAL_RECORDS/APPROVAL_LOG.md"
    }
   },
   "city_street": {
@@ -230,10 +230,10 @@
    "light_prefix": "CS_",
    "material_prefix": "CS_",
    "approval": {
-    "status": "pending-owner-approval",
-    "approved_by": "",
-    "date": "",
-    "evidence": ""
+    "status": "approved-locked",
+    "approved_by": "user",
+    "date": "2026-12-26",
+    "evidence": "project thread decision card, 2026-12-26 18:15 SGT: \"Chose \"Approve all three\" on the decision card \"Approve the refined corner store, city street and train carriage for the library?\"\"; STUDIO/APPROVED_ASSETS/ENVIRONMENTS/ENV_CITY_STREET_v1.1/APPROVAL_RECORDS/APPROVAL_LOG.md"
    }
   },
   "train_carriage": {
@@ -258,10 +258,10 @@
    "light_prefix": "TC_",
    "material_prefix": "TC_",
    "approval": {
-    "status": "pending-owner-approval",
-    "approved_by": "",
-    "date": "",
-    "evidence": ""
+    "status": "approved-locked",
+    "approved_by": "user",
+    "date": "2026-12-26",
+    "evidence": "project thread decision card, 2026-12-26 18:15 SGT: \"Chose \"Approve all three\" on the decision card \"Approve the refined corner store, city street and train carriage for the library?\"\"; STUDIO/APPROVED_ASSETS/ENVIRONMENTS/ENV_TRAIN_CARRIAGE_v1.1/APPROVAL_RECORDS/APPROVAL_LOG.md"
    }
   }
  }
