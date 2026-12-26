@@ -1,0 +1,127 @@
+{
+ "release_id": "ENV_CITY_STREET_v1.1",
+ "version": "1.1.0",
+ "blender": "5.3.0",
+ "stage6": {
+  "environment": "city_street",
+  "scene": "scenes/CITY_STREET.blend",
+  "collection": "ENV_city_street",
+  "env_json": "env/ENV_city_street.json",
+  "style": "style/city_street_style_profile.json",
+  "style_key": "city_street",
+  "asset_registry": "registry/assets.json",
+  "texture_dirs": [
+   "textures"
+  ],
+  "light_prefix": "CS_",
+  "material_prefix": "CS_",
+  "fps": 30
+ },
+ "file_count": 26,
+ "files": {
+  "README.md": {
+   "sha256": "b4cdff389c14f4f36e0d043185529ca79efacc38388e95b9115158e7209b7a7c",
+   "bytes": 1049
+  },
+  "code/build_street.py": {
+   "sha256": "f4b2b1f805d25aa0c8bfbb94666efa9a1d781acbd0cf036d6f74560a75cdbf55",
+   "bytes": 12680
+  },
+  "code/envkit.py": {
+   "sha256": "cd984705bfa593036aa68c24666a9e2408fe63efd6557b252428aeb9340df0ba",
+   "bytes": 18618
+  },
+  "code/envparts.py": {
+   "sha256": "6ddce4694c733744922b5fbb42fa2d2bffb4b08692c53343a235330e41ddfc0b",
+   "bytes": 16348
+  },
+  "code/finish.py": {
+   "sha256": "a4e1fec3ea5a886c8bcf430a3ac306d4b41a1ae5ac5e96528b8216f6817105aa",
+   "bytes": 4516
+  },
+  "env/ENV_city_street.json": {
+   "sha256": "7078bc27f3c4e70879c476d2bd9a0377911ebb23c9d0349535c31f5cafe067b1",
+   "bytes": 31373
+  },
+  "registry/assets.json": {
+   "sha256": "c70a8298836723193ef21f327919cd57b0fa220e6bfa7e038c6c04b5fad49951",
+   "bytes": 34962
+  },
+  "scenes/CITY_STREET.blend": {
+   "sha256": "b20ad9325e90d9dbc5bb521575280721315a38a42692730f578c5bbde546f5df",
+   "bytes": 2899956
+  },
+  "style/city_street_style_profile.json": {
+   "sha256": "44ac2978b2e6dad51b9a2f772a594274a72adfdc6a074884f46dd74c423957ab",
+   "bytes": 8181
+  },
+  "textures/cs_bus_ad.png": {
+   "sha256": "03bed80d243a43ec91a53e45518053938d3d41af29020d5df858b232a57ed280",
+   "bytes": 28668
+  },
+  "textures/cs_bus_ad2.png": {
+   "sha256": "9c777e3c60ceaaf405914e1237e4de05c9ea75c10ecc5a42ce240fb69106c018",
+   "bytes": 18628
+  },
+  "textures/cs_sign_books_mustard.png": {
+   "sha256": "8e2f31ccc0befef5a2cbbf3323ef8056a1805820c3dffabe470dd477873060c7",
+   "bytes": 3812
+  },
+  "textures/cs_sign_books_teal.png": {
+   "sha256": "02ecb207b423a3eb9cb70f19fc81d29d76ae04ddd537ac250b6b64012c783f41",
+   "bytes": 4309
+  },
+  "textures/cs_sign_books_teal_d.png": {
+   "sha256": "6b5feef02ae35d9e5f56420d99b4180258660eb9ba77644db17755743cc80117",
+   "bytes": 4525
+  },
+  "textures/cs_sign_cafe_navy.png": {
+   "sha256": "0cdd742b985444812c3c94ecac2f2546faa16202b939c5fdeeb63e4ff924a5f6",
+   "bytes": 8651
+  },
+  "textures/cs_sign_cafe_terra.png": {
+   "sha256": "f0cbe1b9d219acd1420eba942786fd60844a109cd0ef950c56a04ca0c2296d7a",
+   "bytes": 7352
+  },
+  "textures/cs_sign_clothes_red.png": {
+   "sha256": "b5d8002e0aa24bc73ba554d725f31b002870b3976fe15595c176d5594c18c47b",
+   "bytes": 5022
+  },
+  "textures/cs_sign_clothes_teal_d.png": {
+   "sha256": "c7b7101bd567c1053765441ad49acaab27f174a7ef4e2a85be7dfe00809db0e7",
+   "bytes": 4930
+  },
+  "textures/cs_sign_fruit_mustard.png": {
+   "sha256": "2275c626fa496b5bec7f24a7c68060472c5747b21a0fd58d85f401b6a6249aca",
+   "bytes": 7422
+  },
+  "textures/cs_sign_fruit_navy.png": {
+   "sha256": "8d8117ae0549f90d0842ba0c6f1b91d7ef0207313d2f73b9470e951fa9faa363",
+   "bytes": 9204
+  },
+  "textures/cs_sign_fruit_terra.png": {
+   "sha256": "2d3f70bb5c45c6be1ee11fcdb54d523c8f2d971e47c84ae78485dac298f590d7",
+   "bytes": 8095
+  },
+  "textures/cs_win_0_20_D9B09A.png": {
+   "sha256": "13657fbb1e2fb2bc2c371c804cf0b9fff3b579b13227e6602d1d58ead6b1de11",
+   "bytes": 3281
+  },
+  "textures/cs_win_1_20_D9B09A.png": {
+   "sha256": "d77d7b9d03a26872dc7c45ad9e035d1b4e20cc620eb86849e605c4d790923970",
+   "bytes": 3342
+  },
+  "textures/cs_win_2_20_D9B09A.png": {
+   "sha256": "72973080d5e01381c7c9f98c4785c184b008046429562eaee87cba8ab0591fe2",
+   "bytes": 3336
+  },
+  "textures/cs_win_3_20_D9B09A.png": {
+   "sha256": "f270e4efe810193bf51388f31d3c18508d821045457b48b3e510658778b0909d",
+   "bytes": 3325
+  },
+  "textures/cs_win_4_20_D9B09A.png": {
+   "sha256": "b63c7f9f8139ab33f019caf369b5292e96b85cfce4dea1af1d9bf8272c97ac3b",
+   "bytes": 3328
+  }
+ }
+}

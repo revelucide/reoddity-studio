@@ -49,9 +49,6 @@ New environments and new characters have their own gate sequences and release ga
 | Stage 6 engine | authorised for development and testing only; no episode accepted | Nov 2026 | Stage 6 brief; `s6/STAGE6_QA_REPORT.md` |
 | Stage 3C lip-sync | skipped/deferred | — | Stage 4 approval; this brief |
 | MC_01 v4 / v4-Face | **not authorised** | — | Stage 1–3 briefs |
-| ENV_TRAIN_CARRIAGE_v1.0 (`train_carriage`) | approved for the environment library | 2026-12-26 | `STUDIO/APPROVED_ASSETS/ENVIRONMENTS/ENV_TRAIN_CARRIAGE_v1.0/APPROVAL_RECORDS/APPROVAL_LOG.md` |
-| ENV_CITY_STREET_v1.0 (`city_street`) | approved for the environment library | 2026-12-26 | `STUDIO/APPROVED_ASSETS/ENVIRONMENTS/ENV_CITY_STREET_v1.0/APPROVAL_RECORDS/APPROVAL_LOG.md` |
-| ENV_CORNER_STORE_v1.0 (`corner_store`) | approved for the environment library | 2026-12-26 | `STUDIO/APPROVED_ASSETS/ENVIRONMENTS/ENV_CORNER_STORE_v1.0/APPROVAL_RECORDS/APPROVAL_LOG.md` |
 | REO_NPC_01 to REO_NPC_20 background characters | approved as library characters | 24 Dec 2026 (SGT) | `STUDIO/APPROVED_ASSETS/CHARACTERS/REO_NPC_PACK/APPROVAL_RECORDS/APPROVAL_LOG.md` |
 | New environment and new character playbooks | approved as policy | **4 Dec 2026** | owner approval in chat; PR #3 merged |
 | Camera direction guide (`CAMERA_DIRECTION.md`) | adopted as standing workflow for all current and future animation projects; adds no approval gate | **24 Dec 2026** | owner request in chat |
@@ -62,4 +59,4 @@ Per-asset logs:
 - Yuna: `APPROVED_ASSETS/CHARACTERS/YUNA/APPROVAL_RECORDS/APPROVAL_LOG.md`
 - Background characters: `APPROVED_ASSETS/CHARACTERS/REO_NPC_PACK/APPROVAL_RECORDS/APPROVAL_LOG.md`
 - Warm Studio: `APPROVED_ASSETS/ENVIRONMENTS/ENV_WARM_STUDIO_v1.0/APPROVAL_RECORDS/APPROVAL_LOG.md`
-- Corner store, city street, train carriage: `APPROVED_ASSETS/ENVIRONMENTS/ENV_<PLACE>_v1.0/APPROVAL_RECORDS/APPROVAL_LOG.md`
+- Corner store, city street, train carriage: `APPROVED_ASSETS/ENVIRONMENTS/ENV_<PLACE>_v1.1/APPROVAL_RECORDS/APPROVAL_LOG.md`

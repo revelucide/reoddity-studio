@@ -1,0 +1,139 @@
+{
+ "release_id": "ENV_TRAIN_CARRIAGE_v1.1",
+ "version": "1.1.0",
+ "blender": "5.3.0",
+ "stage6": {
+  "environment": "train_carriage",
+  "scene": "scenes/TRAIN_CARRIAGE.blend",
+  "collection": "ENV_train_carriage",
+  "env_json": "env/ENV_train_carriage.json",
+  "style": "style/train_carriage_style_profile.json",
+  "style_key": "train_carriage",
+  "asset_registry": "registry/assets.json",
+  "texture_dirs": [
+   "textures"
+  ],
+  "light_prefix": "TC_",
+  "material_prefix": "TC_",
+  "fps": 30
+ },
+ "file_count": 29,
+ "files": {
+  "README.md": {
+   "sha256": "716ef8ff10be36faaefe730d4f809c50613db4f1d239609d43b4e28c0034f78f",
+   "bytes": 1040
+  },
+  "code/build_train.py": {
+   "sha256": "3bfc3caadc0a83b669c1c00e9d3497c02eb358ae68190f0e22f1b3028f10be7c",
+   "bytes": 7898
+  },
+  "code/envkit.py": {
+   "sha256": "cd984705bfa593036aa68c24666a9e2408fe63efd6557b252428aeb9340df0ba",
+   "bytes": 18618
+  },
+  "code/envparts.py": {
+   "sha256": "6ddce4694c733744922b5fbb42fa2d2bffb4b08692c53343a235330e41ddfc0b",
+   "bytes": 16348
+  },
+  "code/finish.py": {
+   "sha256": "a4e1fec3ea5a886c8bcf430a3ac306d4b41a1ae5ac5e96528b8216f6817105aa",
+   "bytes": 4516
+  },
+  "env/ENV_train_carriage.json": {
+   "sha256": "e052422a604a025a42dd1879505c2d0c4227e383103b9876e933dc0b15de996d",
+   "bytes": 20192
+  },
+  "registry/assets.json": {
+   "sha256": "60a9deff7148e12b88b6a06e2efb94ba1de6e5500faa42a0b1d43308d4a6dc99",
+   "bytes": 13067
+  },
+  "scenes/TRAIN_CARRIAGE.blend": {
+   "sha256": "fe980180a08c229eedd052122dff7775214e4439842ba83256794e3098e3c4e0",
+   "bytes": 1799849
+  },
+  "style/train_carriage_style_profile.json": {
+   "sha256": "605e1c1076a635f9ea52f6d668bfc2b2088b23abb7ce3c0c2f3dfe8d7d55729a",
+   "bytes": 8175
+  },
+  "textures/tc_ad_burger_mustard.png": {
+   "sha256": "fa8c4ad1147ca143028972084767e9239bcdaca8394b6bd97a14e2aeff827540",
+   "bytes": 5775
+  },
+  "textures/tc_ad_burger_navy.png": {
+   "sha256": "bebbcbc493070379b392f103bd10efa9017a55dced8356f710b73601bdc8d9d8",
+   "bytes": 6101
+  },
+  "textures/tc_ad_burger_terra.png": {
+   "sha256": "cd09e1571cc543a62f2d2ddc0b61f8a784fa78a5466ffa410e6e06087b3c071e",
+   "bytes": 5541
+  },
+  "textures/tc_ad_cup_cream.png": {
+   "sha256": "e2e68bf1e56ba19c4640d28ca567adb70d464c7c32d172a6e81278b9e3dd93db",
+   "bytes": 10310
+  },
+  "textures/tc_ad_cup_navy.png": {
+   "sha256": "db9f5e9c4ced781d04d230b34dc4d25a413069664f324236dc6b59240bea023b",
+   "bytes": 11209
+  },
+  "textures/tc_ad_cup_terra.png": {
+   "sha256": "bcf498bc8eaa76418fc1b5e630c9bf23b51be5f65e54eda9a6fda9e9906f20bf",
+   "bytes": 9765
+  },
+  "textures/tc_ad_heart_mustard.png": {
+   "sha256": "a0f311c3b70cbe6ed6224c3577178bdd8475b2b2e15cd532a0fd965149e82416",
+   "bytes": 14240
+  },
+  "textures/tc_ad_heart_teal_d.png": {
+   "sha256": "3a7e1e4c51306d33593c9e5f77ce6fa4fc9d22513a1d3681060390b6dfc451bc",
+   "bytes": 13525
+  },
+  "textures/tc_ad_heart_terra.png": {
+   "sha256": "55fcd372e11ff381ed979fba663d041889cf443df09f35f3fc3a7b718b68cb95",
+   "bytes": 13025
+  },
+  "textures/tc_ad_hills_cream.png": {
+   "sha256": "fcf6a8acbafeb859b4716c4402270f1f5fb01eea068c78eba3edb1178db95ca7",
+   "bytes": 9672
+  },
+  "textures/tc_ad_hills_navy.png": {
+   "sha256": "5def9a82eacc7e7c20c9f91ff495f246d41230fa7e2cf659f123f3a4d2658f2f",
+   "bytes": 9975
+  },
+  "textures/tc_ad_hills_teal_d.png": {
+   "sha256": "ab32289923d1103c31efc99d1623b3b85af3e807d45263fc8276c365506f0210",
+   "bytes": 9982
+  },
+  "textures/tc_ad_sun_cream.png": {
+   "sha256": "331b3f96876f2bdf65fb72ff6ee46d089c74980d4090a49bf7d051970ccaa8c7",
+   "bytes": 10683
+  },
+  "textures/tc_ad_sun_mustard.png": {
+   "sha256": "7c23db63140ca9b5a0623d268089bfc4c577d03f0ffc2f0f1d1151432e03ebdc",
+   "bytes": 9520
+  },
+  "textures/tc_ad_sun_teal_d.png": {
+   "sha256": "8f41b252a533c586c8bea9612554847c98e95a2eabbb5a254d807972086be03c",
+   "bytes": 10876
+  },
+  "textures/tc_ad_waves_cream.png": {
+   "sha256": "c7546aba6874eec61c1e7cb427f1d33d36d913bcdb8a868c7283d18cace917cc",
+   "bytes": 52482
+  },
+  "textures/tc_ad_waves_navy.png": {
+   "sha256": "b3002f9856d9e5ee3bd3f8feb2ea7e0074a94ec866cdc8d2c7b537ad5ba82c5c",
+   "bytes": 56723
+  },
+  "textures/tc_ad_waves_teal_d.png": {
+   "sha256": "884a2087756f70a09aaf8444b6cf8f04c643e7694e2e3cf16f908158e63be7ee",
+   "bytes": 55507
+  },
+  "textures/tc_ad_waves_terra.png": {
+   "sha256": "075a2e1ef91247ec42e22c4ba2bd977bd71368ff8a844de04a82e0a00f866dce",
+   "bytes": 48622
+  },
+  "textures/tc_dusk.png": {
+   "sha256": "2905efdaaea9c1277f30bbf74112e60751bb0545ff7925e80586c4e425878f25",
+   "bytes": 16372
+  }
+ }
+}
